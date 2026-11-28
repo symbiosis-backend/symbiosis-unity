@@ -136,3 +136,19 @@ AdMob suspension clarified from user-authorized scoped Gmail review on2026-11-28
 
 Artifact audit tooling prepared2026-11-28: Tools/iOS/inspect-ios-ipa.py inventories real IPA hash/sizes/plist/privacy metadata/Unity data/optional iOS pack manifest, with explicit no-signature/no-device/no-thin-PASS limitation. Synthetic binary-plist ZIP tests, malformed/ambiguous archive rejection, actual bounded stream read, BOM manifest and GUID-file candidate tests passed. Real IPA evidence pending.
 AdMob plan prepared: StoreAssets/AppStore/admob-ios-release-plan.json. Six Dynasty rewarded placements currently return empty unit IDs on native iOS and cannot be described as fully configured. No Android unit IDs copied to iOS. Public https://dlsymbiosis.com/app-ads.txt HTTP200 and matching direct publisher line verified2026-11-28; no server modification.
+
+## Build9 content verified, player export failed — 2026-11-28
+
+Actual cloud logs13:40:28UTC CONTENT_ONLY_SUCCESS iOS,13:40:37UTC CONTENT_VERIFY_SUCCESS iOS. Collector validation PASS:261packs,3703resources,109scenes,firstDownloadBytes1180987201. ZIP created1182534330bytes. These are build9 content measurements, not client size or an on-device download measurement. No public iOS publish yet.
+
+Player export failed with BuildFailedException: Station raster import profile is stale: Assets/Resources/DynastyLegacy/ArgusGarrisonV18/argus_garrison_v18_raster.png. Cause under investigation; no gate disabled, no native Xcode success/IPA/TestFlight. Artifact tab while publishing still said No artifacts; need recheck after terminal completion. Current source prepared version1.0.30/build100047 confirmed by IosCiBuild log.
+
+## Raster gate correction validated — 2026-11-28
+
+Root cause: UBA iOS relocates Resources before player export but raster gate recognized thin layout only from Android-oriented environment variable. The station importer lookup used the absent original path and falsely reported stale. Guard now resolves existing authored or actual relocated station/atlas paths; missing atlas folders fail closed. Profile/hash/Sprite-alias checks remain active; iOS compression is not replaced with an Android-specific setting.
+
+Actual isolated Unity test EXIT0: moved Argus PNG and RasterRuntimeV1 atlas directory, validated authored/relocated profiles and source hashes/Sprite aliases for280layers, restored snapshot paths. IOS_RASTER_RELOCATION_CHECK_PASS in ios-raster-relocation-check.log. Main assets were not moved.
+
+Collector now adds same-byte content ZIP + nonsecret summary under real extra_data/build_report/content-audit tree. Mock copy/summary/no-overwrite and bash syntax PASS. Downloadability through UBA reports remains unproven until a real report is downloaded.
+
+DSA: user chose trader in EU and explicitly approved transferring/publicly displaying contacts from Google Play. Contacts entered; document/verification flow incomplete. No identity document or final legal certification submitted. Do not save identity documents or full contact values in repository.

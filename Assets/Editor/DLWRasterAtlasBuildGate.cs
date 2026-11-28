@@ -18,10 +18,19 @@ internal sealed class DLWRasterAtlasBuildGate : IPreprocessBuildWithReport
     public int callbackOrder => -100;
     public void OnPreprocessBuild(BuildReport report)
     {
-        bool thin = string.Equals(Environment.GetEnvironmentVariable("SYMBIOSIS_FULL_CONTENT_THIN_BUILD"), "1", StringComparison.Ordinal);
-        // Profile validation uses the legacy Resources-only station list. The full builder
-        // executes it before migration; keep the stronger hash/alias checks below after it.
-        if (!thin) DLWRasterAtlasImporter.ValidateProfiles();
+        ValidateForCurrentLayout();
+    }
+
+    // Exposed for an isolated snapshot check after selected Resources folders are moved.
+    // It validates the same importer, hash and Sprite-alias guards as the player callback.
+    public static void ValidateForCurrentLayout()
+    {
+        bool thin = string.Equals(Environment.GetEnvironmentVariable("SYMBIOSIS_FULL_CONTENT_THIN_BUILD"), "1", StringComparison.Ordinal) ||
+            DLWRasterAtlasImporter.HasRelocatedStationAssets();
+        // UBA builds content before exporting the player, so station textures can already
+        // reside in DownloadedContent even without the Android-only thin-build variable.
+        // ValidateProfiles resolves that moved importer and keeps the profile guard active.
+        DLWRasterAtlasImporter.ValidateProfiles();
         string path = Remap("Assets/Resources/DynastyLegacy/RasterRuntimeV1/layers.json", thin);
         if (!File.Exists(path)) throw new BuildFailedException("Raster layer manifest is missing.");
         Manifest manifest = JsonUtility.FromJson<Manifest>(File.ReadAllText(path));
