@@ -13,6 +13,11 @@ on:
         required: false
         default: ""
         type: string
+      inspect_content_artifacts_only:
+        description: Inventory the selected UBA build's companion content artifact only; never validate or upload an IPA.
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -22,8 +27,170 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  inspect-content-artifacts:
+    name: Inspect UBA content artifact only
+    if: inputs.inspect_content_artifacts_only == true
+    runs-on: macos-15
+    timeout-minutes: 20
+    environment: app-store-connect
+
+    steps:
+      - name: Inventory and retrieve exact Unity content companion
+        shell: bash
+        env:
+          UNITY_BUILD_API_KEY: ${{ secrets.UNITY_BUILD_API_KEY }}
+          BUILD_NUMBER: ${{ inputs.build_number }}
+          UNITY_ORG_ID: "18968335639150"
+          UNITY_PROJECT_ID: "5d44265a-8c62-4419-b8a5-bd5cd51ba695"
+          UNITY_BUILD_TARGET: "dlsymbiosis-ios-release"
+        run: |
+          set -euo pipefail
+          set +x
+
+          # This branch intentionally never loads App Store Connect credentials and
+          # never reads an IPA. The only permitted payload is this exact UBA name.
+          readonly COMPANION_NAME="dynasty-legacy-ios-content.zip"
+          readonly UNITY_API_BASE="https://build-api.cloud.unity3d.com"
+          AUDIT_DIR="$GITHUB_WORKSPACE/uba-content-artifact-audit"
+          INVENTORY_PATH="$AUDIT_DIR/content-artifact-inventory.json"
+          COMPANION_PATH="$AUDIT_DIR/$COMPANION_NAME"
+          mkdir -p "$AUDIT_DIR"
+
+          case "$BUILD_NUMBER" in
+            ''|*[!0-9]*) echo "Invalid Unity build number"; exit 1 ;;
+          esac
+          test -n "$UNITY_BUILD_API_KEY"
+
+          # Keep only reviewable, non-sensitive fields. In particular, do not
+          # write hrefs, redirect targets, build metadata, or authorization data.
+          sanitize_inventory() {
+            jq -ce '
+              def groups:
+                .links.artifacts
+                | if type == "array" then .[]
+                  elif type == "object" then .
+                  else empty end;
+              [groups | .files[]?
+                | select(.filename | type == "string")
+                | select(.size | type == "number" and . >= 0)
+                | {filename: .filename,
+                   type: ((.type // .contentType // .mimeType // "unknown") | if type == "string" then . else "unknown" end),
+                   size: .size}]
+              | sort_by(.filename, .type, .size)
+            '
+          }
+
+          # The only authenticated direct-download form accepted here is a
+          # relative path on Unity's fixed API origin. Absolute HTTPS URLs are
+          # downloaded without the Unity credential; other schemes are rejected.
+          resolve_direct_download() {
+            local href="$1"
+            DOWNLOAD_URL=""
+            DOWNLOAD_WITH_UNITY_AUTH=false
+            case "$href" in
+              https://*) DOWNLOAD_URL="$href" ;;
+              /*) DOWNLOAD_URL="${UNITY_API_BASE}${href}"; DOWNLOAD_WITH_UNITY_AUTH=true ;;
+              *) return 1 ;;
+            esac
+          }
+
+          # Fixtures exercise the exact sanitiser and URL-origin guard before any
+          # real request. They never print a URL or metadata blob.
+          fixture='{"links":{"artifacts":[{"files":[{"filename":"build.ipa","size":12,"href":"https://example.invalid/ipa"},{"filename":"dynasty-legacy-ios-content.zip","type":"application/zip","size":34,"href":"/artifact"}]}]}}'
+          fixture_inventory="$(printf '%s' "$fixture" | sanitize_inventory)"
+          test "$(printf '%s' "$fixture_inventory" | jq '[.[] | select(.filename == "dynasty-legacy-ios-content.zip")] | length')" -eq 1
+          resolve_direct_download "/artifact"
+          test "$DOWNLOAD_WITH_UNITY_AUTH" = true
+          resolve_direct_download "https://example.invalid/content"
+          test "$DOWNLOAD_WITH_UNITY_AUTH" = false
+          if resolve_direct_download "http://example.invalid/content"; then
+            echo "Unsafe URL fixture unexpectedly passed"
+            exit 1
+          fi
+          echo "Content artifact parser/origin fixtures passed"
+
+          api_url="${UNITY_API_BASE}/api/v1/orgs/${UNITY_ORG_ID}/projects/${UNITY_PROJECT_ID}/buildtargets/${UNITY_BUILD_TARGET}/builds/${BUILD_NUMBER}?include=links.artifacts"
+          metadata="$(curl --fail --silent --show-error --proto '=https' --tlsv1.2 \
+            --retry 5 --retry-all-errors --connect-timeout 30 \
+            -H "Authorization: Basic ${UNITY_BUILD_API_KEY}" "$api_url")"
+          printf '%s' "$metadata" | sanitize_inventory > "$INVENTORY_PATH"
+
+          companion_count="$(printf '%s' "$metadata" | jq -er '
+            [(.links.artifacts | if type == "array" then .[] elif type == "object" then . else empty end)
+              | .files[]? | select(.filename == "dynasty-legacy-ios-content.zip")] | length')"
+          if test "$companion_count" -gt 1; then
+            echo "Ambiguous Unity content companion artifacts"
+            exit 1
+          fi
+          if test "$companion_count" -eq 0; then
+            echo "Exact Unity content companion is not listed; inventory uploaded without a content download."
+            exit 0
+          fi
+          companion="$(printf '%s' "$metadata" | jq -ce '
+            [(.links.artifacts | if type == "array" then .[] elif type == "object" then . else empty end)
+              | .files[]? | select(.filename == "dynasty-legacy-ios-content.zip")] | .[0]')"
+
+          href="$(printf '%s' "$companion" | jq -er '.href | select(type == "string" and length > 0)')"
+          redirect="$(printf '%s' "$companion" | jq -er '(if has("redirect") then .redirect else false end) | if type == "boolean" then tostring else error("invalid redirect") end')"
+          expected_size="$(printf '%s' "$companion" | jq -er '.size | select(type == "number" and . >= 0 and floor == .)')"
+          resolve_direct_download "$href" || { echo "Unsupported Unity companion URL"; exit 1; }
+
+          if test "$redirect" = true; then
+            # A redirect descriptor may be a Unity API endpoint returning a
+            # signed HTTPS URL. Fetch that descriptor with auth only on Unity's
+            # fixed origin, then download the signed URL without auth.
+            case "$href" in
+              "${UNITY_API_BASE}"/*) descriptor_url="$href" ;;
+              /*) descriptor_url="${UNITY_API_BASE}${href}" ;;
+              https://*) descriptor_url="" ;;
+              *) echo "Unsupported Unity redirect descriptor"; exit 1 ;;
+            esac
+            if test -n "$descriptor_url"; then
+              signed_body="$(curl --fail --silent --show-error --proto '=https' --tlsv1.2 \
+                --retry 5 --retry-all-errors --connect-timeout 30 \
+                -H "Authorization: Basic ${UNITY_BUILD_API_KEY}" "$descriptor_url")"
+              DOWNLOAD_URL="$(printf '%s' "$signed_body" | jq -er 'select(type == "string" and test("^https://"))')"
+              DOWNLOAD_WITH_UNITY_AUTH=false
+            fi
+          fi
+
+          case "$DOWNLOAD_URL" in https://*) ;; *) echo "Invalid Unity companion download URL"; exit 1 ;; esac
+          echo "::add-mask::$DOWNLOAD_URL"
+          rm -f "$COMPANION_PATH.part"
+          echo "Downloading listed Unity content companion (${expected_size} bytes)"
+          if test "$DOWNLOAD_WITH_UNITY_AUTH" = true; then
+            # No --location here: an authenticated request must never follow to
+            # another host. Unity must provide a direct file for this path.
+            curl --fail --silent --show-error --proto '=https' --tlsv1.2 \
+              --retry 3 --retry-all-errors --connect-timeout 30 \
+              -H "Authorization: Basic ${UNITY_BUILD_API_KEY}" \
+              --output "$COMPANION_PATH.part" "$DOWNLOAD_URL"
+          else
+            curl --fail --location --silent --show-error --proto '=https' --proto-redir '=https' --tlsv1.2 \
+              --retry 3 --retry-all-errors --connect-timeout 30 \
+              --output "$COMPANION_PATH.part" "$DOWNLOAD_URL"
+          fi
+          actual_size="$(stat -f%z "$COMPANION_PATH.part")"
+          test "$actual_size" -eq "$expected_size"
+          mv "$COMPANION_PATH.part" "$COMPANION_PATH"
+          companion_sha256="$(shasum -a 256 "$COMPANION_PATH" | awk '{print $1}')"
+          jq --arg name "$COMPANION_NAME" --arg sha256 "$companion_sha256" --argjson size "$actual_size" \
+            'map(if .filename == $name then . + {downloaded: true, downloaded_size: $size, sha256: $sha256} else . end)' \
+            "$INVENTORY_PATH" > "$INVENTORY_PATH.tmp"
+          mv "$INVENTORY_PATH.tmp" "$INVENTORY_PATH"
+
+      - name: Upload content-artifact audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: uba-content-artifact-audit-${{ inputs.build_number }}
+          path: uba-content-artifact-audit
+          if-no-files-found: warn
+          retention-days: 1
+
   upload:
     name: Validate and upload DLSymbiosis
+    if: inputs.inspect_content_artifacts_only != true
     runs-on: macos-15
     timeout-minutes: 60
     environment: app-store-connect
