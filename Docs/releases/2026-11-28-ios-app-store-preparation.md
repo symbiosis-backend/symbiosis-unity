@@ -89,3 +89,8 @@ Both isolated Windows Unity checks completed EXIT0: local-authoring-check.log an
 Added iOS DownloadedContent root backup exclusion before any pack download; native flag is set and read back, with fail-closed behavior. Editor/Android helper is a no-op. Offline helper checks pass; actual NSURL/Xcode verification remains pending.
 
 Frozen initial release commit: 7461a7647786ae82b600335f5d47c86de4a1da9b on codex/ios-1.0.30-20261128. Authorized push is still running; do not treat the remote source or a cloud build as ready until verified.
+
+User release decision 2026-11-28: defer Russian App Store localization and continue initial release with EN/TR/DE. Apple name-support case remains open for adding Russian later; it is not a gate for building or submitting the three accepted localizations.
+Unity Cloud configuration saved successfully: branch codex/ios-1.0.30-20261128, Pre-Export IosCiBuild.PrepareThinIosBuildAutomationExport, post-build Tools/iOS/collect-cloud-content.sh with fail-on-nonzero enabled. No build triggered before remote source verification.
+
+ASC updates verified 2026-11-28: editable App Store version changed from1.0.25 to1.0.30; EN/TR/DE descriptions and promotional text now reflect space MMORPG; genre keywords updated in all three locales. Save button disabled after successful saves. Existing rejected binary100027/1.0.25 remains associated and must be replaced; changing marketing version does NOT represent a new binary or new Apple rejection. Screenshots still show July01-main-scene/02-mahjong-battle/03-symbigrid inherited assets; replacement not done. Current iPhone middle Dynamic Island screenshot slot accepts2556x1179/2622x1206 landscape; Play1920x1080 assets cannot be uploaded unchanged.
