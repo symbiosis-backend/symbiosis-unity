@@ -19,7 +19,7 @@ PluginImporter:
       enabled: 1
       settings:
         CompileFlags:
-        FrameworkDependencies: Security.framework
+        FrameworkDependencies:
   userData:
   assetBundleName:
   assetBundleVariant:

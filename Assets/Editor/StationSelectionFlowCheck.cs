@@ -38,6 +38,13 @@ public static class StationSelectionFlowCheck
         zoomType.GetField("worldRoot", Flags).SetValue(zoom, worldRect);
         zoomType.GetField("level", Flags).SetValue(zoom, 0);
         zoomType.GetField("currentScale", Flags).SetValue(zoom, .1f);
+        Type playerType = assembly.GetType("MahjongGame.Cosmic.DLWPlayerCapsuleController", true);
+        var ship = new GameObject("QueueFixtureShip", typeof(RectTransform)); ship.transform.SetParent(world.transform, false);
+        var shipRect = ship.GetComponent<RectTransform>(); shipRect.anchoredPosition = new Vector2(4000,-2000);
+        var player = ship.AddComponent(playerType);
+        void SetPlayer(string name, object value) => playerType.GetField(name, Flags).SetValue(player, value);
+        SetPlayer("capsuleRoot", shipRect); SetPlayer("movementArea", worldRect);
+        zoomType.GetField("playerCapsule", Flags).SetValue(zoom, shipRect);
         try
         {
             object Selected() => coordinator.GetProperty("SelectedStation", Flags).GetValue(null);
@@ -51,7 +58,7 @@ public static class StationSelectionFlowCheck
             Require(art != null, "Fixture station art missing.");
             (RectTransform station, Component runtime, Button source) Make(string suffix, float x)
             {
-                var station = new GameObject("SelectionStation" + suffix, typeof(RectTransform), typeof(Image));
+                var station = new GameObject(suffix=="A"?"SlumsHive01":"SelectionStation"+suffix, typeof(RectTransform), typeof(Image));
                 station.transform.SetParent(world.transform, false);
                 var rect = station.GetComponent<RectTransform>(); rect.sizeDelta = new Vector2(600,600); rect.anchoredPosition = new Vector2(x,0);
                 station.GetComponent<Image>().sprite = art; station.GetComponent<Image>().preserveAspect = true;
@@ -76,6 +83,8 @@ public static class StationSelectionFlowCheck
             Require(ReferenceEquals(Selected(), a.station) && Expanded(), "One station tap did not select and reveal actions together.");
             Require(ReferenceEquals(Focus(), a.station), "Selection did not focus the camera.");
             Require(Row(a.runtime).gameObject.activeSelf, "Selected station actions remain hidden.");
+            Require(!(bool)playerType.GetProperty("IsAutoNavigating", Flags).GetValue(player),
+                "Merely selecting a distant station started a flight before Enter.");
             var hitFilter = hit.GetComponent(assembly.GetType("MahjongGame.Cosmic.DLWStationSelectionHit", true)) as ICanvasRaycastFilter;
             Require(hitFilter != null, "Station hit surface has no silhouette raycast filter.");
             Vector2 transparentCorner = RectTransformUtility.WorldToScreenPoint(null,
@@ -121,6 +130,8 @@ public static class StationSelectionFlowCheck
             var distantProxy = Row(a.runtime).GetComponentsInChildren<Button>(true).Single(button => button.name == a.source.name + "Icon");
             Require(Row(a.runtime).gameObject.activeSelf && distantProxy.gameObject.activeSelf && distantProxy.interactable,
                 "Inactive legacy proximity host hid the remote entry proposal.");
+            Require(ReferenceEquals(coordinator.GetProperty("FirstStationTutorialButton", Flags).GetValue(null), hit),
+                "First-station tutorial requires arrival instead of exposing its distant real hit target.");
             actionType.GetField("availability", Flags).SetValue(a.runtime, null);
             coordinator.GetMethod("LateUpdate", Flags).Invoke(world.GetComponent(coordinator), null);
             var localProxy = Row(a.runtime).GetComponentsInChildren<Button>(true).Single(button => button.name == "SelectionNearbyServiceIcon");
@@ -144,15 +155,15 @@ public static class StationSelectionFlowCheck
             Require(PlayerPrefs.HasKey(zoomPreference) == hadPreference && PlayerPrefs.GetInt(zoomPreference) == savedPreference,
                 "Temporary station framing overwrote the saved camera preference.");
 
-            Type playerType = assembly.GetType("MahjongGame.Cosmic.DLWPlayerCapsuleController", true);
-            var ship = new GameObject("QueueFixtureShip", typeof(RectTransform)); ship.transform.SetParent(world.transform, false);
-            var shipRect = ship.GetComponent<RectTransform>(); shipRect.anchoredPosition = new Vector2(120,80);
-            var player = ship.AddComponent(playerType);
-            void SetPlayer(string name, object value) => playerType.GetField(name, Flags).SetValue(player, value);
-            SetPlayer("capsuleRoot", shipRect); SetPlayer("movementArea", worldRect);
+            shipRect.anchoredPosition = new Vector2(120,80);
             SetPlayer("navigationTarget", a.station); SetPlayer("navigationTargetName", "OwnedFixtureRoute");
             SetPlayer("targetPosition", new Vector2(9000,9000)); SetPlayer("velocity", new Vector2(5,5));
             var owner = world.GetComponent(coordinator);
+            coordinator.GetField("queuedRuntime", Flags).SetValue(owner, a.runtime);
+            Require(!(bool)coordinator.GetMethod("ShowFirstStationLesson", Flags).Invoke(null,new object[]{world.GetComponent<RectTransform>(),null}),
+                "The station lesson reopened during an active approach and could hold/cancel its flight.");
+            Require((bool)playerType.GetProperty("IsAutoNavigating", Flags).GetValue(player),
+                "Rejecting a repeated station hint cancelled the approach.");
             coordinator.GetField("queuedPlayer", Flags).SetValue(owner, player);
             coordinator.GetField("queuedNavigationName", Flags).SetValue(owner, "OwnedFixtureRoute");
             coordinator.GetMethod("CancelQueue", Flags).Invoke(owner, new object[] {true});

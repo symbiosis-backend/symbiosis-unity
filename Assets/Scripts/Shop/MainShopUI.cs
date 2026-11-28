@@ -315,6 +315,28 @@ namespace MahjongGame
             MainLobbyButtonStyle.ApplyCloseIconButton(closeButton);
             closeButton.onClick.AddListener(Close);
 
+#if UNITY_IOS && !UNITY_EDITOR
+            Button restoreButton = CreateButton(header, "ButtonRestorePurchases", GameLocalization.Text("shop.purchase_restore"),
+                new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(0f, 0.5f),
+                new Vector2(48f, 5f), new Vector2(360f, 62f), InactiveTabColor, 22f);
+            SetButtonLabelLayout(restoreButton, 22f, 16f, false, new Vector4(14f, 2f, 14f, 2f));
+            restoreButton.onClick.AddListener(() =>
+            {
+                if (purchaseRequestInProgress) return;
+                purchaseRequestInProgress = true;
+                restoreButton.interactable = false;
+                SetStatus(GameLocalization.Text("shop.purchase_restoring"));
+                MonetizationService.Ensure().RestorePurchases((success, message) =>
+                {
+                    if (this == null) return;
+                    purchaseRequestInProgress = false;
+                    restoreButton.interactable = true;
+                    RefreshBalance();
+                    SetStatus(GameLocalization.Text(message));
+                });
+            });
+#endif
+
             RectTransform tabs = CreateRect(safeAreaRoot, "Tabs", new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0.5f, 1f), Vector2.zero, Vector2.zero);
             SetTopStretchRect(tabs, 42f, 42f, 132f, 64f);
             HorizontalLayoutGroup tabsLayout = tabs.gameObject.AddComponent<HorizontalLayoutGroup>();
@@ -882,7 +904,7 @@ namespace MahjongGame
             string title = GameLocalization.Text("shop.free");
             string value = OzAmetistShopService.HasClaimedFree()
                 ? GameLocalization.Text("shop.claimed")
-                : "+5 " + GameLocalization.Text("common.oz_ametist");
+                : "+" + FormatAmetistAmount(OzAmetistShopService.FreeAmetistAmount);
             return FormatRewardCardText(title, value, string.Empty);
         }
 
@@ -892,7 +914,7 @@ namespace MahjongGame
             string state = OzAmetistShopService.CanClaimRewardedAd()
                 ? ResolveStatusMessage(availability.Message)
                 : GameLocalization.Text("shop.ad_limit");
-            string value = "+10 " + GameLocalization.Text("common.oz_ametist") + "  " + used + "/" + OzAmetistShopService.DailyRewardedAdLimit;
+            string value = "+" + FormatAmetistAmount(OzAmetistShopService.RewardedAdAmetistAmount) + "  " + used + "/" + OzAmetistShopService.DailyRewardedAdLimit;
             return FormatRewardCardText(GameLocalization.Text("shop.ad"), value, state);
         }
 

@@ -48,11 +48,7 @@ namespace MahjongGame.Monetization
         {
             get
             {
-#if UNITY_IOS && !UNITY_EDITOR
-                return false;
-#else
                 return true;
-#endif
             }
         }
 
@@ -298,6 +294,14 @@ namespace MahjongGame.Monetization
             return ArePurchasesSupported && purchaseProvider != null && purchaseProvider.CanPurchase(productId);
         }
 
+        public void RestorePurchases(Action<bool, string> completed)
+        {
+            if (purchaseProvider is UnityIapPurchaseProvider nativeStore)
+                nativeStore.RestorePurchases(completed);
+            else
+                completed?.Invoke(false, "shop.purchase_not_ready");
+        }
+
         public void Purchase(string productId, Action<PurchaseResult> onComplete)
         {
             if (!ArePurchasesSupported)
@@ -350,7 +354,7 @@ namespace MahjongGame.Monetization
                 SetInterstitialAdProvider(new StubInterstitialAdProvider(false));
             }
 
-#if UNITY_ANDROID
+#if UNITY_ANDROID || UNITY_IOS
             try
             {
                 SetPurchaseProvider(new UnityIapPurchaseProvider());

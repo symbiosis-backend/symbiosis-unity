@@ -1,0 +1,48 @@
+{
+  "date": "2026-11-28",
+  "appAppleId": "6769736966",
+  "bundleId": "com.ozkullar.dlsymbiosis",
+  "status": "DRAFTS_CREATED_NOT_SUBMITTED",
+  "prices": "NOT_SET_VERIFY_GOOGLE_PLAY_BEFORE_PRICING",
+  "availability": "NOT_SET",
+  "reviewScreenshots": "NOT_CAPTURED",
+  "products": [
+    { "id": "oz_ametist_small", "appleId": "6840363910", "type": "CONSUMABLE", "amount": 50 },
+    { "id": "oz_ametist_medium", "appleId": "6840364251", "type": "CONSUMABLE", "amount": 120 },
+    { "id": "oz_ametist_big", "appleId": "6840364407", "type": "CONSUMABLE", "amount": 300 },
+    { "id": "oz_ametist_legend", "appleId": "6840364591", "type": "CONSUMABLE", "amount": 700 },
+    {
+      "id": "weekly_no_ads", "appleId": "6840364828", "type": "NON_RENEWING_SUBSCRIPTION",
+      "days": 7, "automaticRenewal": false,
+      "benefit": "Suppresses automatic interstitials; voluntary rewarded ads remain available.",
+      "localizations": {
+        "en-US": {
+          "name": "7 Days Without Interstitial Ads",
+          "description": "No interstitials for 7 days. No automatic renewal.",
+          "status": "SAVED_VERIFIED"
+        },
+        "tr": {
+          "name": "7 Gün Geçiş Reklamı Yok",
+          "description": "7 gün geçiş reklamı yok. Otomatik yenilenmez.",
+          "status": "DRAFT_LOCAL"
+        },
+        "de-DE": {
+          "name": "7 Tage ohne Zwischenwerbung",
+          "description": "7 Tage ohne Zwischenwerbung. Kein automatisches Abo.",
+          "status": "DRAFT_LOCAL"
+        },
+        "ru": {
+          "name": "7 дней без межстраничной рекламы",
+          "description": "Без межстраничной рекламы 7 дней. Без автопродления.",
+          "status": "DEFERRED_LOCAL_ONLY"
+        }
+      }
+    }
+  ],
+  "gates": [
+    "Paid Apps agreement and banking/tax completion require separate user confirmation",
+    "Local backend verifier not deployed; Node22 migration validation required",
+    "No real StoreKit transaction or iPhone restore test completed",
+    "First IAP submission must accompany a new application version"
+  ]
+}

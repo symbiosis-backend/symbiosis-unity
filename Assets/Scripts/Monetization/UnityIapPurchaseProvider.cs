@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -65,7 +66,30 @@ namespace MahjongGame.Monetization
             }
 
             pendingPurchases[product.definition.id] = onComplete;
+#if UNITY_IOS && !UNITY_EDITOR
+            MonetizationService.Ensure().StartCoroutine(ApplePurchaseValidationService.GetContext(
+                context =>
+                {
+                    if (!ApplePurchaseValidationService.IsCurrentSession(context.SessionToken) ||
+                        storeController?.AppleStoreExtendedService == null)
+                    {
+                        CompletePurchase(productId, new PurchaseResult(PurchaseState.NotReady, productId, "shop.purchase_auth_required"));
+                        return;
+                    }
+                    try
+                    {
+                        storeController.AppleStoreExtendedService.SetAppAccountToken(new Guid(context.appAccountToken));
+                        storeController.PurchaseProduct(product);
+                    }
+                    catch (Exception)
+                    {
+                        CompletePurchase(productId, new PurchaseResult(PurchaseState.NotReady, productId, "shop.purchase_not_ready"));
+                    }
+                },
+                error => CompletePurchase(productId, new PurchaseResult(PurchaseState.NotReady, productId, error))));
+#else
             storeController.PurchaseProduct(product);
+#endif
         }
 
         private void ConfigureStoreController()
@@ -117,7 +141,12 @@ namespace MahjongGame.Monetization
             foreach (MonetizationProduct product in catalog.Values)
             {
                 string storeProductId = string.IsNullOrWhiteSpace(product.StoreProductId) ? product.ProductId : product.StoreProductId;
-                definitions.Add(new ProductDefinition(product.ProductId, storeProductId, ProductType.Consumable));
+                ProductType type = ProductType.Consumable;
+#if UNITY_IOS && !UNITY_EDITOR
+                // Apple config is a non-renewing 7-day pass, never an auto-renewing subscription.
+                if (product.ProductId == OzAmetistShopService.ProductWeeklyNoAds) type = ProductType.Subscription;
+#endif
+                definitions.Add(new ProductDefinition(product.ProductId, storeProductId, type));
             }
 
             storeController.FetchProducts(definitions);
@@ -175,10 +204,88 @@ namespace MahjongGame.Monetization
             Debug.LogWarning($"Unity IAP products fetch failed: {(failure != null ? failure.FailureReason : "Unknown error")}");
         }
 
+        internal void RestorePurchases(Action<bool, string> completed)
+        {
+#if UNITY_IOS && !UNITY_EDITOR
+            string session = ProfileService.GetCurrentSessionToken();
+            if (string.IsNullOrWhiteSpace(session))
+            {
+                completed?.Invoke(false, "shop.purchase_auth_required");
+                return;
+            }
+            if (storeController == null || !IsInitialized || validatingPurchaseTokens.Count > 0 || pendingPurchases.Count > 0)
+            {
+                completed?.Invoke(false, "shop.purchase_not_ready");
+                return;
+            }
+            try
+            {
+                storeController.RestoreTransactions((success, _) =>
+                {
+                    if (!success) { completed?.Invoke(false, "shop.purchase_restore_failed"); return; }
+                    MonetizationService.Ensure().StartCoroutine(RefreshRestoredAccount(session, completed));
+                });
+            }
+            catch (Exception) { completed?.Invoke(false, "shop.purchase_restore_failed"); }
+#else
+            completed?.Invoke(false, "shop.purchase_not_ready");
+#endif
+        }
+
+#if UNITY_IOS && !UNITY_EDITOR
+        private static IEnumerator RefreshRestoredAccount(string session, Action<bool, string> completed)
+        {
+            ProfileService profile = ProfileService.I;
+            if (!ApplePurchaseValidationService.IsCurrentSession(session) || profile == null)
+            {
+                completed?.Invoke(false, "shop.purchase_auth_required");
+                yield break;
+            }
+            // Restoring never locally replays a grant or starts a new purchase.
+            yield return profile.LoadOrCreateServerProfile(AppSettings.I != null ? AppSettings.I.Language : GameLanguage.English);
+            bool sameSession = ApplePurchaseValidationService.IsCurrentSession(session) && ProfileService.I == profile;
+            bool success = sameSession && profile.LastServerProfileLoadSucceeded;
+            completed?.Invoke(success, success ? "shop.purchase_restore_complete" :
+                sameSession ? "shop.purchase_restore_failed" : "shop.purchase_auth_required");
+        }
+#endif
+
         private void OnPurchasePending(PendingOrder order)
         {
             string productId = GetProductId(order);
             string storeProductId = GetStoreProductId(order);
+#if UNITY_IOS && !UNITY_EDITOR
+            string transactionId = order?.Info?.TransactionID ?? string.Empty;
+            string jws = order?.Info?.Apple?.jwsRepresentation;
+            string accountToken = order?.Info?.Apple?.AppAccountToken?.ToString("D");
+            if (string.IsNullOrWhiteSpace(productId) || string.IsNullOrWhiteSpace(storeProductId) ||
+                string.IsNullOrWhiteSpace(transactionId) || string.IsNullOrWhiteSpace(jws) ||
+                string.IsNullOrWhiteSpace(accountToken))
+            {
+                CompletePurchase(productId, new PurchaseResult(PurchaseState.Failed, productId, "shop.purchase_verification_failed"));
+                return;
+            }
+            retryOrders[transactionId] = order;
+            if (!validatingPurchaseTokens.Add(transactionId)) return;
+            MonetizationService.Ensure().StartCoroutine(ApplePurchaseValidationService.Verify(
+                storeProductId, jws, accountToken,
+                response =>
+                {
+                    validatingPurchaseTokens.Remove(transactionId);
+                    retryOrders.Remove(transactionId);
+                    bool showGrant = response.granted && response.AppliedToCurrentSession;
+                    string message = !response.granted ? "shop.purchase_sandbox_no_grant" :
+                        response.AppliedToCurrentSession ? string.Empty : "shop.purchase_auth_required";
+                    CompletePurchase(productId, new PurchaseResult(showGrant ? PurchaseState.Purchased : PurchaseState.NotReady, productId, message));
+                    // Sandbox QA can finish a verified test order without granting production goods.
+                    storeController.ConfirmPurchase(order);
+                },
+                error =>
+                {
+                    validatingPurchaseTokens.Remove(transactionId);
+                    CompletePurchase(productId, new PurchaseResult(PurchaseState.Failed, productId, error));
+                }));
+#else
             // Unity IAP 5 GooglePurchaseConverter populates TransactionID with purchase.purchaseToken.
             string purchaseToken = order?.Info?.TransactionID ?? string.Empty;
             if (string.IsNullOrWhiteSpace(productId) ||
@@ -210,6 +317,7 @@ namespace MahjongGame.Monetization
                     Debug.LogWarning($"Google Play purchase left pending for retry: {error}");
                     CompletePurchase(productId, new PurchaseResult(PurchaseState.Failed, productId, error));
                 }));
+#endif
         }
 
         private void OnPurchaseConfirmed(Order order)

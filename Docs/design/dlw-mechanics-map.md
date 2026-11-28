@@ -1,4 +1,23 @@
 # Dynasty: Legacy — карта связей механик
+2026-11-28 Unity/backend LOCAL, M20/M28: пользователь выбрал эквивалентные Apple IAP
+для общего аккаунта. Подготовлены четыре consumable OzAmetist 50/120/300/700 и
+семидневный non-renewing no-ads pass, серверный appAccountToken/JWS/idempotent ledger,
+клиентская проверка до ConfirmPurchase и восстановление профиля. Sandbox QA не
+начисляет товары на production. Android verifier сохранён. Офлайн компиляция клиента
+с Unity IAP 5.0.4 прошла; это не StoreKit/device QA. Сервер не опубликован, товары и
+Paid Apps договор Apple не оформлены. Node22 migration требует отдельной изолированной
+проверки. [Границы](../releases/2026-11-28-ios-crossplatform-purchases.md).
+
+2026-11-28 Unity LOCAL, M01/M16/M29: стартовый квест теперь ведёт через полный
+обзор → выбор подсвеченного улья № 1 → «Войти» → автоподлёт и штатную стыковку.
+Убраны обязательные ручной подлёт, кнопка маршрута и отдельное упражнение zoom-in.
+Локальные стандартные квестовые переходы выбирают зарегистрированную станцию;
+явные сценарные маршруты и межсекторные переходы сохраняют прежнее управление.
+Награда/серверное завершение требуют реального входа, tutorial prefs не заменяют их.
+RU/EN/TR/DE обновлены. StationMapQuestLessonCheck.ValidateAll PASS/exit 0 в отдельной
+Unity: обзор, выбор, камера, геометрия; физические жесты/докинг требуют Play/device QA.
+Без APK/публикации. [Контракт](first-camera-lesson-2026-11-28.md).
+
 2026-11-28 Unity LOCAL preparation, M01: добавлен отдельный iOS target полного
 thin-content pipeline, iOS manifest/cache namespace и однократный remount после
 первой полной докачки. Editor остаётся локальным. iOS session persistence переведён

@@ -2992,6 +2992,16 @@ namespace MahjongGame.Cosmic
             RefreshControls();
         }
 
+        internal void PrepareStationLessonOverview()
+        {
+            SelectedStationFocus = null;
+            level = SectorLevel;
+            currentScale = GetTargetScale();
+            scaleVelocity = 0f;
+            worldRoot.localScale = Vector3.one * currentScale;
+            RefreshControls();
+        }
+
         internal static void Create(RectTransform worldObjectsRoot, RectTransform uiRoot)
         {
             if (worldObjectsRoot == null || uiRoot == null)
@@ -5094,6 +5104,11 @@ namespace MahjongGame.Cosmic
 
         internal static void ReportNotice(string message) =>
             current?.ShowNotice(message, null, new Color(1f,.77f,.45f), false);
+
+        internal static void ReportCurrencyBonus(string message) =>
+            current?.ShowNotice(message,
+                global::DownloadedResources.Load<Sprite>(DLWImperialCurrencyService.IconPath),
+                new Color(.49f,.92f,.65f), false);
 
         private void Push(int amount, int bonusAmount = 0)
         {

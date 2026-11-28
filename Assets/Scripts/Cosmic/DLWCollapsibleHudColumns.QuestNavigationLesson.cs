@@ -18,6 +18,7 @@ namespace MahjongGame.Cosmic
         {
             DLWQuestNavigationLesson.CancelActive();
             DLWFirstCameraLesson.CancelActive();
+            DLWStationSelectionCoordinator.CancelSelection();
             if(current==null)return;
             if(current.navigationLessonWait!=null)current.StopCoroutine(current.navigationLessonWait);
             current.navigationLessonWait=null;current.guideTutorialChecked=false;
@@ -27,6 +28,8 @@ namespace MahjongGame.Cosmic
         private Coroutine navigationLessonWait;
         internal static bool FirstNavigationLessonCompleted => current != null &&
             PlayerPrefs.GetInt(current.NavigationLessonKey,0) == 2;
+        // Legacy persistence key, now acknowledged by choosing the actual station.
+        internal static string FirstStationLessonProgressKey => current != null ? current.NavigationLessonKey : null;
         private string NavigationLessonKey => "DynastyLegacy.QuestNavigationLesson." +
             ProfileService.I?.Current?.PublicPlayerId + "." + DLWOnlineCharacterRosterService.ActiveCharacterId;
 
@@ -63,14 +66,7 @@ namespace MahjongGame.Cosmic
             {
                 if (!DLWGameplayModalGuard.HasVisibleModal)
                 {
-                    var quest=FindAnyObjectByType<DLWMissingChildQuest>();
-                    quest?.ExpandNavigationTutorialHint();
-                    Button target = quest?.NavigationTutorialButton;
-                    if (target != null && target.gameObject.activeInHierarchy && target.interactable)
-                    {
-                        DLWQuestNavigationLesson.Show(phone, target, key);
-                        break;
-                    }
+                    if (DLWStationSelectionCoordinator.ShowFirstStationLesson(phone, key)) break;
                 }
                 yield return null;
             }
@@ -100,7 +96,18 @@ namespace MahjongGame.Cosmic
         private static DLWQuestNavigationLesson activeLesson;
         internal static GameObject ActiveOverlay => activeLesson != null && activeLesson.gameObject.activeInHierarchy ? activeLesson.gameObject : null;
         internal static void CancelActive()
-        {if(activeLesson!=null){activeLesson.gameObject.SetActive(false);Destroy(activeLesson.gameObject);}}
+        {
+            var lesson=activeLesson;
+            if(lesson==null)return;
+            var overlay=lesson.gameObject;
+            activeLesson=null;
+            // OnDisable clears activeLesson synchronously; retain the actual object.
+            overlay.SetActive(false);
+#if UNITY_EDITOR
+            if(!Application.isPlaying){DestroyImmediate(overlay);return;}
+#endif
+            Destroy(overlay);
+        }
         private void OnDisable()
         {
             if(activeLesson==this)activeLesson=null;
@@ -134,16 +141,20 @@ namespace MahjongGame.Cosmic
             lesson.sourceCanvas = target.GetComponentInParent<Canvas>(); lesson.savedKey = key;
             lesson.character = DLWOnlineCharacterRosterService.ActiveCharacterId;
             // Lift the real control above the dimmer. No copied button, text or callback proxy.
-            lesson.liftedCanvas=target.GetComponent<Canvas>();
+            bool stationTarget=target.GetComponent<DLWStationSelectionHit>()!=null&&target.transform.parent!=null;
+            // A transparent hit button alone would leave the actual distant station
+            // under the shade. Lift its artwork and quest contour together.
+            GameObject liftRoot=stationTarget?target.transform.parent.gameObject:target.gameObject;
+            lesson.liftedCanvas=liftRoot.GetComponent<Canvas>();
             lesson.addedCanvas=lesson.liftedCanvas==null;
-            if(lesson.addedCanvas)lesson.liftedCanvas=target.gameObject.AddComponent<Canvas>();
+            if(lesson.addedCanvas)lesson.liftedCanvas=liftRoot.AddComponent<Canvas>();
             lesson.oldOverride=lesson.liftedCanvas.overrideSorting;
             lesson.oldSorting=lesson.liftedCanvas.sortingOrder;
             lesson.oldSortingLayer=lesson.liftedCanvas.sortingLayerName;
             lesson.liftedCanvas.overrideSorting=true;lesson.liftedCanvas.sortingOrder=32763;
-            lesson.liftedRaycaster=target.GetComponent<GraphicRaycaster>();
+            lesson.liftedRaycaster=liftRoot.GetComponent<GraphicRaycaster>();
             lesson.addedRaycaster=lesson.liftedRaycaster==null;
-            if(lesson.addedRaycaster)lesson.liftedRaycaster=target.gameObject.AddComponent<GraphicRaycaster>();
+            if(lesson.addedRaycaster)lesson.liftedRaycaster=liftRoot.AddComponent<GraphicRaycaster>();
             lesson.originalClick=target.onClick;
             lesson.tutorialClick=new Button.ButtonClickedEvent();
             lesson.tutorialClick.AddListener(()=>
@@ -187,6 +198,7 @@ namespace MahjongGame.Cosmic
             highlightImage.sprite=global::DownloadedResources.Load<Sprite>("DynastyLegacy/UI/FirstHiveTutorialV01/navigation-button-contour");
             highlightImage.type=Image.Type.Sliced;
             lesson.highlight=highlightImage.rectTransform;
+            if(stationTarget)highlightImage.gameObject.SetActive(false);
             Image noteImage=lesson.CreateImage(rt,"NavigationExplanation",Color.white);
             noteImage.sprite=global::DownloadedResources.Load<Sprite>("DynastyLegacy/UI/FirstHiveTutorialV01/tutorial-callout-v03");noteImage.type=Image.Type.Sliced;
             lesson.note=noteImage.rectTransform;lesson.note.pivot=new Vector2(.5f,.5f);

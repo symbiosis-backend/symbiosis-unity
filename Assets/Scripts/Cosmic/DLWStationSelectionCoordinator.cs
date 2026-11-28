@@ -60,9 +60,37 @@ namespace MahjongGame.Cosmic
 
         internal static bool IsManaged(RectTransform target) => active != null && target != null && active.entries.ContainsKey(target);
         internal static bool IsSelected(RectTransform target) => active?.selected?.Target == target;
+        internal static Button FirstStationTutorialButton
+        {
+            get
+            {
+                if(active==null)return null;
+                foreach(var entry in active.entries.Values)
+                    if(entry.Target!=null&&entry.Target.name=="SlumsHive01"&&entry.HitButton!=null&&
+                        entry.HitButton.gameObject.activeInHierarchy&&entry.HitButton.interactable)return entry.HitButton;
+                return null;
+            }
+        }
+        internal static bool ShowFirstStationLesson(RectTransform parent,string progressKey=null)
+        {
+            if(parent==null||active==null||active.queuedRuntime!=null||DLWQuestNavigationLesson.ActiveOverlay!=null||
+                DLWGameplayModalGuard.HasVisibleModal||DLWStationEntryRuntime.HasActiveStationPresentation)return false;
+            Button target=FirstStationTutorialButton;
+            if(target==null)return false;
+            // Put the real distant target on screen; never fly merely to show its hint.
+            active.zoom?.PrepareStationLessonOverview();
+            DLWQuestNavigationLesson.Show(parent,target,progressKey,"dlw.hud.guide_expand_station",persist:!string.IsNullOrEmpty(progressKey));
+            return true;
+        }
         internal static void Select(RectTransform target)
         {
             if (active != null && target != null && active.entries.TryGetValue(target,out var entry)) active.SelectEntry(entry);
+        }
+        internal static bool TryFocusQuestStation(RectTransform target)
+        {
+            if(!IsManaged(target))return false;
+            Select(target);
+            return IsSelected(target);
         }
         internal static void CancelSelection() => active?.ClearSelection(true);
         internal static void ClearFromBlankTap() => active?.ClearSelection(true);
@@ -208,14 +236,15 @@ namespace MahjongGame.Cosmic
         }
         private void TryShowFirstHiveLesson()
         {
+            // Enter clears selection while its approach is still in progress. Do not
+            // reopen the selection lesson: Show holds flight and cancels that route.
+            if(queuedRuntime!=null||DLWStationEntryRuntime.HasActiveStationPresentation)return;
             if(!DLWMissingChildQuest.FirstStepPending||!DLWCollapsibleHudColumns.FirstNavigationLessonCompleted||
                 DLWQuestNavigationLesson.ActiveOverlay!=null||DLWGameplayModalGuard.HasVisibleModal)return;
-            var player=worldRoot!=null?worldRoot.GetComponentInChildren<DLWPlayerCapsuleController>(true):null;
-            if(player==null||player.IsAutoNavigating)return;
+            Button target=FirstStationTutorialButton;
+            if(target==null)return;
             foreach(var entry in entries.Values)
-                if(entry.Target!=null&&entry.Target.name=="SlumsHive01"&&entry.HitButton!=null&&
-                    entry.Runtimes.Exists(runtime=>runtime!=null&&runtime.SelectionIsNear))
-                {DLWQuestNavigationLesson.Show(entry.UiRoot,entry.HitButton,null,"dlw.hud.guide_expand_station",persist:false);return;}
+                if(entry.HitButton==target){ShowFirstStationLesson(entry.UiRoot);return;}
         }
         private void RefreshRows()
         {

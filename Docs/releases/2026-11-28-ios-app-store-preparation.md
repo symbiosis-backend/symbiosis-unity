@@ -176,3 +176,44 @@ New Tools/iOS/verify-raster-source-hashes.py audits raw working-tree or immutabl
 Build10 Download→BuildReports produced a2-byte JSON [] response, not a content artifact. Collector logged companion+audit attachment creation but neither is proven retrievable; no public iOS resources published from these logs.
 
 User now explicitly authorizes scoped Gmail Apple release/document/support monitoring and routine technical replies. Gmail checked2026-11-28:17:29 DSA receipt confirms submitted contacts;15:59 support receipt only forcase103027257942,no substantive title answer. App Store Connect existing Developer-role key DLSymbiosis CI Upload lastused14Aug2026; private key notfoundincheckedlocalfolders. Existing .github/workflows/ios-upload-app-store.yml provides Unity→Apple upload with hash discovery/pinning and existing CIsecrets; ghCLIcurrentlyunauthenticated, secrets availability notyetverified. Never print secrets.
+
+## Build11 launched — 2026-11-28
+
+Committed/pushed9729b155d1ec812896c2e0f76548469e8d9e03a5 on the same authorized release branch. Raw Git tree ee20b20a419c1def20bedf94ae4c3134d0c677d5 verified280/280source hashes,0mismatches before commit. Main index0staged. Cloud settings reloadedconfirm preflight-cloud.sh and fail-on-prebuild-nonzero,MacStandard selected. Usage46/100Macfree minutes. Build11 started17:41 Europe/Istanbul with explicit9729b155commitoverride;overviewSenttoBuilder. No native success yet.
+
+## Existing TestFlight invitation verified — 2026-11-28
+
+ASC external group DLSymbiosis External id315ae089-7e8b-4405-b68f-78d2b30eda98 has an existing public invitation https://testflight.apple.com/join/TSm3KGT2 and limit100/current4testers. Group currently0active builds; latest1.0.26/100028 expired. No new sharing/access created, no invitations sent, no installability claim. Reuse and verify after new build processing/beta approval rather than presenting expired build as current.
+
+UBA11 cloud preflight RASTER_SOURCE_HASHES PASS layers280/mismatches0 confirmed in raw log; Unity processing still ongoing. New user emphasis: complete all mandatory Apple release gates, defer paid services, send TestFlight link when current candidate is actually available. Internal browser GitHub currently signed out; public history verifies previous iOS upload workflow success14Aug2026. No credential extraction was performed: auto-review rejected reading Git helper token for separate gh authentication, and that route was abandoned.
+
+## Build11 passed raster gate; TestFlight text refreshed — 2026-11-28
+
+Actual log14:57:51UTC CONTENT_ONLY_SUCCESS iOS;14:58:00UTC CONTENT_VERIFY_SUCCESS;14:58:01UTC DLW.RasterArt verified current source hashes and imported Sprite aliases for280baked layers. This resolves prior export guard failures; export still running, native archive/IPA not yet proven.
+
+TestFlight global beta description was still old Mahjong-inspired puzzle text. Updated EN to current agreed MMORPG copy; added TR/DE descriptions from approved StoreAssets/AppStore metadata, with current public feedback contact/site/privacy URLs. Saved and reloaded: EN/TR/DE all persist and contain MMORPG description. RU remains deferred. Old beta review notes still need replacement with verified current candidate walkthrough before beta-review submission; credentials were not dumped or changed.
+
+## Initial territory decision applied — 2026-11-28
+
+User explicitly confirmed China mainland and Vietnam deferred (latest message preserves deferral). ASC availability changed from175to173; UI rows independently show ВьетнамНедоступно and Китай континентальныйНедоступно. No other territory changes, paid services, local-license filing or China attestations submitted. User asked whether missing regional documents can be prepared; existing evidence/checklist distinguishes draft materials from official approvals. Active release continues173territories; additional regional application preparation remains separate from this first launch.
+# 2026-11-28 latest native archive and IAP preparation status
+
+UBA build 11 (9729b155d1ec812896c2e0f76548469e8d9e03a5) completed Unity export
+but FAILED Xcode archive at 15:13:14 UTC. Downloaded full log identifies the actual
+linker error: `ld: framework 'Security.framework' not found` (line 61946).
+The native plug-in importer redundantly supplied `FrameworkDependencies: Security.framework`;
+cleared this importer field locally while preserving explicit PBXProject Security.framework
+linking in IosSecurityFrameworkPostprocessor. A new native archive is still required.
+No IPA, client size, upload or new TestFlight installation is claimed. Build 11 measured
+261 packs / 1,180,987,201 first-download bytes, not a successful device download.
+Billable build time was 32m16s; inspect remaining free allowance before another cloud run.
+
+User approved equivalent Apple IAP. Local client/server preparation and offline compilation
+are recorded in the cross-platform purchase note; backend remains undeployed, Apple
+products/contracts and real StoreKit tests remain pending. Main Editor remains open.
+
+## 2026-11-28 Apple IAP draft records and remaining checks
+
+Created and visually verified five App Store Connect draft products; identifiers are recorded in StoreAssets/AppStore/iap-1.0.30.json. weekly_no_ads is NON_RENEWING_SUBSCRIPTION; en-US display text saved and verified. Prices, availability and review screenshots are not set; no IAP submitted. Paid Apps agreement remains an explicit legal gate.
+
+Client offline compile against Unity IAP 5.0.4 PASS; source assertions are not StoreKit behavioral tests. Security postprocessor plus check compiled and ran with stub Unity APIs, PASS. Latest isolated Unity batch did not reach checks and exited 1; no current full Unity check claimed. Backend Node22 focused16/shared-wallet30 and PGlite schema/grant/replay PASS; no native PG/Docker/real Apple JWS or deployment. Unity usage UI shows78 Mac minutes and USD0; no additional cloud build launched.
