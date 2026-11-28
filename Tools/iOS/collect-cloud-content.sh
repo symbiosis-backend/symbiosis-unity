@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
-# UBA Post-build script: preserve downloadable content as a sibling artifact.
+# UBA Post-build script: preserve downloadable content as a local audit companion.
+# UBA artifact discovery is not a delivery channel. Publication is deliberately
+# separate and opt-in: upload-full-content-ci.py requires protected CI SSH files.
 # This runs after Xcode packaging. It neither changes nor re-signs the IPA.
 : "${PROJECT_DIRECTORY:?Unity Build Automation project root is required}"
 : "${OUTPUT_DIRECTORY:?Unity Build Automation output root is required}"
@@ -29,6 +31,7 @@ with zipfile.ZipFile(target, 'x', compression=zipfile.ZIP_STORED) as archive:
             raise ValueError('Unsafe pack name')
         archive.write(source / name, 'iOS/' + name)
 print('IOS_CONTENT_COMPANION_READY', target.name, target.stat().st_size)
+print('IOS_CONTENT_DELIVERY_PENDING use protected CI uploader; UBA attachment is audit only')
 PY
 
 # A failed player export did not expose files at OUTPUT_DIRECTORY as normal UBA
@@ -97,3 +100,7 @@ with summary_path.open('x', encoding='utf-8', newline='\n') as handle:
     handle.write('\n')
 print('IOS_CONTENT_AUDIT_ATTACHMENT_READY', audit_zip.name, summary_path.name)
 PY
+
+# An enabled publisher must succeed before the cloud job can report delivery.
+# This stays opt-in; the audit ZIP alone is never evidence of public availability.
+python3 "$project_root/Tools/iOS/upload-full-content-ci.py" "$content_root"
