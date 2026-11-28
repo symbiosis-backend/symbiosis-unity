@@ -114,3 +114,25 @@ ASC currently publishes14 data types, including Contacts and approximate-locatio
 GMA + UMP iOS dependencies are present; GMA postprocessor supplies nonempty NSUserTrackingUsageDescription from settings. No own ATT bridge or app xcprivacy found. This alone does not prove a tracking violation: UMP may present configured IDFA messages and ads can be served without IDFA after ATT denial. Actual native SDK manifests, Info.plist and consent/network behavior remain archive/device gates.
 
 Concrete iOS correction requested: UMP error/timeout paths must not initialize MobileAds unless ConsentInformation.CanRequestAds() permits it. Google official Unity UMP guidance https://developers.google.com/admob/unity/privacy requires checking CanRequestAds after consent errors. Android behavior remains unchanged. Final ATT configuration, privacy-options entrypoint availability and data declarations must be verified on candidate; do not declare privacy complete yet.
+
+## Cloud build started — 2026-11-28
+
+Authorized initial GitHub push completed EXIT0:1916 LFS objects/about1.8GB. Remote release branch confirmed f7667e9 then narrow consent/report commit ff262f5e9a966a605aa48a53ca32a49c460dfdab pushed successfully. Main worktree index remained0 staged; no main checkout/reset/merge.
+
+Unity Build Automation build9 started by Artem Mykhaylov at16:14 Europe/Istanbul, source branch codex/ios-1.0.30-20261128 with explicit commit ff262f5e9a966a605aa48a53ca32a49c460dfdab override. UI verified Sent to Builder, macOS Sequoia/Xcode26.2/Apple-Silicon. No IPA/artifact/native success, size, TestFlight or Apple submission claimed. Build URL: https://cloud.unity.com/organizations/18968335639150/projects/5d44265a-8c62-4419-b8a5-bd5cd51ba695/cloud-build/buildtargets/dlsymbiosis-ios-release/builds/9
+
+Native-iOS-only GoogleMobileAdsProvider initialization guard now checks UMP CanRequestAds for all entry paths; timeout refusal logs once. Static source checks passed; actual native branch compilation and consent UI require build9/device verification. ATT not added based on source-only inference.
+
+Cloud build9 verified running: remote checkout ff262f5 completed57s; Mac Standard configuration confirmed; signing identity imported successfully; Unity6000.5.1f1 iOS editor started and compiles/imports current assets. At13:19UTC texture import is active. This is not yet Xcode export or archive success.
+Executed actual-method consent harness (Builds/iOS/RunConsentGuardHarness.ps1): iOS denied direct+3timeout polls=>0init/startedfalse/1warning; iOS allowed=>1init/1preload; Android denied timeout=>1init/1preload. Methods are extracted verbatim from actual provider into stubbed managed probes. This is not a real SDK/device consent test.
+
+## AdMob account verification — 2026-11-28
+
+User explicitly requested iOS advertising setup. Internal browser signed into existing AdMob publisher pub-7247804880123488 (same publisher as source app/ad unit IDs). AdMob reports temporary suspension due to invalid traffic and disallows use; AdSense home independently confirms suspension/ad serving disabled. Policy Center button did not expose details; no exact enforcement/start/end date established. No account workaround, new publisher, paid campaign, payment, appeal or legal claim submitted. iOS unit existence/configuration/UMP message cannot be independently verified while console is blocked. Existing separate iOS app/unit IDs remain source-backed only.
+
+Official Google explanation: https://support.google.com/admob/answer/6356936?hl=en . Do not infer the account's actual restoration date from general policy text. Cloud build9 continues resource import at13:23UTC. Full ad-serving tests remain unperformed; never click live ads during development/testing.
+
+AdMob suspension clarified from user-authorized scoped Gmail review on2026-11-28: Google publisher-status email dated2026-11-23 states29-day temporary suspension, reason reported by Google is clicks on own ads. Email says serving automatically resumes after29 days, subject to other issues; estimated2026-12-22, not verified restoration. Specific users/pages/activity not disclosed by Google. Do not attribute clicks to a person or to this release without evidence. No appeal sent (email says this suspension is non-appealable). No email export or private credentials saved.
+
+Artifact audit tooling prepared2026-11-28: Tools/iOS/inspect-ios-ipa.py inventories real IPA hash/sizes/plist/privacy metadata/Unity data/optional iOS pack manifest, with explicit no-signature/no-device/no-thin-PASS limitation. Synthetic binary-plist ZIP tests, malformed/ambiguous archive rejection, actual bounded stream read, BOM manifest and GUID-file candidate tests passed. Real IPA evidence pending.
+AdMob plan prepared: StoreAssets/AppStore/admob-ios-release-plan.json. Six Dynasty rewarded placements currently return empty unit IDs on native iOS and cannot be described as fully configured. No Android unit IDs copied to iOS. Public https://dlsymbiosis.com/app-ads.txt HTTP200 and matching direct publisher line verified2026-11-28; no server modification.

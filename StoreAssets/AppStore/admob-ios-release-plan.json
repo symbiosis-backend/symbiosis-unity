@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "platform": "iOS",
+  "purpose": "Reviewable plan to restore configured AdMob inventory after suspension without paid acquisition campaigns.",
+  "release_state": {
+    "status": "SOURCE_CONFIGURED_CONSOLE_UNVERIFIED_SUSPENDED",
+    "source_of_suspension_status": "user-authorized email summary",
+    "suspended_on": "2026-11-23",
+    "suspension_duration_days": 29,
+    "suspension_reason": "own_ads_click",
+    "estimated_restore_date": "2026-12-22",
+    "estimated_restore_is_guaranteed": false,
+    "required_action_until_console_status_is_verified": "Do not enable, click, or otherwise generate live-ad traffic from the production/TestFlight binary."
+  },
+  "source_configuration": {
+    "admob_ios_app_id": "ca-app-pub-7247804880123488~8917709676",
+    "status": "SOURCE_CONFIGURED_CONSOLE_UNVERIFIED_SUSPENDED",
+    "sources": [
+      "Assets/GoogleMobileAds/Resources/GoogleMobileAdsSettings.asset",
+      "Assets/Scripts/Monetization/GoogleMobileAdsProvider.cs",
+      "Assets/Scripts/Monetization/MonetizationService.cs"
+    ],
+    "iOS_rewarded_ad_unit_id": "ca-app-pub-7247804880123488/6753866751",
+    "iOS_interstitial_ad_unit_id": "ca-app-pub-7247804880123488/3519143416",
+    "ad_units": [
+      {
+        "format": "rewarded",
+        "unit_id": "ca-app-pub-7247804880123488/6753866751",
+        "mapped_placements": [
+          "shop_oz_ametist_rewarded",
+          "main_bonus_rewarded",
+          "battle_energy_rewarded",
+          "weekly_rewarded",
+          "daily_hero_boost_rewarded",
+          "battle_tile_pack_rewarded",
+          "mahjong_assist_rewarded",
+          "sudoku_hint_rewarded",
+          "sudoku_undo_rewarded",
+          "symbigrid_reroll_rewarded",
+          "symbigrid_second_chance_rewarded",
+          "symbimine_second_chance_rewarded"
+        ],
+        "mapping_status": "SOURCE_CONFIGURED_CONSOLE_UNVERIFIED_SUSPENDED"
+      },
+      {
+        "format": "interstitial",
+        "unit_id": "ca-app-pub-7247804880123488/3519143416",
+        "mapped_placements": [
+          "symbigrid_interstitial",
+          "sudoku_interstitial",
+          "match_end_interstitial",
+          "battle_surrender_interstitial"
+        ],
+        "mapping_status": "SOURCE_CONFIGURED_CONSOLE_UNVERIFIED_SUSPENDED"
+      }
+    ],
+    "iOS_unconfigured_rewarded_placements": [
+      "dlw_violit_shop_bonus",
+      "dlw_sem_work_reward",
+      "dlw_family_business_negotiation",
+      "dlw_asya_repair",
+      "dlw_home_room_restoration",
+      "dlw_tavern_luxury_ration"
+    ],
+    "iOS_unconfigured_behavior": "The provider returns an empty rewarded unit ID for these Dynasty: Legacy placements on iOS, so it reports unavailable and must not be treated as monetizable inventory."
+  },
+  "confirmed_rewards_and_limits": [
+    {
+      "placement": "shop_oz_ametist_rewarded",
+      "reward": "3 Oz Ametist",
+      "limit": "3 claims per day",
+      "authority": "Assets/Scripts/Shop/OzAmetistShopService.cs:17-18",
+      "note": "Server-backed claim and verification flow; UI text must be reconciled separately because MainShopUI currently formats a different display amount."
+    },
+    {
+      "placement": "main_bonus_rewarded",
+      "reward": "1 Oz Ametist",
+      "limit": "3 claims per day",
+      "authority": "Assets/Scripts/Monetization/MainRewardedBonusService.cs:8-9,72-108"
+    },
+    {
+      "placement": "battle_tile_pack_rewarded",
+      "reward": "one daily ad tile pack: 10 rolls; 82% Standard, 15% Rare, 3% Epic; Rare pity after 3 packs",
+      "limit": "one claim per local profile per day",
+      "authority": "Assets/Scripts/Shop/BattleTilePackShopService.cs:67-85,142-178"
+    }
+  ],
+  "other_rewarded_placements": {
+    "status": "REWARD_VALUE_NOT_UNAMBIGUOUS_IN_THIS_PLAN",
+    "placements": [
+      "battle_energy_rewarded",
+      "weekly_rewarded",
+      "daily_hero_boost_rewarded",
+      "mahjong_assist_rewarded",
+      "sudoku_hint_rewarded",
+      "sudoku_undo_rewarded",
+      "symbigrid_reroll_rewarded",
+      "symbigrid_second_chance_rewarded",
+      "symbimine_second_chance_rewarded"
+    ],
+    "rule": "Do not create console-only promises for a reward value or limit that is not established by the cited source."
+  },
+  "frequency_and_exclusions": {
+    "ad_cache_max_age_seconds": {
+      "rewarded": 3600,
+      "interstitial": 3600,
+      "authority": "Assets/Scripts/Monetization/MonetizationAdSettings.cs:7-8"
+    },
+    "load_retry_seconds": {
+      "rewarded": 8,
+      "interstitial": 20,
+      "authority": "Assets/Scripts/Monetization/GoogleMobileAdsProvider.cs:54-55"
+    },
+    "match_end_interstitial": {
+      "default_show_every_match_count": 1,
+      "default_cooldown_seconds": 30,
+      "allowed_local_override_ranges": {
+        "show_every_match_count": "1-20",
+        "cooldown_seconds": "0-3600"
+      },
+      "hard_exclusions": [
+        "NoAdsService.HasActiveNoAds()",
+        "frequency counter has not reached the configured show-every value",
+        "cooldown has not elapsed",
+        "ad is not already ready"
+      ],
+      "authority": [
+        "Assets/Scripts/Monetization/MonetizationAdSettings.cs:10-31",
+        "Assets/Scripts/Monetization/MatchEndAdService.cs:13-43"
+      ]
+    },
+    "iOS_consent_gate": "Native iOS initializes/loads ads only after UMP CanRequestAds is true; unavailable consent remains fail-closed.",
+    "authority": "Assets/Scripts/Monetization/GoogleMobileAdsProvider.cs:117-171"
+  },
+  "testflight_and_testing_policy": {
+    "production_binary_test_ads": "UseTestAds is false for the production application identifier unless UNITY_EDITOR or DEVELOPMENT_BUILD is defined.",
+    "prohibited": [
+      "Do not click live ads to test inventory.",
+      "Do not use the suspended production AdMob account as a test traffic source.",
+      "Do not start paid campaigns as part of restoration."
+    ],
+    "required_before_any_ad_interaction": [
+      "Configure the physical iOS device as a Google AdMob test device and verify the SDK returns test ads, or",
+      "Use a separate development/test build that resolves to Google's documented test unit IDs."
+    ],
+    "authority": "Assets/Scripts/Monetization/GoogleMobileAdsProvider.cs:694-791"
+  },
+  "console_release_checklist": [
+    "Confirm the suspension has actually ended in AdMob; do not rely on the estimated restore date.",
+    "Confirm the iOS app record is associated with the exact iOS AdMob app ID above and the App Store bundle/app listing is correct.",
+    "Confirm each listed rewarded/interstitial unit exists, is enabled, has the expected format, and is eligible to serve; leave iOS-unconfigured Dynasty placements disabled/unassigned.",
+    "Review UMP message publication, geography/consent settings, test-device configuration, and the production consent path before enabling serving.",
+    "Complete any AdMob app-review or payment/profile remediation shown by the console; do not infer approval from source configuration.",
+    "Verify app-ads.txt is reachable on the developer domain and recognized by AdMob; update only with the publisher line supplied by the active account.",
+    "Reconcile App Store age rating, privacy nutrition-label declarations, tracking disclosures, NSUserTrackingUsageDescription, and the final IPA privacy manifests with the actual enabled SDKs/mediation.",
+    "Perform a clean-device TestFlight smoke test with test ads only, confirm UMP/consent behavior and no reward is granted unless the verified rewarded callback completes.",
+    "After organic re-enable, monitor AdMob policy center, invalid-traffic notices, requests, impressions, match rate, and serving status without self-clicking."
+  ],
+  "completion_criteria": [
+    "AdMob console reports active/eligible serving for the associated iOS app and intended units.",
+    "The final iOS binary contains the expected App ID, privacy metadata, and consent configuration.",
+    "A configured Google test device or separate test build has passed rewarded and interstitial smoke tests without live-ad clicks.",
+    "No paid campaign has been created or required."
+  ],
+  "prepared_on": "2026-11-28"
+}
