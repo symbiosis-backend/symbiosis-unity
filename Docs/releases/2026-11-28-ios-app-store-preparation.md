@@ -79,3 +79,13 @@ Prepared `C:/Unity Projects/Symbiosis-release-ios-20261128` with12627asset files
 Offline session harness PASS: Android legacy preservation; iOS migration success/failure; unavailable Keychain; failed logout tombstone. Actual iOS C# callback compiles against focused API stubs and rejects non-cloud execution. Bash/PowerShell syntax PASS. Native ObjC/Xcode and iPhone pending.
 
 Fresh isolated Unity Windows snapshot compiled scripts successfully with existing warnings; initial asset import/integration checks still running. Compile alone is not gameplay/device proof. Global static checks fail in existing `DLWAchievementsWindow.cs` standalone shell and `DLWOkeyGame.Help.cs:30` modal guard; no full suite PASS.
+
+## Verified updates — 2026-11-28
+
+Apple Developer Support technical metadata request submitted successfully: case 103027257942. Exact title accepted in EN/TR/DE but Russian localization rejected. Request asks Apple to investigate localization/historical reservation; no infringement allegation or registered-trademark claim submitted.
+
+Both isolated Windows Unity checks completed EXIT0: local-authoring-check.log and release-frozen-check.log report LocalContentEditorCheck PASS, FirstCameraLessonCheck PASS and LOCAL_AUTHORING_CHECKS_PASS. Main Editor stayed open. Physical gameplay, native iOS and TestFlight remain unverified.
+
+Added iOS DownloadedContent root backup exclusion before any pack download; native flag is set and read back, with fail-closed behavior. Editor/Android helper is a no-op. Offline helper checks pass; actual NSURL/Xcode verification remains pending.
+
+Frozen initial release commit: 7461a7647786ae82b600335f5d47c86de4a1da9b on codex/ios-1.0.30-20261128. Authorized push is still running; do not treat the remote source or a cloud build as ready until verified.

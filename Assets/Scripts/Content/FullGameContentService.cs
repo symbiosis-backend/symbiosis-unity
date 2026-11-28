@@ -175,6 +175,13 @@ namespace MahjongGame.Content
             if (overlay == null) overlay = FullGameLoadingOverlay.Create(transform);
             overlay.gameObject.SetActive(true);
             overlay.ShowStatus(RemoteContentText.GateTitle, RemoteContentText.LoadingCatalog);
+            string downloadedContentRoot = Path.Combine(Application.persistentDataPath, "DownloadedContent");
+            Directory.CreateDirectory(downloadedContentRoot);
+            if (!IosContentStorage.TryExcludeFromBackup(downloadedContentRoot))
+            {
+                Fail("iOS could not exclude downloadable content from device backup; refusing to download recoverable packs.");
+                yield break;
+            }
             Directory.CreateDirectory(CacheDirectory);
             Directory.CreateDirectory(BundleCacheDirectory);
             string manifestCache = Path.Combine(CacheDirectory, "manifest.json");
