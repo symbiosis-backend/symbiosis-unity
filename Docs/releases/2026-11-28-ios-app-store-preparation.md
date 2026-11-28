@@ -152,3 +152,27 @@ Actual isolated Unity test EXIT0: moved Argus PNG and RasterRuntimeV1 atlas dire
 Collector now adds same-byte content ZIP + nonsecret summary under real extra_data/build_report/content-audit tree. Mock copy/summary/no-overwrite and bash syntax PASS. Downloadability through UBA reports remains unproven until a real report is downloaded.
 
 DSA: user chose trader in EU and explicitly approved transferring/publicly displaying contacts from Google Play. Contacts entered; document/verification flow incomplete. No identity document or final legal certification submitted. Do not save identity documents or full contact values in repository.
+
+## Build10 started and DSA name document uploaded — 2026-11-28
+
+Remote release branch verified at293e5949bb4ae4b6802f2428dc0acf248d04f50e. Unity usage UI shows Mac28/100 free minutes; existing target Mac Standard/free eligible, Unity6000.5.1f1, macOS Sequoia, Xcode26.2.0, correct bundle/signing set verified. Launched build10 with explicit commit override. Overview shows Sent to Builder at17:13 Europe/Istanbul; not yet successful, no IPA/TestFlight claim.
+
+User-selected identity image rotated/cropped locally with original preserved; explicitly authorized upload completed in Apple DSA name-proof step. Apple advanced to separate address-proof upload, still empty. ID does not prove the declared address. Private images remain outside repositories; no final DSA legal certification submitted.
+
+## DSA submitted for review — 2026-11-28
+
+User corrected DSA address to the current residence certificate and explicitly approved the final legal declaration/contact publication at action time. Name-proof image and address evidence (unaltered Turkish source plus clearly marked unofficial selected-field English translation) uploaded. After final Confirm, independent fresh App Store Connect Business page shows Digital Services Act,27countries,2026-11-28,status На проверке. This proves submission, not verification approval. Private source files/contact details are not stored in either repository. Apple legal-entity address remains separate from DSA display contacts.
+
+Build10 log confirms actual source revision293e5949bb4ae4b6802f2428dc0acf248d04f50e and continued Unity processing. No terminal archive/IPA/TestFlight result yet.
+
+Real-iPhone protocol prepared in2026-11-28-ios-testflight-validation.md; all30results NOT_RUN. Source screenshot audit:12localized GooglePlay1920x1080PNGs; EN01/03contain gameUI inside marketing frames,EN02is illustration-only. Actual AppStore dimensions/upload acceptance and candidate/device fidelity remain unverified.
+
+## Build10 terminal failure and raw SVG correction — 2026-11-28
+
+Build10 finishedFailed at17:35 Europe/Istanbul; billable17m32s. iOS content built/verified again, but player gate rejected ImperialBiocargoV09 SVG. All280release manifest layers audited against raw Git blobs:76exact,204differ only by Git LF versus authored CRLF,0other/0missing. Local authored bytes match existing manifest. Scoped DynastyLegacy SVG -text attribute preserves authored bytes; isolated release index re-adds204sources without changing art, manifest or runtime gate. Main Git index remains untouched.
+
+New Tools/iOS/verify-raster-source-hashes.py audits raw working-tree or immutable Git-object bytes. Old293e594 expectedFAIL204; authored treePASS280; path/hash/changed-bytes/CRLF fixturesPASS. New cloud preflight runs before Unity to catch byte drift early. Fixed release tree still needs verification and a new real UBA run.
+
+Build10 Download→BuildReports produced a2-byte JSON [] response, not a content artifact. Collector logged companion+audit attachment creation but neither is proven retrievable; no public iOS resources published from these logs.
+
+User now explicitly authorizes scoped Gmail Apple release/document/support monitoring and routine technical replies. Gmail checked2026-11-28:17:29 DSA receipt confirms submitted contacts;15:59 support receipt only forcase103027257942,no substantive title answer. App Store Connect existing Developer-role key DLSymbiosis CI Upload lastused14Aug2026; private key notfoundincheckedlocalfolders. Existing .github/workflows/ios-upload-app-store.yml provides Unity→Apple upload with hash discovery/pinning and existing CIsecrets; ghCLIcurrentlyunauthenticated, secrets availability notyetverified. Never print secrets.

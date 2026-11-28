@@ -27,6 +27,11 @@
 *.renderTexture text eol=lf
 *.spriteatlas text eol=lf
 
+# RasterRuntimeV1 records SHA-256 of authored SVG bytes. Preserve their line
+# endings across Windows authoring and macOS builds so the source hash gate
+# validates the same bytes that were baked, without weakening that gate.
+Assets/Resources/DynastyLegacy/**/*.svg -text
+
 # Binary assets through Git LFS
 *.png filter=lfs diff=lfs merge=lfs -text
 *.jpg filter=lfs diff=lfs merge=lfs -text
