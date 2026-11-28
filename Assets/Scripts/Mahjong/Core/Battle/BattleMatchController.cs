@@ -590,7 +590,8 @@ namespace MahjongGame
             if (botController != null)
                 botController.StopBot();
 
-            if (IsOnlineRankedBattleActive())
+            bool wasOnlineRankedBattle = IsOnlineRankedBattleActive();
+            if (wasOnlineRankedBattle)
             {
                 if (playerForfeited)
                     OnlineRankedBattleNetwork.I.SendForfeitMatch();
@@ -598,7 +599,7 @@ namespace MahjongGame
                     OnlineRankedBattleNetwork.I.SendMatchFinished();
             }
 
-            ApplyBattleMatchResult(playerWon);
+            ApplyBattleMatchResult(playerWon, wasOnlineRankedBattle);
             ShowResultPanel(playerWon);
             MatchFinished?.Invoke(this, playerWon);
             NotifyStateChanged();
@@ -2153,7 +2154,7 @@ namespace MahjongGame
             if (CountdownNumberSprites.TryGetValue(number, out Sprite cached) && cached != null)
                 return cached;
 
-            Sprite singleSprite = Resources.Load<Sprite>(BattleCountdownResourceRoot + number + "n");
+            Sprite singleSprite = global::DownloadedResources.Load<Sprite>(BattleCountdownResourceRoot + number + "n");
             if (singleSprite != null)
             {
                 CountdownNumberSprites[number] = singleSprite;
@@ -2172,7 +2173,7 @@ namespace MahjongGame
                 return sheetSprite;
             }
 
-            Texture2D texture = Resources.Load<Texture2D>(CountdownNumbersResourcePath);
+            Texture2D texture = global::DownloadedResources.Load<Texture2D>(CountdownNumbersResourcePath);
             if (texture == null)
                 return null;
 
@@ -2193,7 +2194,7 @@ namespace MahjongGame
             if (RoundNumberSprites.TryGetValue(number, out Sprite cached) && cached != null)
                 return cached;
 
-            Sprite singleSprite = Resources.Load<Sprite>(BattleCountdownResourceRoot + number + "n");
+            Sprite singleSprite = global::DownloadedResources.Load<Sprite>(BattleCountdownResourceRoot + number + "n");
             if (singleSprite != null)
             {
                 RoundNumberSprites[number] = singleSprite;
@@ -2212,7 +2213,7 @@ namespace MahjongGame
                 return sheetSprite;
             }
 
-            Texture2D texture = Resources.Load<Texture2D>(CountdownNumbersResourcePath);
+            Texture2D texture = global::DownloadedResources.Load<Texture2D>(CountdownNumbersResourcePath);
             if (texture == null)
                 return null;
 
@@ -2230,7 +2231,7 @@ namespace MahjongGame
             if (StartTextSprites.TryGetValue(language, out Sprite cached) && cached != null)
                 return cached;
 
-            Sprite singleSprite = Resources.Load<Sprite>(BattleCountdownResourceRoot + "StartText" + GetLanguageAssetSuffix(language));
+            Sprite singleSprite = global::DownloadedResources.Load<Sprite>(BattleCountdownResourceRoot + "StartText" + GetLanguageAssetSuffix(language));
             if (singleSprite != null)
             {
                 StartTextSprites[language] = singleSprite;
@@ -2249,7 +2250,7 @@ namespace MahjongGame
                 return sheetSprite;
             }
 
-            Texture2D texture = Resources.Load<Texture2D>(CountdownStartResourcePath);
+            Texture2D texture = global::DownloadedResources.Load<Texture2D>(CountdownStartResourcePath);
             if (texture == null)
                 return null;
 
@@ -2273,7 +2274,7 @@ namespace MahjongGame
             if (RoundBadgeSprites.TryGetValue(language, out Sprite cached) && cached != null)
                 return cached;
 
-            Sprite singleSprite = Resources.Load<Sprite>(BattleCountdownResourceRoot + "Round" + GetLanguageAssetSuffix(language));
+            Sprite singleSprite = global::DownloadedResources.Load<Sprite>(BattleCountdownResourceRoot + "Round" + GetLanguageAssetSuffix(language));
             if (singleSprite != null)
             {
                 RoundBadgeSprites[language] = singleSprite;
@@ -2292,7 +2293,7 @@ namespace MahjongGame
                 return sheetSprite;
             }
 
-            Texture2D texture = Resources.Load<Texture2D>(RoundBadgeResourcePath);
+            Texture2D texture = global::DownloadedResources.Load<Texture2D>(RoundBadgeResourcePath);
             if (texture == null)
                 return null;
 
@@ -2327,7 +2328,7 @@ namespace MahjongGame
             if (string.IsNullOrWhiteSpace(resourcePath) || names == null || names.Length == 0)
                 return null;
 
-            Sprite[] sprites = Resources.LoadAll<Sprite>(resourcePath);
+            Sprite[] sprites = global::DownloadedResources.LoadAll<Sprite>(resourcePath);
             if (sprites == null || sprites.Length == 0)
                 return null;
 
@@ -3076,7 +3077,7 @@ namespace MahjongGame
             if (battleProfilePortraitFrameSprite != null)
                 return battleProfilePortraitFrameSprite;
 
-            Sprite[] sprites = Resources.LoadAll<Sprite>(BattleProfilePortraitFrameResourcePath);
+            Sprite[] sprites = global::DownloadedResources.LoadAll<Sprite>(BattleProfilePortraitFrameResourcePath);
             if (sprites != null && sprites.Length > 0)
             {
                 battleProfilePortraitFrameSprite = sprites[0];
@@ -3091,7 +3092,7 @@ namespace MahjongGame
             }
 
             if (battleProfilePortraitFrameSprite == null)
-                battleProfilePortraitFrameSprite = Resources.Load<Sprite>(BattleProfilePortraitFrameResourcePath);
+                battleProfilePortraitFrameSprite = global::DownloadedResources.Load<Sprite>(BattleProfilePortraitFrameResourcePath);
 
             return battleProfilePortraitFrameSprite;
         }
@@ -3766,7 +3767,7 @@ namespace MahjongGame
 
 			// This is a dedicated wide HUD frame. Reusing popup or button sprites here
 			// makes their borders overlap and leaves the profile looking like a crop.
-			Sprite compactProfileFrame = Resources.Load<Sprite>(BattleProfileFrameResourcePath);
+			Sprite compactProfileFrame = global::DownloadedResources.Load<Sprite>(BattleProfileFrameResourcePath);
 			if (compactProfileFrame != null)
             {
 				background.sprite = compactProfileFrame;
@@ -3803,14 +3804,14 @@ namespace MahjongGame
             if (string.IsNullOrWhiteSpace(battleProfilePanelSpriteResourcePath))
                 return null;
 
-            Sprite[] sprites = Resources.LoadAll<Sprite>(battleProfilePanelSpriteResourcePath);
+            Sprite[] sprites = global::DownloadedResources.LoadAll<Sprite>(battleProfilePanelSpriteResourcePath);
             if (sprites != null && sprites.Length > 0)
             {
                 battleProfilePanelSprite = sprites[0];
                 return battleProfilePanelSprite;
             }
 
-            battleProfilePanelSprite = Resources.Load<Sprite>(battleProfilePanelSpriteResourcePath);
+            battleProfilePanelSprite = global::DownloadedResources.Load<Sprite>(battleProfilePanelSpriteResourcePath);
             return battleProfilePanelSprite;
         }
 
@@ -4011,10 +4012,10 @@ namespace MahjongGame
             Texture2D texture = hpBarsTexture;
             if (texture == null && !string.IsNullOrWhiteSpace(hpBarsTextureResourcePath))
             {
-                texture = Resources.Load<Texture2D>(hpBarsTextureResourcePath);
+                texture = global::DownloadedResources.Load<Texture2D>(hpBarsTextureResourcePath);
                 if (texture == null)
                 {
-                    Sprite sourceSprite = Resources.Load<Sprite>(hpBarsTextureResourcePath);
+                    Sprite sourceSprite = global::DownloadedResources.Load<Sprite>(hpBarsTextureResourcePath);
                     texture = sourceSprite != null ? sourceSprite.texture : null;
                 }
 
@@ -5736,18 +5737,18 @@ namespace MahjongGame
             if (resultOzTileIconSprite != null)
                 return resultOzTileIconSprite;
 
-            resultOzTileIconSprite = Resources.Load<Sprite>(ResultOzTileIconResourcePath);
+            resultOzTileIconSprite = global::DownloadedResources.Load<Sprite>(ResultOzTileIconResourcePath);
             if (resultOzTileIconSprite != null)
                 return resultOzTileIconSprite;
 
-            Sprite[] sprites = Resources.LoadAll<Sprite>(ResultOzTileIconResourcePath);
+            Sprite[] sprites = global::DownloadedResources.LoadAll<Sprite>(ResultOzTileIconResourcePath);
             if (sprites != null && sprites.Length > 0)
                 resultOzTileIconSprite = sprites[0];
 
             if (resultOzTileIconSprite != null)
                 return resultOzTileIconSprite;
 
-            Texture2D texture = Resources.Load<Texture2D>(ResultOzTileIconResourcePath);
+            Texture2D texture = global::DownloadedResources.Load<Texture2D>(ResultOzTileIconResourcePath);
             if (texture != null)
             {
                 resultOzTileIconSprite = Sprite.Create(
@@ -5819,13 +5820,13 @@ namespace MahjongGame
             if (playerWon)
             {
                 if (winResultWindowSprite == null && !string.IsNullOrWhiteSpace(winResultWindowResourcePath))
-                    winResultWindowSprite = Resources.Load<Sprite>(winResultWindowResourcePath);
+                    winResultWindowSprite = global::DownloadedResources.Load<Sprite>(winResultWindowResourcePath);
 
                 return winResultWindowSprite;
             }
 
             if (defeatResultWindowSprite == null && !string.IsNullOrWhiteSpace(defeatResultWindowResourcePath))
-                defeatResultWindowSprite = Resources.Load<Sprite>(defeatResultWindowResourcePath);
+                defeatResultWindowSprite = global::DownloadedResources.Load<Sprite>(defeatResultWindowResourcePath);
 
             return defeatResultWindowSprite;
         }
@@ -6241,13 +6242,13 @@ namespace MahjongGame
             if (playerWon)
             {
                 if (resultWinClip == null && !string.IsNullOrWhiteSpace(resultWinClipResourcePath))
-                    resultWinClip = Resources.Load<AudioClip>(resultWinClipResourcePath);
+                    resultWinClip = global::DownloadedResources.Load<AudioClip>(resultWinClipResourcePath);
 
                 return resultWinClip;
             }
 
             if (resultLoseClip == null && !string.IsNullOrWhiteSpace(resultLoseClipResourcePath))
-                resultLoseClip = Resources.Load<AudioClip>(resultLoseClipResourcePath);
+                resultLoseClip = global::DownloadedResources.Load<AudioClip>(resultLoseClipResourcePath);
 
             return resultLoseClip;
         }
@@ -6255,12 +6256,12 @@ namespace MahjongGame
         private AudioClip ResolveImpactClip()
         {
             if (impactClip == null && !string.IsNullOrWhiteSpace(impactClipResourcePath))
-                impactClip = Resources.Load<AudioClip>(impactClipResourcePath);
+                impactClip = global::DownloadedResources.Load<AudioClip>(impactClipResourcePath);
 
             return impactClip;
         }
 
-        private void ApplyBattleMatchResult(bool playerWon)
+        private void ApplyBattleMatchResult(bool playerWon, bool wasOnlineRankedBattle)
         {
             lastResultGoldReward = 0;
             lastResultWasRanked = false;
@@ -6297,7 +6298,9 @@ namespace MahjongGame
                                  RankedBattleService.HasPendingMatch();
             if (rankedPending)
             {
-                RankedBattleResult rankedResult = RankedBattleService.ApplyRankedResult(playerWon);
+                RankedBattleResult rankedResult = RankedBattleService.ApplyRankedResult(
+                    playerWon,
+                    syncRankToServer: !wasOnlineRankedBattle);
                 if (rankedResult != null && rankedResult.Applied)
                 {
                     lastResultWasRanked = true;
@@ -6772,7 +6775,10 @@ namespace MahjongGame
         private string LocalizedLevelLabel() => BattleUiText("Уровень", "Level", "Seviye", "Level");
         private string LocalizedWinsLabel() => BattleUiText("Победы", "Wins", "Galibiyet", "Siege");
         private string LocalizedLossesLabel() => BattleUiText("Поражения", "Losses", "Mağlubiyet", "Niederlagen");
-        private string LocalizedBattleLobbyButtonText() => BattleUiText("Вернуться в лобби", "Return to Lobby", "Lobiye Don", "Zur Lobby");
+        private string LocalizedBattleLobbyButtonText() =>
+            Cosmic.DLWGameVenueTransition.ResolveReturnScene(battleLobbySceneName) == battleLobbySceneName
+                ? BattleUiText("Вернуться в лобби", "Return to Lobby", "Lobiye Don", "Zur Lobby")
+                : BattleUiText("Вернуться в космос", "Return to Space", "Uzaya Dön", "Zurück ins All");
         private string LocalizedNewMatchButtonText() => BattleUiText("Новый матч", "New Match", "Yeni Maç", "Neues Match");
 
         private string ResultCurrencyLabel() => BattleUiText("\u041E\u0437 Tile", "OzTile", "Oz Tile", "OzTile");
@@ -6817,7 +6823,7 @@ namespace MahjongGame
             if (botController != null)
                 botController.StopBot();
 
-            SceneManager.LoadScene(battleLobbySceneName);
+            SceneManager.LoadScene(Cosmic.DLWGameVenueTransition.ResolveReturnScene(battleLobbySceneName));
         }
 
         private void ApplyTutorialResultProgressIfNeeded()
@@ -7794,14 +7800,14 @@ namespace MahjongGame
             if (string.IsNullOrWhiteSpace(battleBoardPanelSpriteResourcePath))
                 battleBoardPanelSpriteResourcePath = BattleBoardPanelResourcePath;
 
-            Sprite[] sprites = Resources.LoadAll<Sprite>(battleBoardPanelSpriteResourcePath);
+            Sprite[] sprites = global::DownloadedResources.LoadAll<Sprite>(battleBoardPanelSpriteResourcePath);
             if (sprites != null && sprites.Length > 0)
             {
                 battleBoardPanelSprite = sprites[0];
                 return battleBoardPanelSprite;
             }
 
-            battleBoardPanelSprite = Resources.Load<Sprite>(battleBoardPanelSpriteResourcePath);
+            battleBoardPanelSprite = global::DownloadedResources.Load<Sprite>(battleBoardPanelSpriteResourcePath);
             return battleBoardPanelSprite;
         }
 

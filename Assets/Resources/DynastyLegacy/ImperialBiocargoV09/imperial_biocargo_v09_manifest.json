@@ -1,0 +1,153 @@
+{
+  "artVersion": 9,
+  "width": 1000,
+  "height": 1680,
+  "hullHeight": 1600,
+  "transitionSeconds": 0.7,
+  "layers": [
+    {
+      "file": "imperial_biocargo_v09_000.svg",
+      "flightDx": -100,
+      "flightDy": 0,
+      "flame": false
+    },
+    {
+      "file": "imperial_biocargo_v09_001.svg",
+      "flightDx": 100,
+      "flightDy": 0,
+      "flame": false
+    },
+    {
+      "file": "imperial_biocargo_v09_002.svg",
+      "flightDx": 0,
+      "flightDy": 0,
+      "flame": false
+    },
+    {
+      "file": "imperial_biocargo_v09_003.svg",
+      "flightDx": -18,
+      "flightDy": 24,
+      "flame": false
+    },
+    {
+      "file": "imperial_biocargo_v09_004.svg",
+      "flightDx": 18,
+      "flightDy": 24,
+      "flame": false
+    },
+    {
+      "file": "imperial_biocargo_v09_005.svg",
+      "flightDx": 0,
+      "flightDy": 0,
+      "flame": false
+    },
+    {
+      "file": "imperial_biocargo_v09_006.svg",
+      "flightDx": 0,
+      "flightDy": 0,
+      "flame": false
+    },
+    {
+      "file": "imperial_biocargo_v09_007.svg",
+      "flightDx": 0,
+      "flightDy": 0,
+      "flame": false
+    },
+    {
+      "file": "imperial_biocargo_v09_008.svg",
+      "flightDx": 0,
+      "flightDy": 0,
+      "flame": false
+    },
+    {
+      "file": "imperial_biocargo_v09_009.svg",
+      "flightDx": 0,
+      "flightDy": 0,
+      "flame": false
+    },
+    {
+      "file": "imperial_biocargo_v09_010.svg",
+      "flightDx": 0,
+      "flightDy": 0,
+      "flame": false
+    },
+    {
+      "file": "imperial_biocargo_v09_011.svg",
+      "flightDx": 0,
+      "flightDy": 0,
+      "flame": false
+    },
+    {
+      "file": "imperial_biocargo_v09_012.svg",
+      "flightDx": 0,
+      "flightDy": 0,
+      "flame": false
+    },
+    {
+      "file": "imperial_biocargo_v09_013.svg",
+      "flightDx": 0,
+      "flightDy": -30,
+      "flame": false
+    },
+    {
+      "file": "imperial_biocargo_v09_014.svg",
+      "flightDx": 0,
+      "flightDy": -30,
+      "flame": false
+    },
+    {
+      "file": "imperial_biocargo_v09_015.svg",
+      "flightDx": 0,
+      "flightDy": 0,
+      "flame": false
+    },
+    {
+      "file": "imperial_biocargo_v09_016.svg",
+      "flightDx": 0,
+      "flightDy": 0,
+      "flame": false
+    },
+    {
+      "file": "imperial_biocargo_v09_017.svg",
+      "flightDx": -18,
+      "flightDy": 24,
+      "flame": false
+    },
+    {
+      "file": "imperial_biocargo_v09_018.svg",
+      "flightDx": -18,
+      "flightDy": 24,
+      "flame": true
+    },
+    {
+      "file": "imperial_biocargo_v09_019.svg",
+      "flightDx": -18,
+      "flightDy": 24,
+      "flame": false
+    },
+    {
+      "file": "imperial_biocargo_v09_020.svg",
+      "flightDx": 18,
+      "flightDy": 24,
+      "flame": false
+    },
+    {
+      "file": "imperial_biocargo_v09_021.svg",
+      "flightDx": 18,
+      "flightDy": 24,
+      "flame": true
+    },
+    {
+      "file": "imperial_biocargo_v09_022.svg",
+      "flightDx": 18,
+      "flightDy": 24,
+      "flame": false
+    },
+    {
+      "file": "imperial_biocargo_v09_023.svg",
+      "flightDx": 0,
+      "flightDy": -30,
+      "flame": false
+    }
+  ]
+}

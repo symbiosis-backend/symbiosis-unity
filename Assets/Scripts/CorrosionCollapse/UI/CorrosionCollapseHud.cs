@@ -11,6 +11,7 @@ namespace Dynasty.Legacy.CorrosionCollapse.UI
         [SerializeField] private HUDController controller;
 
         public Button DiceButton => controller.DiceButton;
+        public Button RestartButton => controller.RestartButton;
 
         public void Initialize(HUDController hudController)
         {
@@ -22,8 +23,12 @@ namespace Dynasty.Legacy.CorrosionCollapse.UI
             controller.SetDiceInteractable(canRoll);
             controller.UpdateProgress(players, graph);
             controller.UpdateScore(players, graph);
-            controller.SetTurnTimer(canRoll ? 1f : 0.35f);
             controller.ShowStatus(current == null ? "Collapse Sequence" : $"Ход: {current.nickname}");
+        }
+
+        public void SetTurnTimer(float normalized)
+        {
+            controller.SetTurnTimer(normalized);
         }
 
         public void SetDiceText(int dice1, int dice2)
@@ -44,6 +49,11 @@ namespace Dynasty.Legacy.CorrosionCollapse.UI
         public void ShowResult(string text, IReadOnlyList<PlayerState> players = null)
         {
             controller.ShowResult(text, players);
+        }
+
+        public void HideResult()
+        {
+            controller.HideResult();
         }
 
         public static CorrosionCollapseHud Create(Canvas canvas)

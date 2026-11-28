@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using Dynasty.Legacy.CorrosionCollapse.Players;
 using TMPro;
 using UnityEngine;
@@ -12,6 +13,8 @@ namespace Dynasty.Legacy.CorrosionCollapse.UI
         [SerializeField] private TextMeshProUGUI winnerText;
         [SerializeField] private TextMeshProUGUI scoreSummary;
         [SerializeField] private Button restartButton;
+
+        public Button RestartButton => restartButton;
 
         public void Initialize(GameObject panel, TextMeshProUGUI winner, TextMeshProUGUI summary, Button restart)
         {
@@ -49,13 +52,20 @@ namespace Dynasty.Legacy.CorrosionCollapse.UI
             }
 
             System.Text.StringBuilder builder = new System.Text.StringBuilder();
-            foreach (PlayerState player in players)
+            foreach (PlayerState player in players.OrderBy(player => player.placement))
             {
-                string status = player.finished ? "finished" : player.eliminated ? "eliminated" : "alive";
-                builder.AppendLine($"{player.nickname}  {player.score}  {status}");
+                builder.AppendLine($"{player.placement}. {player.nickname}   +{player.reward}");
             }
 
             scoreSummary.text = builder.ToString();
+        }
+
+        public void HideResult()
+        {
+            if (resultPanel != null)
+            {
+                resultPanel.SetActive(false);
+            }
         }
     }
 }

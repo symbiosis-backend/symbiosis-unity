@@ -7591,7 +7591,7 @@ MonoBehaviour:
   englishLanguageButton: {fileID: 0}
   turkishLanguageButton: {fileID: 0}
   germanLanguageButton: {fileID: 0}
-  lobbySceneName: Main
+  lobbySceneName: DynastyLegacy
   startDelay: 0.1
   fadeDuration: 0.18
   inputSettleFramesBeforeSceneLoad: 2

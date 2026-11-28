@@ -1,0 +1,304 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1600" viewBox="0 0 1600 1600"><defs><linearGradient id="shellEdge" gradientUnits="userSpaceOnUse" x1="240" y1="190" x2="1420" y2="1470">
+    <stop offset="0" stop-color="#f8f4d8" />
+    <stop offset="0.55" stop-color="#cad1c5" />
+    <stop offset="1" stop-color="#657a7a" />
+  </linearGradient>
+  <linearGradient id="darkMetal" gradientUnits="userSpaceOnUse" x1="260" y1="180" x2="1420" y2="1480">
+    <stop offset="0" stop-color="#344c53" />
+    <stop offset="0.48" stop-color="#172e38" />
+    <stop offset="1" stop-color="#071820" />
+  </linearGradient>
+  <linearGradient id="fiberLeaf" gradientUnits="userSpaceOnUse" x1="170" y1="120" x2="1450" y2="1480"><stop offset="0" stop-color="#d5e397" /><stop offset=".36" stop-color="#79a957" /><stop offset=".72" stop-color="#538451" /><stop offset="1" stop-color="#3e6d47" /></linearGradient><linearGradient id="techGlass" gradientUnits="userSpaceOnUse" x1="180" y1="140" x2="1430" y2="1450"><stop offset="0" stop-color="#d8ffff" stop-opacity=".3" /><stop offset=".45" stop-color="#67b8b0" stop-opacity=".12" /><stop offset="1" stop-color="#09252d" stop-opacity=".43" /></linearGradient></defs><g transform="translate(96 96) scale(.88)" id="technical-crops-station-v03">
+<g id="technical-cultivation-module-02">
+<line x1="872" y1="1250.38" x2="872" y2="1235.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="875.69" cy="1246.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 875.69 1246.28)" />
+<ellipse cx="868.31" cy="1240.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 868.31 1240.54)" />
+<line x1="872" y1="1272.38" x2="872" y2="1257.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="875.69" cy="1268.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 875.69 1268.28)" />
+<ellipse cx="868.31" cy="1262.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 868.31 1262.54)" />
+<line x1="872" y1="1294.38" x2="872" y2="1279.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="875.69" cy="1290.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 875.69 1290.28)" />
+<ellipse cx="868.31" cy="1284.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 868.31 1284.54)" />
+<line x1="872" y1="1316.38" x2="872" y2="1301.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="875.69" cy="1312.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 875.69 1312.28)" />
+<ellipse cx="868.31" cy="1306.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 868.31 1306.54)" />
+<line x1="872" y1="1338.38" x2="872" y2="1323.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="875.69" cy="1334.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 875.69 1334.28)" />
+<ellipse cx="868.31" cy="1328.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 868.31 1328.54)" />
+<line x1="872" y1="1360.38" x2="872" y2="1345.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="875.69" cy="1356.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 875.69 1356.28)" />
+<ellipse cx="868.31" cy="1350.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 868.31 1350.54)" />
+<line x1="872" y1="1382.38" x2="872" y2="1367.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="875.69" cy="1378.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 875.69 1378.28)" />
+<ellipse cx="868.31" cy="1372.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 868.31 1372.54)" />
+<line x1="872" y1="1404.38" x2="872" y2="1389.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="875.69" cy="1400.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 875.69 1400.28)" />
+<ellipse cx="868.31" cy="1394.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 868.31 1394.54)" />
+<line x1="872" y1="1426.38" x2="872" y2="1411.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="875.69" cy="1422.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 875.69 1422.28)" />
+<ellipse cx="868.31" cy="1416.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 868.31 1416.54)" />
+<line x1="872" y1="1448.38" x2="872" y2="1433.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="875.69" cy="1444.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 875.69 1444.28)" />
+<ellipse cx="868.31" cy="1438.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 868.31 1438.54)" />
+<polygon points="857.5,1137 857.5,1463 838.5,1463 838.5,1137" fill="#28523b" stroke="#648165" stroke-width="2" />
+<line x1="848" y1="1167.38" x2="848" y2="1152.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="851.69" cy="1163.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 851.69 1163.28)" />
+<ellipse cx="844.31" cy="1157.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 844.31 1157.54)" />
+<line x1="848" y1="1189.38" x2="848" y2="1174.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="851.69" cy="1185.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 851.69 1185.28)" />
+<ellipse cx="844.31" cy="1179.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 844.31 1179.54)" />
+<line x1="848" y1="1211.38" x2="848" y2="1196.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="851.69" cy="1207.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 851.69 1207.28)" />
+<ellipse cx="844.31" cy="1201.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 844.31 1201.54)" />
+<line x1="848" y1="1233.38" x2="848" y2="1218.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="851.69" cy="1229.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 851.69 1229.28)" />
+<ellipse cx="844.31" cy="1223.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 844.31 1223.54)" />
+<line x1="848" y1="1255.38" x2="848" y2="1240.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="851.69" cy="1251.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 851.69 1251.28)" />
+<ellipse cx="844.31" cy="1245.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 844.31 1245.54)" />
+<line x1="848" y1="1277.38" x2="848" y2="1262.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="851.69" cy="1273.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 851.69 1273.28)" />
+<ellipse cx="844.31" cy="1267.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 844.31 1267.54)" />
+<line x1="848" y1="1299.38" x2="848" y2="1284.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="851.69" cy="1295.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 851.69 1295.28)" />
+<ellipse cx="844.31" cy="1289.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 844.31 1289.54)" />
+<line x1="848" y1="1321.38" x2="848" y2="1306.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="851.69" cy="1317.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 851.69 1317.28)" />
+<ellipse cx="844.31" cy="1311.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 844.31 1311.54)" />
+<line x1="848" y1="1343.38" x2="848" y2="1328.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="851.69" cy="1339.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 851.69 1339.28)" />
+<ellipse cx="844.31" cy="1333.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 844.31 1333.54)" />
+<line x1="848" y1="1365.38" x2="848" y2="1350.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="851.69" cy="1361.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 851.69 1361.28)" />
+<ellipse cx="844.31" cy="1355.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 844.31 1355.54)" />
+<line x1="848" y1="1387.38" x2="848" y2="1372.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="851.69" cy="1383.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 851.69 1383.28)" />
+<ellipse cx="844.31" cy="1377.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 844.31 1377.54)" />
+<line x1="848" y1="1409.38" x2="848" y2="1394.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="851.69" cy="1405.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 851.69 1405.28)" />
+<ellipse cx="844.31" cy="1399.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 844.31 1399.54)" />
+<line x1="848" y1="1431.38" x2="848" y2="1416.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="851.69" cy="1427.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 851.69 1427.28)" />
+<ellipse cx="844.31" cy="1421.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 844.31 1421.54)" />
+<line x1="848" y1="1453.38" x2="848" y2="1438.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="851.69" cy="1449.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 851.69 1449.28)" />
+<ellipse cx="844.31" cy="1443.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 844.31 1443.54)" />
+<polygon points="834.5,1137 834.5,1463 815.5,1463 815.5,1137" fill="#315e3f" stroke="#648165" stroke-width="2" />
+<line x1="825" y1="1162.38" x2="825" y2="1147.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="828.69" cy="1158.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 828.69 1158.28)" />
+<ellipse cx="821.31" cy="1152.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 821.31 1152.54)" />
+<line x1="825" y1="1184.38" x2="825" y2="1169.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="828.69" cy="1180.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 828.69 1180.28)" />
+<ellipse cx="821.31" cy="1174.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 821.31 1174.54)" />
+<line x1="825" y1="1206.38" x2="825" y2="1191.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="828.69" cy="1202.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 828.69 1202.28)" />
+<ellipse cx="821.31" cy="1196.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 821.31 1196.54)" />
+<line x1="825" y1="1228.38" x2="825" y2="1213.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="828.69" cy="1224.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 828.69 1224.28)" />
+<ellipse cx="821.31" cy="1218.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 821.31 1218.54)" />
+<line x1="825" y1="1250.38" x2="825" y2="1235.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="828.69" cy="1246.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 828.69 1246.28)" />
+<ellipse cx="821.31" cy="1240.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 821.31 1240.54)" />
+<line x1="825" y1="1272.38" x2="825" y2="1257.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="828.69" cy="1268.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 828.69 1268.28)" />
+<ellipse cx="821.31" cy="1262.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 821.31 1262.54)" />
+<line x1="825" y1="1294.38" x2="825" y2="1279.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="828.69" cy="1290.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 828.69 1290.28)" />
+<ellipse cx="821.31" cy="1284.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 821.31 1284.54)" />
+<line x1="825" y1="1316.38" x2="825" y2="1301.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="828.69" cy="1312.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 828.69 1312.28)" />
+<ellipse cx="821.31" cy="1306.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 821.31 1306.54)" />
+<line x1="825" y1="1338.38" x2="825" y2="1323.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="828.69" cy="1334.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 828.69 1334.28)" />
+<ellipse cx="821.31" cy="1328.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 821.31 1328.54)" />
+<line x1="825" y1="1360.38" x2="825" y2="1345.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="828.69" cy="1356.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 828.69 1356.28)" />
+<ellipse cx="821.31" cy="1350.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 821.31 1350.54)" />
+<line x1="825" y1="1382.38" x2="825" y2="1367.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="828.69" cy="1378.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 828.69 1378.28)" />
+<ellipse cx="821.31" cy="1372.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 821.31 1372.54)" />
+<line x1="825" y1="1404.38" x2="825" y2="1389.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="828.69" cy="1400.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 828.69 1400.28)" />
+<ellipse cx="821.31" cy="1394.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 821.31 1394.54)" />
+<line x1="825" y1="1426.38" x2="825" y2="1411.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="828.69" cy="1422.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 828.69 1422.28)" />
+<ellipse cx="821.31" cy="1416.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 821.31 1416.54)" />
+<line x1="825" y1="1448.38" x2="825" y2="1433.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="828.69" cy="1444.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 828.69 1444.28)" />
+<ellipse cx="821.31" cy="1438.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 821.31 1438.54)" />
+<polygon points="784.5,1137 784.5,1463 765.5,1463 765.5,1137" fill="#28523b" stroke="#648165" stroke-width="2" />
+<line x1="775" y1="1167.38" x2="775" y2="1152.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="778.69" cy="1163.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 778.69 1163.28)" />
+<ellipse cx="771.31" cy="1157.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 771.31 1157.54)" />
+<line x1="775" y1="1189.38" x2="775" y2="1174.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="778.69" cy="1185.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 778.69 1185.28)" />
+<ellipse cx="771.31" cy="1179.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 771.31 1179.54)" />
+<line x1="775" y1="1211.38" x2="775" y2="1196.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="778.69" cy="1207.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 778.69 1207.28)" />
+<ellipse cx="771.31" cy="1201.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 771.31 1201.54)" />
+<line x1="775" y1="1233.38" x2="775" y2="1218.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="778.69" cy="1229.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 778.69 1229.28)" />
+<ellipse cx="771.31" cy="1223.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 771.31 1223.54)" />
+<line x1="775" y1="1255.38" x2="775" y2="1240.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="778.69" cy="1251.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 778.69 1251.28)" />
+<ellipse cx="771.31" cy="1245.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 771.31 1245.54)" />
+<line x1="775" y1="1277.38" x2="775" y2="1262.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="778.69" cy="1273.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 778.69 1273.28)" />
+<ellipse cx="771.31" cy="1267.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 771.31 1267.54)" />
+<line x1="775" y1="1299.38" x2="775" y2="1284.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="778.69" cy="1295.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 778.69 1295.28)" />
+<ellipse cx="771.31" cy="1289.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 771.31 1289.54)" />
+<line x1="775" y1="1321.38" x2="775" y2="1306.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="778.69" cy="1317.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 778.69 1317.28)" />
+<ellipse cx="771.31" cy="1311.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 771.31 1311.54)" />
+<line x1="775" y1="1343.38" x2="775" y2="1328.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="778.69" cy="1339.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 778.69 1339.28)" />
+<ellipse cx="771.31" cy="1333.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 771.31 1333.54)" />
+<line x1="775" y1="1365.38" x2="775" y2="1350.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="778.69" cy="1361.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 778.69 1361.28)" />
+<ellipse cx="771.31" cy="1355.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 771.31 1355.54)" />
+<line x1="775" y1="1387.38" x2="775" y2="1372.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="778.69" cy="1383.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 778.69 1383.28)" />
+<ellipse cx="771.31" cy="1377.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 771.31 1377.54)" />
+<line x1="775" y1="1409.38" x2="775" y2="1394.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="778.69" cy="1405.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 778.69 1405.28)" />
+<ellipse cx="771.31" cy="1399.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 771.31 1399.54)" />
+<line x1="775" y1="1431.38" x2="775" y2="1416.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="778.69" cy="1427.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 778.69 1427.28)" />
+<ellipse cx="771.31" cy="1421.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 771.31 1421.54)" />
+<line x1="775" y1="1453.38" x2="775" y2="1438.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="778.69" cy="1449.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 778.69 1449.28)" />
+<ellipse cx="771.31" cy="1443.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 771.31 1443.54)" />
+<polygon points="761.5,1137 761.5,1463 742.5,1463 742.5,1137" fill="#315e3f" stroke="#648165" stroke-width="2" />
+<line x1="752" y1="1162.38" x2="752" y2="1147.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="755.69" cy="1158.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 755.69 1158.28)" />
+<ellipse cx="748.31" cy="1152.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 748.31 1152.54)" />
+<line x1="752" y1="1184.38" x2="752" y2="1169.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="755.69" cy="1180.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 755.69 1180.28)" />
+<ellipse cx="748.31" cy="1174.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 748.31 1174.54)" />
+<line x1="752" y1="1206.38" x2="752" y2="1191.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="755.69" cy="1202.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 755.69 1202.28)" />
+<ellipse cx="748.31" cy="1196.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 748.31 1196.54)" />
+<line x1="752" y1="1228.38" x2="752" y2="1213.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="755.69" cy="1224.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 755.69 1224.28)" />
+<ellipse cx="748.31" cy="1218.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 748.31 1218.54)" />
+<line x1="752" y1="1250.38" x2="752" y2="1235.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="755.69" cy="1246.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 755.69 1246.28)" />
+<ellipse cx="748.31" cy="1240.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 748.31 1240.54)" />
+<line x1="752" y1="1272.38" x2="752" y2="1257.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="755.69" cy="1268.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 755.69 1268.28)" />
+<ellipse cx="748.31" cy="1262.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 748.31 1262.54)" />
+<line x1="752" y1="1294.38" x2="752" y2="1279.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="755.69" cy="1290.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 755.69 1290.28)" />
+<ellipse cx="748.31" cy="1284.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 748.31 1284.54)" />
+<line x1="752" y1="1316.38" x2="752" y2="1301.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="755.69" cy="1312.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 755.69 1312.28)" />
+<ellipse cx="748.31" cy="1306.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 748.31 1306.54)" />
+<line x1="752" y1="1338.38" x2="752" y2="1323.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="755.69" cy="1334.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 755.69 1334.28)" />
+<ellipse cx="748.31" cy="1328.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 748.31 1328.54)" />
+<line x1="752" y1="1360.38" x2="752" y2="1345.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="755.69" cy="1356.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 755.69 1356.28)" />
+<ellipse cx="748.31" cy="1350.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 748.31 1350.54)" />
+<line x1="752" y1="1382.38" x2="752" y2="1367.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="755.69" cy="1378.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 755.69 1378.28)" />
+<ellipse cx="748.31" cy="1372.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 748.31 1372.54)" />
+<line x1="752" y1="1404.38" x2="752" y2="1389.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="755.69" cy="1400.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 755.69 1400.28)" />
+<ellipse cx="748.31" cy="1394.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 748.31 1394.54)" />
+<line x1="752" y1="1426.38" x2="752" y2="1411.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="755.69" cy="1422.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 755.69 1422.28)" />
+<ellipse cx="748.31" cy="1416.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 748.31 1416.54)" />
+<line x1="752" y1="1448.38" x2="752" y2="1433.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="755.69" cy="1444.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 755.69 1444.28)" />
+<ellipse cx="748.31" cy="1438.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 748.31 1438.54)" />
+<polygon points="737.5,1137 737.5,1463 718.5,1463 718.5,1137" fill="#28523b" stroke="#648165" stroke-width="2" />
+<line x1="728" y1="1167.38" x2="728" y2="1152.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="731.69" cy="1163.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 731.69 1163.28)" />
+<ellipse cx="724.31" cy="1157.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 724.31 1157.54)" />
+<line x1="728" y1="1189.38" x2="728" y2="1174.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="731.69" cy="1185.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 731.69 1185.28)" />
+<ellipse cx="724.31" cy="1179.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 724.31 1179.54)" />
+<line x1="728" y1="1211.38" x2="728" y2="1196.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="731.69" cy="1207.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 731.69 1207.28)" />
+<ellipse cx="724.31" cy="1201.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 724.31 1201.54)" />
+<line x1="728" y1="1233.38" x2="728" y2="1218.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="731.69" cy="1229.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 731.69 1229.28)" />
+<ellipse cx="724.31" cy="1223.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 724.31 1223.54)" />
+<line x1="728" y1="1255.38" x2="728" y2="1240.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="731.69" cy="1251.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 731.69 1251.28)" />
+<ellipse cx="724.31" cy="1245.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 724.31 1245.54)" />
+<line x1="728" y1="1277.38" x2="728" y2="1262.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="731.69" cy="1273.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 731.69 1273.28)" />
+<ellipse cx="724.31" cy="1267.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 724.31 1267.54)" />
+<line x1="728" y1="1299.38" x2="728" y2="1284.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="731.69" cy="1295.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 731.69 1295.28)" />
+<ellipse cx="724.31" cy="1289.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 724.31 1289.54)" />
+<line x1="728" y1="1321.38" x2="728" y2="1306.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="731.69" cy="1317.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 731.69 1317.28)" />
+<ellipse cx="724.31" cy="1311.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 724.31 1311.54)" />
+<line x1="728" y1="1343.38" x2="728" y2="1328.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="731.69" cy="1339.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 731.69 1339.28)" />
+<ellipse cx="724.31" cy="1333.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 724.31 1333.54)" />
+<line x1="728" y1="1365.38" x2="728" y2="1350.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="731.69" cy="1361.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 731.69 1361.28)" />
+<ellipse cx="724.31" cy="1355.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 724.31 1355.54)" />
+<line x1="728" y1="1387.38" x2="728" y2="1372.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="731.69" cy="1383.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 731.69 1383.28)" />
+<ellipse cx="724.31" cy="1377.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 724.31 1377.54)" />
+<line x1="728" y1="1409.38" x2="728" y2="1394.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="731.69" cy="1405.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 731.69 1405.28)" />
+<ellipse cx="724.31" cy="1399.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 724.31 1399.54)" />
+<line x1="728" y1="1431.38" x2="728" y2="1416.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="731.69" cy="1427.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 731.69 1427.28)" />
+<ellipse cx="724.31" cy="1421.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 724.31 1421.54)" />
+<line x1="728" y1="1453.38" x2="728" y2="1438.62" stroke="#aec478" stroke-width="1.394" stroke-linecap="round" />
+<ellipse cx="731.69" cy="1449.28" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(156 731.69 1449.28)" />
+<ellipse cx="724.31" cy="1443.54" rx="5.74" ry="2.3" fill="url(#fiberLeaf)" stroke="#315e39" stroke-width="1" transform="rotate(204 724.31 1443.54)" />
+<polygon points="817,1123 817,1477 783,1477 783,1123" fill="url(#darkMetal)" stroke="#9ca9a2" stroke-width="5" />
+<line x1="810" y1="1155" x2="790" y2="1155" stroke="#58777b" stroke-width="3" />
+<line x1="810" y1="1191" x2="790" y2="1191" stroke="#58777b" stroke-width="3" />
+<line x1="810" y1="1227" x2="790" y2="1227" stroke="#58777b" stroke-width="3" />
+<line x1="810" y1="1263" x2="790" y2="1263" stroke="#58777b" stroke-width="3" />
+<line x1="810" y1="1299" x2="790" y2="1299" stroke="#58777b" stroke-width="3" />
+<line x1="810" y1="1335" x2="790" y2="1335" stroke="#58777b" stroke-width="3" />
+<line x1="810" y1="1371" x2="790" y2="1371" stroke="#58777b" stroke-width="3" />
+<line x1="810" y1="1407" x2="790" y2="1407" stroke="#58777b" stroke-width="3" />
+<line x1="810" y1="1443" x2="790" y2="1443" stroke="#58777b" stroke-width="3" />
+<polygon points="814,1319 814,1365 808,1371 792,1371 786,1365 786,1319 792,1313 808,1313" fill="#859793" stroke="#18343b" stroke-width="4" />
+<polygon points="807,1327 807,1357 804,1360 796,1360 793,1357 793,1327 796,1324 804,1324" fill="#172f36" stroke="#6b8586" stroke-width="2" />
+<polygon points="888,1141 888,1459 866,1481 734,1481 712,1459 712,1141 734,1119 866,1119" fill="url(#techGlass)" stroke="#91c4bf" stroke-width="3" stroke-opacity="0.68" />
+<line x1="888" y1="1150" x2="712" y2="1150" stroke="#d0d8d0" stroke-width="6" />
+<line x1="888" y1="1150" x2="712" y2="1150" stroke="#516b6a" stroke-width="2" />
+<line x1="888" y1="1225" x2="712" y2="1225" stroke="#d0d8d0" stroke-width="6" />
+<line x1="888" y1="1225" x2="712" y2="1225" stroke="#516b6a" stroke-width="2" />
+<line x1="888" y1="1300" x2="712" y2="1300" stroke="#d0d8d0" stroke-width="6" />
+<line x1="888" y1="1300" x2="712" y2="1300" stroke="#516b6a" stroke-width="2" />
+<line x1="888" y1="1375" x2="712" y2="1375" stroke="#d0d8d0" stroke-width="6" />
+<line x1="888" y1="1375" x2="712" y2="1375" stroke="#516b6a" stroke-width="2" />
+<line x1="888" y1="1450" x2="712" y2="1450" stroke="#d0d8d0" stroke-width="6" />
+<line x1="888" y1="1450" x2="712" y2="1450" stroke="#516b6a" stroke-width="2" />
+<line x1="889" y1="1130" x2="889" y2="1470" stroke="#d2dad1" stroke-width="7" stroke-linecap="round" />
+<line x1="711" y1="1130" x2="711" y2="1470" stroke="#d2dad1" stroke-width="7" stroke-linecap="round" />
+<g id="module-02-impurity-control">
+<polygon points="934,1392 934,1444 926,1452 894,1452 886,1444 886,1392 894,1384 926,1384" fill="#071a22" stroke="#020d12" stroke-width="6" />
+<polygon points="928,1397 928,1439 922,1445 898,1445 892,1439 892,1397 898,1391 922,1391" fill="#203b43" stroke="#8fa19e" stroke-width="3" />
+<circle cx="910" cy="1404" r="5" fill="#304e52" stroke="#a9b7af" stroke-width="2" />
+<circle cx="910" cy="1418" r="5" fill="#304e52" stroke="#a9b7af" stroke-width="2" />
+<circle cx="910" cy="1432" r="5" fill="#304e52" stroke="#a9b7af" stroke-width="2" />
+</g><g id="module-02-filter-control">
+<polygon points="714,1169 714,1221 706,1229 674,1229 666,1221 666,1169 674,1161 706,1161" fill="#071a22" stroke="#020d12" stroke-width="6" />
+<polygon points="708,1174 708,1216 702,1222 678,1222 672,1216 672,1174 678,1168 702,1168" fill="#203b43" stroke="#8fa19e" stroke-width="3" />
+<line x1="701" y1="1180" x2="679" y2="1180" stroke="#758f90" stroke-width="3" />
+<line x1="701" y1="1190" x2="679" y2="1190" stroke="#758f90" stroke-width="3" />
+<line x1="701" y1="1200" x2="679" y2="1200" stroke="#758f90" stroke-width="3" />
+<line x1="701" y1="1210" x2="679" y2="1210" stroke="#758f90" stroke-width="3" />
+</g><g id="outer-service-hatch-02">
+<polygon points="844,1524 844,1616 831,1629 769,1629 756,1616 756,1524 769,1511 831,1511" fill="#061820" stroke="#020b10" stroke-width="8" stroke-linejoin="round" />
+<polygon points="835,1531 835,1609 825,1619 775,1619 765,1609 765,1531 775,1521 825,1521" fill="url(#shellEdge)" stroke="#5d7474" stroke-width="5" stroke-linejoin="round" />
+<polygon points="822,1544 822,1596 815,1603 785,1603 778,1596 778,1544 785,1537 815,1537" fill="#173139" stroke="#7d9492" stroke-width="4" stroke-linejoin="round" />
+<polygon points="813.5,1554 813.5,1586 808.5,1591 791.5,1591 786.5,1586 786.5,1554 791.5,1549 808.5,1549" fill="#071b23" stroke="#425f64" stroke-width="3" stroke-linejoin="round" />
+<circle cx="783" cy="1605" r="3.5" fill="#789d70" stroke="#cbd8c3" stroke-width="1.5" />
+</g><polygon points="852,1057 852,1099 842,1109 758,1109 748,1099 748,1057 758,1047 842,1047" fill="#17323a" stroke="#abb8b0" stroke-width="5" />
+<g id="equipment-carrier-rail-arm02"><polygon points="925.50,1095.00 925.50,1505.00 898.50,1505.00 898.50,1095.00" fill="#102a32" stroke="#405c61" stroke-width="2" /><line x1="921.0" y1="1098.0" x2="921.0" y2="1502.0" stroke="#758981" stroke-width="2" /><line x1="903.0" y1="1098.0" x2="903.0" y2="1502.0" stroke="#071b25" stroke-width="2" /><polygon points="927.50,1098.00 927.50,1106.00 896.50,1106.00 896.50,1098.00" fill="#657971" stroke="#243c43" stroke-width="1" /><polygon points="927.50,1228.00 927.50,1236.00 896.50,1236.00 896.50,1228.00" fill="#657971" stroke="#243c43" stroke-width="1" /><polygon points="927.50,1364.00 927.50,1372.00 896.50,1372.00 896.50,1364.00" fill="#657971" stroke="#243c43" stroke-width="1" /><polygon points="927.50,1494.00 927.50,1502.00 896.50,1502.00 896.50,1494.00" fill="#657971" stroke="#243c43" stroke-width="1" /><polygon points="701.50,1095.00 701.50,1505.00 674.50,1505.00 674.50,1095.00" fill="#102a32" stroke="#405c61" stroke-width="2" /><line x1="697.0" y1="1098.0" x2="697.0" y2="1502.0" stroke="#758981" stroke-width="2" /><line x1="679.0" y1="1098.0" x2="679.0" y2="1502.0" stroke="#071b25" stroke-width="2" /><polygon points="703.50,1098.00 703.50,1106.00 672.50,1106.00 672.50,1098.00" fill="#657971" stroke="#243c43" stroke-width="1" /><polygon points="703.50,1228.00 703.50,1236.00 672.50,1236.00 672.50,1228.00" fill="#657971" stroke="#243c43" stroke-width="1" /><polygon points="703.50,1364.00 703.50,1372.00 672.50,1372.00 672.50,1364.00" fill="#657971" stroke="#243c43" stroke-width="1" /></g></g></g></svg>

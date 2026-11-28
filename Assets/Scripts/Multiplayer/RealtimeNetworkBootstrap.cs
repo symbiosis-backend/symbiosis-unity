@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Text;
 using Dynasty.Legacy.Symbioz;
+using MahjongGame.Cosmic;
 using FishNet.Connection;
 using FishNet.Managing;
 using FishNet.Managing.Server;
@@ -29,6 +30,7 @@ namespace MahjongGame.Multiplayer
         private const string DirectSymbiozArg = "-symbioz-direct";
         private const string PlatformEntryArg = "-dls-platform-entry";
         private const string AddressArg = "-fishnet-address";
+        private const string BindAddressArg = "-fishnet-bind-address";
         private const string PortArg = "-fishnet-port";
         private const string MatrixPlayerResourcePath = "Network/MatrixNetworkPlayer";
         private const string SymbiozSceneName = "SymbiozFlagship";
@@ -49,12 +51,15 @@ namespace MahjongGame.Multiplayer
         private NetworkObject matrixPlayerPrefab;
         private Tugboat tugboat;
         private string resolvedAddress;
+        private string serverBindAddress = "0.0.0.0";
         private ushort resolvedPort;
         private bool serverConnectionEventsRegistered;
+        private bool clientConnectionEventsRegistered;
         private bool serverStateEventsRegistered;
         private bool serverSceneEventsRegistered;
         private bool serverStartRequested;
         private bool clientStartRequested;
+        private float nextClientReconnectAt;
         private readonly Dictionary<int, NetworkObject> spawnedPlayersByConnection = new Dictionary<int, NetworkObject>();
 
         public NetworkManager NetworkManager => networkManager;
@@ -200,6 +205,8 @@ namespace MahjongGame.Multiplayer
             if (ShouldRunNetworkForScene(scene.name))
             {
                 TryBootstrapForScene(scene.name);
+                if (I != null && IsDynastyRealtimeScene(scene.name))
+                    I.EnsureDynastyRealtimeClient();
                 return;
             }
 
@@ -233,19 +240,29 @@ namespace MahjongGame.Multiplayer
             ServerManager serverManager = root.AddComponent<ServerManager>();
             DisableFishNetHeadlessAutoStart(serverManager);
             NetworkManager manager = root.AddComponent<NetworkManager>();
-            NetworkObject matrixPlayerPrefab = Resources.Load<NetworkObject>(MatrixPlayerResourcePath);
+            NetworkObject matrixPlayerPrefab = global::DownloadedResources.Load<NetworkObject>(MatrixPlayerResourcePath);
             if (matrixPlayerPrefab == null)
                 matrixPlayerPrefab = CreateRuntimeMatrixPlayerPrefab();
             manager.SpawnablePrefabs = CreateSpawnablePrefabs(matrixPlayerPrefab);
             RealtimeNetworkBootstrap bootstrap = root.AddComponent<RealtimeNetworkBootstrap>();
             bootstrap.matrixPlayerPrefab = matrixPlayerPrefab;
+            root.AddComponent<DLWFishNetWorldRuntime>();
+            root.AddComponent<DLWFishNetWastelandRuntime>();
             PersistentObjectUtility.DontDestroyOnLoad(root);
             root.SetActive(true);
+            DisableFishNetClientFrameRateOverride(manager);
         }
 
         private static bool ShouldRunNetworkForScene(string sceneName)
         {
-            return string.Equals(sceneName, SymbiozSceneName, StringComparison.OrdinalIgnoreCase);
+            return string.Equals(sceneName, SymbiozSceneName, StringComparison.OrdinalIgnoreCase) ||
+                sceneName.StartsWith("DLW_", StringComparison.OrdinalIgnoreCase) ||
+                sceneName.StartsWith("DynastyLegacy", StringComparison.OrdinalIgnoreCase);
+        }
+
+        private static bool IsDynastyRealtimeScene(string sceneName)
+        {
+            return sceneName.StartsWith("DLW_", StringComparison.OrdinalIgnoreCase);
         }
 
         private static void DisableFishNetHeadlessAutoStart(ServerManager serverManager)
@@ -258,6 +275,28 @@ namespace MahjongGame.Multiplayer
                 return;
 
             field.SetValue(serverManager, false);
+        }
+
+        private static void DisableFishNetClientFrameRateOverride(NetworkManager manager)
+        {
+            if (manager == null || manager.ClientManager == null)
+                return;
+
+            object clientManager = manager.ClientManager;
+            Type clientType = clientManager.GetType();
+            FieldInfo changeFrameRate = clientType.GetField("_changeFrameRate",
+                BindingFlags.Instance | BindingFlags.NonPublic);
+            FieldInfo frameRate = clientType.GetField("_frameRate",
+                BindingFlags.Instance | BindingFlags.NonPublic);
+            if (changeFrameRate == null)
+            {
+                Debug.LogWarning("[RealtimeNetworkBootstrap] FishNet FPS override field was not found.");
+                return;
+            }
+
+            changeFrameRate.SetValue(clientManager, false);
+            if (frameRate != null)
+                frameRate.SetValue(clientManager, (ushort)60);
         }
 
         private static bool HasNetworkCommandLineArgs(string[] args)
@@ -321,7 +360,7 @@ namespace MahjongGame.Multiplayer
             resolvedPort = defaultPort;
             if (matrixPlayerPrefab == null)
             {
-                matrixPlayerPrefab = Resources.Load<NetworkObject>(MatrixPlayerResourcePath);
+                matrixPlayerPrefab = global::DownloadedResources.Load<NetworkObject>(MatrixPlayerResourcePath);
                 if (matrixPlayerPrefab == null)
                     matrixPlayerPrefab = CreateRuntimeMatrixPlayerPrefab();
             }
@@ -332,11 +371,30 @@ namespace MahjongGame.Multiplayer
             StartCoroutine(InitializeFromServer());
         }
 
+        private void Update()
+        {
+            if (Application.isBatchMode ||
+                !IsDynastyRealtimeScene(UnitySceneManager.GetActiveScene().name) ||
+                IsClientStarted || clientStartRequested ||
+                Time.unscaledTime < nextClientReconnectAt)
+                return;
+
+            StartClient();
+        }
+
+        private void OnDestroy()
+        {
+            UnregisterClientConnectionEvents();
+            UnregisterServerConnectionEvents();
+        }
+
         public void StartClient()
         {
             ResolveComponents();
             if (networkManager == null || networkManager.ClientManager == null)
                 return;
+
+            RegisterClientConnectionEvents();
 
             if (networkManager.ClientManager.Started || clientStartRequested)
                 return;
@@ -344,6 +402,13 @@ namespace MahjongGame.Multiplayer
             clientStartRequested = true;
             networkManager.ClientManager.StartConnection(Address, Port);
             Debug.Log($"[RealtimeNetworkBootstrap] FishNet client connecting to {Address}:{Port}");
+        }
+
+        private void EnsureDynastyRealtimeClient()
+        {
+            if (Application.isBatchMode || IsClientStarted || clientStartRequested)
+                return;
+            StartClient();
         }
 
         public void StartServer()
@@ -395,11 +460,12 @@ namespace MahjongGame.Multiplayer
         private IEnumerator InitializeFromServer()
         {
             string[] args = Environment.GetCommandLineArgs();
-            ApplyCommandLine(args);
             bool shouldRunServer = HasArg(args, HeadlessArg);
             bool directSymbiozClient = HasArg(args, DirectSymbiozArg);
             bool platformEntryClient = HasArg(args, PlatformEntryArg);
             bool shouldRunClient = HasArg(args, ClientArg) || directSymbiozClient || autoConnectClientOnStartup;
+            if (IsDynastyRealtimeScene(UnitySceneManager.GetActiveScene().name))
+                shouldRunClient = true;
 
 #if UNITY_EDITOR
             if (!HasNetworkCommandLineArgs(args))
@@ -419,6 +485,7 @@ namespace MahjongGame.Multiplayer
 
             if (fetchServerConfigOnStartup && !directSymbiozClient)
                 yield return FetchConfig();
+            ApplyCommandLine(args);
 
             if (shouldRunServer && !ShouldRunNetworkForScene(UnitySceneManager.GetActiveScene().name))
             {
@@ -465,6 +532,43 @@ namespace MahjongGame.Multiplayer
                 networkManager.SceneManager.OnClientLoadedStartScenes += SceneManager_OnClientLoadedStartScenes;
                 serverSceneEventsRegistered = true;
             }
+        }
+
+        private void RegisterClientConnectionEvents()
+        {
+            ResolveComponents();
+            if (networkManager == null || networkManager.ClientManager == null ||
+                clientConnectionEventsRegistered)
+                return;
+
+            networkManager.ClientManager.OnClientConnectionState += ClientManager_OnClientConnectionState;
+            clientConnectionEventsRegistered = true;
+        }
+
+        private void UnregisterClientConnectionEvents()
+        {
+            if (networkManager == null || networkManager.ClientManager == null ||
+                !clientConnectionEventsRegistered)
+                return;
+
+            networkManager.ClientManager.OnClientConnectionState -= ClientManager_OnClientConnectionState;
+            clientConnectionEventsRegistered = false;
+        }
+
+        private void ClientManager_OnClientConnectionState(ClientConnectionStateArgs args)
+        {
+            if (args.ConnectionState == LocalConnectionState.Started)
+            {
+                clientStartRequested = false;
+                nextClientReconnectAt = 0f;
+                return;
+            }
+
+            if (args.ConnectionState != LocalConnectionState.Stopped)
+                return;
+
+            clientStartRequested = false;
+            nextClientReconnectAt = Time.unscaledTime + 3f;
         }
 
         private void UnregisterServerConnectionEvents()
@@ -622,7 +726,7 @@ namespace MahjongGame.Multiplayer
             if (tugboat != null)
             {
                 tugboat.SetClientAddress(Address);
-                tugboat.SetServerBindAddress("0.0.0.0", IPAddressType.IPv4);
+                tugboat.SetServerBindAddress(serverBindAddress, IPAddressType.IPv4);
                 tugboat.SetServerBindAddress("disabled", IPAddressType.IPv6);
                 tugboat.SetPort(Port);
             }
@@ -637,6 +741,10 @@ namespace MahjongGame.Multiplayer
             string portText = ReadArgValue(args, PortArg);
             if (ushort.TryParse(portText, out ushort parsedPort) && parsedPort > 0)
                 resolvedPort = parsedPort;
+            string bindAddress = ReadArgValue(args, BindAddressArg);
+            if (System.Net.IPAddress.TryParse(bindAddress, out var bind) &&
+                bind.AddressFamily == System.Net.Sockets.AddressFamily.InterNetwork)
+                serverBindAddress = bind.ToString();
         }
 
         private static bool HasArg(string[] args, string name)

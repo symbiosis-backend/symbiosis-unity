@@ -1,0 +1,256 @@
+{
+  "artVersion": 33,
+  "width": 800,
+  "height": 1200,
+  "transitionSeconds": 1.2,
+  "layers": [
+    {
+      "file": "scrap_capsule_v33_000_engine_0_thrust.svg",
+      "restDx": 0,
+      "restDy": -30,
+      "thrustPivotY": 1073.85
+    },
+    {
+      "file": "scrap_capsule_v33_001_engine_0_body.svg",
+      "restDx": 0,
+      "restDy": -30,
+      "thrustPivotY": -1
+    },
+    {
+      "file": "scrap_capsule_v33_002_engine_1_thrust.svg",
+      "restDx": 0,
+      "restDy": -40,
+      "thrustPivotY": 1121
+    },
+    {
+      "file": "scrap_capsule_v33_003_engine_1_body.svg",
+      "restDx": 0,
+      "restDy": -40,
+      "thrustPivotY": -1
+    },
+    {
+      "file": "scrap_capsule_v33_004_engine_2_thrust.svg",
+      "restDx": 0,
+      "restDy": -30,
+      "thrustPivotY": 1073.85
+    },
+    {
+      "file": "scrap_capsule_v33_005_engine_2_body.svg",
+      "restDx": 0,
+      "restDy": -30,
+      "thrustPivotY": -1
+    },
+    {
+      "file": "scrap_capsule_v33_006_motion_panel_upper_left.svg",
+      "restDx": 62,
+      "restDy": 0,
+      "thrustPivotY": -1
+    },
+    {
+      "file": "scrap_capsule_v33_007_motion_panel_upper_right.svg",
+      "restDx": -62,
+      "restDy": 0,
+      "thrustPivotY": -1
+    },
+    {
+      "file": "scrap_capsule_v33_008_motion_panel_lower_left.svg",
+      "restDx": 66,
+      "restDy": 0,
+      "thrustPivotY": -1
+    },
+    {
+      "file": "scrap_capsule_v33_009_motion_panel_lower_right.svg",
+      "restDx": -66,
+      "restDy": 0,
+      "thrustPivotY": -1
+    },
+    {
+      "file": "scrap_capsule_v33_010_02_main_hull.svg",
+      "restDx": 0,
+      "restDy": 0,
+      "thrustPivotY": -1
+    },
+    {
+      "file": "scrap_capsule_v33_011_03_repaired_coating.svg",
+      "restDx": 0,
+      "restDy": 0,
+      "thrustPivotY": -1
+    },
+    {
+      "file": "scrap_capsule_v33_012_formed_shell_ribs28.svg",
+      "restDx": 0,
+      "restDy": 0,
+      "thrustPivotY": -1
+    },
+    {
+      "file": "scrap_capsule_v33_013_global_body_volume27.svg",
+      "restDx": 0,
+      "restDy": 0,
+      "thrustPivotY": -1
+    },
+    {
+      "file": "scrap_capsule_v33_014_shell_edge_reflection20.svg",
+      "restDx": 0,
+      "restDy": 0,
+      "thrustPivotY": -1
+    },
+    {
+      "file": "scrap_capsule_v33_015_upper_shell_bridge31.svg",
+      "restDx": 0,
+      "restDy": 0,
+      "thrustPivotY": -1
+    },
+    {
+      "file": "scrap_capsule_v33_016_04_seams_and_straps.svg",
+      "restDx": 0,
+      "restDy": 0,
+      "thrustPivotY": -1
+    },
+    {
+      "file": "scrap_capsule_v33_017_upgrade09_01_beacon_guard.svg",
+      "restDx": 0,
+      "restDy": 0,
+      "thrustPivotY": -1
+    },
+    {
+      "file": "scrap_capsule_v33_018_06_beacon.svg",
+      "restDx": 0,
+      "restDy": 0,
+      "thrustPivotY": -1
+    },
+    {
+      "file": "scrap_capsule_v33_019_upgrade09_03_upper_service_cover.svg",
+      "restDx": 0,
+      "restDy": 0,
+      "thrustPivotY": -1
+    },
+    {
+      "file": "scrap_capsule_v33_020_upgrade09_05_left_cable_conduit.svg",
+      "restDx": 0,
+      "restDy": 0,
+      "thrustPivotY": -1
+    },
+    {
+      "file": "scrap_capsule_v33_021_07_window.svg",
+      "restDx": 0,
+      "restDy": 0,
+      "thrustPivotY": -1
+    },
+    {
+      "file": "scrap_capsule_v33_022_hatch_complete03.svg",
+      "restDx": 0,
+      "restDy": 0,
+      "thrustPivotY": -1
+    },
+    {
+      "file": "scrap_capsule_v33_023_11_carry_left.svg",
+      "restDx": 0,
+      "restDy": 0,
+      "thrustPivotY": -1
+    },
+    {
+      "file": "scrap_capsule_v33_024_11_carry_right.svg",
+      "restDx": 0,
+      "restDy": 0,
+      "thrustPivotY": -1
+    },
+    {
+      "file": "scrap_capsule_v33_025_12_service_mounts_and_feeds04.svg",
+      "restDx": 0,
+      "restDy": 0,
+      "thrustPivotY": -1
+    },
+    {
+      "file": "scrap_capsule_v33_026_formed_service_contact30.svg",
+      "restDx": 0,
+      "restDy": 0,
+      "thrustPivotY": -1
+    },
+    {
+      "file": "scrap_capsule_v33_027_12_service_left.svg",
+      "restDx": 0,
+      "restDy": 0,
+      "thrustPivotY": -1
+    },
+    {
+      "file": "scrap_capsule_v33_028_12_service_right.svg",
+      "restDx": 0,
+      "restDy": 0,
+      "thrustPivotY": -1
+    },
+    {
+      "file": "scrap_capsule_v33_029_aft_structural_belt32.svg",
+      "restDx": 0,
+      "restDy": 0,
+      "thrustPivotY": -1
+    },
+    {
+      "file": "scrap_capsule_v33_030_13_aft_service.svg",
+      "restDx": 0,
+      "restDy": 0,
+      "thrustPivotY": -1
+    },
+    {
+      "file": "scrap_capsule_v33_031_14_status_287.svg",
+      "restDx": 0,
+      "restDy": 0,
+      "thrustPivotY": -1
+    },
+    {
+      "file": "scrap_capsule_v33_032_14_status_510.svg",
+      "restDx": 0,
+      "restDy": 0,
+      "thrustPivotY": -1
+    },
+    {
+      "file": "scrap_capsule_v33_033_15_shell_fasteners.svg",
+      "restDx": 0,
+      "restDy": 0,
+      "thrustPivotY": -1
+    },
+    {
+      "file": "scrap_capsule_v33_034_upgrade09_02_window_hood.svg",
+      "restDx": 0,
+      "restDy": 0,
+      "thrustPivotY": -1
+    },
+    {
+      "file": "scrap_capsule_v33_035_upgrade09_04_upper_repair_patch.svg",
+      "restDx": 0,
+      "restDy": 0,
+      "thrustPivotY": -1
+    },
+    {
+      "file": "scrap_capsule_v33_036_upgrade09_06_side_service_port.svg",
+      "restDx": 0,
+      "restDy": 0,
+      "thrustPivotY": -1
+    },
+    {
+      "file": "scrap_capsule_v33_037_upgrade09_07_flexible_service_hose.svg",
+      "restDx": 0,
+      "restDy": 0,
+      "thrustPivotY": -1
+    },
+    {
+      "file": "scrap_capsule_v33_038_upgrade09_08_lower_service_cover.svg",
+      "restDx": 0,
+      "restDy": 0,
+      "thrustPivotY": -1
+    },
+    {
+      "file": "scrap_capsule_v33_039_upgrade09_09_engine_support_shoes.svg",
+      "restDx": 0,
+      "restDy": 0,
+      "thrustPivotY": -1
+    },
+    {
+      "file": "scrap_capsule_v33_040_panel_root_collars13.svg",
+      "restDx": 0,
+      "restDy": 0,
+      "thrustPivotY": -1
+    }
+  ],
+  "source": "Docs/art/sources/sector34-scrap-capsule-vector-2026-11-23/scrap-capsule-v33.svg",
+  "limits": "Local source only; Unity import/compilation/GameView not run"
+}

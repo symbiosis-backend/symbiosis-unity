@@ -1,0 +1,20 @@
+fileFormatVersion: 2
+guid: 77a7a486c5324e25bc32e3422424bf7a
+TextureImporter:
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps: {enableMipMap: 0}
+  isReadable: 0
+  textureSettings: {serializedVersion: 2, filterMode: 1, wrapU: 1, wrapV: 1, wrapW: 1}
+  spriteMode: 1
+  spriteMeshType: 1
+  spritePixelsToUnits: 100
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  maxTextureSize: 2048
+  textureType: 8
+  spriteSheet: {serializedVersion: 2, sprites: [], outline: [], physicsShape: [], spriteID: f9ca03ad9c284953833bd8de1cd8ae65, internalID: 0}
+  userData:
+  assetBundleName:
+  assetBundleVariant:

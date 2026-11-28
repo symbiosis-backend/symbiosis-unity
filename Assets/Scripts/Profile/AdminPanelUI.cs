@@ -13,7 +13,6 @@ namespace MahjongGame
     public sealed class AdminPanelUI : MonoBehaviour
     {
         private const string OwnerEmail = "mykhaylov.artem@gmail.com";
-        private const string KeySessionToken = "symbiosis_server_session_token";
 
         private Canvas canvas;
         private Button toggleButton;
@@ -409,8 +408,8 @@ namespace MahjongGame
 
         private IEnumerator GetJson<T>(string path, Action<T> completed)
         {
-            string url = BuildUrl(path + (path.Contains("?") ? "&" : "?") + "token=" + UnityWebRequest.EscapeURL(GetSessionToken()));
-            using UnityWebRequest request = UnityWebRequest.Get(url);
+            using UnityWebRequest request = UnityWebRequest.Get(BuildUrl(path));
+            ProfileService.ApplySessionAuthorization(request);
             yield return request.SendWebRequest();
             completed?.Invoke(ParseResponse<T>(request));
         }
@@ -422,6 +421,7 @@ namespace MahjongGame
             request.uploadHandler = new UploadHandlerRaw(body);
             request.downloadHandler = new DownloadHandlerBuffer();
             request.SetRequestHeader("Content-Type", "application/json");
+            ProfileService.ApplySessionAuthorization(request);
             yield return request.SendWebRequest();
             completed?.Invoke(ParseResponse<T>(request));
         }
@@ -470,7 +470,7 @@ namespace MahjongGame
 
         private static string GetSessionToken()
         {
-            return PlayerPrefs.GetString(KeySessionToken, string.Empty);
+            return ProfileService.GetCurrentSessionToken();
         }
 
         private static string BuildUrl(string path)

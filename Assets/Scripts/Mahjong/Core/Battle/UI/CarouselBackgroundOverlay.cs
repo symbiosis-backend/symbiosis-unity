@@ -255,12 +255,12 @@ public sealed class CarouselBackgroundOverlay : MonoBehaviour
 
 	private static Sprite LoadLargestSprite(string resourcePath)
 	{
-		Sprite sprite = Resources.Load<Sprite>(resourcePath);
+		Sprite sprite = global::DownloadedResources.Load<Sprite>(resourcePath);
 		if (sprite != null)
 		{
 			return sprite;
 		}
-		Sprite[] array = Resources.LoadAll<Sprite>(resourcePath);
+		Sprite[] array = global::DownloadedResources.LoadAll<Sprite>(resourcePath);
 		if (array == null || array.Length == 0)
 		{
 			return null;

@@ -130,6 +130,27 @@ namespace MahjongGame
             NotifyCurrencyChanged();
         }
 
+        public bool TryAddOzAltin(int amount)
+        {
+            if (amount <= 0)
+                return false;
+
+            PlayerProfile profile = GetProfile();
+            if (profile == null)
+                return false;
+
+            profile.EnsureData();
+            if (HasInfiniteCurrency(profile))
+                return true;
+            if ((long)profile.Currencies.OzAltin + amount > int.MaxValue)
+                return false;
+
+            profile.Currencies.AddAltin(amount);
+            SaveProfile();
+            NotifyCurrencyChanged();
+            return true;
+        }
+
         public void AddOzTile(int amount)
         {
             if (amount <= 0)
@@ -393,9 +414,7 @@ namespace MahjongGame
                 return true;
 
             string email = profile.AccountEmail != null ? profile.AccountEmail.Trim() : string.Empty;
-            string displayName = profile.DisplayName != null ? profile.DisplayName.Trim() : string.Empty;
-            return string.Equals(email, OwnerAccountEmail, StringComparison.OrdinalIgnoreCase) ||
-                   string.Equals(displayName, "Owner", StringComparison.OrdinalIgnoreCase);
+            return string.Equals(email, OwnerAccountEmail, StringComparison.OrdinalIgnoreCase);
         }
 
         private void SaveProfile()

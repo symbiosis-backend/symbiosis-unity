@@ -10,7 +10,7 @@ namespace MahjongGame
     [RequireComponent(typeof(AudioSource))]
     public sealed class MainButtonSoundController : MonoBehaviour
     {
-        private const string MainSceneName = "Main";
+        private const string MainSceneName = "DynastyLegacy";
         private const string ClickClipResourcePath = "Orbiosis/Audio/PartPickup";
         private const string FallbackClickClipResourcePath = "Mahjong/Sounds/MainButtonSound";
         private const float ClickVolume = 0.52f;
@@ -49,9 +49,9 @@ namespace MahjongGame
             source.loop = false;
             source.spatialBlend = 0f;
 
-            clickClip = Resources.Load<AudioClip>(ClickClipResourcePath);
+            clickClip = global::DownloadedResources.Load<AudioClip>(ClickClipResourcePath);
             if (clickClip == null)
-                clickClip = Resources.Load<AudioClip>(FallbackClickClipResourcePath);
+                clickClip = global::DownloadedResources.Load<AudioClip>(FallbackClickClipResourcePath);
             SceneManager.sceneLoaded += OnSceneLoaded;
         }
 

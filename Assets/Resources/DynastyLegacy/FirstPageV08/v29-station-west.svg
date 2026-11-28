@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800"><defs>
+  <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6a6f70" /><stop offset=".42" stop-color="#3f4749" /><stop offset="1" stop-color="#1b2225" /></linearGradient>
+  <linearGradient id="darkSteel" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#434b4e" /><stop offset="1" stop-color="#171e21" /></linearGradient>
+  <linearGradient id="bronze" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#bb8749" /><stop offset="1" stop-color="#59361f" /></linearGradient>
+ </defs>
+ 
+ <g id="module-west">
+  <path d="m223 378h-45l-25-19-52 18v46l52 18 25-19h45z" fill="#171d20" stroke="#101618" stroke-width="8" />
+  <path d="m225 386h-51l-21-15-39 14v30l39 14 21-15h51z" fill="url(#darkSteel)" stroke="#8b745e" stroke-width="4" />
+  <path d="M188 390v20M169 378v44M147 379v42" stroke="#b08351" stroke-width="4" />
+  
+  <path d="m146 371-22-28-20 9 15 34m27 43-22 28-20-9 15-34" fill="#334147" stroke="#151c1f" stroke-width="5" />
+  <path d="M126 378H83l-20 22 20 22h43z" fill="#40535c" stroke="#182327" stroke-width="5" />
+  <path d="M77 389h38M72 400h43M77 411h38" stroke="#8fa1a5" stroke-width="3" />
+  <path d="m178 386 21 0 0 28-21 0z" fill="url(#bronze)" opacity=".76" />
+ </g>
+</svg>

@@ -1,0 +1,6 @@
+{
+  "windowsManifestUrl": "https://dlsymbiosis.com/downloads/content/full-game-v1/StandaloneWindows64/manifest.json",
+  "androidManifestUrl": "https://dlsymbiosis.com/downloads/content/full-game-v1/Android/manifest.json",
+  "version": "full-game-v1",
+  "entryScene": "Entry"
+}

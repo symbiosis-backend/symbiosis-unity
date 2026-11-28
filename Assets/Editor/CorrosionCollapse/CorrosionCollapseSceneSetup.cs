@@ -48,8 +48,9 @@ namespace Dynasty.Legacy.CorrosionCollapse.Editor
             Camera camera = Camera.main != null ? Camera.main : Object.FindAnyObjectByType<Camera>();
             if (camera != null)
             {
-                camera.transform.position = new Vector3(0f, 18f, -18f);
-                camera.transform.rotation = Quaternion.Euler(52f, 0f, 0f);
+                Vector3 target = new Vector3(15.5f, 0.6f, 15.5f);
+                camera.transform.rotation = Quaternion.Euler(35.264f, 45f, 0f);
+                camera.transform.position = target - camera.transform.forward * 48f;
                 camera.orthographic = true;
                 camera.orthographicSize = 17f;
                 camera.backgroundColor = new Color(0.22f, 0.17f, 0.13f, 1f);

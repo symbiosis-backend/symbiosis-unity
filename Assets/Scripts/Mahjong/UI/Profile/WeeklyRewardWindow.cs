@@ -10,7 +10,7 @@ namespace MahjongGame
     [DisallowMultipleComponent]
     public sealed class WeeklyRewardWindow : MonoBehaviour
     {
-        private const string MainLobbySceneName = "Main";
+        private const string MainLobbySceneName = "DynastyLegacy";
 
         [Header("Root")]
         [SerializeField] private GameObject windowRoot;

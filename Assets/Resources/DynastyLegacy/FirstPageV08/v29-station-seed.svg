@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
+  <defs>
+    <linearGradient id="rim" x1="0" y1="0" x2="0.82" y2="1"><stop stop-color="#75685d"/><stop offset=".22" stop-color="#473f3b"/><stop offset=".6" stop-color="#202729"/><stop offset="1" stop-color="#11171a"/></linearGradient>
+    <radialGradient id="hull" cx="31%" cy="24%" r="76%"><stop stop-color="#6e6965"/><stop offset=".28" stop-color="#47494a"/><stop offset=".62" stop-color="#292f31"/><stop offset="1" stop-color="#171d20"/></radialGradient>
+    <linearGradient id="bronze" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b98142"/><stop offset=".42" stop-color="#704626"/><stop offset="1" stop-color="#30231e"/></linearGradient>
+    <radialGradient id="core" cx="35%" cy="28%" r="72%"><stop stop-color="#ffe4a1"/><stop offset=".3" stop-color="#f9c86a"/><stop offset=".68" stop-color="#f6a42c"/><stop offset="1" stop-color="#a75c11"/></radialGradient>
+    <radialGradient id="coreHalo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffe4a1" stop-opacity=".24"/><stop offset=".33" stop-color="#f6a42c" stop-opacity=".14"/><stop offset=".7" stop-color="#c77621" stop-opacity=".045"/><stop offset="1" stop-color="#a75c11" stop-opacity="0"/></radialGradient>
+    <linearGradient id="plateLight" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#596064"/><stop offset="1" stop-color="#252b2e"/></linearGradient>
+  </defs>
+  <!-- Orthographic top view; all highlights assume soft upper-left light. -->
+  <g id="station-seed">
+    <ellipse cx="413" cy="425" rx="226" ry="223" fill="#101518" opacity=".48"/>
+    <circle cx="400" cy="400" r="231" fill="url(#rim)" stroke="#14191b" stroke-width="9"/>
+    <circle cx="400" cy="400" r="218" fill="url(#hull)" stroke="#89745e" stroke-width="3"/>
+    <!-- chamfered perimeter sectors -->
+    <path d="M400 183 465 193 499 215 457 276 400 258 343 276 301 215 335 193Z" fill="#50504e" stroke="#171d1f" stroke-width="6"/>
+    <path d="m584 262 34 55 10 46-71 12-30-53 23-55zM617 436l-21 61-31 38-51-51 22-57 58-17zM475 592l-75 25-75-25 12-70h126zM283 574l-58-39-31-38 51-51 53 32-22 57zM184 363l10-46 34-55 58 5 23 55-30 53z" fill="url(#plateLight)" stroke="#171d1f" stroke-width="6"/>
+    <!-- broad load-bearing radial ribs -->
+    <g fill="#30383b" stroke="#151a1c" stroke-width="5">
+      <path d="m386 254 28 0 18 105-32 10z"/><path d="m531 332 14 24-79 72-24-23z"/><path d="m495 520-24 14-71-80 15-28z"/><path d="m305 520-14-24 79-72 24 23z"/><path d="m269 332 24-14 71 80-15 28z"/>
+    </g>
+    <!-- service plates / seams -->
+    <g fill="none" stroke="#75716a" stroke-opacity=".55" stroke-width="3">
+      <path d="M326 224q74-39 148 0M576 347q26 70-11 137M505 568q-67 40-136 9M235 493q-25-74 10-141M224 326q29-62 87-86"/>
+      <circle cx="400" cy="400" r="160"/><circle cx="400" cy="400" r="141"/>
+    </g>
+    <!-- restrained copper repair plates -->
+    <g fill="url(#bronze)" stroke="#2d211a" stroke-width="4">
+      <path d="m265 267 38-28 21 18-25 42-37-8z"/><path d="m507 247 34 22-10 43-41-3-9-33z"/><path d="m544 470 21 37-28 27-40-22 12-37z"/><path d="m291 531 38 17-5 41-43-8-8-35z"/>
+    </g>
+    <g fill="#c38a49"><circle cx="282" cy="275" r="3"/><circle cx="304" cy="258" r="3"/><circle cx="521" cy="273" r="3"/><circle cx="550" cy="491" r="3"/><circle cx="302" cy="553" r="3"/></g>
+    <!-- inset blue-grey radiator/service fields -->
+    <g fill="#37434a" stroke="#151b1e" stroke-width="4"><path d="M351 214h98l-10 42h-78z"/><path d="m554 355 18 81-43 8-14-72z"/><path d="m364 544h72l-8 39h-56z"/><path d="m228 366 43 7 14 72-43 8z"/></g>
+    <!-- windows: small warm segments, no continuous donut -->
+    <g fill="#e9b85c" stroke="#613d1f" stroke-width="3">
+      <path d="m375 247 15-5 0 22-15 4zM398 241h16v23h-16zM421 244l15 5-2 20-14-4z"/>
+      <path d="m536 376 5 15-22 1-4-15zM541 400v16h-23v-16zM536 424l-5 15-20-3 4-14z"/>
+      <path d="m426 536-15 5v-22l15-4zM402 541h-16v-23h16zM379 536l-15-5 2-20 14 4z"/>
+      <path d="m264 424-5-15 22-1 4 15zM259 400v-16h23v16zM264 376l5-15 20 3-4 14z"/>
+    </g>
+    <!-- central habitable reactor and soft metal halo -->
+    <g id="core-light">
+      <circle cx="400" cy="400" r="128" fill="url(#coreHalo)"/>
+      <path d="m400 299 66 38v76l-66 38-66-38v-76z" fill="#1c2325" stroke="#9c7443" stroke-width="8"/>
+      <path d="m400 317 49 29v58l-49 29-49-29v-58z" fill="url(#core)" stroke="#f4c66b" stroke-width="4"/>
+      <path d="m400 329v92M360 352l80 46M440 352l-80 46" fill="none" stroke="#fff0bb" stroke-opacity=".53" stroke-width="4"/>
+      <circle cx="400" cy="400" r="17" fill="#fff0bb" opacity=".82"/>
+    </g>
+    <!-- south-west service hatch interrupts hull -->
+    <g transform="rotate(-42 400 400)"><rect x="374" y="548" width="52" height="27" rx="5" fill="#1a2022" stroke="#a27745" stroke-width="4"/><path d="M384 561h32" stroke="#725137" stroke-width="3"/><circle cx="386" cy="554" r="3" fill="#d4a05b"/><circle cx="414" cy="554" r="3" fill="#d4a05b"/></g>
+  </g>
+</svg>

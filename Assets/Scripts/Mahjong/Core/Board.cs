@@ -520,11 +520,11 @@ namespace MahjongGame
             if (defaultGameplayBackground != null)
                 return defaultGameplayBackground;
 
-            defaultGameplayBackground = Resources.Load<Sprite>(DefaultGameplayBackgroundResourcePath);
+            defaultGameplayBackground = global::DownloadedResources.Load<Sprite>(DefaultGameplayBackgroundResourcePath);
             if (defaultGameplayBackground != null)
                 return defaultGameplayBackground;
 
-            Texture2D texture = Resources.Load<Texture2D>(DefaultGameplayBackgroundResourcePath);
+            Texture2D texture = global::DownloadedResources.Load<Texture2D>(DefaultGameplayBackgroundResourcePath);
             if (texture == null)
                 return null;
 

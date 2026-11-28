@@ -7,6 +7,7 @@ using Dynasty.Legacy.CorrosionCollapse.UI;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem.UI;
+using UnityEngine.Rendering;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -20,7 +21,7 @@ namespace Dynasty.Legacy.CorrosionCollapse.Core
         [SerializeField] private Transform boardRoot;
         [SerializeField] private Transform playersRoot;
         [SerializeField] private Transform uiRoot;
-        [SerializeField] private bool routeBuilderMode = true;
+        [SerializeField] private bool routeBuilderMode = false;
 
         private bool initialized;
 
@@ -58,21 +59,24 @@ namespace Dynasty.Legacy.CorrosionCollapse.Core
             initialized = true;
             EnsureHierarchy();
             EnsureCamera();
+            EnsureLighting();
 
             ObjectPoolManager pool = systemsRoot.gameObject.GetComponent<ObjectPoolManager>() ?? systemsRoot.gameObject.AddComponent<ObjectPoolManager>();
             LocalServerAuthority authority = systemsRoot.gameObject.GetComponent<LocalServerAuthority>() ?? systemsRoot.gameObject.AddComponent<LocalServerAuthority>();
             BoardBuilder builder = boardRoot.gameObject.GetComponent<BoardBuilder>() ?? boardRoot.gameObject.AddComponent<BoardBuilder>();
             TurnManager turnManager = systemsRoot.gameObject.GetComponent<TurnManager>() ?? systemsRoot.gameObject.AddComponent<TurnManager>();
-            MapBackgroundView mapBackground = boardRoot.gameObject.GetComponent<MapBackgroundView>() ?? boardRoot.gameObject.AddComponent<MapBackgroundView>();
+            ArenaBackdropBuilder backdrop = boardRoot.gameObject.GetComponent<ArenaBackdropBuilder>() ?? boardRoot.gameObject.AddComponent<ArenaBackdropBuilder>();
+            BullEventView bullEventView = systemsRoot.gameObject.GetComponent<BullEventView>() ?? systemsRoot.gameObject.AddComponent<BullEventView>();
 
             Transform templatesRoot = EnsureChild(systemsRoot, "PoolTemplates");
             templatesRoot.gameObject.SetActive(false);
             RegisterPools(pool, templatesRoot);
             builder.Initialize(boardRoot, pool);
+            backdrop.Build(boardRoot);
 
             Canvas canvas = EnsureCanvas();
-            mapBackground.BuildUI(canvas);
             EnsureEventSystem();
+            EnsureBackButton(canvas);
             if (routeBuilderMode)
             {
                 Transform existingHud = canvas.transform.Find("CorrosionHUD");
@@ -94,8 +98,9 @@ namespace Dynasty.Legacy.CorrosionCollapse.Core
                 CorrosionCollapseHud hud = CorrosionCollapseHud.Create(canvas);
                 hud.transform.SetParent(canvas.transform, false);
                 hud.gameObject.SetActive(true);
+                EnsureBackButton(canvas);
                 IReadOnlyList<PlayerView> playerViews = CreatePlayers(pool, builder.Graph);
-                turnManager.Initialize(builder, playerViews, hud, authority);
+                turnManager.Initialize(builder, playerViews, hud, authority, bullEventView);
                 turnManager.StartMatch();
             }
 
@@ -146,15 +151,15 @@ namespace Dynasty.Legacy.CorrosionCollapse.Core
 
             GameObject playerPrefab = CreatePrimitiveTemplate("PlayerTemplate", PrimitiveType.Sphere, templatesRoot, Color.white);
             playerPrefab.AddComponent<PlayerView>();
-            playerPrefab.transform.localScale = new Vector3(0.48f, 0.48f, 0.48f);
+            playerPrefab.transform.localScale = new Vector3(0.58f, 0.58f, 0.58f);
 
             GameObject effectPrefab = CreatePrimitiveTemplate("CorrosionEffectTemplate", PrimitiveType.Sphere, templatesRoot, new Color(0.23f, 0f, 0.35f, 0.8f));
             effectPrefab.transform.localScale = Vector3.one * 0.6f;
 
-            pool.RegisterPool("GridTile", gridPrefab, 2025, boardRoot);
-            pool.RegisterPool("BoardNode", nodePrefab, 512, boardRoot);
+            pool.RegisterPool("GridTile", gridPrefab, 1, boardRoot);
+            pool.RegisterPool("BoardNode", nodePrefab, 160, boardRoot);
             pool.RegisterPool("Player", playerPrefab, 4, playersRoot);
-            pool.RegisterPool("CorrosionEffect", effectPrefab, 24, systemsRoot);
+            pool.RegisterPool("CorrosionEffect", effectPrefab, 16, systemsRoot);
         }
 
         private static GameObject CreatePrimitiveTemplate(string name, PrimitiveType type, Transform parent, Color color)
@@ -174,10 +179,19 @@ namespace Dynasty.Legacy.CorrosionCollapse.Core
             }
 
             var renderer = obj.GetComponent<Renderer>();
-            renderer.sharedMaterial = new Material(Shader.Find("Universal Render Pipeline/Unlit") ?? Shader.Find("Universal Render Pipeline/Lit") ?? Shader.Find("Standard"))
+            Material material = new Material(Shader.Find("Universal Render Pipeline/Unlit") ?? Shader.Find("Sprites/Default") ?? Shader.Find("Standard"));
+            material.color = color;
+            if (material.HasProperty("_BaseColor"))
             {
-                color = color
-            };
+                material.SetColor("_BaseColor", color);
+            }
+
+            if (material.HasProperty("_Color"))
+            {
+                material.SetColor("_Color", color);
+            }
+
+            renderer.sharedMaterial = material;
             obj.SetActive(false);
             return obj;
         }
@@ -221,30 +235,35 @@ namespace Dynasty.Legacy.CorrosionCollapse.Core
 
         private Canvas EnsureCanvas()
         {
-            Canvas canvas = FindAnyObjectByType<Canvas>();
-            if (canvas != null)
-            {
-                canvas.gameObject.SetActive(true);
-                canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-                canvas.overrideSorting = true;
-                canvas.sortingOrder = 100;
-                CanvasScaler existingScaler = canvas.GetComponent<CanvasScaler>() ?? canvas.gameObject.AddComponent<CanvasScaler>();
-                existingScaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-                existingScaler.referenceResolution = new Vector2(1920f, 1080f);
-                existingScaler.matchWidthOrHeight = 0.5f;
-                return canvas;
-            }
-
-            GameObject canvasObject = new GameObject("Canvas", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
+            const string gameplayCanvasName = "CorrosionGameplayCanvas";
+            Transform existing = uiRoot.Find(gameplayCanvasName);
+            GameObject canvasObject = existing != null
+                ? existing.gameObject
+                : new GameObject(gameplayCanvasName, typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
             canvasObject.transform.SetParent(uiRoot, false);
-            canvas = canvasObject.GetComponent<Canvas>();
+            canvasObject.SetActive(true);
+
+            Canvas canvas = canvasObject.GetComponent<Canvas>() ?? canvasObject.AddComponent<Canvas>();
+            canvas.enabled = true;
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
             canvas.overrideSorting = true;
-            canvas.sortingOrder = 100;
-            CanvasScaler scaler = canvasObject.GetComponent<CanvasScaler>();
+            canvas.sortingOrder = 5000;
+
+            CanvasScaler scaler = canvasObject.GetComponent<CanvasScaler>() ?? canvasObject.AddComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1920f, 1080f);
             scaler.matchWidthOrHeight = 0.5f;
+
+            GraphicRaycaster raycaster = canvasObject.GetComponent<GraphicRaycaster>() ?? canvasObject.AddComponent<GraphicRaycaster>();
+            raycaster.enabled = true;
+
+            RectTransform canvasRect = canvasObject.GetComponent<RectTransform>();
+            canvasRect.anchorMin = Vector2.zero;
+            canvasRect.anchorMax = Vector2.one;
+            canvasRect.offsetMin = Vector2.zero;
+            canvasRect.offsetMax = Vector2.zero;
+            canvasRect.localScale = Vector3.one;
+            canvasRect.localRotation = Quaternion.identity;
             return canvas;
         }
 
@@ -270,6 +289,66 @@ namespace Dynasty.Legacy.CorrosionCollapse.Core
             }
         }
 
+        private static void EnsureBackButton(Canvas canvas)
+        {
+            if (canvas == null)
+            {
+                return;
+            }
+
+            Transform existing = canvas.transform.Find("CorrosionBackButton");
+            GameObject buttonObject = existing != null
+                ? existing.gameObject
+                : new GameObject("CorrosionBackButton", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
+            buttonObject.transform.SetParent(canvas.transform, false);
+            buttonObject.transform.SetAsLastSibling();
+
+            RectTransform rect = buttonObject.GetComponent<RectTransform>();
+            Rect safe = Screen.safeArea;
+            Vector2 safeMin = new Vector2(safe.xMin / Mathf.Max(1f, Screen.width), safe.yMin / Mathf.Max(1f, Screen.height));
+            Vector2 safeMax = new Vector2(safe.xMax / Mathf.Max(1f, Screen.width), safe.yMax / Mathf.Max(1f, Screen.height));
+            rect.anchorMin = new Vector2(
+                Mathf.Lerp(safeMin.x, safeMax.x, 0.015f),
+                Mathf.Lerp(safeMin.y, safeMax.y, 0.025f));
+            rect.anchorMax = new Vector2(
+                Mathf.Lerp(safeMin.x, safeMax.x, 0.16f),
+                Mathf.Lerp(safeMin.y, safeMax.y, 0.095f));
+            rect.offsetMin = Vector2.zero;
+            rect.offsetMax = Vector2.zero;
+            rect.localScale = Vector3.one;
+            rect.localRotation = Quaternion.identity;
+
+            Image image = buttonObject.GetComponent<Image>();
+            image.color = new Color(0.025f, 0.025f, 0.04f, 0.94f);
+
+            Button button = buttonObject.GetComponent<Button>();
+            button.onClick.RemoveAllListeners();
+            button.onClick.AddListener(() => SceneManager.LoadScene("DynastyLegacy"));
+
+            Transform labelTransform = buttonObject.transform.Find("Label");
+            GameObject labelObject = labelTransform != null
+                ? labelTransform.gameObject
+                : new GameObject("Label", typeof(RectTransform), typeof(CanvasRenderer), typeof(Text));
+            labelObject.transform.SetParent(buttonObject.transform, false);
+
+            RectTransform labelRect = labelObject.GetComponent<RectTransform>();
+            labelRect.anchorMin = Vector2.zero;
+            labelRect.anchorMax = Vector2.one;
+            labelRect.offsetMin = new Vector2(10f, 2f);
+            labelRect.offsetMax = new Vector2(-10f, -2f);
+
+            Text label = labelObject.GetComponent<Text>();
+            label.text = "НАЗАД В MAIN";
+            label.alignment = TextAnchor.MiddleCenter;
+            label.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            label.fontSize = 22;
+            label.resizeTextForBestFit = true;
+            label.resizeTextMinSize = 14;
+            label.resizeTextMaxSize = 24;
+            label.color = new Color(0.95f, 0.82f, 0.34f, 1f);
+            label.raycastTarget = false;
+        }
+
         private static void EnsureCamera()
         {
             Camera camera = Camera.main ?? FindAnyObjectByType<Camera>();
@@ -279,12 +358,33 @@ namespace Dynasty.Legacy.CorrosionCollapse.Core
                 return;
             }
 
-            camera.transform.position = new Vector3(0f, 0f, -10f);
-            camera.transform.rotation = Quaternion.identity;
+            Vector3 target = new Vector3(15.5f, 0.6f, 15.5f);
+            camera.transform.rotation = Quaternion.Euler(35.264f, 45f, 0f);
+            camera.transform.position = target - camera.transform.forward * 48f;
             camera.orthographic = true;
-            camera.orthographicSize = 5f;
+            camera.orthographicSize = 17f;
             camera.clearFlags = CameraClearFlags.SolidColor;
-            camera.backgroundColor = new Color(0.22f, 0.17f, 0.13f, 1f);
+            camera.backgroundColor = new Color(0.38f, 0.27f, 0.17f, 1f);
+        }
+
+        private void EnsureLighting()
+        {
+            RenderSettings.fog = false;
+            RenderSettings.ambientMode = AmbientMode.Flat;
+            RenderSettings.ambientLight = new Color(0.72f, 0.68f, 0.6f, 1f);
+
+            Transform existing = systemsRoot.Find("ArenaKeyLight");
+            GameObject lightObject = existing != null
+                ? existing.gameObject
+                : new GameObject("ArenaKeyLight", typeof(Light));
+            lightObject.transform.SetParent(systemsRoot, false);
+            lightObject.transform.rotation = Quaternion.Euler(48f, -32f, 0f);
+
+            Light keyLight = lightObject.GetComponent<Light>();
+            keyLight.type = LightType.Directional;
+            keyLight.color = new Color(1f, 0.86f, 0.68f, 1f);
+            keyLight.intensity = 1.25f;
+            keyLight.shadows = LightShadows.Soft;
         }
     }
 }

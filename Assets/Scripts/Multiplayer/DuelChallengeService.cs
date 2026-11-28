@@ -13,7 +13,6 @@ namespace MahjongGame.Multiplayer
         public static DuelChallengeService I { get; private set; }
 
         private const string BaseUrl = "https://dlsymbiosis.com";
-        private const string KeySessionToken = "symbiosis_server_session_token";
 
         [SerializeField, Min(1f)] private float pollSeconds = 2f;
 
@@ -87,8 +86,7 @@ namespace MahjongGame.Multiplayer
         public IEnumerator PollChallengeStatus(string challengeId, Action<bool, string, DuelChallengeInfo> completed)
         {
             string url = BaseUrl + "/battle/duel/status" +
-                         "?token=" + UnityWebRequest.EscapeURL(GetSessionToken()) +
-                         "&challengeId=" + UnityWebRequest.EscapeURL(challengeId ?? string.Empty);
+                         "?challengeId=" + UnityWebRequest.EscapeURL(challengeId ?? string.Empty);
 
             DuelChallengeEnvelope response = null;
             string error = string.Empty;
@@ -151,8 +149,7 @@ namespace MahjongGame.Multiplayer
         {
             ProfileSnapshot snapshot = CreateProfileSnapshot();
             string url = BaseUrl + "/battle/duel/incoming" +
-                         "?token=" + UnityWebRequest.EscapeURL(GetSessionToken()) +
-                         "&rankTier=" + UnityWebRequest.EscapeURL(snapshot.rankTier) +
+                         "?rankTier=" + UnityWebRequest.EscapeURL(snapshot.rankTier) +
                          "&rankPoints=" + snapshot.rankPoints +
                          "&characterId=" + UnityWebRequest.EscapeURL(snapshot.characterId);
 
@@ -243,6 +240,7 @@ namespace MahjongGame.Multiplayer
         {
             using UnityWebRequest request = UnityWebRequest.Get(url);
             BackendEndpoints.ApplyClientVersionHeaders(request);
+            ProfileService.ApplySessionAuthorization(request);
             request.timeout = 10;
             yield return request.SendWebRequest();
             CompleteRequest(request, onSuccess, onError);
@@ -296,7 +294,7 @@ namespace MahjongGame.Multiplayer
 
         private static string GetSessionToken()
         {
-            return PlayerPrefs.GetString(KeySessionToken, string.Empty);
+            return ProfileService.GetCurrentSessionToken();
         }
 
         [Serializable]

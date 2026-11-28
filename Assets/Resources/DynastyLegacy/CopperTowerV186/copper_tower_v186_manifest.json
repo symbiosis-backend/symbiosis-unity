@@ -1,0 +1,73 @@
+{
+  "version": 186,
+  "layerCount": 224,
+  "primitiveCount": 10719,
+  "maxPrimitivesPerLayer": 48,
+  "viewport": [
+    1600,
+    900
+  ],
+  "prefix": "copper_tower_v186_layer_",
+  "textConvertedToPaths": true,
+  "definitionsRepeatedPerLayer": true,
+  "paintOrder": "source leaf order; ancestor transforms and clip paths preserved",
+  "compositingGroups": [
+    {
+      "primitiveCount": 9,
+      "attributes": {
+        "filter": "url(#frameFar107)"
+      }
+    },
+    {
+      "primitiveCount": 9,
+      "attributes": {
+        "filter": "url(#frameMid107)"
+      }
+    },
+    {
+      "primitiveCount": 2,
+      "attributes": {
+        "filter": "url(#frameMid107)"
+      }
+    },
+    {
+      "primitiveCount": 2,
+      "attributes": {
+        "filter": "url(#frameMid107)"
+      }
+    },
+    {
+      "primitiveCount": 1,
+      "attributes": {
+        "opacity": ".30",
+        "filter": "url(#dockSoft48)"
+      }
+    },
+    {
+      "primitiveCount": 2,
+      "attributes": {
+        "opacity": ".20"
+      }
+    },
+    {
+      "primitiveCount": 1,
+      "attributes": {
+        "opacity": ".12"
+      }
+    },
+    {
+      "primitiveCount": 1,
+      "attributes": {
+        "opacity": "0.3",
+        "filter": "url(#trayNear116)"
+      }
+    },
+    {
+      "primitiveCount": 1,
+      "attributes": {
+        "opacity": "0.18",
+        "filter": "url(#trayFar116)"
+      }
+    }
+  ]
+}

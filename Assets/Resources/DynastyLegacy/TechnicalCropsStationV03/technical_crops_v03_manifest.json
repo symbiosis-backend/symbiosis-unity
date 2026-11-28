@@ -1,0 +1,63 @@
+{
+  "artVersion": 3,
+  "width": 1600,
+  "height": 1600,
+  "runtimeId": "FarmlandsStation_03_TechnicalCrops",
+  "sector": 33,
+  "layers": [
+    {
+      "file": "technical_crops_v03_000.svg",
+      "paintStart": 0,
+      "paintEnd": 300,
+      "primitiveCount": 300
+    },
+    {
+      "file": "technical_crops_v03_001.svg",
+      "paintStart": 300,
+      "paintEnd": 600,
+      "primitiveCount": 300
+    },
+    {
+      "file": "technical_crops_v03_002.svg",
+      "paintStart": 600,
+      "paintEnd": 900,
+      "primitiveCount": 300
+    },
+    {
+      "file": "technical_crops_v03_003.svg",
+      "paintStart": 900,
+      "paintEnd": 1200,
+      "primitiveCount": 300
+    },
+    {
+      "file": "technical_crops_v03_004.svg",
+      "paintStart": 1200,
+      "paintEnd": 1500,
+      "primitiveCount": 300
+    },
+    {
+      "file": "technical_crops_v03_005.svg",
+      "paintStart": 1500,
+      "paintEnd": 1800,
+      "primitiveCount": 300
+    },
+    {
+      "file": "technical_crops_v03_006.svg",
+      "paintStart": 1800,
+      "paintEnd": 2100,
+      "primitiveCount": 300
+    },
+    {
+      "file": "technical_crops_v03_007.svg",
+      "paintStart": 2100,
+      "paintEnd": 2400,
+      "primitiveCount": 300
+    },
+    {
+      "file": "technical_crops_v03_008.svg",
+      "paintStart": 2400,
+      "paintEnd": 2688,
+      "primitiveCount": 288
+    }
+  ]
+}

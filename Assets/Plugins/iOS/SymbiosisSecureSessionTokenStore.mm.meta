@@ -1,0 +1,25 @@
+fileFormatVersion: 2
+guid: 92d485e3f5b643cdb2af7fb426c54fb8
+PluginImporter:
+  serializedVersion: 1
+  iconMap: {}
+  executionOrder: {}
+  isPreloaded: 0
+  platformData:
+    Any:
+      enabled: 0
+      settings: {}
+    Editor:
+      enabled: 0
+      settings:
+        CPU: AnyCPU
+        DefaultValueInitialized: true
+        OS: AnyOS
+    iOS:
+      enabled: 1
+      settings:
+        CompileFlags:
+        FrameworkDependencies: Security.framework
+  userData:
+  assetBundleName:
+  assetBundleVariant:

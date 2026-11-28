@@ -17,7 +17,7 @@ namespace MahjongGame.SymbiGrid
     public sealed class SymbiGridBootstrap : MonoBehaviour
     {
         private const string SceneName = "SymbiGrid";
-        private const string MainSceneName = "Main";
+        private const string MainSceneName = "DynastyLegacy";
         private const string DailyLastCompleteKey = "SymbiGrid.DailyLastComplete";
         private const string DailyStreakKey = "SymbiGrid.DailyStreak";
         private const string DailyBestScoreKey = "SymbiGrid.DailyBestScore";
@@ -532,15 +532,7 @@ namespace MahjongGame.SymbiGrid
 
         private static void EnsureSupportedOrientation()
         {
-#if UNITY_IOS
             MahjongGame.SceneOrientationPolicy.ApplyLandscapeOnly();
-#else
-            Screen.autorotateToPortrait = true;
-            Screen.autorotateToPortraitUpsideDown = false;
-            Screen.autorotateToLandscapeLeft = false;
-            Screen.autorotateToLandscapeRight = false;
-            Screen.orientation = ScreenOrientation.Portrait;
-#endif
         }
 
         private static void EnsureCamera()
@@ -579,7 +571,7 @@ namespace MahjongGame.SymbiGrid
 
         private void SetupAudio()
         {
-            musicClip = Resources.Load<AudioClip>(MusicClipResourcePath);
+            musicClip = global::DownloadedResources.Load<AudioClip>(MusicClipResourcePath);
             musicSource = gameObject.AddComponent<AudioSource>();
             musicSource.playOnAwake = false;
             musicSource.loop = true;
@@ -604,7 +596,7 @@ namespace MahjongGame.SymbiGrid
             closeClip = LoadSound("sg_close");
             gameOverClip = LoadSound("sg_game_over");
             completeClip = LoadSound("sg_complete");
-            symbiMineExplosionClip = Resources.Load<AudioClip>(SymbiMineExplosionSoundPath);
+            symbiMineExplosionClip = global::DownloadedResources.Load<AudioClip>(SymbiMineExplosionSoundPath);
             UpdateMusicPlayback();
         }
 
@@ -614,7 +606,7 @@ namespace MahjongGame.SymbiGrid
                 return;
 
             if (musicClip == null)
-                musicClip = Resources.Load<AudioClip>(MusicClipResourcePath);
+                musicClip = global::DownloadedResources.Load<AudioClip>(MusicClipResourcePath);
             if (musicSource.clip == null)
                 musicSource.clip = musicClip;
 
@@ -632,7 +624,7 @@ namespace MahjongGame.SymbiGrid
 
         private static AudioClip LoadSound(string name)
         {
-            return Resources.Load<AudioClip>(AudioResourceRoot + name);
+            return global::DownloadedResources.Load<AudioClip>(AudioResourceRoot + name);
         }
 
         private void PlaySound(AudioClip clip, float volume = 1f, float pitch = 1f)
@@ -646,11 +638,7 @@ namespace MahjongGame.SymbiGrid
 
         private static Vector2 GetReferenceResolution()
         {
-#if UNITY_IOS
             return new Vector2(1600f, 900f);
-#else
-            return new Vector2(900f, 1600f);
-#endif
         }
 
         private void BuildInterface()
@@ -719,8 +707,8 @@ namespace MahjongGame.SymbiGrid
 
             boardFrame = CreatePanel(root, "BoardFrame", new Color(0.006f, 0.012f, 0.024f, 0.86f));
             ApplyUiSprite(boardFrame, UiSprite.BoardFrame, 76f);
-            boardFrame.anchorMin = new Vector2(0.045f, 0.360f);
-            boardFrame.anchorMax = new Vector2(0.955f, 0.790f);
+            boardFrame.anchorMin = new Vector2(0.035f, 0.105f);
+            boardFrame.anchorMax = new Vector2(0.625f, 0.925f);
             boardFrame.offsetMin = Vector2.zero;
             boardFrame.offsetMax = Vector2.zero;
             RectTransform boardGlow = CreatePanel(boardFrame, "BoardGlow", new Color(0.06f, 0.28f, 0.25f, 0.18f));
@@ -733,8 +721,8 @@ namespace MahjongGame.SymbiGrid
             boardImage.sprite = GetBoardPanelSprite();
             boardImage.type = Image.Type.Sliced;
             boardImage.color = Color.white;
-            boardRoot.anchorMin = new Vector2(0.075f, 0.382f);
-            boardRoot.anchorMax = new Vector2(0.925f, 0.763f);
+            boardRoot.anchorMin = new Vector2(0.065f, 0.13f);
+            boardRoot.anchorMax = new Vector2(0.595f, 0.90f);
             boardRoot.offsetMin = Vector2.zero;
             boardRoot.offsetMax = Vector2.zero;
 
@@ -761,8 +749,8 @@ namespace MahjongGame.SymbiGrid
 
             piecePanel = CreatePanel(root, "PiecePanel", new Color(0.006f, 0.014f, 0.024f, 0.90f));
             ApplyUiSprite(piecePanel, UiSprite.TrayPanel, 54f);
-            piecePanel.anchorMin = new Vector2(0.055f, 0.045f);
-            piecePanel.anchorMax = new Vector2(0.945f, 0.355f);
+            piecePanel.anchorMin = new Vector2(0.66f, 0.045f);
+            piecePanel.anchorMax = new Vector2(0.965f, 0.955f);
             piecePanel.offsetMin = Vector2.zero;
             piecePanel.offsetMax = Vector2.zero;
 
@@ -789,18 +777,18 @@ namespace MahjongGame.SymbiGrid
             pieceShelf.offsetMin = Vector2.zero;
             pieceShelf.offsetMax = Vector2.zero;
 
-            trayRoot = new GameObject("PieceTray", typeof(RectTransform), typeof(HorizontalLayoutGroup)).GetComponent<RectTransform>();
+            trayRoot = new GameObject("PieceTray", typeof(RectTransform), typeof(VerticalLayoutGroup)).GetComponent<RectTransform>();
             trayRoot.SetParent(piecePanel, false);
             trayRoot.anchorMin = new Vector2(0.055f, 0.125f);
             trayRoot.anchorMax = new Vector2(0.945f, 0.645f);
             trayRoot.offsetMin = new Vector2(20f, 0f);
             trayRoot.offsetMax = new Vector2(-20f, 0f);
-            HorizontalLayoutGroup trayLayout = trayRoot.GetComponent<HorizontalLayoutGroup>();
-            trayLayout.spacing = 24f;
+            VerticalLayoutGroup trayLayout = trayRoot.GetComponent<VerticalLayoutGroup>();
+            trayLayout.spacing = 10f;
             trayLayout.padding = new RectOffset(0, 0, 0, 0);
-            trayLayout.childAlignment = TextAnchor.MiddleCenter;
+            trayLayout.childAlignment = TextAnchor.UpperCenter;
             trayLayout.childControlWidth = true;
-            trayLayout.childForceExpandWidth = false;
+            trayLayout.childForceExpandWidth = true;
             trayLayout.childForceExpandHeight = true;
 
             for (int i = 0; i < PieceSlots; i++)
@@ -918,8 +906,8 @@ namespace MahjongGame.SymbiGrid
         {
             RectTransform controls = CreatePanel(parent, "TetrisControls", new Color(0.006f, 0.014f, 0.024f, 0.92f));
             ApplyUiSprite(controls, UiSprite.TrayPanel, 54f);
-            controls.anchorMin = new Vector2(0.055f, 0.045f);
-            controls.anchorMax = new Vector2(0.945f, 0.355f);
+            controls.anchorMin = new Vector2(0.66f, 0.045f);
+            controls.anchorMax = new Vector2(0.965f, 0.955f);
             controls.offsetMin = Vector2.zero;
             controls.offsetMax = Vector2.zero;
 
@@ -947,8 +935,8 @@ namespace MahjongGame.SymbiGrid
         {
             RectTransform layer = new GameObject("TetrisGestureLayer", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(TetrisGestureInput)).GetComponent<RectTransform>();
             layer.SetParent(parent, false);
-            layer.anchorMin = new Vector2(0.045f, 0.360f);
-            layer.anchorMax = new Vector2(0.955f, 0.790f);
+            layer.anchorMin = new Vector2(0.035f, 0.105f);
+            layer.anchorMax = new Vector2(0.625f, 0.925f);
             layer.offsetMin = Vector2.zero;
             layer.offsetMax = Vector2.zero;
 
@@ -1018,16 +1006,16 @@ namespace MahjongGame.SymbiGrid
 
             if (boardFrame != null)
             {
-                boardFrame.anchorMin = isTetris ? new Vector2(0.055f, 0.025f) : isSymbiMine ? new Vector2(0.025f, 0.030f) : new Vector2(0.045f, 0.360f);
-                boardFrame.anchorMax = isTetris ? new Vector2(0.945f, 0.805f) : isSymbiMine ? new Vector2(0.975f, 0.790f) : new Vector2(0.955f, 0.790f);
+                boardFrame.anchorMin = new Vector2(0.035f, 0.105f);
+                boardFrame.anchorMax = new Vector2(0.625f, 0.925f);
                 boardFrame.offsetMin = Vector2.zero;
                 boardFrame.offsetMax = Vector2.zero;
             }
 
             if (boardRoot != null)
             {
-                boardRoot.anchorMin = isTetris ? new Vector2(0.085f, 0.050f) : isSymbiMine ? new Vector2(0.055f, 0.055f) : new Vector2(0.075f, 0.382f);
-                boardRoot.anchorMax = isTetris ? new Vector2(0.915f, 0.780f) : isSymbiMine ? new Vector2(0.945f, 0.765f) : new Vector2(0.925f, 0.763f);
+                boardRoot.anchorMin = new Vector2(0.065f, 0.13f);
+                boardRoot.anchorMax = new Vector2(0.595f, 0.90f);
                 boardRoot.offsetMin = Vector2.zero;
                 boardRoot.offsetMax = Vector2.zero;
 
@@ -1046,8 +1034,8 @@ namespace MahjongGame.SymbiGrid
 
             if (tetrisGestureLayer != null)
             {
-                tetrisGestureLayer.anchorMin = isTetris ? new Vector2(0.085f, 0.050f) : new Vector2(0.045f, 0.360f);
-                tetrisGestureLayer.anchorMax = isTetris ? new Vector2(0.915f, 0.780f) : new Vector2(0.955f, 0.790f);
+                tetrisGestureLayer.anchorMin = new Vector2(0.035f, 0.105f);
+                tetrisGestureLayer.anchorMax = new Vector2(0.625f, 0.925f);
                 tetrisGestureLayer.offsetMin = Vector2.zero;
                 tetrisGestureLayer.offsetMax = Vector2.zero;
             }
@@ -1063,8 +1051,8 @@ namespace MahjongGame.SymbiGrid
 
             if (tetrisControls != null)
             {
-                tetrisControls.anchorMin = isTetris ? new Vector2(0.055f, 0.035f) : new Vector2(0.055f, 0.045f);
-                tetrisControls.anchorMax = isTetris ? new Vector2(0.945f, 0.185f) : new Vector2(0.945f, 0.355f);
+                tetrisControls.anchorMin = new Vector2(0.66f, 0.045f);
+                tetrisControls.anchorMax = new Vector2(0.965f, 0.955f);
                 tetrisControls.offsetMin = Vector2.zero;
                 tetrisControls.offsetMax = Vector2.zero;
             }
@@ -5371,7 +5359,7 @@ namespace MahjongGame.SymbiGrid
         {
             if (backgroundSprite == null)
             {
-                Texture2D texture = Resources.Load<Texture2D>(BackgroundResourcePath);
+                Texture2D texture = global::DownloadedResources.Load<Texture2D>(BackgroundResourcePath);
                 if (texture != null)
                     backgroundSprite = Sprite.Create(texture, new Rect(0f, 0f, texture.width, texture.height), new Vector2(0.5f, 0.5f), 100f);
             }
@@ -5383,7 +5371,7 @@ namespace MahjongGame.SymbiGrid
         {
             if (menuBackgroundSprite == null)
             {
-                Texture2D texture = Resources.Load<Texture2D>(MenuBackgroundResourcePath);
+                Texture2D texture = global::DownloadedResources.Load<Texture2D>(MenuBackgroundResourcePath);
                 if (texture != null)
                     menuBackgroundSprite = Sprite.Create(texture, new Rect(0f, 0f, texture.width, texture.height), new Vector2(0.5f, 0.5f), 100f);
             }
@@ -5436,7 +5424,7 @@ namespace MahjongGame.SymbiGrid
             if (symbiMineExplosionSprites != null)
                 return symbiMineExplosionSprites;
 
-            Sprite[] importedSprites = Resources.LoadAll<Sprite>(SymbiMineExplosionSheetPath);
+            Sprite[] importedSprites = global::DownloadedResources.LoadAll<Sprite>(SymbiMineExplosionSheetPath);
             if (importedSprites != null && importedSprites.Length > 0)
             {
                 Array.Sort(importedSprites, (left, right) => ExtractTrailingNumber(left.name).CompareTo(ExtractTrailingNumber(right.name)));
@@ -5451,11 +5439,11 @@ namespace MahjongGame.SymbiGrid
 
         private static Sprite LoadResourceSprite(string path)
         {
-            Sprite[] importedSprites = Resources.LoadAll<Sprite>(path);
+            Sprite[] importedSprites = global::DownloadedResources.LoadAll<Sprite>(path);
             if (importedSprites != null && importedSprites.Length > 0 && importedSprites[0] != null)
                 return importedSprites[0];
 
-            Texture2D texture = Resources.Load<Texture2D>(path);
+            Texture2D texture = global::DownloadedResources.Load<Texture2D>(path);
             if (texture == null)
                 return null;
 
@@ -5615,7 +5603,7 @@ namespace MahjongGame.SymbiGrid
             if (blockSprites != null && !blockSpritesAreFallback)
                 return blockSprites;
 
-            Sprite[] importedSprites = Resources.LoadAll<Sprite>(BlockAtlasResourcePath);
+            Sprite[] importedSprites = global::DownloadedResources.LoadAll<Sprite>(BlockAtlasResourcePath);
             if (importedSprites != null && importedSprites.Length > 0 && importedSprites[0] != null)
             {
                 Sprite source = importedSprites[0];
@@ -5629,7 +5617,7 @@ namespace MahjongGame.SymbiGrid
                 }
             }
 
-            Texture2D atlas = Resources.Load<Texture2D>(BlockAtlasResourcePath);
+            Texture2D atlas = global::DownloadedResources.Load<Texture2D>(BlockAtlasResourcePath);
             if (atlas != null)
             {
                 blockSprites = CreateBlockSpritesFromAtlas(atlas, new Rect(0f, 0f, atlas.width, atlas.height));
@@ -6090,28 +6078,30 @@ namespace MahjongGame.SymbiGrid
             if (exitingScene)
                 return;
 
+            string returnScene = MahjongGame.Cosmic.DLWGameVenueTransition.ResolveReturnScene(MainSceneName);
+
             PlaySound(closeClip, 0.60f, 0.96f);
             StopRuntimeForExit();
             if (MahjongGame.SymbiGridSceneTransitionFx.PlayOrientationFade(
                 MahjongGame.SceneOrientationPolicy.ApplyLandscapeOnly,
                 () =>
                 {
-                    if (MahjongGame.SymbiGridSceneTransitionFx.Play(MainSceneName, () =>
+                    if (MahjongGame.SymbiGridSceneTransitionFx.Play(returnScene, () =>
                     {
-                        SceneManager.LoadScene(MainSceneName);
+                        SceneManager.LoadScene(returnScene);
                     }, ModeTransitionHoldSeconds))
                     {
                         return;
                     }
 
-                    SceneManager.LoadScene(MainSceneName);
+                    SceneManager.LoadScene(returnScene);
                 }))
             {
                 return;
             }
 
             MahjongGame.SceneOrientationPolicy.ApplyLandscapeOnly();
-            SceneManager.LoadScene(MainSceneName);
+            SceneManager.LoadScene(returnScene);
         }
 
         private static Image CreateImage(Transform parent, string name, Color color)
@@ -6406,7 +6396,7 @@ namespace MahjongGame.SymbiGrid
             if (uiSprites.TryGetValue(sprite, out Sprite cached) && cached != null)
                 return cached;
 
-            Texture2D atlas = Resources.Load<Texture2D>(UiAtlasResourcePath);
+            Texture2D atlas = global::DownloadedResources.Load<Texture2D>(UiAtlasResourcePath);
             if (atlas == null)
                 return null;
 

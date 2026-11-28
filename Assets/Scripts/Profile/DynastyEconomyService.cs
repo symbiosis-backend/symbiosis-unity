@@ -220,8 +220,6 @@ namespace MahjongGame
 
     public static class DynastyCentralEconomyBootstrap
     {
-        private const string MainSceneName = "Main";
-
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void Initialize()
         {
@@ -244,7 +242,7 @@ namespace MahjongGame
         {
             DynastyEconomyRuntime.EnsureServices();
 
-            if (scene.name != MainSceneName)
+            if (!MainSceneResponsiveLayout.IsMainHubScene(scene.name))
                 return;
 
             Canvas canvas = ResolveMainCanvas();
@@ -344,7 +342,12 @@ namespace MahjongGame
             if (buttonParent == null)
                 buttonParent = overlayParent;
 
-            if (buttonRect == null)
+            bool useStandaloneLauncher = !string.Equals(
+                SceneManager.GetActiveScene().name,
+                "DynastyLegacy",
+                StringComparison.Ordinal);
+
+            if (useStandaloneLauncher && buttonRect == null)
             {
                 GameObject buttonObject = new GameObject(ButtonObjectName, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
                 buttonObject.transform.SetParent(buttonParent, false);
@@ -364,11 +367,14 @@ namespace MahjongGame
                 MainLobbyButtonStyle.ApplyButtonLabelLayout(openButtonLabel);
                 AttachMainInfoHint();
             }
-            else if (buttonParent != null && buttonRect.parent != buttonParent)
+            else if (useStandaloneLauncher && buttonParent != null && buttonRect.parent != buttonParent)
             {
                 buttonRect.SetParent(buttonParent, false);
                 AttachMainInfoHint();
             }
+
+            if (buttonRect != null)
+                buttonRect.gameObject.SetActive(useStandaloneLauncher);
 
             if (overlayRect == null)
             {
@@ -456,6 +462,11 @@ namespace MahjongGame
         protected abstract void LayoutContent(float width, float height, float pad);
         protected abstract void RefreshContentText();
         protected abstract void RefreshContentValues();
+
+        public void OpenFromCosmic()
+        {
+            Open();
+        }
 
         protected virtual void Open()
         {
@@ -1392,7 +1403,7 @@ namespace MahjongGame
                 return;
 
             if (cachedHeaderDividerSprite == null)
-                cachedHeaderDividerSprite = Resources.Load<Sprite>(HeaderDividerResourcePath);
+                cachedHeaderDividerSprite = global::DownloadedResources.Load<Sprite>(HeaderDividerResourcePath);
 
             image.sprite = cachedHeaderDividerSprite;
             image.type = Image.Type.Simple;
@@ -1552,15 +1563,17 @@ namespace MahjongGame
             RectTransform measuredRect = overlayRect != null ? overlayRect : transform as RectTransform;
             float measuredWidth = measuredRect != null ? measuredRect.rect.width : 0f;
             float measuredHeight = measuredRect != null ? measuredRect.rect.height : 0f;
-            Canvas canvas = rootCanvas != null ? rootCanvas.rootCanvas : GetComponentInParent<Canvas>()?.rootCanvas;
+            Canvas canvas = measuredRect != null
+                ? measuredRect.GetComponentInParent<Canvas>()?.rootCanvas
+                : GetComponentInParent<Canvas>()?.rootCanvas;
             RectTransform canvasRect = canvas != null ? canvas.transform as RectTransform : null;
             float canvasWidth = canvasRect != null ? canvasRect.rect.width : 0f;
             float canvasHeight = canvasRect != null ? canvasRect.rect.height : 0f;
             float scaleFactor = canvas != null ? Mathf.Max(0.01f, canvas.scaleFactor) : 1f;
             float screenWidth = Screen.width > 0 ? Screen.width / scaleFactor : 0f;
             float screenHeight = Screen.height > 0 ? Screen.height / scaleFactor : 0f;
-            rootWidth = Mathf.Max(measuredWidth, Mathf.Max(canvasWidth, screenWidth));
-            rootHeight = Mathf.Max(measuredHeight, Mathf.Max(canvasHeight, screenHeight));
+            rootWidth = measuredWidth > 8f ? measuredWidth : Mathf.Max(canvasWidth, screenWidth);
+            rootHeight = measuredHeight > 8f ? measuredHeight : Mathf.Max(canvasHeight, screenHeight);
             if (rootWidth <= 8f)
                 rootWidth = 1920f;
             if (rootHeight <= 8f)
@@ -1944,15 +1957,17 @@ namespace MahjongGame
             RectTransform measuredRect = overlayRect != null ? overlayRect : transform as RectTransform;
             float measuredWidth = measuredRect != null ? measuredRect.rect.width : 0f;
             float measuredHeight = measuredRect != null ? measuredRect.rect.height : 0f;
-            Canvas canvas = rootCanvas != null ? rootCanvas.rootCanvas : GetComponentInParent<Canvas>()?.rootCanvas;
+            Canvas canvas = measuredRect != null
+                ? measuredRect.GetComponentInParent<Canvas>()?.rootCanvas
+                : GetComponentInParent<Canvas>()?.rootCanvas;
             RectTransform canvasRect = canvas != null ? canvas.transform as RectTransform : null;
             float canvasWidth = canvasRect != null ? canvasRect.rect.width : 0f;
             float canvasHeight = canvasRect != null ? canvasRect.rect.height : 0f;
             float scaleFactor = canvas != null ? Mathf.Max(0.01f, canvas.scaleFactor) : 1f;
             float screenWidth = Screen.width > 0 ? Screen.width / scaleFactor : 0f;
             float screenHeight = Screen.height > 0 ? Screen.height / scaleFactor : 0f;
-            rootWidth = Mathf.Max(measuredWidth, Mathf.Max(canvasWidth, screenWidth));
-            rootHeight = Mathf.Max(measuredHeight, Mathf.Max(canvasHeight, screenHeight));
+            rootWidth = measuredWidth > 8f ? measuredWidth : Mathf.Max(canvasWidth, screenWidth);
+            rootHeight = measuredHeight > 8f ? measuredHeight : Mathf.Max(canvasHeight, screenHeight);
             if (rootWidth <= 8f)
                 rootWidth = 1920f;
             if (rootHeight <= 8f)

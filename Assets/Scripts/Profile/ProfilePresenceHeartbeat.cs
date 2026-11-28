@@ -58,6 +58,11 @@ namespace MahjongGame
                 mode = "symbiosis",
                 screen = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name,
                 characterId = profile != null ? profile.OnlinePlayerId : string.Empty,
+                dynastyName = profile != null ? profile.DynastyName : string.Empty,
+                cosmicWorld = Cosmic.CosmicPresenceService.I != null ? Cosmic.CosmicPresenceService.I.CurrentWorldKey : Cosmic.CosmicPresenceService.CoreWorld,
+                cosmicStarLevel = Cosmic.CosmicPresenceService.I != null ? Cosmic.CosmicPresenceService.I.StarLevel : 1,
+                cosmicStarCharge = Cosmic.CosmicPresenceService.I != null ? Cosmic.CosmicPresenceService.I.StarCharge01 : 0f,
+                cosmicPresenceSeconds = Cosmic.CosmicPresenceService.I != null ? Cosmic.CosmicPresenceService.I.TotalPresenceSeconds : 0d,
                 clientVersionCode = BackendEndpoints.GetClientVersionCode()
             };
 
@@ -74,6 +79,21 @@ namespace MahjongGame
 
             if (BackendEndpoints.RequestFailed(request))
                 Debug.LogWarning("[ProfilePresenceHeartbeat] Heartbeat failed: " + request.error);
+            else
+            {
+                PresenceHeartbeatResponse response = JsonUtility.FromJson<PresenceHeartbeatResponse>(request.downloadHandler.text);
+                if (response != null && response.success)
+                {
+                    Cosmic.DLWImperialWorldClock.ApplyServerIso8601(response.checkedAt);
+                    if (response.cosmicStarLevel > 0)
+                    {
+                        Cosmic.CosmicPresenceService.Ensure().ApplyServerState(
+                            response.cosmicWorld,
+                            response.cosmicPresenceSeconds,
+                            response.cosmicStarLevel);
+                    }
+                }
+            }
 
             sending = false;
         }
@@ -87,7 +107,22 @@ namespace MahjongGame
             public string screen;
             public string matchId;
             public string characterId;
+            public string dynastyName;
+            public string cosmicWorld;
+            public int cosmicStarLevel;
+            public float cosmicStarCharge;
+            public double cosmicPresenceSeconds;
             public int clientVersionCode;
+        }
+
+        [Serializable]
+        private sealed class PresenceHeartbeatResponse
+        {
+            public bool success;
+            public string cosmicWorld;
+            public int cosmicStarLevel;
+            public double cosmicPresenceSeconds;
+            public string checkedAt;
         }
     }
 }

@@ -37,31 +37,31 @@ namespace MahjongGame
             switch (kind)
             {
                 case BattleStatIconKind.Hp:
-                    hpIcon = hpIcon != null ? hpIcon : Resources.Load<Sprite>(HpIconResourcePath);
+                    hpIcon = hpIcon != null ? hpIcon : global::DownloadedResources.Load<Sprite>(HpIconResourcePath);
                     return hpIcon;
                 case BattleStatIconKind.Attack:
-                    attackIcon = attackIcon != null ? attackIcon : Resources.Load<Sprite>(AttackIconResourcePath);
+                    attackIcon = attackIcon != null ? attackIcon : global::DownloadedResources.Load<Sprite>(AttackIconResourcePath);
                     return attackIcon;
                 case BattleStatIconKind.Parry:
-                    parryIcon = parryIcon != null ? parryIcon : Resources.Load<Sprite>(ParryIconResourcePath);
+                    parryIcon = parryIcon != null ? parryIcon : global::DownloadedResources.Load<Sprite>(ParryIconResourcePath);
                     return parryIcon;
                 case BattleStatIconKind.Critical:
-                    criticalIcon = criticalIcon != null ? criticalIcon : Resources.Load<Sprite>(CriticalIconResourcePath);
+                    criticalIcon = criticalIcon != null ? criticalIcon : global::DownloadedResources.Load<Sprite>(CriticalIconResourcePath);
                     return criticalIcon;
                 case BattleStatIconKind.CriticalDamage:
-                    criticalDamageIcon = criticalDamageIcon != null ? criticalDamageIcon : Resources.Load<Sprite>(CriticalDamageIconResourcePath);
+                    criticalDamageIcon = criticalDamageIcon != null ? criticalDamageIcon : global::DownloadedResources.Load<Sprite>(CriticalDamageIconResourcePath);
                     if (criticalDamageIcon == null)
-                        criticalDamageIcon = Resources.Load<Sprite>(CriticalIconResourcePath);
+                        criticalDamageIcon = global::DownloadedResources.Load<Sprite>(CriticalIconResourcePath);
                     if (criticalDamageIcon == null)
-                        criticalDamageIcon = Resources.Load<Sprite>(AttackIconResourcePath);
+                        criticalDamageIcon = global::DownloadedResources.Load<Sprite>(AttackIconResourcePath);
                     return criticalDamageIcon;
                 case BattleStatIconKind.CriticalPower:
-                    criticalPowerIcon = criticalPowerIcon != null ? criticalPowerIcon : Resources.Load<Sprite>(CriticalDamageIconResourcePath);
+                    criticalPowerIcon = criticalPowerIcon != null ? criticalPowerIcon : global::DownloadedResources.Load<Sprite>(CriticalDamageIconResourcePath);
                     if (criticalPowerIcon == null)
-                        criticalPowerIcon = Resources.Load<Sprite>(CriticalIconResourcePath);
+                        criticalPowerIcon = global::DownloadedResources.Load<Sprite>(CriticalIconResourcePath);
                     return criticalPowerIcon;
                 default:
-                    armorIcon = armorIcon != null ? armorIcon : Resources.Load<Sprite>(ArmorIconResourcePath);
+                    armorIcon = armorIcon != null ? armorIcon : global::DownloadedResources.Load<Sprite>(ArmorIconResourcePath);
                     return armorIcon;
             }
         }

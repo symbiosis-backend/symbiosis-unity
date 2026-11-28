@@ -1,0 +1,455 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" version="1.1" id="svg1218"><defs><linearGradient id="pass-215-275" gradientUnits="userSpaceOnUse" x1="412.18693854235744" y1="315.6517068312333" x2="397.81306145764256" y2="359.3482931687667">
+      <stop stop-color="#75665b" id="stop59" />
+      <stop offset=".3" stop-color="#615550" id="stop60" />
+      <stop offset=".7" stop-color="#4d4c49" id="stop61" />
+      <stop offset="1" stop-color="#2c2f2f" id="stop62" />
+    </linearGradient>
+  <linearGradient id="pass-345-610" gradientUnits="userSpaceOnUse" x1="455.20658201226473" y1="487.38878810983897" x2="484.79341798773527" y2="522.611211890161">
+      <stop stop-color="#75665b" id="stop67" />
+      <stop offset=".3" stop-color="#615550" id="stop68" />
+      <stop offset=".7" stop-color="#4d4c49" id="stop69" />
+      <stop offset="1" stop-color="#2c2f2f" id="stop70" />
+    </linearGradient>
+  <linearGradient id="pass-970-210" gradientUnits="userSpaceOnUse" x1="772.1048097566606" y1="284.48317715130383" x2="792.8951902433394" y2="325.51682284869617">
+      <stop stop-color="#75665b" id="stop91" />
+      <stop offset=".3" stop-color="#615550" id="stop92" />
+      <stop offset=".7" stop-color="#4d4c49" id="stop93" />
+      <stop offset="1" stop-color="#2c2f2f" id="stop94" />
+    </linearGradient>
+  <linearGradient id="pass-580-695" gradientUnits="userSpaceOnUse" x1="564.5296753044518" y1="546.3320173883619" x2="610.4703246955482" y2="548.6679826116381">
+      <stop stop-color="#75665b" id="stop99" />
+      <stop offset=".3" stop-color="#615550" id="stop100" />
+      <stop offset=".7" stop-color="#4d4c49" id="stop101" />
+      <stop offset="1" stop-color="#2c2f2f" id="stop102" />
+    </linearGradient>
+  <linearGradient id="pass-850-450" gradientUnits="userSpaceOnUse" x1="738.2462112512353" y1="387.0151549950587" x2="721.7537887487647" y2="452.9848450049413">
+      <stop stop-color="#75665b" id="stop107" />
+      <stop offset=".3" stop-color="#615550" id="stop108" />
+      <stop offset=".7" stop-color="#4d4c49" id="stop109" />
+      <stop offset="1" stop-color="#2c2f2f" id="stop110" />
+    </linearGradient>
+  <linearGradient id="pass-510-132" gradientUnits="userSpaceOnUse" x1="431.56751889665327" y1="102.76652761006392" x2="426.43248110334673" y2="127.23347238993608">
+      <stop stop-color="#75665b" id="stop116" />
+      <stop offset=".3" stop-color="#615550" id="stop117" />
+      <stop offset=".7" stop-color="#4d4c49" id="stop118" />
+      <stop offset="1" stop-color="#2c2f2f" id="stop119" />
+    </linearGradient>
+  <linearGradient id="pass-95-475" gradientUnits="userSpaceOnUse" x1="124.94545579039682" y1="401.79125955525944" x2="150.0545442096032" y2="418.20874044474056">
+      <stop stop-color="#75665b" id="stop124" />
+      <stop offset=".3" stop-color="#615550" id="stop125" />
+      <stop offset=".7" stop-color="#4d4c49" id="stop126" />
+      <stop offset="1" stop-color="#2c2f2f" id="stop127" />
+    </linearGradient>
+  <clipPath id="hub-passages22">
+      <polygon points="602.19,378.15 222.19,253.15 207.81,296.85 587.81,421.85" fill="#fff" stroke="none" stroke-width="0" stroke-linejoin="round" id="polygon140" />
+      <polygon points="580.21,382.39 330.21,592.39 359.79,627.61 609.79,417.61" fill="#fff" stroke="none" stroke-width="0" stroke-linejoin="round" id="polygon141" />
+      <polygon points="618.00,399.55 613.00,144.55 567.00,145.45 572.00,400.45" fill="#fff" stroke="none" stroke-width="0" stroke-linejoin="round" id="polygon142" />
+      <polygon points="583.14,419.70 1048.14,699.70 1071.86,660.30 606.86,380.30" fill="#fff" stroke="none" stroke-width="0" stroke-linejoin="round" id="polygon143" />
+      <polygon points="605.40,420.52 980.40,230.52 959.60,189.48 584.60,379.48" fill="#fff" stroke="none" stroke-width="0" stroke-linejoin="round" id="polygon144" />
+      <polygon points="572.03,398.83 557.03,693.83 602.97,696.17 617.97,401.17" fill="#fff" stroke="none" stroke-width="0" stroke-linejoin="round" id="polygon145" />
+    </clipPath>
+  <linearGradient id="amber58-205-280" x1="0" y1="0" x2="0" y2="1">
+        <stop stop-color="#FFE4A1" id="stop147" />
+        <stop offset=".12" stop-color="#F6A42C" id="stop148" />
+        <stop offset=".48" stop-color="#A75C11" id="stop149" />
+        <stop offset="1" stop-color="#342515" id="stop150" />
+      </linearGradient>
+    <linearGradient id="habitation-amber67" x1="0" y1="0" x2="0" y2="1">
+        <stop stop-color="#FFE4A1" id="stop154" />
+        <stop offset=".45" stop-color="#F6A42C" id="stop155" />
+        <stop offset=".9" stop-color="#A75C11" id="stop156" />
+        <stop offset="1" stop-color="#342515" id="stop157" />
+      </linearGradient>
+    <linearGradient id="shell26" x1="0" y1="0" x2="0" y2="1">
+        <stop stop-color="#473F3B" id="stop158" />
+        <stop offset=".22" stop-color="#C3AB87" id="stop159" />
+        <stop offset=".44" stop-color="#8F7A63" id="stop160" />
+        <stop offset=".72" stop-color="#514B46" id="stop161" />
+        <stop offset="1" stop-color="#26343B" id="stop162" />
+      </linearGradient>
+    <linearGradient id="patch27" x1="0" y1="0" x2="0" y2="1">
+        <stop stop-color="#875039" id="stop168" />
+        <stop offset=".5" stop-color="#794B34" id="stop169" />
+        <stop offset="1" stop-color="#2a2e2e" id="stop170" />
+      </linearGradient>
+    <linearGradient id="repair90" gradientUnits="userSpaceOnUse" x1="12" y1="-50" x2="94" y2="-2">
+        <stop stop-color="#827965" id="stop177" />
+        <stop offset=".4" stop-color="#4A4D4C" id="stop178" />
+        <stop offset="1" stop-color="#26343B" id="stop179" />
+      </linearGradient>
+    <radialGradient id="window-reflection85">
+        <stop stop-color="#F6A42C" stop-opacity=".24" id="stop193" />
+        <stop offset="1" stop-color="#A75C11" stop-opacity="0" id="stop194" />
+      </radialGradient>
+      <linearGradient id="dim-window85" x1="0" y1="0" x2="0" y2="1">
+        <stop stop-color="#9B713E" id="stop195" />
+        <stop offset=".35" stop-color="#503E28" id="stop196" />
+        <stop offset="1" stop-color="#202729" id="stop197" />
+      </linearGradient>
+    <linearGradient id="amber58-330-595" x1="0" y1="0" x2="0" y2="1">
+        <stop stop-color="#FFE4A1" id="stop218" />
+        <stop offset=".12" stop-color="#F6A42C" id="stop219" />
+        <stop offset=".48" stop-color="#A75C11" id="stop220" />
+        <stop offset="1" stop-color="#342515" id="stop221" />
+      </linearGradient>
+    <linearGradient id="hab35" x1="0" y1="0" x2="0" y2="1">
+        <stop stop-color="#473F3B" id="stop249" />
+        <stop offset=".23" stop-color="#BDA586" id="stop250" />
+        <stop offset=".53" stop-color="#82715E" id="stop251" />
+        <stop offset=".8" stop-color="#473F3B" id="stop252" />
+        <stop offset="1" stop-color="#26343B" id="stop253" />
+      </linearGradient>
+    <linearGradient id="amber58-585-145" x1="0" y1="0" x2="0" y2="1">
+        <stop stop-color="#FFE4A1" id="stop287" />
+        <stop offset=".12" stop-color="#F6A42C" id="stop288" />
+        <stop offset=".48" stop-color="#A75C11" id="stop289" />
+        <stop offset="1" stop-color="#342515" id="stop290" />
+      </linearGradient>
+    <linearGradient id="upper-roof11" gradientUnits="userSpaceOnUse" x1="-16.291651245988525" y1="-101.78203230275508" x2="16.291651245988525" y2="101.78203230275508">
+        <stop stop-color="#8a7565" id="stop294" />
+        <stop offset=".45" stop-color="#615650" id="stop295" />
+        <stop offset="1" stop-color="#292d2e" id="stop296" />
+      </linearGradient>
+    <linearGradient id="upper57" gradientUnits="userSpaceOnUse" x1="-16.291651245988525" y1="-101.78203230275508" x2="16.291651245988525" y2="101.78203230275508">
+        <stop stop-color="#D0B58A" id="stop339" />
+        <stop offset=".40" stop-color="#998064" id="stop340" />
+        <stop offset=".72" stop-color="#65594C" id="stop341" />
+        <stop offset="1" stop-color="#263B45" id="stop342" />
+      </linearGradient>
+    <linearGradient id="amber58-1060-680" x1="0" y1="0" x2="0" y2="1">
+        <stop stop-color="#FFE4A1" id="stop363" />
+        <stop offset=".12" stop-color="#F6A42C" id="stop364" />
+        <stop offset=".48" stop-color="#A75C11" id="stop365" />
+        <stop offset="1" stop-color="#342515" id="stop366" />
+      </linearGradient>
+    <linearGradient id="service41old" x1="0" y1="0" x2="1" y2="1">
+        <stop stop-color="#76655b" id="stop374" />
+        <stop offset="1" stop-color="#4e4c49" id="stop375" />
+      </linearGradient>
+      <linearGradient id="service41new" x1="0" y1="0" x2="1" y2="1">
+        <stop stop-color="#5f544f" id="stop376" />
+        <stop offset="1" stop-color="#2f3131" id="stop377" />
+      </linearGradient>
+    <linearGradient id="case60" gradientUnits="userSpaceOnUse" x1="-42" y1="-80" x2="45" y2="-45">
+        <stop stop-color="#99846C" id="stop391" />
+        <stop offset=".45" stop-color="#766557" id="stop392" />
+        <stop offset="1" stop-color="#473F3B" id="stop393" />
+      </linearGradient>
+    <linearGradient id="service-pod78" x1="0" y1="0" x2="0" y2="1">
+        <stop stop-color="#766557" id="stop444" />
+        <stop offset=".42" stop-color="#5B5047" id="stop445" />
+        <stop offset="1" stop-color="#303B3D" id="stop446" />
+      </linearGradient>
+    <linearGradient id="amber58-585-690" x1="0" y1="0" x2="0" y2="1">
+        <stop stop-color="#FFE4A1" id="stop450" />
+        <stop offset=".12" stop-color="#F6A42C" id="stop451" />
+        <stop offset=".48" stop-color="#A75C11" id="stop452" />
+        <stop offset="1" stop-color="#342515" id="stop453" />
+      </linearGradient>
+    <linearGradient id="lower-shell16" gradientUnits="userSpaceOnUse" x1="-48" y1="0" x2="48" y2="0">
+        <stop stop-color="#59514d" id="stop460" />
+        <stop offset=".27" stop-color="#877464" id="stop461" />
+        <stop offset=".55" stop-color="#716258" id="stop462" />
+        <stop offset="1" stop-color="#323332" id="stop463" />
+      </linearGradient>
+    <linearGradient id="amber58-780-155" x1="0" y1="0" x2="0" y2="1">
+        <stop stop-color="#FFE4A1" id="stop481" />
+        <stop offset=".12" stop-color="#F6A42C" id="stop482" />
+        <stop offset=".48" stop-color="#A75C11" id="stop483" />
+        <stop offset="1" stop-color="#342515" id="stop484" />
+      </linearGradient>
+    <linearGradient id="liner100" x1="0" y1="0" x2="1" y2="1">
+        <stop stop-color="#A88D6D" id="stop492" />
+        <stop offset=".3" stop-color="#766557" id="stop493" />
+        <stop offset=".58" stop-color="#473F3B" id="stop494" />
+        <stop offset=".8" stop-color="#6B4430" id="stop495" />
+        <stop offset="1" stop-color="#303B3D" id="stop496" />
+      </linearGradient>
+    <linearGradient id="can42-old" x1="0" y1="0" x2="1" y2="0">
+        <stop stop-color="#766557" id="stop502" />
+        <stop offset=".28" stop-color="#B29B7B" id="stop503" />
+        <stop offset=".62" stop-color="#766557" id="stop504" />
+        <stop offset="1" stop-color="#354147" id="stop505" />
+      </linearGradient>
+    <linearGradient id="can42-new" x1="0" y1="0" x2="1" y2="0">
+        <stop stop-color="#534e4a" id="stop506" />
+        <stop offset=".28" stop-color="#6d5f56" id="stop507" />
+        <stop offset=".62" stop-color="#534e4a" id="stop508" />
+        <stop offset="1" stop-color="#2b2f2f" id="stop509" />
+      </linearGradient>
+    <linearGradient id="amber58-340-85" x1="0" y1="0" x2="0" y2="1">
+        <stop stop-color="#FFE4A1" id="stop525" />
+        <stop offset=".12" stop-color="#F6A42C" id="stop526" />
+        <stop offset=".48" stop-color="#A75C11" id="stop527" />
+        <stop offset="1" stop-color="#342515" id="stop528" />
+      </linearGradient>
+    <radialGradient id="cover37a" cx=".37" cy=".30" r=".85">
+        <stop stop-color="#98826c" id="stop536" />
+        <stop offset=".55" stop-color="#837163" id="stop537" />
+        <stop offset="1" stop-color="#5c534e" id="stop538" />
+      </radialGradient>
+      <radialGradient id="cover37b" cx=".32" cy=".28" r=".9">
+        <stop stop-color="#8e7a69" id="stop539" />
+        <stop offset=".55" stop-color="#7a6a5e" id="stop540" />
+        <stop offset="1" stop-color="#57504c" id="stop541" />
+      </radialGradient>
+    <linearGradient id="amber58-95-475" x1="0" y1="0" x2="0" y2="1">
+        <stop stop-color="#FFE4A1" id="stop567" />
+        <stop offset=".12" stop-color="#F6A42C" id="stop568" />
+        <stop offset=".48" stop-color="#A75C11" id="stop569" />
+        <stop offset="1" stop-color="#342515" id="stop570" />
+      </linearGradient>
+    <linearGradient id="left38old" x1="0" y1="0" x2="1" y2="1">
+        <stop stop-color="#837063" id="stop578" />
+        <stop offset="1" stop-color="#58504c" id="stop579" />
+      </linearGradient>
+      <linearGradient id="left38new" x1="0" y1="0" x2="1" y2="1">
+        <stop stop-color="#685b54" id="stop580" />
+        <stop offset="1" stop-color="#323332" id="stop581" />
+      </linearGradient>
+    <linearGradient id="amber58-430-715" x1="0" y1="0" x2="0" y2="1">
+        <stop stop-color="#FFE4A1" id="stop604" />
+        <stop offset=".12" stop-color="#F6A42C" id="stop605" />
+        <stop offset=".48" stop-color="#A75C11" id="stop606" />
+        <stop offset="1" stop-color="#342515" id="stop607" />
+      </linearGradient>
+    <linearGradient id="annex39roof" x1="0" y1="0" x2="1" y2="1">
+        <stop stop-color="#99836A" id="stop615" />
+        <stop offset=".42" stop-color="#766557" id="stop616" />
+        <stop offset="1" stop-color="#2A383E" id="stop617" />
+      </linearGradient>
+      <linearGradient id="annex39glass" x1="0" y1="0" x2="0" y2="1">
+        <stop stop-color="#FFE4A1" id="stop618" />
+        <stop offset=".12" stop-color="#F6A42C" id="stop619" />
+        <stop offset=".48" stop-color="#A75C11" id="stop620" />
+        <stop offset="1" stop-color="#342515" id="stop621" />
+      </linearGradient>
+    <linearGradient id="amber58-430-415" x1="0" y1="0" x2="0" y2="1">
+        <stop stop-color="#FFE4A1" id="stop639" />
+        <stop offset=".12" stop-color="#F6A42C" id="stop640" />
+        <stop offset=".48" stop-color="#A75C11" id="stop641" />
+        <stop offset="1" stop-color="#342515" id="stop642" />
+      </linearGradient>
+    <linearGradient id="amber58-680-560" x1="0" y1="0" x2="0" y2="1">
+        <stop stop-color="#FFE4A1" id="stop657" />
+        <stop offset=".12" stop-color="#F6A42C" id="stop658" />
+        <stop offset=".48" stop-color="#A75C11" id="stop659" />
+        <stop offset="1" stop-color="#342515" id="stop660" />
+      </linearGradient>
+    <linearGradient id="coupler107" x1="0" y1="0" x2="0" y2="1">
+        <stop stop-color="#A88D6D" id="stop680" />
+        <stop offset=".38" stop-color="#766557" id="stop681" />
+        <stop offset="1" stop-color="#303B3D" id="stop682" />
+      </linearGradient>
+    <linearGradient id="thermalfield755" gradientUnits="userSpaceOnUse" x1="755" y1="24" x2="895" y2="76">
+      <stop offset="0" stop-color="#8D7966" id="stop686" />
+      <stop offset=".52" stop-color="#766557" id="stop687" />
+      <stop offset="1" stop-color="#473F3B" id="stop688" />
+    </linearGradient>
+  <linearGradient id="thermalfield1007" gradientUnits="userSpaceOnUse" x1="1007" y1="46" x2="1152" y2="94">
+      <stop offset="0" stop-color="#8D7966" id="stop701" />
+      <stop offset=".52" stop-color="#766557" id="stop702" />
+      <stop offset="1" stop-color="#473F3B" id="stop703" />
+    </linearGradient>
+  <linearGradient id="louvres89" gradientUnits="userSpaceOnUse" x1="1007" y1="46" x2="1152" y2="94">
+      <stop stop-color="#A88D6D" id="stop704" />
+      <stop offset=".43" stop-color="#766557" id="stop705" />
+      <stop offset="1" stop-color="#303B3D" id="stop706" />
+    </linearGradient>
+  <linearGradient id="junction83" gradientUnits="userSpaceOnUse" x1="840" y1="188" x2="936" y2="251">
+      <stop stop-color="#766557" id="stop739" />
+      <stop offset=".55" stop-color="#51483F" id="stop740" />
+      <stop offset="1" stop-color="#303B3D" id="stop741" />
+    </linearGradient>
+  <radialGradient id="tank15-930-130" gradientUnits="userSpaceOnUse" cx="915.3" cy="112.36" r="58.8">
+      <stop stop-color="#CDB58C" id="stop758" />
+      <stop offset=".20" stop-color="#A48A6B" id="stop759" />
+      <stop offset=".47" stop-color="#6C5C4F" id="stop760" />
+      <stop offset=".8" stop-color="#30434C" id="stop761" />
+      <stop offset="1" stop-color="#202D34" id="stop762" />
+    </radialGradient>
+  <radialGradient id="tank15-1030-180" gradientUnits="userSpaceOnUse" cx="1013.9" cy="160.68" r="64.39999999999999">
+      <stop stop-color="#CDB58C" id="stop786" />
+      <stop offset=".20" stop-color="#A48A6B" id="stop787" />
+      <stop offset=".47" stop-color="#6C5C4F" id="stop788" />
+      <stop offset=".8" stop-color="#30434C" id="stop789" />
+      <stop offset="1" stop-color="#202D34" id="stop790" />
+    </radialGradient>
+  <radialGradient id="tank15-1105-250" gradientUnits="userSpaceOnUse" cx="1090.3" cy="232.36" r="58.8">
+      <stop stop-color="#CDB58C" id="stop812" />
+      <stop offset=".20" stop-color="#A48A6B" id="stop813" />
+      <stop offset=".47" stop-color="#6C5C4F" id="stop814" />
+      <stop offset=".8" stop-color="#30434C" id="stop815" />
+      <stop offset="1" stop-color="#202D34" id="stop816" />
+    </radialGradient>
+  <linearGradient id="tank-skirt68" gradientUnits="userSpaceOnUse" x1="1063" y1="250" x2="1147" y2="250">
+      <stop stop-color="#766557" id="stop817" />
+      <stop offset=".50" stop-color="#473F3B" id="stop818" />
+      <stop offset="1" stop-color="#202729" id="stop819" />
+    </linearGradient>
+  <radialGradient id="tank15-1000-286" gradientUnits="userSpaceOnUse" cx="985.65" cy="268.78" r="57.4">
+      <stop stop-color="#CDB58C" id="stop835" />
+      <stop offset=".20" stop-color="#A48A6B" id="stop836" />
+      <stop offset=".47" stop-color="#6C5C4F" id="stop837" />
+      <stop offset=".8" stop-color="#30434C" id="stop838" />
+      <stop offset="1" stop-color="#202D34" id="stop839" />
+    </radialGradient>
+  <radialGradient id="round-filter105" cx=".3" cy=".22" r=".85">
+      <stop stop-color="#9A8268" id="stop876" />
+      <stop offset=".48" stop-color="#62564B" id="stop877" />
+      <stop offset="1" stop-color="#303B3D" id="stop878" />
+    </radialGradient>
+  <linearGradient id="hub-rim9" gradientUnits="userSpaceOnUse" x1="515" y1="295" x2="665" y2="500">
+      <stop stop-color="#A88D6D" id="stop919" />
+      <stop offset=".48" stop-color="#766557" id="stop920" />
+      <stop offset="1" stop-color="#473F3B" id="stop921" />
+    </linearGradient>
+    <linearGradient id="hub-roof9" gradientUnits="userSpaceOnUse" x1="540" y1="335" x2="650" y2="470">
+      <stop stop-color="#8C7962" id="stop922" />
+      <stop offset=".48" stop-color="#514A43" id="stop923" />
+      <stop offset="1" stop-color="#2B393F" id="stop924" />
+    </linearGradient>
+    <linearGradient id="hub-cap9" gradientUnits="userSpaceOnUse" x1="560" y1="360" x2="625" y2="440">
+      <stop stop-color="#75665b" id="stop925" />
+      <stop offset="1" stop-color="#4b4a47" id="stop926" />
+    </linearGradient>
+  <linearGradient id="hub-segments50" gradientUnits="userSpaceOnUse" x1="525" y1="325" x2="665" y2="475">
+      <stop stop-color="#99836A" id="stop931" />
+      <stop offset=".5" stop-color="#63584D" id="stop932" />
+      <stop offset="1" stop-color="#26343B" id="stop933" />
+    </linearGradient>
+  <radialGradient id="hub-insert51" gradientUnits="userSpaceOnUse" cx="583" cy="383" r="40">
+        <stop stop-color="#FFE4A1" id="stop944" />
+        <stop offset=".08" stop-color="#F6A42C" id="stop945" />
+        <stop offset=".40" stop-color="#A75C11" id="stop946" />
+        <stop offset="1" stop-color="#342515" id="stop947" />
+      </radialGradient>
+    <clipPath id="skylight86">
+        <circle cx="595" cy="397" r="29" id="circle948" />
+      </clipPath>
+    <linearGradient id="deck-light59" gradientUnits="userSpaceOnUse" x1="778" y1="320" x2="950" y2="590">
+      <stop stop-color="#706D63" id="stop990" />
+      <stop offset=".40" stop-color="#41484A" id="stop991" />
+      <stop offset="1" stop-color="#202D34" id="stop992" />
+    </linearGradient>
+    <linearGradient id="deck-repair59" gradientUnits="userSpaceOnUse" x1="778" y1="320" x2="950" y2="590">
+      <stop stop-color="#8b7761" id="stop993" />
+      <stop offset=".48" stop-color="#60554A" id="stop994" />
+      <stop offset="1" stop-color="#3D4645" id="stop995" />
+    </linearGradient>
+  <linearGradient id="airlock-light85" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#A88D6D" id="stop1049" />
+      <stop offset=".3" stop-color="#766557" id="stop1050" />
+      <stop offset="1" stop-color="#202729" id="stop1051" />
+    </linearGradient>
+  </defs><g transform="translate(1060 680) rotate(35)" id="g450">
+    <polygon points="-74.41,-43.45 83.59,-43.45 99.59,-27.45 99.59,40.55 83.59,56.55 -74.41,56.55 -90.41,40.55 -90.41,-27.45" fill="#1e2527" stroke="#21282a" stroke-width="1.2" stroke-linejoin="round" id="polygon366" />
+    <polygon points="-79.00,-50.00 79.00,-50.00 83.59,-43.45 -74.41,-43.45" fill="#2c2f2f" stroke="#22282a" stroke-width="1" stroke-linejoin="round" id="polygon367" />
+    <polygon points="79.00,-50.00 95.00,-34.00 99.59,-27.45 83.59,-43.45" fill="#2c2f2f" stroke="#22282a" stroke-width="1" stroke-linejoin="round" id="polygon368" />
+    <polygon points="-95.00,34.00 -95.00,-34.00 -90.41,-27.45 -90.41,40.55" fill="#2c2f2f" stroke="#22282a" stroke-width="1" stroke-linejoin="round" id="polygon369" />
+    <polygon points="-95.00,-34.00 -79.00,-50.00 -74.41,-43.45 -90.41,-27.45" fill="#2c2f2f" stroke="#22282a" stroke-width="1" stroke-linejoin="round" id="polygon370" />
+    <polygon points="-79.00,-50.00 79.00,-50.00 95.00,-34.00 95.00,34.00 79.00,50.00 -79.00,50.00 -95.00,34.00 -95.00,-34.00" fill="#524e4a" stroke="#21282a" stroke-width="1.2" stroke-linejoin="round" id="polygon371" />
+    <polyline points="-79.00,-50.00 79.00,-50.00" fill="none" stroke="#A88D6D" stroke-width="1.2" id="polyline371" />
+    <polyline points="-79.00,50.00 -95.00,34.00" fill="none" stroke="#A88D6D" stroke-width="1.2" id="polyline372" />
+    <polyline points="-95.00,34.00 -95.00,-34.00" fill="none" stroke="#A88D6D" stroke-width="1.2" id="polyline373" />
+    <polyline points="-95.00,-34.00 -79.00,-50.00" fill="none" stroke="#A88D6D" stroke-width="1.2" id="polyline374" />
+    <polygon points="-74.00,-32.00 -8.00,-32.00 -8.00,29.00 -74.00,29.00" fill="url(#service41old)" stroke="#2b2f2f" stroke-width="1" stroke-linejoin="round" id="polygon377" />
+    <polyline points="-71.00,-29.00 -11.00,-29.00" fill="none" stroke="#826f62" stroke-width="1" id="polyline377" />
+    <polygon points="-4.00,-32.00 74.00,-32.00 74.00,29.00 -4.00,29.00" fill="url(#service41new)" stroke="#2b2f2f" stroke-width="1" stroke-linejoin="round" id="polygon378" />
+    <polyline points="-1.00,-29.00 71.00,-29.00" fill="none" stroke="#826f62" stroke-width="1" id="polyline378" />
+    <polygon points="-32.00,-57.00 -18.00,-57.00 -18.00,-33.00 -32.00,-33.00" fill="#30383A" stroke="#202729" stroke-width="1" stroke-linejoin="round" id="polygon379" />
+    <polygon points="-35.00,-40.00 -15.00,-40.00 -15.00,-33.00 -35.00,-33.00" fill="#766557" stroke="#30383A" stroke-width="0.8" stroke-linejoin="round" id="polygon380" />
+    <circle cx="-31" cy="-36.5" r="1.4" fill="#A88D6D" stroke="#473F3B" stroke-width="0.5" id="circle380" />
+    <circle cx="-19" cy="-36.5" r="1.4" fill="#A88D6D" stroke="#473F3B" stroke-width="0.5" id="circle381" />
+    <polygon points="18.00,-57.00 32.00,-57.00 32.00,-33.00 18.00,-33.00" fill="#30383A" stroke="#202729" stroke-width="1" stroke-linejoin="round" id="polygon381" />
+    <polygon points="15.00,-40.00 35.00,-40.00 35.00,-33.00 15.00,-33.00" fill="#766557" stroke="#30383A" stroke-width="0.8" stroke-linejoin="round" id="polygon382" />
+    <circle cx="19" cy="-36.5" r="1.4" fill="#A88D6D" stroke="#473F3B" stroke-width="0.5" id="circle382" />
+    <circle cx="31" cy="-36.5" r="1.4" fill="#A88D6D" stroke="#473F3B" stroke-width="0.5" id="circle383" />
+    <polygon points="-42.56,-69.09 -32.56,-79.09 41.44,-79.09 51.44,-69.09 51.44,-52.09 41.44,-42.09 -32.56,-42.09 -42.56,-52.09" fill="#202729" stroke="#202729" stroke-width="0.8" stroke-linejoin="round" id="polygon383" />
+    <polygon points="-46.00,-74.00 -36.00,-84.00 -32.56,-79.09 -42.56,-69.09" fill="#473F3B" stroke="#202729" stroke-width="0.7" stroke-linejoin="round" id="polygon384" />
+    <polygon points="-36.00,-84.00 38.00,-84.00 41.44,-79.09 -32.56,-79.09" fill="#473F3B" stroke="#202729" stroke-width="0.7" stroke-linejoin="round" id="polygon385" />
+    <polygon points="38.00,-84.00 48.00,-74.00 51.44,-69.09 41.44,-79.09" fill="#473F3B" stroke="#202729" stroke-width="0.7" stroke-linejoin="round" id="polygon386" />
+    <polygon points="48.00,-74.00 48.00,-57.00 51.44,-52.09 51.44,-69.09" fill="#473F3B" stroke="#202729" stroke-width="0.7" stroke-linejoin="round" id="polygon387" />
+    <polygon points="48.00,-57.00 38.00,-47.00 41.44,-42.09 51.44,-52.09" fill="#473F3B" stroke="#202729" stroke-width="0.7" stroke-linejoin="round" id="polygon388" />
+    <polygon points="38.00,-47.00 -36.00,-47.00 -32.56,-42.09 41.44,-42.09" fill="#473F3B" stroke="#202729" stroke-width="0.7" stroke-linejoin="round" id="polygon389" />
+    <polygon points="-36.00,-47.00 -46.00,-57.00 -42.56,-52.09 -32.56,-42.09" fill="#473F3B" stroke="#202729" stroke-width="0.7" stroke-linejoin="round" id="polygon390" />
+    <polygon points="-46.00,-57.00 -46.00,-74.00 -42.56,-69.09 -42.56,-52.09" fill="#473F3B" stroke="#202729" stroke-width="0.7" stroke-linejoin="round" id="polygon391" />
+    <polygon points="-46.00,-74.00 -36.00,-84.00 38.00,-84.00 48.00,-74.00 48.00,-57.00 38.00,-47.00 -36.00,-47.00 -46.00,-57.00" fill="url(#case60)" stroke="#30383A" stroke-width="1" stroke-linejoin="round" id="polygon393" />
+    <polygon points="-46.00,-74.00 -36.00,-84.00 -36.00,-47.00 -46.00,-57.00" fill="#766557" stroke="#473F3B" stroke-width="0.7" stroke-linejoin="round" id="polygon394" />
+    <polygon points="38.00,-84.00 48.00,-74.00 48.00,-57.00 38.00,-47.00" fill="#473F3B" stroke="#202729" stroke-width="0.7" stroke-linejoin="round" id="polygon395" />
+    <polygon points="-26.00,-83.00 -22.00,-83.00 -22.00,-48.00 -26.00,-48.00" fill="#473F3B" stroke="#30383A" stroke-width="0.6" stroke-linejoin="round" id="polygon396" />
+    <polyline points="-26.00,-81.00 -26.00,-50.00" fill="none" stroke="#A88D6D" stroke-width="0.7" id="polyline396" />
+    <polygon points="23.00,-83.00 27.00,-83.00 27.00,-48.00 23.00,-48.00" fill="#473F3B" stroke="#30383A" stroke-width="0.6" stroke-linejoin="round" id="polygon397" />
+    <polyline points="23.00,-81.00 23.00,-50.00" fill="none" stroke="#A88D6D" stroke-width="0.7" id="polyline397" />
+    <polygon points="-14.00,-73.00 14.00,-73.00 14.00,-58.00 -14.00,-58.00" fill="#3b4241" stroke="#8b7761" stroke-width="0.8" stroke-linejoin="round" id="polygon398" />
+    <polygon points="-5.00,-67.00 5.00,-67.00 5.00,-64.00 -5.00,-64.00" fill="#202729" stroke="#766557" stroke-width="0.5" stroke-linejoin="round" id="polygon399" />
+    <polyline points="0.00,-47.00 0.00,-37.00 -40.00,-37.00 -40.00,-20.00" fill="none" stroke="#202729" stroke-width="5" id="polyline399" />
+    <polyline points="0.00,-47.00 0.00,-37.00 -40.00,-37.00 -40.00,-20.00" fill="none" stroke="#794B34" stroke-width="2.5" id="polyline400" />
+    <polygon points="-63.94,-17.05 -21.94,-17.05 -16.94,-11.05 -16.94,16.95 -58.94,16.95 -63.94,10.95" fill="#262b2c" stroke="#262b2c" stroke-width="0.8" stroke-linejoin="round" id="polygon400" />
+    <polygon points="-66.00,-20.00 -24.00,-20.00 -21.94,-17.05 -63.94,-17.05" fill="#313231" stroke="#282c2d" stroke-width="0.7" stroke-linejoin="round" id="polygon401" />
+    <polygon points="-24.00,-20.00 -19.00,-14.00 -16.94,-11.05 -21.94,-17.05" fill="#313231" stroke="#282c2d" stroke-width="0.7" stroke-linejoin="round" id="polygon402" />
+    <polygon points="-66.00,8.00 -66.00,-20.00 -63.94,-17.05 -63.94,10.95" fill="#313231" stroke="#282c2d" stroke-width="0.7" stroke-linejoin="round" id="polygon403" />
+    <polygon points="-66.00,-20.00 -24.00,-20.00 -19.00,-14.00 -19.00,14.00 -61.00,14.00 -66.00,8.00" fill="#544f4b" stroke="#2d302f" stroke-width="1" stroke-linejoin="round" id="polygon404" />
+    <polygon points="-68.00,-12.00 -64.00,-12.00 -64.00,-7.00 -68.00,-7.00" fill="#645852" stroke="#303231" stroke-width="0.6" stroke-linejoin="round" id="polygon405" />
+    <polygon points="-68.00,4.00 -64.00,4.00 -64.00,9.00 -68.00,9.00" fill="#645852" stroke="#303231" stroke-width="0.6" stroke-linejoin="round" id="polygon406" />
+    <polyline points="-61.00,-17.00 -26.00,-17.00" fill="none" stroke="#817062" stroke-width="1" id="polyline406" />
+    <polygon points="-49.55,-3.00 -35.45,-3.00 -35.45,1.00 -49.55,1.00" fill="#282c2d" stroke="none" stroke-width="0" stroke-linejoin="round" id="polygon407" />
+    <circle cx="-61" cy="-12" r="1.5" fill="#79685c" stroke="#303231" stroke-width="0.5" id="circle407" />
+    <circle cx="-61" cy="7" r="1.5" fill="#79685c" stroke="#303231" stroke-width="0.5" id="circle408" />
+    <circle cx="-24" cy="-12" r="1.5" fill="#79685c" stroke="#303231" stroke-width="0.5" id="circle409" />
+    <circle cx="-24" cy="7" r="1.5" fill="#79685c" stroke="#303231" stroke-width="0.5" id="circle410" />
+    <polygon points="11.06,-17.05 61.06,-17.05 66.06,-11.05 66.06,16.95 16.06,16.95 11.06,10.95" fill="#262b2c" stroke="#262b2c" stroke-width="0.8" stroke-linejoin="round" id="polygon410" />
+    <polygon points="9.00,-20.00 59.00,-20.00 61.06,-17.05 11.06,-17.05" fill="#313231" stroke="#282c2d" stroke-width="0.7" stroke-linejoin="round" id="polygon411" />
+    <polygon points="59.00,-20.00 64.00,-14.00 66.06,-11.05 61.06,-17.05" fill="#313231" stroke="#282c2d" stroke-width="0.7" stroke-linejoin="round" id="polygon412" />
+    <polygon points="9.00,8.00 9.00,-20.00 11.06,-17.05 11.06,10.95" fill="#313231" stroke="#282c2d" stroke-width="0.7" stroke-linejoin="round" id="polygon413" />
+    <polygon points="9.00,-20.00 59.00,-20.00 64.00,-14.00 64.00,14.00 14.00,14.00 9.00,8.00" fill="#5d534e" stroke="#2d302f" stroke-width="1" stroke-linejoin="round" id="polygon414" />
+    <polygon points="7.00,-12.00 11.00,-12.00 11.00,-7.00 7.00,-7.00" fill="#645852" stroke="#303231" stroke-width="0.6" stroke-linejoin="round" id="polygon415" />
+    <polygon points="7.00,4.00 11.00,4.00 11.00,9.00 7.00,9.00" fill="#645852" stroke="#303231" stroke-width="0.6" stroke-linejoin="round" id="polygon416" />
+    <polyline points="14.00,-17.00 57.00,-17.00" fill="none" stroke="#817062" stroke-width="1" id="polyline416" />
+    <polygon points="28.25,-3.00 44.75,-3.00 44.75,1.00 28.25,1.00" fill="#282c2d" stroke="none" stroke-width="0" stroke-linejoin="round" id="polygon417" />
+    <circle cx="14" cy="-12" r="1.5" fill="#79685c" stroke="#303231" stroke-width="0.5" id="circle417" />
+    <circle cx="14" cy="7" r="1.5" fill="#79685c" stroke="#303231" stroke-width="0.5" id="circle418" />
+    <circle cx="59" cy="-12" r="1.5" fill="#79685c" stroke="#303231" stroke-width="0.5" id="circle419" />
+    <circle cx="59" cy="7" r="1.5" fill="#79685c" stroke="#303231" stroke-width="0.5" id="circle420" />
+    <polygon points="-43.00,-24.00 -37.00,-24.00 -37.00,-17.00 -43.00,-17.00" fill="#766557" stroke="#202729" stroke-width="0.8" stroke-linejoin="round" id="polygon420" />
+    <polygon points="-83.00,-33.00 -75.00,-33.00 -75.00,34.00 -83.00,34.00" fill="#57504c" stroke="#2d2f2f" stroke-width="1" stroke-linejoin="round" id="polygon421" />
+    <polygon points="-84.00,-28.00 -74.00,-28.00 -74.00,-22.00 -84.00,-22.00" fill="#675a54" stroke="#474746" stroke-width="0.7" stroke-linejoin="round" id="polygon422" />
+    <polygon points="-84.00,23.00 -74.00,23.00 -74.00,29.00 -84.00,29.00" fill="#675a54" stroke="#474746" stroke-width="0.7" stroke-linejoin="round" id="polygon423" />
+    <polygon points="75.00,-33.00 83.00,-33.00 83.00,34.00 75.00,34.00" fill="#57504c" stroke="#2d2f2f" stroke-width="1" stroke-linejoin="round" id="polygon424" />
+    <polygon points="74.00,-28.00 84.00,-28.00 84.00,-22.00 74.00,-22.00" fill="#675a54" stroke="#474746" stroke-width="0.7" stroke-linejoin="round" id="polygon425" />
+    <polygon points="74.00,23.00 84.00,23.00 84.00,29.00 74.00,29.00" fill="#675a54" stroke="#474746" stroke-width="0.7" stroke-linejoin="round" id="polygon426" />
+    <polyline points="-61.00,24.00 -20.00,24.00 -10.00,18.00" fill="none" stroke="#292d2e" stroke-width="5" id="polyline426" />
+    <polyline points="-61.00,24.00 -20.00,24.00 -10.00,18.00" fill="none" stroke="#5a524d" stroke-width="2" id="polyline427" />
+    <polygon points="-64.00,21.00 -58.00,21.00 -58.00,27.00 -64.00,27.00" fill="#6d5f56" stroke="#2f3131" stroke-width="0.7" stroke-linejoin="round" id="polygon427" />
+    <polygon points="-13.00,15.00 -7.00,15.00 -7.00,21.00 -13.00,21.00" fill="#6d5f56" stroke="#2f3131" stroke-width="0.7" stroke-linejoin="round" id="polygon428" />
+    <polygon points="18.00,25.00 46.00,24.00 53.00,27.00 34.00,29.00" fill="#837063" stroke="none" stroke-width="0" stroke-linejoin="round" id="polygon429" />
+    <polygon points="-33.71,29.28 -19.71,29.28 -19.71,64.28 -33.71,64.28" fill="#202729" stroke="#202729" stroke-width="0.6" stroke-linejoin="round" id="polygon430" />
+    <polygon points="-36.00,26.00 -22.00,26.00 -22.00,61.00 -36.00,61.00" fill="#473F3B" stroke="#303B3D" stroke-width="0.8" stroke-linejoin="round" id="polygon431" />
+    <polygon points="-39.00,27.00 -19.00,27.00 -19.00,34.00 -39.00,34.00" fill="#766557" stroke="#303B3D" stroke-width="0.7" stroke-linejoin="round" id="polygon432" />
+    <circle cx="-35" cy="30.5" r="1.2" fill="#A88D6D" stroke="#473F3B" stroke-width="0.4" id="circle432" />
+    <circle cx="-23" cy="30.5" r="1.2" fill="#A88D6D" stroke="#473F3B" stroke-width="0.4" id="circle433" />
+    <polygon points="32.29,29.28 46.29,29.28 46.29,64.28 32.29,64.28" fill="#202729" stroke="#202729" stroke-width="0.6" stroke-linejoin="round" id="polygon433" />
+    <polygon points="30.00,26.00 44.00,26.00 44.00,61.00 30.00,61.00" fill="#473F3B" stroke="#303B3D" stroke-width="0.8" stroke-linejoin="round" id="polygon434" />
+    <polygon points="27.00,27.00 47.00,27.00 47.00,34.00 27.00,34.00" fill="#766557" stroke="#303B3D" stroke-width="0.7" stroke-linejoin="round" id="polygon435" />
+    <circle cx="31" cy="30.5" r="1.2" fill="#A88D6D" stroke="#473F3B" stroke-width="0.4" id="circle435" />
+    <circle cx="43" cy="30.5" r="1.2" fill="#A88D6D" stroke="#473F3B" stroke-width="0.4" id="circle436" />
+    <polygon points="-48.56,61.91 -39.56,51.91 57.44,51.91 67.44,61.91 67.44,77.91 57.44,87.91 -39.56,87.91 -48.56,77.91" fill="#202729" stroke="#202729" stroke-width="0.8" stroke-linejoin="round" id="polygon436" />
+    <polygon points="-52.00,57.00 -43.00,47.00 -39.56,51.91 -48.56,61.91" fill="#303B3D" stroke="#202729" stroke-width="0.6" stroke-linejoin="round" id="polygon437" />
+    <polygon points="-43.00,47.00 54.00,47.00 57.44,51.91 -39.56,51.91" fill="#303B3D" stroke="#202729" stroke-width="0.6" stroke-linejoin="round" id="polygon438" />
+    <polygon points="54.00,47.00 64.00,57.00 67.44,61.91 57.44,51.91" fill="#303B3D" stroke="#202729" stroke-width="0.6" stroke-linejoin="round" id="polygon439" />
+    <polygon points="64.00,57.00 64.00,73.00 67.44,77.91 67.44,61.91" fill="#303B3D" stroke="#202729" stroke-width="0.6" stroke-linejoin="round" id="polygon440" />
+    <polygon points="64.00,73.00 54.00,83.00 57.44,87.91 67.44,77.91" fill="#303B3D" stroke="#202729" stroke-width="0.6" stroke-linejoin="round" id="polygon441" />
+    <polygon points="54.00,83.00 -43.00,83.00 -39.56,87.91 57.44,87.91" fill="#303B3D" stroke="#202729" stroke-width="0.6" stroke-linejoin="round" id="polygon442" />
+    <polygon points="-43.00,83.00 -52.00,73.00 -48.56,77.91 -39.56,87.91" fill="#303B3D" stroke="#202729" stroke-width="0.6" stroke-linejoin="round" id="polygon443" />
+    <polygon points="-52.00,73.00 -52.00,57.00 -48.56,61.91 -48.56,77.91" fill="#303B3D" stroke="#202729" stroke-width="0.6" stroke-linejoin="round" id="polygon444" />
+    <polygon points="-52.00,57.00 -43.00,47.00 54.00,47.00 64.00,57.00 64.00,73.00 54.00,83.00 -43.00,83.00 -52.00,73.00" fill="url(#service-pod78)" stroke="#202729" stroke-width="1" stroke-linejoin="round" id="polygon446" />
+    <polyline points="-42.00,48.00 53.00,48.00 62.00,58.00" fill="none" stroke="#A88D6D" stroke-width="0.7" id="polyline446" />
+    <polygon points="-29.00,48.00 -25.00,48.00 -25.00,82.00 -29.00,82.00" fill="#473F3B" stroke="#303B3D" stroke-width="0.6" stroke-linejoin="round" id="polygon447" />
+    <polyline points="-29.00,49.00 -29.00,81.00" fill="none" stroke="#766557" stroke-width="0.6" id="polyline447" />
+    <polygon points="36.00,48.00 40.00,48.00 40.00,82.00 36.00,82.00" fill="#473F3B" stroke="#303B3D" stroke-width="0.6" stroke-linejoin="round" id="polygon448" />
+    <polyline points="36.00,49.00 36.00,81.00" fill="none" stroke="#766557" stroke-width="0.6" id="polyline448" />
+    <polygon points="-10.00,55.00 19.00,55.00 19.00,73.00 -10.00,73.00" fill="#473F3B" stroke="#766557" stroke-width="0.7" stroke-linejoin="round" id="polygon449" />
+    <polygon points="0.00,62.00 9.00,62.00 9.00,65.00 0.00,65.00" fill="#202729" stroke="none" stroke-width="0" stroke-linejoin="round" id="polygon450" />
+  </g>
+  </svg>

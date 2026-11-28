@@ -57,6 +57,13 @@ namespace MahjongGame.EditorTools
             };
 
             BuildReport report = BuildPipeline.BuildPlayer(options);
+            if (report.summary.result != BuildResult.Succeeded && target == BuildTarget.StandaloneLinux64)
+            {
+                Debug.LogWarning("[FishNetServerBuild] Linux Dedicated Server module is unavailable; " +
+                    "retrying as a headless-compatible Linux Player build.");
+                options.subtarget = (int)StandaloneBuildSubtarget.Player;
+                report = BuildPipeline.BuildPlayer(options);
+            }
             if (report.summary.result != BuildResult.Succeeded)
                 throw new InvalidOperationException($"FishNet server build failed: {report.summary.result}");
 

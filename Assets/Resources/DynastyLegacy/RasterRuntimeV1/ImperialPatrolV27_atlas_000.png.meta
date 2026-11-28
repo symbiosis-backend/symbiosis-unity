@@ -1,0 +1,2015 @@
+fileFormatVersion: 2
+guid: 7900c3375dab55d4aa9217481c21f69e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4864841893971170714
+    second: ImperialPatrolV27_atlas_000_0
+  - first:
+      213: 2717744022499671765
+    second: ImperialPatrolV27_atlas_000_1
+  - first:
+      213: 4744764230292607747
+    second: ImperialPatrolV27_atlas_000_2
+  - first:
+      213: -6733755309493911000
+    second: ImperialPatrolV27_atlas_000_3
+  - first:
+      213: 3251863387746364775
+    second: ImperialPatrolV27_atlas_000_4
+  - first:
+      213: -7319931987214713785
+    second: ImperialPatrolV27_atlas_000_5
+  - first:
+      213: 786165032164460152
+    second: ImperialPatrolV27_atlas_000_6
+  - first:
+      213: -3547875455871598101
+    second: ImperialPatrolV27_atlas_000_7
+  - first:
+      213: 2250131537966191704
+    second: ImperialPatrolV27_atlas_000_8
+  - first:
+      213: 6342752597198686769
+    second: ImperialPatrolV27_atlas_000_9
+  - first:
+      213: 2322628784694367653
+    second: ImperialPatrolV27_atlas_000_10
+  - first:
+      213: 7995838032408760076
+    second: ImperialPatrolV27_atlas_000_11
+  - first:
+      213: 2356251161517048162
+    second: ImperialPatrolV27_atlas_000_12
+  - first:
+      213: 8810504936414070498
+    second: ImperialPatrolV27_atlas_000_13
+  - first:
+      213: 4932704391859625134
+    second: ImperialPatrolV27_atlas_000_14
+  - first:
+      213: 3483327352826708563
+    second: ImperialPatrolV27_atlas_000_15
+  - first:
+      213: 3730677812222541381
+    second: ImperialPatrolV27_atlas_000_16
+  - first:
+      213: 7628910472089114608
+    second: ImperialPatrolV27_atlas_000_17
+  - first:
+      213: -8208481547941737549
+    second: ImperialPatrolV27_atlas_000_18
+  - first:
+      213: 1858241782120342101
+    second: ImperialPatrolV27_atlas_000_19
+  - first:
+      213: -6434481732637928956
+    second: ImperialPatrolV27_atlas_000_20
+  - first:
+      213: 6933630416032860658
+    second: ImperialPatrolV27_atlas_000_21
+  - first:
+      213: 6967157762122270474
+    second: ImperialPatrolV27_atlas_000_22
+  - first:
+      213: -2379188682908532783
+    second: ImperialPatrolV27_atlas_000_23
+  - first:
+      213: -4170183172675618931
+    second: ImperialPatrolV27_atlas_000_24
+  - first:
+      213: 4494577061780220772
+    second: ImperialPatrolV27_atlas_000_25
+  - first:
+      213: 2651771979641567745
+    second: ImperialPatrolV27_atlas_000_26
+  - first:
+      213: 1258324604368520441
+    second: ImperialPatrolV27_atlas_000_27
+  - first:
+      213: -2786655340378171341
+    second: ImperialPatrolV27_atlas_000_28
+  - first:
+      213: 7468412429465146757
+    second: ImperialPatrolV27_atlas_000_29
+  - first:
+      213: -1745834682994978603
+    second: ImperialPatrolV27_atlas_000_30
+  - first:
+      213: -7078586977928275182
+    second: ImperialPatrolV27_atlas_000_31
+  - first:
+      213: -738084952094276014
+    second: ImperialPatrolV27_atlas_000_32
+  - first:
+      213: -6550299119588859817
+    second: ImperialPatrolV27_atlas_000_33
+  - first:
+      213: -1683633814171521979
+    second: ImperialPatrolV27_atlas_000_34
+  - first:
+      213: 7054083177779663847
+    second: ImperialPatrolV27_atlas_000_35
+  - first:
+      213: 5535374311756840030
+    second: ImperialPatrolV27_atlas_000_36
+  - first:
+      213: 180721905037656332
+    second: ImperialPatrolV27_atlas_000_37
+  - first:
+      213: 4183813632163452925
+    second: ImperialPatrolV27_atlas_000_38
+  - first:
+      213: -8031304311444328618
+    second: ImperialPatrolV27_atlas_000_39
+  - first:
+      213: -6680079443856908788
+    second: ImperialPatrolV27_atlas_000_40
+  - first:
+      213: 4259182467364660989
+    second: ImperialPatrolV27_atlas_000_41
+  - first:
+      213: -6537390125850126520
+    second: ImperialPatrolV27_atlas_000_42
+  - first:
+      213: 6399054742845748186
+    second: ImperialPatrolV27_atlas_000_43
+  - first:
+      213: -1121641876948776365
+    second: ImperialPatrolV27_atlas_000_44
+  - first:
+      213: -3877447041032122890
+    second: ImperialPatrolV27_atlas_000_45
+  - first:
+      213: -6191989759612575939
+    second: ImperialPatrolV27_atlas_000_46
+  - first:
+      213: -6560353497281354687
+    second: ImperialPatrolV27_atlas_000_47
+  - first:
+      213: -4786773265287748548
+    second: ImperialPatrolV27_atlas_000_48
+  - first:
+      213: -3717949321131240106
+    second: ImperialPatrolV27_atlas_000_49
+  - first:
+      213: -4425450193531525890
+    second: ImperialPatrolV27_atlas_000_50
+  - first:
+      213: 6752166283546237383
+    second: ImperialPatrolV27_atlas_000_51
+  - first:
+      213: -2759154413672727360
+    second: ImperialPatrolV27_atlas_000_52
+  - first:
+      213: -6384046668741362793
+    second: ImperialPatrolV27_atlas_000_53
+  - first:
+      213: -171972971337819657
+    second: ImperialPatrolV27_atlas_000_54
+  - first:
+      213: 4565024683437583968
+    second: ImperialPatrolV27_atlas_000_55
+  - first:
+      213: 6730745815452204389
+    second: ImperialPatrolV27_atlas_000_56
+  - first:
+      213: 4584457736981591670
+    second: ImperialPatrolV27_atlas_000_57
+  - first:
+      213: 5393569943609179282
+    second: ImperialPatrolV27_atlas_000_58
+  - first:
+      213: -7271912411378507226
+    second: ImperialPatrolV27_atlas_000_59
+  - first:
+      213: -2341542865571740816
+    second: ImperialPatrolV27_atlas_000_60
+  - first:
+      213: -1350538546188710534
+    second: ImperialPatrolV27_atlas_000_61
+  - first:
+      213: 5337869041655581776
+    second: ImperialPatrolV27_atlas_000_62
+  - first:
+      213: -5270074359629930097
+    second: ImperialPatrolV27_atlas_000_63
+  - first:
+      213: -7920609912865593031
+    second: ImperialPatrolV27_atlas_000_64
+  - first:
+      213: 2917316757982114970
+    second: ImperialPatrolV27_atlas_000_65
+  - first:
+      213: -2735544216818616916
+    second: ImperialPatrolV27_atlas_000_66
+  - first:
+      213: -4965929147591605291
+    second: ImperialPatrolV27_atlas_000_67
+  - first:
+      213: 299514964217391620
+    second: ImperialPatrolV27_atlas_000_68
+  - first:
+      213: -3474854284242757320
+    second: ImperialPatrolV27_atlas_000_69
+  - first:
+      213: -7556879250251026218
+    second: ImperialPatrolV27_atlas_000_70
+  - first:
+      213: 240418311544783301
+    second: ImperialPatrolV27_atlas_000_71
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 75
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ImperialPatrolV27_atlas_000_0
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 1364
+        width: 177
+        height: 681
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9517927de3638340800000000000000
+      internalID: 4864841893971170714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialPatrolV27_atlas_000_1
+      rect:
+        serializedVersion: 2
+        x: 186
+        y: 1533
+        width: 251
+        height: 512
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5deb88b0acd57b520800000000000000
+      internalID: 2717744022499671765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialPatrolV27_atlas_000_2
+      rect:
+        serializedVersion: 2
+        x: 443
+        y: 1918
+        width: 41
+        height: 127
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3031299bde9c8d140800000000000000
+      internalID: 4744764230292607747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialPatrolV27_atlas_000_3
+      rect:
+        serializedVersion: 2
+        x: 490
+        y: 1918
+        width: 41
+        height: 127
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82207351935ec82a0800000000000000
+      internalID: -6733755309493911000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialPatrolV27_atlas_000_4
+      rect:
+        serializedVersion: 2
+        x: 537
+        y: 1710
+        width: 163
+        height: 335
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76d68b4a580f02d20800000000000000
+      internalID: 3251863387746364775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialPatrolV27_atlas_000_5
+      rect:
+        serializedVersion: 2
+        x: 706
+        y: 1710
+        width: 163
+        height: 335
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74c3c0ae3a06a6a90800000000000000
+      internalID: -7319931987214713785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialPatrolV27_atlas_000_6
+      rect:
+        serializedVersion: 2
+        x: 875
+        y: 1718
+        width: 51
+        height: 327
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8760ff47ee409ea00800000000000000
+      internalID: 786165032164460152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialPatrolV27_atlas_000_7
+      rect:
+        serializedVersion: 2
+        x: 932
+        y: 1754
+        width: 132
+        height: 291
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be14271021a63cec0800000000000000
+      internalID: -3547875455871598101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialPatrolV27_atlas_000_8
+      rect:
+        serializedVersion: 2
+        x: 1070
+        y: 1754
+        width: 132
+        height: 291
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 854d06a46b21a3f10800000000000000
+      internalID: 2250131537966191704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialPatrolV27_atlas_000_9
+      rect:
+        serializedVersion: 2
+        x: 1208
+        y: 1764
+        width: 122
+        height: 281
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13ac63eb1ebf50850800000000000000
+      internalID: 6342752597198686769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialPatrolV27_atlas_000_10
+      rect:
+        serializedVersion: 2
+        x: 1336
+        y: 1764
+        width: 122
+        height: 281
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a51ec8e292ab3020800000000000000
+      internalID: 2322628784694367653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialPatrolV27_atlas_000_11
+      rect:
+        serializedVersion: 2
+        x: 1464
+        y: 1780
+        width: 109
+        height: 265
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0f4843a35ce6fe60800000000000000
+      internalID: 7995838032408760076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialPatrolV27_atlas_000_12
+      rect:
+        serializedVersion: 2
+        x: 1579
+        y: 1780
+        width: 109
+        height: 265
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26143db82f513b020800000000000000
+      internalID: 2356251161517048162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialPatrolV27_atlas_000_13
+      rect:
+        serializedVersion: 2
+        x: 1694
+        y: 1993
+        width: 146
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e649c24f83354a70800000000000000
+      internalID: 8810504936414070498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialPatrolV27_atlas_000_14
+      rect:
+        serializedVersion: 2
+        x: 1846
+        y: 1993
+        width: 146
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eac5dc2828c747440800000000000000
+      internalID: 4932704391859625134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialPatrolV27_atlas_000_15
+      rect:
+        serializedVersion: 2
+        x: 443
+        y: 1707
+        width: 41
+        height: 205
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35243ad95c3475030800000000000000
+      internalID: 3483327352826708563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialPatrolV27_atlas_000_16
+      rect:
+        serializedVersion: 2
+        x: 490
+        y: 1707
+        width: 41
+        height: 205
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54eb4f844b706c330800000000000000
+      internalID: 3730677812222541381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialPatrolV27_atlas_000_17
+      rect:
+        serializedVersion: 2
+        x: 1694
+        y: 1865
+        width: 146
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f7112897a55fd960800000000000000
+      internalID: 7628910472089114608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialPatrolV27_atlas_000_18
+      rect:
+        serializedVersion: 2
+        x: 1846
+        y: 1865
+        width: 146
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bb8595c58d951e80800000000000000
+      internalID: -8208481547941737549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialPatrolV27_atlas_000_19
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 1185
+        width: 91
+        height: 173
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55262123e0dc9c910800000000000000
+      internalID: 1858241782120342101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialPatrolV27_atlas_000_20
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 1185
+        width: 91
+        height: 173
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 402506c94f024b6a0800000000000000
+      internalID: -6434481732637928956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialPatrolV27_atlas_000_21
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 1186
+        width: 61
+        height: 172
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f98b7f9024393060800000000000000
+      internalID: 6933630416032860658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialPatrolV27_atlas_000_22
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 1245
+        width: 73
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a074761321150b060800000000000000
+      internalID: 6967157762122270474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialPatrolV27_atlas_000_23
+      rect:
+        serializedVersion: 2
+        x: 343
+        y: 1248
+        width: 13
+        height: 110
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1df7b959f7c6bfed0800000000000000
+      internalID: -2379188682908532783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialPatrolV27_atlas_000_24
+      rect:
+        serializedVersion: 2
+        x: 356
+        y: 1248
+        width: 13
+        height: 110
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d87bb50cf788026c0800000000000000
+      internalID: -4170183172675618931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialPatrolV27_atlas_000_25
+      rect:
+        serializedVersion: 2
+        x: 375
+        y: 1248
+        width: 13
+        height: 110
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46b670f3602ff5e30800000000000000
+      internalID: 4494577061780220772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialPatrolV27_atlas_000_26
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 1248
+        width: 13
+        height: 110
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10abed7d09cfcc420800000000000000
+      internalID: 2651771979641567745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialPatrolV27_atlas_000_27
+      rect:
+        serializedVersion: 2
+        x: 407
+        y: 1256
+        width: 55
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f4058f8f87767110800000000000000
+      internalID: 1258324604368520441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialPatrolV27_atlas_000_28
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 1175
+        width: 93
+        height: 183
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33850557bbfc359d0800000000000000
+      internalID: -2786655340378171341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialPatrolV27_atlas_000_29
+      rect:
+        serializedVersion: 2
+        x: 529
+        y: 1266
+        width: 63
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 585d166098125a760800000000000000
+      internalID: 7468412429465146757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialPatrolV27_atlas_000_30
+      rect:
+        serializedVersion: 2
+        x: 598
+        y: 1266
+        width: 63
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d0178b0b9c85c7e0800000000000000
+      internalID: -1745834682994978603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialPatrolV27_atlas_000_31
+      rect:
+        serializedVersion: 2
+        x: 667
+        y: 1267
+        width: 34
+        height: 91
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21b11e4c5aec3cd90800000000000000
+      internalID: -7078586977928275182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialPatrolV27_atlas_000_32
+      rect:
+        serializedVersion: 2
+        x: 707
+        y: 1267
+        width: 34
+        height: 91
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2560c5885abc1c5f0800000000000000
+      internalID: -738084952094276014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialPatrolV27_atlas_000_33
+      rect:
+        serializedVersion: 2
+        x: 747
+        y: 1275
+        width: 49
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7502a5cd7a9a815a0800000000000000
+      internalID: -6550299119588859817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialPatrolV27_atlas_000_34
+      rect:
+        serializedVersion: 2
+        x: 802
+        y: 1275
+        width: 49
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54c687e57f782a8e0800000000000000
+      internalID: -1683633814171521979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialPatrolV27_atlas_000_35
+      rect:
+        serializedVersion: 2
+        x: 857
+        y: 1280
+        width: 38
+        height: 78
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e39d9ba64325e160800000000000000
+      internalID: 7054083177779663847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialPatrolV27_atlas_000_36
+      rect:
+        serializedVersion: 2
+        x: 901
+        y: 1280
+        width: 38
+        height: 78
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5cb61fdb9991dc40800000000000000
+      internalID: 5535374311756840030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialPatrolV27_atlas_000_37
+      rect:
+        serializedVersion: 2
+        x: 945
+        y: 1284
+        width: 93
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c01c6e87d9d028200800000000000000
+      internalID: 180721905037656332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialPatrolV27_atlas_000_38
+      rect:
+        serializedVersion: 2
+        x: 1044
+        y: 1284
+        width: 93
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df71a87e454ef0a30800000000000000
+      internalID: 4183813632163452925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialPatrolV27_atlas_000_39
+      rect:
+        serializedVersion: 2
+        x: 1143
+        y: 1284
+        width: 93
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65f2c49c7431b8090800000000000000
+      internalID: -8031304311444328618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialPatrolV27_atlas_000_40
+      rect:
+        serializedVersion: 2
+        x: 1242
+        y: 1284
+        width: 93
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0e158d63279b43a0800000000000000
+      internalID: -6680079443856908788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialPatrolV27_atlas_000_41
+      rect:
+        serializedVersion: 2
+        x: 1341
+        y: 1284
+        width: 93
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df6a7d053e7ab1b30800000000000000
+      internalID: 4259182467364660989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialPatrolV27_atlas_000_42
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 1284
+        width: 93
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8479e8e21568645a0800000000000000
+      internalID: -6537390125850126520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialPatrolV27_atlas_000_43
+      rect:
+        serializedVersion: 2
+        x: 1539
+        y: 1295
+        width: 47
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad3799d82620ec850800000000000000
+      internalID: 6399054742845748186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialPatrolV27_atlas_000_44
+      rect:
+        serializedVersion: 2
+        x: 1592
+        y: 1295
+        width: 47
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35a0447d7a02f60f0800000000000000
+      internalID: -1121641876948776365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialPatrolV27_atlas_000_45
+      rect:
+        serializedVersion: 2
+        x: 1645
+        y: 1298
+        width: 52
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fd04e3b57a803ac0800000000000000
+      internalID: -3877447041032122890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialPatrolV27_atlas_000_46
+      rect:
+        serializedVersion: 2
+        x: 1703
+        y: 1298
+        width: 52
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3f9f65ce12a11aa0800000000000000
+      internalID: -6191989759612575939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialPatrolV27_atlas_000_47
+      rect:
+        serializedVersion: 2
+        x: 1761
+        y: 1301
+        width: 37
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 144ad81a041f4f4a0800000000000000
+      internalID: -6560353497281354687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialPatrolV27_atlas_000_48
+      rect:
+        serializedVersion: 2
+        x: 1804
+        y: 1301
+        width: 37
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c34ef2e9317f19db0800000000000000
+      internalID: -4786773265287748548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialPatrolV27_atlas_000_49
+      rect:
+        serializedVersion: 2
+        x: 1847
+        y: 1305
+        width: 45
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 655511d7ac0376cc0800000000000000
+      internalID: -3717949321131240106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialPatrolV27_atlas_000_50
+      rect:
+        serializedVersion: 2
+        x: 1898
+        y: 1310
+        width: 26
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef4ae5bfe74a592c0800000000000000
+      internalID: -4425450193531525890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialPatrolV27_atlas_000_51
+      rect:
+        serializedVersion: 2
+        x: 1930
+        y: 1310
+        width: 26
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c9942bd57384bd50800000000000000
+      internalID: 6752166283546237383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialPatrolV27_atlas_000_52
+      rect:
+        serializedVersion: 2
+        x: 1962
+        y: 1314
+        width: 37
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ccf59ceda385b9d0800000000000000
+      internalID: -2759154413672727360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialPatrolV27_atlas_000_53
+      rect:
+        serializedVersion: 2
+        x: 2005
+        y: 1314
+        width: 37
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79bb720016f4767a0800000000000000
+      internalID: -6384046668741362793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialPatrolV27_atlas_000_54
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 1137
+        width: 32
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f9d0746e770d9df0800000000000000
+      internalID: -171972971337819657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialPatrolV27_atlas_000_55
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 1137
+        width: 32
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06eef2753c93a5f30800000000000000
+      internalID: 4565024683437583968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialPatrolV27_atlas_000_56
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 1148
+        width: 21
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56db97b78a9686d50800000000000000
+      internalID: 6730745815452204389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialPatrolV27_atlas_000_57
+      rect:
+        serializedVersion: 2
+        x: 106
+        y: 1148
+        width: 21
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6763494b5044f9f30800000000000000
+      internalID: 4584457736981591670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialPatrolV27_atlas_000_58
+      rect:
+        serializedVersion: 2
+        x: 133
+        y: 1155
+        width: 18
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29c7c00994fc9da40800000000000000
+      internalID: 5393569943609179282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialPatrolV27_atlas_000_59
+      rect:
+        serializedVersion: 2
+        x: 157
+        y: 1155
+        width: 18
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 622a70aa03af41b90800000000000000
+      internalID: -7271912411378507226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialPatrolV27_atlas_000_60
+      rect:
+        serializedVersion: 2
+        x: 181
+        y: 1168
+        width: 49
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0730f377b2b218fd0800000000000000
+      internalID: -2341542865571740816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialPatrolV27_atlas_000_61
+      rect:
+        serializedVersion: 2
+        x: 236
+        y: 1168
+        width: 49
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7d03f2095ce14de0800000000000000
+      internalID: -1350538546188710534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialPatrolV27_atlas_000_62
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 1171
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05c8f65bc9be31a40800000000000000
+      internalID: 5337869041655581776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialPatrolV27_atlas_000_63
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 1171
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f812d5eba4fecd6b0800000000000000
+      internalID: -5270074359629930097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialPatrolV27_atlas_000_64
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 1171
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 939653bdf37541290800000000000000
+      internalID: -7920609912865593031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialPatrolV27_atlas_000_65
+      rect:
+        serializedVersion: 2
+        x: 333
+        y: 1171
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9471d082246c7820800000000000000
+      internalID: 2917316757982114970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialPatrolV27_atlas_000_66
+      rect:
+        serializedVersion: 2
+        x: 347
+        y: 1171
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca5f6214705690ad0800000000000000
+      internalID: -2735544216818616916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialPatrolV27_atlas_000_67
+      rect:
+        serializedVersion: 2
+        x: 361
+        y: 1171
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d34b0a30c9751bb0800000000000000
+      internalID: -4965929147591605291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialPatrolV27_atlas_000_68
+      rect:
+        serializedVersion: 2
+        x: 375
+        y: 1171
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40a6717e547182400800000000000000
+      internalID: 299514964217391620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialPatrolV27_atlas_000_69
+      rect:
+        serializedVersion: 2
+        x: 389
+        y: 1171
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83957756076d6cfc0800000000000000
+      internalID: -3474854284242757320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialPatrolV27_atlas_000_70
+      rect:
+        serializedVersion: 2
+        x: 403
+        y: 1171
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d074462c52902790800000000000000
+      internalID: -7556879250251026218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialPatrolV27_atlas_000_71
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 1171
+        width: 18
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c140293e23265300800000000000000
+      internalID: 240418311544783301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ImperialPatrolV27_atlas_000_0: 4864841893971170714
+      ImperialPatrolV27_atlas_000_1: 2717744022499671765
+      ImperialPatrolV27_atlas_000_10: 2322628784694367653
+      ImperialPatrolV27_atlas_000_11: 7995838032408760076
+      ImperialPatrolV27_atlas_000_12: 2356251161517048162
+      ImperialPatrolV27_atlas_000_13: 8810504936414070498
+      ImperialPatrolV27_atlas_000_14: 4932704391859625134
+      ImperialPatrolV27_atlas_000_15: 3483327352826708563
+      ImperialPatrolV27_atlas_000_16: 3730677812222541381
+      ImperialPatrolV27_atlas_000_17: 7628910472089114608
+      ImperialPatrolV27_atlas_000_18: -8208481547941737549
+      ImperialPatrolV27_atlas_000_19: 1858241782120342101
+      ImperialPatrolV27_atlas_000_2: 4744764230292607747
+      ImperialPatrolV27_atlas_000_20: -6434481732637928956
+      ImperialPatrolV27_atlas_000_21: 6933630416032860658
+      ImperialPatrolV27_atlas_000_22: 6967157762122270474
+      ImperialPatrolV27_atlas_000_23: -2379188682908532783
+      ImperialPatrolV27_atlas_000_24: -4170183172675618931
+      ImperialPatrolV27_atlas_000_25: 4494577061780220772
+      ImperialPatrolV27_atlas_000_26: 2651771979641567745
+      ImperialPatrolV27_atlas_000_27: 1258324604368520441
+      ImperialPatrolV27_atlas_000_28: -2786655340378171341
+      ImperialPatrolV27_atlas_000_29: 7468412429465146757
+      ImperialPatrolV27_atlas_000_3: -6733755309493911000
+      ImperialPatrolV27_atlas_000_30: -1745834682994978603
+      ImperialPatrolV27_atlas_000_31: -7078586977928275182
+      ImperialPatrolV27_atlas_000_32: -738084952094276014
+      ImperialPatrolV27_atlas_000_33: -6550299119588859817
+      ImperialPatrolV27_atlas_000_34: -1683633814171521979
+      ImperialPatrolV27_atlas_000_35: 7054083177779663847
+      ImperialPatrolV27_atlas_000_36: 5535374311756840030
+      ImperialPatrolV27_atlas_000_37: 180721905037656332
+      ImperialPatrolV27_atlas_000_38: 4183813632163452925
+      ImperialPatrolV27_atlas_000_39: -8031304311444328618
+      ImperialPatrolV27_atlas_000_4: 3251863387746364775
+      ImperialPatrolV27_atlas_000_40: -6680079443856908788
+      ImperialPatrolV27_atlas_000_41: 4259182467364660989
+      ImperialPatrolV27_atlas_000_42: -6537390125850126520
+      ImperialPatrolV27_atlas_000_43: 6399054742845748186
+      ImperialPatrolV27_atlas_000_44: -1121641876948776365
+      ImperialPatrolV27_atlas_000_45: -3877447041032122890
+      ImperialPatrolV27_atlas_000_46: -6191989759612575939
+      ImperialPatrolV27_atlas_000_47: -6560353497281354687
+      ImperialPatrolV27_atlas_000_48: -4786773265287748548
+      ImperialPatrolV27_atlas_000_49: -3717949321131240106
+      ImperialPatrolV27_atlas_000_5: -7319931987214713785
+      ImperialPatrolV27_atlas_000_50: -4425450193531525890
+      ImperialPatrolV27_atlas_000_51: 6752166283546237383
+      ImperialPatrolV27_atlas_000_52: -2759154413672727360
+      ImperialPatrolV27_atlas_000_53: -6384046668741362793
+      ImperialPatrolV27_atlas_000_54: -171972971337819657
+      ImperialPatrolV27_atlas_000_55: 4565024683437583968
+      ImperialPatrolV27_atlas_000_56: 6730745815452204389
+      ImperialPatrolV27_atlas_000_57: 4584457736981591670
+      ImperialPatrolV27_atlas_000_58: 5393569943609179282
+      ImperialPatrolV27_atlas_000_59: -7271912411378507226
+      ImperialPatrolV27_atlas_000_6: 786165032164460152
+      ImperialPatrolV27_atlas_000_60: -2341542865571740816
+      ImperialPatrolV27_atlas_000_61: -1350538546188710534
+      ImperialPatrolV27_atlas_000_62: 5337869041655581776
+      ImperialPatrolV27_atlas_000_63: -5270074359629930097
+      ImperialPatrolV27_atlas_000_64: -7920609912865593031
+      ImperialPatrolV27_atlas_000_65: 2917316757982114970
+      ImperialPatrolV27_atlas_000_66: -2735544216818616916
+      ImperialPatrolV27_atlas_000_67: -4965929147591605291
+      ImperialPatrolV27_atlas_000_68: 299514964217391620
+      ImperialPatrolV27_atlas_000_69: -3474854284242757320
+      ImperialPatrolV27_atlas_000_7: -3547875455871598101
+      ImperialPatrolV27_atlas_000_70: -7556879250251026218
+      ImperialPatrolV27_atlas_000_71: 240418311544783301
+      ImperialPatrolV27_atlas_000_8: 2250131537966191704
+      ImperialPatrolV27_atlas_000_9: 6342752597198686769
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1297,7 +1297,7 @@ namespace MahjongGame
         private Sprite LoadWindowSprite()
         {
             if (cachedWindowSprite == null)
-                cachedWindowSprite = Resources.Load<Sprite>(WindowSpritePath);
+                cachedWindowSprite = global::DownloadedResources.Load<Sprite>(WindowSpritePath);
 
             return cachedWindowSprite;
         }
@@ -1305,7 +1305,7 @@ namespace MahjongGame
         private Sprite LoadButtonSprite()
         {
             if (cachedButtonSprite == null)
-                cachedButtonSprite = Resources.Load<Sprite>(ButtonSpritePath);
+                cachedButtonSprite = global::DownloadedResources.Load<Sprite>(ButtonSpritePath);
 
             return cachedButtonSprite;
         }
@@ -1313,7 +1313,7 @@ namespace MahjongGame
         private Sprite LoadCellSprite()
         {
             if (cachedCellSprite == null)
-                cachedCellSprite = Resources.Load<Sprite>(CellSpritePath);
+                cachedCellSprite = global::DownloadedResources.Load<Sprite>(CellSpritePath);
 
             return cachedCellSprite;
         }
@@ -1321,7 +1321,7 @@ namespace MahjongGame
         private Sprite LoadStageCardSprite()
         {
             if (cachedStageCardSprite == null)
-                cachedStageCardSprite = Resources.Load<Sprite>(StageCardSpritePath);
+                cachedStageCardSprite = global::DownloadedResources.Load<Sprite>(StageCardSpritePath);
 
             return cachedStageCardSprite;
         }
@@ -1329,7 +1329,7 @@ namespace MahjongGame
         private Sprite LoadDividerSprite()
         {
             if (cachedDividerSprite == null)
-                cachedDividerSprite = Resources.Load<Sprite>(DividerSpritePath);
+                cachedDividerSprite = global::DownloadedResources.Load<Sprite>(DividerSpritePath);
 
             return cachedDividerSprite;
         }
@@ -1337,7 +1337,7 @@ namespace MahjongGame
         private Sprite LoadCarouselArrowSprite()
         {
             if (cachedCarouselArrowSprite == null)
-                cachedCarouselArrowSprite = Resources.Load<Sprite>(CarouselArrowSpritePath);
+                cachedCarouselArrowSprite = global::DownloadedResources.Load<Sprite>(CarouselArrowSpritePath);
 
             return cachedCarouselArrowSprite;
         }
@@ -1348,17 +1348,17 @@ namespace MahjongGame
             {
                 case MahjongStoryDifficulty.Medium:
                     if (cachedDifficultyTabMediumSprite == null)
-                        cachedDifficultyTabMediumSprite = Resources.Load<Sprite>(DifficultyTabMediumSpritePath);
+                        cachedDifficultyTabMediumSprite = global::DownloadedResources.Load<Sprite>(DifficultyTabMediumSpritePath);
                     return cachedDifficultyTabMediumSprite;
 
                 case MahjongStoryDifficulty.Hardcore:
                     if (cachedDifficultyTabHardcoreSprite == null)
-                        cachedDifficultyTabHardcoreSprite = Resources.Load<Sprite>(DifficultyTabHardcoreSpritePath);
+                        cachedDifficultyTabHardcoreSprite = global::DownloadedResources.Load<Sprite>(DifficultyTabHardcoreSpritePath);
                     return cachedDifficultyTabHardcoreSprite;
 
                 default:
                     if (cachedDifficultyTabEasySprite == null)
-                        cachedDifficultyTabEasySprite = Resources.Load<Sprite>(DifficultyTabEasySpritePath);
+                        cachedDifficultyTabEasySprite = global::DownloadedResources.Load<Sprite>(DifficultyTabEasySpritePath);
                     return cachedDifficultyTabEasySprite;
             }
         }

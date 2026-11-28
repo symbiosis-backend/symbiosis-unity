@@ -1,0 +1,249 @@
+{
+  "version": 114,
+  "viewport": [
+    1600,
+    900
+  ],
+  "runtimeMinimumTouchPixels": 48,
+  "touchRule": "Runtime expands each projected rectangle to at least 48 screen pixels via Canvas scaleFactor; overlaps select nearest centre.",
+  "parcels": [
+    {
+      "id": "shelf-box-001",
+      "xMin": 0.290067,
+      "yMin": 0.617361,
+      "xMax": 0.340237,
+      "yMax": 0.668846
+    },
+    {
+      "id": "shelf-box-002",
+      "xMin": 0.3649,
+      "yMin": 0.617361,
+      "xMax": 0.409182,
+      "yMax": 0.668846
+    },
+    {
+      "id": "shelf-box-004",
+      "xMin": 0.441741,
+      "yMin": 0.617361,
+      "xMax": 0.481932,
+      "yMax": 0.668846
+    },
+    {
+      "id": "shelf-box-005",
+      "xMin": 0.513789,
+      "yMin": 0.617361,
+      "xMax": 0.555748,
+      "yMax": 0.668846
+    },
+    {
+      "id": "shelf-box-007",
+      "xMin": 0.587489,
+      "yMin": 0.617361,
+      "xMax": 0.631585,
+      "yMax": 0.663774
+    },
+    {
+      "id": "shelf-box-008",
+      "xMin": 0.656435,
+      "yMin": 0.617361,
+      "xMax": 0.706417,
+      "yMax": 0.668846
+    },
+    {
+      "id": "shelf-box-010",
+      "xMin": 0.291071,
+      "yMin": 0.692361,
+      "xMax": 0.339286,
+      "yMax": 0.741468
+    },
+    {
+      "id": "shelf-box-011",
+      "xMin": 0.363895,
+      "yMin": 0.692361,
+      "xMax": 0.410133,
+      "yMax": 0.741468
+    },
+    {
+      "id": "shelf-box-013",
+      "xMin": 0.441741,
+      "yMin": 0.692361,
+      "xMax": 0.481932,
+      "yMax": 0.736111
+    },
+    {
+      "id": "shelf-box-014",
+      "xMin": 0.513789,
+      "yMin": 0.692361,
+      "xMax": 0.555748,
+      "yMax": 0.741468
+    },
+    {
+      "id": "shelf-box-016",
+      "xMin": 0.586538,
+      "yMin": 0.692361,
+      "xMax": 0.632589,
+      "yMax": 0.741468
+    },
+    {
+      "id": "shelf-box-017",
+      "xMin": 0.657386,
+      "yMin": 0.692361,
+      "xMax": 0.705413,
+      "yMax": 0.741468
+    },
+    {
+      "id": "shelf-box-019",
+      "xMin": 0.290067,
+      "yMin": 0.764366,
+      "xMax": 0.340237,
+      "yMax": 0.816468
+    },
+    {
+      "id": "shelf-box-020",
+      "xMin": 0.3649,
+      "yMin": 0.764366,
+      "xMax": 0.409182,
+      "yMax": 0.816468
+    },
+    {
+      "id": "shelf-box-022",
+      "xMin": 0.440737,
+      "yMin": 0.764366,
+      "xMax": 0.482883,
+      "yMax": 0.816468
+    },
+    {
+      "id": "shelf-box-023",
+      "xMin": 0.51474,
+      "yMin": 0.764366,
+      "xMax": 0.554743,
+      "yMax": 0.811111
+    },
+    {
+      "id": "shelf-box-025",
+      "xMin": 0.586538,
+      "yMin": 0.764366,
+      "xMax": 0.632589,
+      "yMax": 0.816468
+    },
+    {
+      "id": "shelf-box-026",
+      "xMin": 0.657386,
+      "yMin": 0.764366,
+      "xMax": 0.705413,
+      "yMax": 0.816468
+    },
+    {
+      "id": "shelf-box-028",
+      "xMin": 0.205846,
+      "yMin": 0.612797,
+      "xMax": 0.260371,
+      "yMax": 0.663826
+    },
+    {
+      "id": "shelf-box-030",
+      "xMin": 0.2069,
+      "yMin": 0.691448,
+      "xMax": 0.261356,
+      "yMax": 0.739201
+    },
+    {
+      "id": "shelf-box-031",
+      "xMin": 0.205846,
+      "yMin": 0.766277,
+      "xMax": 0.260371,
+      "yMax": 0.817853
+    },
+    {
+      "id": "shelf-box-032",
+      "xMin": 0.729402,
+      "yMin": 0.614069,
+      "xMax": 0.78021,
+      "yMax": 0.662415
+    },
+    {
+      "id": "shelf-box-034",
+      "xMin": 0.729402,
+      "yMin": 0.691703,
+      "xMax": 0.78021,
+      "yMax": 0.736989
+    },
+    {
+      "id": "shelf-box-035",
+      "xMin": 0.729402,
+      "yMin": 0.765894,
+      "xMax": 0.78021,
+      "yMax": 0.814623
+    },
+    {
+      "id": "shelf-box-036",
+      "xMin": 0.78672,
+      "yMin": 0.594832,
+      "xMax": 0.852575,
+      "yMax": 0.654816
+    },
+    {
+      "id": "shelf-box-037",
+      "xMin": 0.78672,
+      "yMin": 0.687855,
+      "xMax": 0.852575,
+      "yMax": 0.739904
+    },
+    {
+      "id": "shelf-box-039",
+      "xMin": 0.78672,
+      "yMin": 0.775594,
+      "xMax": 0.852575,
+      "yMax": 0.83625
+    },
+    {
+      "id": "shelf-box-040",
+      "xMin": 0.844388,
+      "yMin": 0.563224,
+      "xMax": 0.934155,
+      "yMax": 0.638407
+    },
+    {
+      "id": "shelf-box-042",
+      "xMin": 0.844388,
+      "yMin": 0.681534,
+      "xMax": 0.934155,
+      "yMax": 0.749139
+    },
+    {
+      "id": "shelf-box-043",
+      "xMin": 0.844388,
+      "yMin": 0.791468,
+      "xMax": 0.934155,
+      "yMax": 0.871674
+    },
+    {
+      "id": "foreground-box-03",
+      "xMin": 0.264175,
+      "yMin": 0.281558,
+      "xMax": 0.515464,
+      "yMax": 0.580735
+    },
+    {
+      "id": "foreground-box-04",
+      "xMin": 0.549899,
+      "yMin": 0.288814,
+      "xMax": 0.802154,
+      "yMax": 0.591487
+    },
+    {
+      "id": "foreground-box-01",
+      "xMin": 0.14443,
+      "yMin": 0.063443,
+      "xMax": 0.523316,
+      "yMax": 0.491908
+    },
+    {
+      "id": "foreground-box-02",
+      "xMin": 0.566772,
+      "yMin": 0.079798,
+      "xMax": 0.951705,
+      "yMax": 0.500679
+    }
+  ]
+}

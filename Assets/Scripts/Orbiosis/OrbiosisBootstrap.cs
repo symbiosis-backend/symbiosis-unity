@@ -18,7 +18,7 @@ namespace MahjongGame.Orbiosis
     public sealed class OrbiosisBootstrap : MonoBehaviour
     {
         private const string SceneName = "Orbiosis";
-        private const string MainSceneName = "Main";
+        private const string MainSceneName = "DynastyLegacy";
         private const string SharedDoorSpriteResourcePath = "Mahjong/Sprites/Doors/AirlockDoorLeaf_Cohesive";
         private const string OrbiosisDoorSpriteResourcePath = "Mahjong/Sprites/Doors/AirlockDoorLeaf_Cohesive";
         private const string OrbStationSpriteResourcePath = "Orbiosis/OrbStation_Level1";
@@ -75,6 +75,12 @@ namespace MahjongGame.Orbiosis
         private const string TechTabSpriteResourcePath = "Orbiosis/UI/TechBay/TechTabActive";
         private const string TechGoldButtonSpriteResourcePath = "Orbiosis/UI/TechBay/TechGoldButton";
         private const string TechMissionBannerSpriteResourcePath = "Orbiosis/UI/TechBay/TechMissionBanner";
+        private const string ModeSelectWindowResourcePath = "Orbiosis/UI/ModeSelect/ModeWindow";
+        private const string ModeSelectStoryCardResourcePath = "Orbiosis/UI/ModeSelect/ModeCardStory";
+        private const string ModeSelectChaosCardResourcePath = "Orbiosis/UI/ModeSelect/ModeCardChaos";
+        private const string ModeSelectOnlineCardResourcePath = "Orbiosis/UI/ModeSelect/ModeCardOnline";
+        private const string ModeSelectBackButtonResourcePath = "Orbiosis/UI/ModeSelect/ModeBackButton";
+        private const string StoryWaveBannerResourcePath = "Orbiosis/UI/WaveBanner/WaveBannerFrame";
         private const string StatusBarHpResourcePath = "Orbiosis/UI/StatusBar_HP";
         private const string StatusBarShieldResourcePath = "Orbiosis/UI/StatusBar_Shield";
         private const string StatusBarPartsResourcePath = "Orbiosis/UI/StatusBar_Parts";
@@ -504,8 +510,10 @@ namespace MahjongGame.Orbiosis
         private RectTransform storyDialogSpeakerPlate;
         private RectTransform storyDialogBodyPanel;
         private RectTransform storyWaveBannerRoot;
+        private RectTransform storyWaveBannerProgressFill;
         private RectTransform tutorialMaterialCounterRoot;
         private RectTransform storyLevelsRoot;
+        private ScrollRect storyLevelsScrollRect;
         private RectTransform modeSelectRoot;
         private RectTransform startButtonRoot;
         private RectTransform upgradeButtonRoot;
@@ -644,6 +652,8 @@ namespace MahjongGame.Orbiosis
         private TextMeshProUGUI storyDialogBodyText;
         private TextMeshProUGUI storyDialogButtonText;
         private TextMeshProUGUI storyWaveBannerText;
+        private TextMeshProUGUI storyWaveBannerChapterText;
+        private TextMeshProUGUI storyWaveBannerProgressText;
         private TextMeshProUGUI tutorialMaterialCounterText;
         private TextMeshProUGUI shieldText;
         private TextMeshProUGUI gameTitleText;
@@ -734,6 +744,7 @@ namespace MahjongGame.Orbiosis
         private Coroutine storyDialogTypingRoutine;
         private bool storyDialogUsesComponentFrame;
         private bool storyDialogPlayerSpeakerActive;
+        private CanvasGroup storyWaveBannerCanvasGroup;
         private Coroutine storyWaveBannerRoutine;
         private GameObject gameOverOverlay;
         private GameObject tutorialResultOverlay;
@@ -1599,15 +1610,7 @@ namespace MahjongGame.Orbiosis
 
         private static void EnsureVertical()
         {
-#if UNITY_IOS
-            MahjongGame.SceneOrientationPolicy.ApplyLandscapeOnly();
-#else
-            Screen.autorotateToPortrait = true;
-            Screen.autorotateToPortraitUpsideDown = false;
-            Screen.autorotateToLandscapeLeft = false;
-            Screen.autorotateToLandscapeRight = false;
-            Screen.orientation = ScreenOrientation.Portrait;
-#endif
+            MahjongGame.SceneOrientationPolicy.ApplyPortraitOnly();
         }
 
         private static void EnsureCamera()
@@ -1633,11 +1636,7 @@ namespace MahjongGame.Orbiosis
 
         private static Vector2 GetReferenceResolution()
         {
-#if UNITY_IOS
-            return new Vector2(1600f, 900f);
-#else
             return new Vector2(900f, 1600f);
-#endif
         }
 
         private void BuildInterface()
@@ -2202,6 +2201,8 @@ namespace MahjongGame.Orbiosis
                     continue;
 
                 string path = GetEditableUiPath(canvasRoot, rect);
+                if (UsesRuntimeResponsiveLayout(path))
+                    continue;
                 if (!layouts.TryGetValue(path, out EditableRectLayout layout))
                     continue;
 
@@ -2215,11 +2216,24 @@ namespace MahjongGame.Orbiosis
                     continue;
 
                 string path = GetEditableUiPath(canvasRoot, rect);
+                if (UsesRuntimeResponsiveLayout(path))
+                    continue;
                 if (!layouts.TryGetValue(path, out EditableRectLayout layout))
                     continue;
 
                 rect.SetSiblingIndex(Mathf.Clamp(layout.SiblingIndex, 0, rect.parent.childCount - 1));
             }
+        }
+
+        private static bool UsesRuntimeResponsiveLayout(string path)
+        {
+            if (string.IsNullOrEmpty(path))
+                return false;
+
+            return path.Equals("MenuRoot/ModeSelect", StringComparison.Ordinal)
+                || path.StartsWith("MenuRoot/ModeSelect/", StringComparison.Ordinal)
+                || path.Equals("MenuRoot/StoryLevels", StringComparison.Ordinal)
+                || path.StartsWith("MenuRoot/StoryLevels/", StringComparison.Ordinal);
         }
 
         private static string GetEditableUiPath(RectTransform root, RectTransform rect)
@@ -3812,18 +3826,75 @@ namespace MahjongGame.Orbiosis
             UpdateStoryDialogLayout();
             storyDialogRoot.gameObject.SetActive(false);
 
-            storyWaveBannerRoot = CreatePanel(root, "StoryWaveBanner", new Color(0.002f, 0.008f, 0.018f, 0.74f));
-            storyWaveBannerRoot.anchorMin = new Vector2(0.16f, 0.64f);
-            storyWaveBannerRoot.anchorMax = new Vector2(0.84f, 0.77f);
+            storyWaveBannerRoot = CreatePanel(root, "StoryWaveBanner", Color.white);
+            storyWaveBannerRoot.anchorMin = new Vector2(0.045f, 0.705f);
+            storyWaveBannerRoot.anchorMax = new Vector2(0.955f, 0.705f);
+            storyWaveBannerRoot.pivot = new Vector2(0.5f, 0.5f);
             storyWaveBannerRoot.offsetMin = Vector2.zero;
             storyWaveBannerRoot.offsetMax = Vector2.zero;
-            AddOutline(storyWaveBannerRoot, new Color(1f, 0.76f, 0.22f, 0.66f), new Vector2(2f, -2f));
+            AspectRatioFitter storyWaveBannerAspect = storyWaveBannerRoot.gameObject.AddComponent<AspectRatioFitter>();
+            storyWaveBannerAspect.aspectMode = AspectRatioFitter.AspectMode.WidthControlsHeight;
+            storyWaveBannerAspect.aspectRatio = 3f;
+            if (!ApplyUiSpriteFromTextureResource(storyWaveBannerRoot, StoryWaveBannerResourcePath))
+            {
+                Image fallbackImage = storyWaveBannerRoot.GetComponent<Image>();
+                if (fallbackImage != null)
+                    fallbackImage.color = new Color(0.002f, 0.012f, 0.034f, 0.94f);
+                AddOutline(storyWaveBannerRoot, new Color(0.24f, 0.88f, 1f, 0.72f), new Vector2(2f, -2f));
+            }
 
-            storyWaveBannerText = CreateText(storyWaveBannerRoot, "Text", string.Empty, 46f, FontStyles.Bold, Gold);
+            storyWaveBannerCanvasGroup = storyWaveBannerRoot.gameObject.AddComponent<CanvasGroup>();
+            storyWaveBannerCanvasGroup.alpha = 0f;
+            storyWaveBannerCanvasGroup.interactable = false;
+            storyWaveBannerCanvasGroup.blocksRaycasts = false;
+
+            storyWaveBannerChapterText = CreateText(storyWaveBannerRoot, "Chapter", string.Empty, 21f, FontStyles.Bold, Cyan);
+            storyWaveBannerChapterText.alignment = TextAlignmentOptions.Center;
+            storyWaveBannerChapterText.characterSpacing = 4f;
+            storyWaveBannerChapterText.enableAutoSizing = true;
+            storyWaveBannerChapterText.fontSizeMin = 15f;
+            storyWaveBannerChapterText.fontSizeMax = 21f;
+            storyWaveBannerChapterText.rectTransform.anchorMin = new Vector2(0.15f, 0.63f);
+            storyWaveBannerChapterText.rectTransform.anchorMax = new Vector2(0.85f, 0.77f);
+            storyWaveBannerChapterText.rectTransform.offsetMin = Vector2.zero;
+            storyWaveBannerChapterText.rectTransform.offsetMax = Vector2.zero;
+            AddOutline(storyWaveBannerChapterText.rectTransform, new Color(0.01f, 0.05f, 0.12f, 0.95f), new Vector2(1.2f, -1.2f));
+
+            storyWaveBannerText = CreateText(storyWaveBannerRoot, "Wave", string.Empty, 50f, FontStyles.Bold, Ink);
             storyWaveBannerText.alignment = TextAlignmentOptions.Center;
-            Stretch(storyWaveBannerText.rectTransform);
-            storyWaveBannerText.rectTransform.offsetMin = new Vector2(12f, 4f);
-            storyWaveBannerText.rectTransform.offsetMax = new Vector2(-12f, -4f);
+            storyWaveBannerText.characterSpacing = 2.5f;
+            storyWaveBannerText.enableAutoSizing = true;
+            storyWaveBannerText.fontSizeMin = 32f;
+            storyWaveBannerText.fontSizeMax = 50f;
+            storyWaveBannerText.rectTransform.anchorMin = new Vector2(0.12f, 0.36f);
+            storyWaveBannerText.rectTransform.anchorMax = new Vector2(0.88f, 0.63f);
+            storyWaveBannerText.rectTransform.offsetMin = Vector2.zero;
+            storyWaveBannerText.rectTransform.offsetMax = Vector2.zero;
+            AddOutline(storyWaveBannerText.rectTransform, new Color(0.02f, 0.03f, 0.10f, 0.98f), new Vector2(1.8f, -1.8f));
+
+            RectTransform progressTrack = CreatePanel(storyWaveBannerRoot, "ProgressTrack", new Color(0.04f, 0.18f, 0.30f, 0.88f));
+            progressTrack.anchorMin = new Vector2(0.20f, 0.26f);
+            progressTrack.anchorMax = new Vector2(0.72f, 0.288f);
+            progressTrack.offsetMin = Vector2.zero;
+            progressTrack.offsetMax = Vector2.zero;
+            AddOutline(progressTrack, new Color(0.25f, 0.92f, 1f, 0.34f), new Vector2(1f, -1f));
+
+            storyWaveBannerProgressFill = CreatePanel(progressTrack, "Fill", new Color(0.20f, 0.92f, 1f, 1f));
+            storyWaveBannerProgressFill.anchorMin = Vector2.zero;
+            storyWaveBannerProgressFill.anchorMax = new Vector2(0f, 1f);
+            storyWaveBannerProgressFill.pivot = new Vector2(0f, 0.5f);
+            storyWaveBannerProgressFill.offsetMin = Vector2.zero;
+            storyWaveBannerProgressFill.offsetMax = Vector2.zero;
+
+            storyWaveBannerProgressText = CreateText(storyWaveBannerRoot, "Progress", string.Empty, 18f, FontStyles.Bold, Gold);
+            storyWaveBannerProgressText.alignment = TextAlignmentOptions.Center;
+            storyWaveBannerProgressText.characterSpacing = 2f;
+            storyWaveBannerProgressText.enableAutoSizing = false;
+            storyWaveBannerProgressText.rectTransform.anchorMin = new Vector2(0.73f, 0.225f);
+            storyWaveBannerProgressText.rectTransform.anchorMax = new Vector2(0.86f, 0.34f);
+            storyWaveBannerProgressText.rectTransform.offsetMin = Vector2.zero;
+            storyWaveBannerProgressText.rectTransform.offsetMax = Vector2.zero;
+            AddOutline(storyWaveBannerProgressText.rectTransform, new Color(0.02f, 0.03f, 0.10f, 0.98f), new Vector2(1f, -1f));
             storyWaveBannerRoot.gameObject.SetActive(false);
 
             tutorialMaterialCounterRoot = CreatePanel(root, "TutorialMaterialCounter", new Color(0.002f, 0.022f, 0.032f, 0.82f));
@@ -3978,99 +4049,133 @@ namespace MahjongGame.Orbiosis
             modeSelectRoot.offsetMin = Vector2.zero;
             modeSelectRoot.offsetMax = Vector2.zero;
 
-            RectTransform modeBackdrop = CreatePanel(modeSelectRoot, "ModeSelectBackdrop", new Color(0.001f, 0.010f, 0.018f, 0.78f));
+            RectTransform modeBackdrop = CreatePanel(modeSelectRoot, "ModeSelectBackdrop", new Color(0.001f, 0.012f, 0.026f, 0.58f));
             Stretch(modeBackdrop);
             SetRaycastTarget(modeBackdrop, true);
 
-            RectTransform modeWindow = CreatePanel(modeSelectRoot, "ModeSelectWindow", new Color(0.002f, 0.030f, 0.040f, 0.98f));
-            modeWindow.anchorMin = new Vector2(0.045f, 0.125f);
-            modeWindow.anchorMax = new Vector2(0.955f, 0.915f);
+            RectTransform modeWindow = CreatePanel(modeSelectRoot, "ModeSelectWindow", Color.white);
+            modeWindow.anchorMin = new Vector2(-0.055f, -0.045f);
+            modeWindow.anchorMax = new Vector2(1.055f, 1.045f);
             modeWindow.offsetMin = Vector2.zero;
             modeWindow.offsetMax = Vector2.zero;
             SetRaycastTarget(modeWindow, false);
-            if (!ApplyUiSpriteFromTextureResource(modeWindow, TechPanelSpriteResourcePath, false, false))
-                AddOutline(modeWindow, new Color(0.16f, 0.86f, 1f, 0.46f), new Vector2(2f, -2f));
+            if (!ApplyUiSpriteFromTextureResource(modeWindow, ModeSelectWindowResourcePath))
+            {
+                Image modeWindowImage = modeWindow.GetComponent<Image>();
+                if (modeWindowImage != null)
+                {
+                    modeWindowImage.color = new Color(0.014f, 0.060f, 0.090f, 0.94f);
+                    modeWindowImage.sprite = GetStatusCapsuleSprite();
+                    modeWindowImage.type = Image.Type.Sliced;
+                }
+                AddOutline(modeWindow, new Color(0.18f, 0.80f, 0.94f, 0.34f), new Vector2(2f, -2f));
+            }
 
-            BuildModeSelectBlock(modeWindow, "StoryAdventureBlock", K("menu.story_adventure"), K("menu.story_adventure_body"), string.Empty, 0.700f, 0.950f, new Color(0.003f, 0.058f, 0.074f, 0.92f), Cyan, true, ShowStoryLevels);
-            BuildModeSelectBlock(modeWindow, "ChaosModeBlock", K("menu.chaos_mod"), K("menu.chaos_body"), K("menu.chaos_subtitle"), 0.405f, 0.655f, new Color(0.012f, 0.064f, 0.078f, 0.92f), Gold, true, () => BeginRun(GameMode.Endless));
-            BuildModeSelectBlock(modeWindow, "OnlineBattleBlock", K("menu.online_battle"), K("menu.online_body"), K("menu.in_development"), 0.110f, 0.360f, new Color(0.094f, 0.108f, 0.114f, 0.90f), new Color(0.55f, 0.60f, 0.64f, 0.50f), false, null);
-            CreateButton(modeSelectRoot, "ModeSelectBack", K("common.back"), new Vector2(0.330f, 0.025f), new Vector2(0.670f, 0.095f), Vector2.zero, Vector2.zero, 24f, ShowMenu);
+            RectTransform modeCardsRoot = CreatePanel(modeSelectRoot, "ModeCardsRoot", Color.clear);
+            modeCardsRoot.anchorMin = new Vector2(0f, 0.120f);
+            modeCardsRoot.anchorMax = new Vector2(1f, 0.950f);
+            modeCardsRoot.offsetMin = Vector2.zero;
+            modeCardsRoot.offsetMax = Vector2.zero;
+            SetRaycastTarget(modeCardsRoot, false);
+
+            BuildModeSelectBlock(modeCardsRoot, "StoryAdventureBlock", ModeSelectStoryCardResourcePath, K("menu.story_adventure"), K("menu.story_adventure_body"), string.Empty, 0.705f, 0.975f, new Color(0.025f, 0.165f, 0.225f, 0.97f), Cyan, ModeTitleEffectStyle.Story, Vector2.one, true, ShowStoryLevels);
+            BuildModeSelectBlock(modeCardsRoot, "ChaosModeBlock", ModeSelectChaosCardResourcePath, K("menu.chaos_mod"), K("menu.chaos_body"), K("menu.chaos_subtitle"), 0.410f, 0.680f, new Color(0.115f, 0.115f, 0.175f, 0.97f), Gold, ModeTitleEffectStyle.Chaos, Vector2.one, true, () => BeginRun(GameMode.Endless));
+            BuildModeSelectBlock(modeCardsRoot, "OnlineBattleBlock", ModeSelectOnlineCardResourcePath, K("menu.online_battle"), K("menu.online_body"), K("menu.in_development"), 0.115f, 0.385f, new Color(0.050f, 0.075f, 0.180f, 0.98f), new Color(0.52f, 0.32f, 1f, 1f), ModeTitleEffectStyle.Online, new Vector2(1.06f, 1.52f), false, null);
+            Button modeSelectBackButton = CreateButton(modeSelectRoot, "ModeSelectBack", K("common.back"), new Vector2(0.310f, 0.005f), new Vector2(0.690f, 0.112f), Vector2.zero, Vector2.zero, 36f, ShowMenu);
+            ApplyUiSpriteFromTextureResource(modeSelectBackButton.transform as RectTransform, ModeSelectBackButtonResourcePath, false, true);
             modeSelectRoot.gameObject.SetActive(false);
 
             BuildStoryLevelsPanel(menuRoot);
             BuildTutorialIntroDialog(menuRoot);
         }
 
-        private void BuildModeSelectBlock(RectTransform parent, string name, string titleKey, string bodyKey, string subtitleKey, float yMin, float yMax, Color bodyColor, Color accentColor, bool interactive, UnityEngine.Events.UnityAction action)
+        private enum ModeTitleEffectStyle
+        {
+            Story,
+            Chaos,
+            Online
+        }
+
+        private void BuildModeSelectBlock(RectTransform parent, string name, string spriteResourcePath, string titleKey, string bodyKey, string subtitleKey, float yMin, float yMax, Color bodyColor, Color accentColor, ModeTitleEffectStyle titleEffectStyle, Vector2 artworkScale, bool interactive, UnityEngine.Events.UnityAction action)
         {
             GameObject go = new GameObject(name, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
             go.transform.SetParent(parent, false);
             RectTransform rect = go.GetComponent<RectTransform>();
-            rect.anchorMin = new Vector2(0.070f, yMin);
-            rect.anchorMax = new Vector2(0.930f, yMax);
+            rect.anchorMin = new Vector2(0.040f, yMin);
+            rect.anchorMax = new Vector2(0.960f, yMax);
             rect.offsetMin = Vector2.zero;
             rect.offsetMax = Vector2.zero;
             rect.localScale = Vector3.one;
 
-            Image image = go.GetComponent<Image>();
-            image.color = bodyColor;
-            image.raycastTarget = interactive;
-            if (ApplyUiSpriteFromTextureResource(rect, TechPanelSpriteResourcePath, false, interactive))
+            Image hitArea = go.GetComponent<Image>();
+            hitArea.color = Color.clear;
+            hitArea.raycastTarget = interactive;
+
+            RectTransform artwork = CreatePanel(rect, "Artwork", Color.white);
+            Vector2 halfArtworkScale = artworkScale * 0.5f;
+            artwork.anchorMin = new Vector2(0.5f - halfArtworkScale.x, 0.5f - halfArtworkScale.y);
+            artwork.anchorMax = new Vector2(0.5f + halfArtworkScale.x, 0.5f + halfArtworkScale.y);
+            artwork.offsetMin = Vector2.zero;
+            artwork.offsetMax = Vector2.zero;
+            SetRaycastTarget(artwork, false);
+
+            Image artworkImage = artwork.GetComponent<Image>();
+            if (!ApplyUiSpriteFromTextureResource(artwork, spriteResourcePath))
             {
-                image.color = interactive ? Color.white : new Color(0.55f, 0.58f, 0.60f, 0.86f);
+                artworkImage.color = bodyColor;
+                artworkImage.sprite = GetStatusCapsuleSprite();
+                artworkImage.type = Image.Type.Sliced;
+                AddOutline(artwork, new Color(accentColor.r, accentColor.g, accentColor.b, 0.72f), new Vector2(2f, -2f));
             }
-            else
-            {
-                AddOutline(rect, accentColor, new Vector2(2f, -2f));
-            }
 
-            RectTransform tint = CreatePanel(rect, "Tint", bodyColor);
-            tint.anchorMin = new Vector2(0.055f, 0.145f);
-            tint.anchorMax = new Vector2(0.945f, 0.855f);
-            tint.offsetMin = Vector2.zero;
-            tint.offsetMax = Vector2.zero;
-            SetRaycastTarget(tint, false);
+            RectTransform titleAura = CreatePanel(rect, "TitleAura", new Color(accentColor.r, accentColor.g, accentColor.b, titleEffectStyle == ModeTitleEffectStyle.Chaos ? 0.105f : 0.085f));
+            bool isStoryTitle = titleEffectStyle == ModeTitleEffectStyle.Story;
+            titleAura.anchorMin = isStoryTitle ? new Vector2(0.055f, 0.585f) : new Vector2(0.135f, 0.605f);
+            titleAura.anchorMax = isStoryTitle ? new Vector2(0.945f, 0.890f) : new Vector2(0.865f, 0.875f);
+            titleAura.offsetMin = Vector2.zero;
+            titleAura.offsetMax = Vector2.zero;
+            Image titleAuraImage = titleAura.GetComponent<Image>();
+            titleAuraImage.sprite = GetStatusCapsuleSprite();
+            titleAuraImage.type = Image.Type.Sliced;
+            SetRaycastTarget(titleAura, false);
 
-            RectTransform topRail = CreatePanel(rect, "TopRail", accentColor);
-            topRail.anchorMin = new Vector2(0.220f, 0.820f);
-            topRail.anchorMax = new Vector2(0.780f, 0.838f);
-            topRail.offsetMin = Vector2.zero;
-            topRail.offsetMax = Vector2.zero;
-            SetRaycastTarget(topRail, false);
-
-            RectTransform bottomRail = CreatePanel(rect, "BottomRail", accentColor);
-            bottomRail.anchorMin = new Vector2(0.260f, 0.160f);
-            bottomRail.anchorMax = new Vector2(0.740f, 0.178f);
-            bottomRail.offsetMin = Vector2.zero;
-            bottomRail.offsetMax = Vector2.zero;
-            SetRaycastTarget(bottomRail, false);
-
-            Color titleColor = interactive ? Ink : new Color(0.70f, 0.74f, 0.76f, 1f);
-            TextMeshProUGUI title = CreateText(rect, "Title", titleKey, 36f, FontStyles.Bold, titleColor);
+            Color titleColor = Color.white;
+            TextMeshProUGUI title = CreateText(rect, "Title", titleKey, 60f, FontStyles.Bold, titleColor);
             title.alignment = TextAlignmentOptions.Center;
             title.textWrappingMode = TextWrappingModes.Normal;
-            title.rectTransform.anchorMin = new Vector2(0.095f, 0.565f);
-            title.rectTransform.anchorMax = new Vector2(0.905f, 0.790f);
+            title.fontSizeMin = 44f;
+            title.fontSizeMax = 60f;
+            title.outlineWidth = 0.10f;
+            title.outlineColor = new Color(0f, 0f, 0f, 0.48f);
+            title.rectTransform.anchorMin = new Vector2(0.090f, 0.625f);
+            title.rectTransform.anchorMax = new Vector2(0.930f, 0.855f);
             title.rectTransform.offsetMin = Vector2.zero;
             title.rectTransform.offsetMax = Vector2.zero;
+            ApplyModeTitleEffect(title, accentColor, titleEffectStyle);
 
             if (!string.IsNullOrEmpty(bodyKey))
             {
-                TextMeshProUGUI body = CreateText(rect, "Body", bodyKey, 21f, FontStyles.Bold, interactive ? MutedInk : new Color(0.58f, 0.62f, 0.64f, 1f));
+                bool hasSubtitle = !string.IsNullOrEmpty(subtitleKey);
+                TextMeshProUGUI body = CreateText(rect, "Body", bodyKey, 56f, FontStyles.Normal, new Color(0.90f, 0.95f, 1f, 1f));
                 body.alignment = TextAlignmentOptions.Center;
                 body.textWrappingMode = TextWrappingModes.Normal;
-                body.rectTransform.anchorMin = new Vector2(0.110f, 0.330f);
-                body.rectTransform.anchorMax = new Vector2(0.890f, 0.545f);
+                body.fontSizeMin = 38f;
+                body.fontSizeMax = 56f;
+                body.lineSpacing = 0f;
+                body.rectTransform.anchorMin = new Vector2(0.100f, hasSubtitle ? 0.300f : 0.265f);
+                body.rectTransform.anchorMax = new Vector2(0.930f, 0.610f);
                 body.rectTransform.offsetMin = Vector2.zero;
                 body.rectTransform.offsetMax = Vector2.zero;
             }
 
             if (!string.IsNullOrEmpty(subtitleKey))
             {
-                TextMeshProUGUI subtitle = CreateText(rect, "Subtitle", subtitleKey, 22f, FontStyles.Bold, interactive ? Gold : new Color(0.62f, 0.66f, 0.68f, 1f));
+                TextMeshProUGUI subtitle = CreateText(rect, "Subtitle", subtitleKey, 32f, FontStyles.Bold, interactive ? Gold : new Color(0.72f, 0.62f, 1f, 1f));
                 subtitle.alignment = TextAlignmentOptions.Center;
-                subtitle.rectTransform.anchorMin = new Vector2(0.110f, 0.205f);
-                subtitle.rectTransform.anchorMax = new Vector2(0.890f, 0.305f);
+                subtitle.fontSizeMin = 24f;
+                subtitle.fontSizeMax = 32f;
+                subtitle.rectTransform.anchorMin = new Vector2(0.105f, 0.135f);
+                subtitle.rectTransform.anchorMax = new Vector2(0.925f, 0.295f);
                 subtitle.rectTransform.offsetMin = Vector2.zero;
                 subtitle.rectTransform.offsetMax = Vector2.zero;
             }
@@ -4084,10 +4189,63 @@ namespace MahjongGame.Orbiosis
                 colors.pressedColor = new Color(0.66f, 0.82f, 0.92f, 1f);
                 colors.colorMultiplier = 1f;
                 button.colors = colors;
-                button.targetGraphic = image;
+                button.targetGraphic = artworkImage;
                 button.onClick.AddListener(PlayButtonClick);
                 button.onClick.AddListener(action);
             }
+        }
+
+        private static void ApplyModeTitleEffect(TextMeshProUGUI title, Color accentColor, ModeTitleEffectStyle style)
+        {
+            if (title == null)
+                return;
+
+            Color topColor;
+            Color bottomColor;
+            float outlineWidth;
+            float characterSpacing;
+            Vector2 glowDistance;
+
+            switch (style)
+            {
+                case ModeTitleEffectStyle.Chaos:
+                    topColor = new Color(1f, 0.98f, 0.88f, 1f);
+                    bottomColor = new Color(1f, 0.68f, 0.16f, 1f);
+                    outlineWidth = 0.145f;
+                    characterSpacing = 3.2f;
+                    glowDistance = new Vector2(0f, -1.4f);
+                    break;
+                case ModeTitleEffectStyle.Online:
+                    topColor = new Color(0.98f, 0.96f, 1f, 1f);
+                    bottomColor = new Color(0.67f, 0.50f, 1f, 1f);
+                    outlineWidth = 0.165f;
+                    characterSpacing = 2.2f;
+                    glowDistance = new Vector2(1.1f, -1.1f);
+                    break;
+                default:
+                    topColor = new Color(0.94f, 1f, 1f, 1f);
+                    bottomColor = new Color(0.24f, 0.92f, 1f, 1f);
+                    outlineWidth = 0.135f;
+                    characterSpacing = 1.4f;
+                    glowDistance = new Vector2(-1f, -1f);
+                    break;
+            }
+
+            title.enableVertexGradient = true;
+            title.colorGradient = new VertexGradient(topColor, topColor, bottomColor, bottomColor);
+            title.outlineWidth = outlineWidth;
+            title.outlineColor = new Color(accentColor.r, accentColor.g, accentColor.b, 0.92f);
+            title.characterSpacing = characterSpacing;
+
+            UnityEngine.UI.Outline glow = title.gameObject.AddComponent<UnityEngine.UI.Outline>();
+            glow.effectColor = new Color(accentColor.r, accentColor.g, accentColor.b, 0.28f);
+            glow.effectDistance = glowDistance;
+            glow.useGraphicAlpha = true;
+
+            Shadow depth = title.gameObject.AddComponent<Shadow>();
+            depth.effectColor = new Color(0f, 0f, 0f, 0.72f);
+            depth.effectDistance = new Vector2(0f, -1.8f);
+            depth.useGraphicAlpha = true;
         }
 
         private void BuildTutorialIntroDialog(RectTransform root)
@@ -4416,130 +4574,236 @@ namespace MahjongGame.Orbiosis
             Stretch(storyLevelsRoot);
             SetRaycastTarget(storyLevelsRoot, true);
 
-            RectTransform window = CreatePanel(storyLevelsRoot, "StoryWindow", new Color(0.002f, 0.030f, 0.040f, 0.98f));
-            window.anchorMin = new Vector2(0.045f, 0.125f);
-            window.anchorMax = new Vector2(0.955f, 0.915f);
+            RectTransform window = CreatePanel(storyLevelsRoot, "StoryWindow", Color.white);
+            window.anchorMin = new Vector2(-0.055f, -0.045f);
+            window.anchorMax = new Vector2(1.055f, 1.045f);
             window.offsetMin = Vector2.zero;
             window.offsetMax = Vector2.zero;
             SetRaycastTarget(window, false);
-            if (!ApplyUiSpriteFromTextureResource(window, TechPanelSpriteResourcePath, false, false))
+            if (!ApplyUiSpriteFromTextureResource(window, ModeSelectWindowResourcePath))
+            {
+                Image windowImage = window.GetComponent<Image>();
+                if (windowImage != null)
+                {
+                    windowImage.color = new Color(0.002f, 0.030f, 0.040f, 0.98f);
+                    windowImage.sprite = GetStatusCapsuleSprite();
+                    windowImage.type = Image.Type.Sliced;
+                }
                 AddOutline(window, new Color(0.16f, 0.86f, 1f, 0.46f), new Vector2(2f, -2f));
+            }
 
-            TextMeshProUGUI title = CreateText(window, "Title", K("story.levels"), 40f, FontStyles.Bold, Ink);
+            RectTransform headerAura = CreatePanel(storyLevelsRoot, "HeaderAura", new Color(Cyan.r, Cyan.g, Cyan.b, 0.085f));
+            headerAura.anchorMin = new Vector2(0.105f, 0.850f);
+            headerAura.anchorMax = new Vector2(0.895f, 0.940f);
+            headerAura.offsetMin = Vector2.zero;
+            headerAura.offsetMax = Vector2.zero;
+            Image headerAuraImage = headerAura.GetComponent<Image>();
+            headerAuraImage.sprite = GetStatusCapsuleSprite();
+            headerAuraImage.type = Image.Type.Sliced;
+            SetRaycastTarget(headerAura, false);
+
+            TextMeshProUGUI title = CreateText(storyLevelsRoot, "Title", K("story.levels"), 62f, FontStyles.Bold, Color.white);
             title.alignment = TextAlignmentOptions.Center;
-            title.rectTransform.anchorMin = new Vector2(0.090f, 0.875f);
-            title.rectTransform.anchorMax = new Vector2(0.910f, 0.960f);
+            title.fontSizeMin = 44f;
+            title.fontSizeMax = 62f;
+            title.rectTransform.anchorMin = new Vector2(0.100f, 0.870f);
+            title.rectTransform.anchorMax = new Vector2(0.900f, 0.935f);
             title.rectTransform.offsetMin = Vector2.zero;
             title.rectTransform.offsetMax = Vector2.zero;
+            ApplyModeTitleEffect(title, Cyan, ModeTitleEffectStyle.Story);
 
-            RectTransform titleRail = CreatePanel(window, "TitleRail", Cyan);
-            titleRail.anchorMin = new Vector2(0.250f, 0.852f);
-            titleRail.anchorMax = new Vector2(0.750f, 0.862f);
-            titleRail.offsetMin = Vector2.zero;
-            titleRail.offsetMax = Vector2.zero;
-            SetRaycastTarget(titleRail, false);
+            TextMeshProUGUI subtitle = CreateText(storyLevelsRoot, "Subtitle", K("story.choose_chapter"), 31f, FontStyles.Bold, new Color(0.78f, 0.90f, 0.98f, 1f));
+            subtitle.alignment = TextAlignmentOptions.Center;
+            subtitle.fontSizeMin = 24f;
+            subtitle.fontSizeMax = 31f;
+            subtitle.characterSpacing = 2f;
+            subtitle.rectTransform.anchorMin = new Vector2(0.120f, 0.810f);
+            subtitle.rectTransform.anchorMax = new Vector2(0.880f, 0.855f);
+            subtitle.rectTransform.offsetMin = Vector2.zero;
+            subtitle.rectTransform.offsetMax = Vector2.zero;
 
-            RectTransform minesCard = CreatePanel(window, "MinesCard", new Color(0.006f, 0.050f, 0.064f, 0.94f));
-            minesCard.anchorMin = new Vector2(0.065f, 0.235f);
-            minesCard.anchorMax = new Vector2(0.485f, 0.800f);
-            minesCard.offsetMin = Vector2.zero;
-            minesCard.offsetMax = Vector2.zero;
-            if (!ApplyUiSpriteFromTextureResource(minesCard, TechPanelSpriteResourcePath, false, true))
-                AddOutline(minesCard, new Color(0.16f, 0.86f, 1f, 0.34f), new Vector2(2f, -2f));
+            RectTransform scrollRoot = CreatePanel(storyLevelsRoot, "StoryChapterScroll", Color.clear);
+            scrollRoot.anchorMin = new Vector2(0.015f, 0.135f);
+            scrollRoot.anchorMax = new Vector2(0.985f, 0.805f);
+            scrollRoot.offsetMin = Vector2.zero;
+            scrollRoot.offsetMax = Vector2.zero;
+            SetRaycastTarget(scrollRoot, false);
 
-            RectTransform cardTint = CreatePanel(minesCard, "Tint", new Color(0.006f, 0.042f, 0.054f, 0.84f));
-            cardTint.anchorMin = new Vector2(0.045f, 0.095f);
-            cardTint.anchorMax = new Vector2(0.955f, 0.905f);
-            cardTint.offsetMin = Vector2.zero;
-            cardTint.offsetMax = Vector2.zero;
-            SetRaycastTarget(cardTint, false);
+            GameObject viewportObject = new GameObject("Viewport", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(RectMask2D));
+            viewportObject.transform.SetParent(scrollRoot, false);
+            RectTransform viewport = viewportObject.GetComponent<RectTransform>();
+            Stretch(viewport);
+            Image viewportImage = viewportObject.GetComponent<Image>();
+            viewportImage.color = new Color(0f, 0f, 0f, 0.001f);
+            viewportImage.raycastTarget = true;
 
-            RectTransform artPanel = CreatePanel(minesCard, "MinesSignal", new Color(0.004f, 0.038f, 0.050f, 0.76f));
-            artPanel.anchorMin = new Vector2(0.070f, 0.250f);
-            artPanel.anchorMax = new Vector2(0.330f, 0.780f);
-            artPanel.offsetMin = Vector2.zero;
-            artPanel.offsetMax = Vector2.zero;
-            AddOutline(artPanel, new Color(0.16f, 0.78f, 0.92f, 0.34f), new Vector2(1f, -1f));
-            AddTechScanCorners(artPanel);
+            GameObject contentObject = new GameObject("Content", typeof(RectTransform));
+            contentObject.transform.SetParent(viewport, false);
+            RectTransform content = contentObject.GetComponent<RectTransform>();
+            content.anchorMin = new Vector2(0f, 1f);
+            content.anchorMax = new Vector2(1f, 1f);
+            content.pivot = new Vector2(0.5f, 1f);
+            content.sizeDelta = new Vector2(0f, 1300f);
+            content.anchoredPosition = Vector2.zero;
 
-            TextMeshProUGUI signal = CreateText(artPanel, "Signal", "MINES", 36f, FontStyles.Bold, Gold);
-            signal.alignment = TextAlignmentOptions.Center;
-            signal.fontSizeMin = 24f;
-            signal.fontSizeMax = 42f;
-            Stretch(signal.rectTransform);
+            storyLevelsScrollRect = scrollRoot.gameObject.AddComponent<ScrollRect>();
+            storyLevelsScrollRect.viewport = viewport;
+            storyLevelsScrollRect.content = content;
+            storyLevelsScrollRect.horizontal = false;
+            storyLevelsScrollRect.vertical = true;
+            storyLevelsScrollRect.movementType = ScrollRect.MovementType.Elastic;
+            storyLevelsScrollRect.elasticity = 0.10f;
+            storyLevelsScrollRect.inertia = true;
+            storyLevelsScrollRect.decelerationRate = 0.135f;
+            storyLevelsScrollRect.scrollSensitivity = 72f;
+            storyLevelsScrollRect.verticalNormalizedPosition = 1f;
 
-            TextMeshProUGUI minesText = CreateText(minesCard, "Text", K("story.mines_card"), 23f, FontStyles.Bold, Ink);
-            minesText.alignment = TextAlignmentOptions.Left;
-            minesText.textWrappingMode = TextWrappingModes.Normal;
-            minesText.fontSizeMin = 18f;
-            minesText.fontSizeMax = 27f;
-            minesText.rectTransform.anchorMin = new Vector2(0.380f, 0.480f);
-            minesText.rectTransform.anchorMax = new Vector2(0.925f, 0.790f);
-            minesText.rectTransform.offsetMin = Vector2.zero;
-            minesText.rectTransform.offsetMax = Vector2.zero;
+            BuildStoryChapterCard(
+                content,
+                "MinesCard",
+                ModeSelectStoryCardResourcePath,
+                K("story.chapter_1"),
+                K("story.mines_title"),
+                K("story.mines_body"),
+                0.590f,
+                0.950f,
+                Cyan,
+                ModeTitleEffectStyle.Story,
+                StoryLevel.Mines);
 
-            RectTransform difficultyRow = CreatePanel(minesCard, "DifficultyRow", new Color(0f, 0f, 0f, 0f));
-            difficultyRow.anchorMin = new Vector2(0.380f, 0.220f);
-            difficultyRow.anchorMax = new Vector2(0.925f, 0.390f);
-            difficultyRow.offsetMin = Vector2.zero;
-            difficultyRow.offsetMax = Vector2.zero;
+            BuildStoryChapterCard(
+                content,
+                "ForwardDefenseCard",
+                ModeSelectChaosCardResourcePath,
+                K("story.chapter_2"),
+                K("story.defense_title"),
+                K("story.defense_body"),
+                0.170f,
+                0.530f,
+                Gold,
+                ModeTitleEffectStyle.Chaos,
+                StoryLevel.ForwardDefense);
 
-            CreateButton(difficultyRow, "MinesEasy", K("difficulty.easy"), new Vector2(0.000f, 0.08f), new Vector2(0.305f, 0.92f), Vector2.zero, Vector2.zero, 20f, () => BeginStoryLevel(StoryLevel.Mines, StoryDifficulty.Easy));
-            CreateButton(difficultyRow, "MinesMedium", K("difficulty.medium"), new Vector2(0.345f, 0.08f), new Vector2(0.650f, 0.92f), Vector2.zero, Vector2.zero, 20f, () => BeginStoryLevel(StoryLevel.Mines, StoryDifficulty.Medium));
-            CreateButton(difficultyRow, "MinesHardcore", K("difficulty.hardcore"), new Vector2(0.690f, 0.08f), new Vector2(1.000f, 0.92f), Vector2.zero, Vector2.zero, 19f, () => BeginStoryLevel(StoryLevel.Mines, StoryDifficulty.Hardcore));
-
-            RectTransform defenseCard = CreatePanel(window, "ForwardDefenseCard", new Color(0.064f, 0.018f, 0.014f, 0.94f));
-            defenseCard.anchorMin = new Vector2(0.515f, 0.235f);
-            defenseCard.anchorMax = new Vector2(0.935f, 0.800f);
-            defenseCard.offsetMin = Vector2.zero;
-            defenseCard.offsetMax = Vector2.zero;
-            if (!ApplyUiSpriteFromTextureResource(defenseCard, TechPanelSpriteResourcePath, false, true))
-                AddOutline(defenseCard, new Color(1f, 0.24f, 0.10f, 0.34f), new Vector2(2f, -2f));
-
-            RectTransform defenseTint = CreatePanel(defenseCard, "Tint", new Color(0.050f, 0.012f, 0.010f, 0.84f));
-            defenseTint.anchorMin = new Vector2(0.045f, 0.095f);
-            defenseTint.anchorMax = new Vector2(0.955f, 0.905f);
-            defenseTint.offsetMin = Vector2.zero;
-            defenseTint.offsetMax = Vector2.zero;
-            SetRaycastTarget(defenseTint, false);
-
-            RectTransform defenseArtPanel = CreatePanel(defenseCard, "DefenseSignal", new Color(0.058f, 0.014f, 0.012f, 0.76f));
-            defenseArtPanel.anchorMin = new Vector2(0.070f, 0.250f);
-            defenseArtPanel.anchorMax = new Vector2(0.330f, 0.780f);
-            defenseArtPanel.offsetMin = Vector2.zero;
-            defenseArtPanel.offsetMax = Vector2.zero;
-            AddOutline(defenseArtPanel, new Color(1f, 0.22f, 0.08f, 0.34f), new Vector2(1f, -1f));
-            AddTechScanCorners(defenseArtPanel);
-
-            TextMeshProUGUI defenseSignal = CreateText(defenseArtPanel, "Signal", "DEFENSE", 29f, FontStyles.Bold, new Color(1f, 0.34f, 0.12f, 1f));
-            defenseSignal.alignment = TextAlignmentOptions.Center;
-            defenseSignal.fontSizeMin = 19f;
-            defenseSignal.fontSizeMax = 34f;
-            Stretch(defenseSignal.rectTransform);
-
-            TextMeshProUGUI defenseText = CreateText(defenseCard, "Text", "Передовая оборона: сторожи, турели, релейные щиты, перехватчики и командный узел после прорыва минного фронта.", 21f, FontStyles.Bold, Ink);
-            defenseText.alignment = TextAlignmentOptions.Left;
-            defenseText.textWrappingMode = TextWrappingModes.Normal;
-            defenseText.fontSizeMin = 16f;
-            defenseText.fontSizeMax = 24f;
-            defenseText.rectTransform.anchorMin = new Vector2(0.380f, 0.450f);
-            defenseText.rectTransform.anchorMax = new Vector2(0.925f, 0.795f);
-            defenseText.rectTransform.offsetMin = Vector2.zero;
-            defenseText.rectTransform.offsetMax = Vector2.zero;
-
-            RectTransform defenseDifficultyRow = CreatePanel(defenseCard, "DifficultyRow", new Color(0f, 0f, 0f, 0f));
-            defenseDifficultyRow.anchorMin = new Vector2(0.380f, 0.220f);
-            defenseDifficultyRow.anchorMax = new Vector2(0.925f, 0.390f);
-            defenseDifficultyRow.offsetMin = Vector2.zero;
-            defenseDifficultyRow.offsetMax = Vector2.zero;
-
-            CreateButton(defenseDifficultyRow, "DefenseEasy", K("difficulty.easy"), new Vector2(0.000f, 0.08f), new Vector2(0.305f, 0.92f), Vector2.zero, Vector2.zero, 20f, () => BeginStoryLevel(StoryLevel.ForwardDefense, StoryDifficulty.Easy));
-            CreateButton(defenseDifficultyRow, "DefenseMedium", K("difficulty.medium"), new Vector2(0.345f, 0.08f), new Vector2(0.650f, 0.92f), Vector2.zero, Vector2.zero, 20f, () => BeginStoryLevel(StoryLevel.ForwardDefense, StoryDifficulty.Medium));
-            CreateButton(defenseDifficultyRow, "DefenseHardcore", K("difficulty.hardcore"), new Vector2(0.690f, 0.08f), new Vector2(1.000f, 0.92f), Vector2.zero, Vector2.zero, 19f, () => BeginStoryLevel(StoryLevel.ForwardDefense, StoryDifficulty.Hardcore));
-
-            CreateButton(storyLevelsRoot, "BackToModes", K("common.back"), new Vector2(0.330f, 0.025f), new Vector2(0.670f, 0.095f), Vector2.zero, Vector2.zero, 24f, ShowModeSelect);
+            Button backButton = CreateButton(storyLevelsRoot, "BackToModes", K("common.back"), new Vector2(0.310f, 0.015f), new Vector2(0.690f, 0.115f), Vector2.zero, Vector2.zero, 34f, ShowModeSelect);
+            ApplyUiSpriteFromTextureResource(backButton.transform as RectTransform, ModeSelectBackButtonResourcePath, false, true);
 
             storyLevelsRoot.gameObject.SetActive(false);
+        }
+
+        private void BuildStoryChapterCard(RectTransform parent, string name, string spriteResourcePath, string chapterKey, string titleKey, string bodyKey, float yMin, float yMax, Color accentColor, ModeTitleEffectStyle titleEffectStyle, StoryLevel level)
+        {
+            RectTransform card = CreatePanel(parent, name, Color.clear);
+            card.anchorMin = new Vector2(0.040f, yMin);
+            card.anchorMax = new Vector2(0.960f, yMax);
+            card.offsetMin = Vector2.zero;
+            card.offsetMax = Vector2.zero;
+            SetRaycastTarget(card, false);
+
+            RectTransform artwork = CreatePanel(card, "Artwork", Color.white);
+            Stretch(artwork);
+            SetRaycastTarget(artwork, false);
+            if (!ApplyUiSpriteFromTextureResource(artwork, spriteResourcePath))
+            {
+                Image artworkImage = artwork.GetComponent<Image>();
+                artworkImage.color = Color.Lerp(new Color(0.004f, 0.028f, 0.048f, 0.98f), accentColor, 0.12f);
+                artworkImage.sprite = GetStatusCapsuleSprite();
+                artworkImage.type = Image.Type.Sliced;
+                AddOutline(artwork, new Color(accentColor.r, accentColor.g, accentColor.b, 0.60f), new Vector2(2f, -2f));
+            }
+
+            TextMeshProUGUI chapter = CreateText(card, "Chapter", chapterKey, 25f, FontStyles.Bold, accentColor);
+            chapter.alignment = TextAlignmentOptions.Center;
+            chapter.fontSizeMin = 20f;
+            chapter.fontSizeMax = 25f;
+            chapter.characterSpacing = 3f;
+            chapter.rectTransform.anchorMin = new Vector2(0.250f, 0.820f);
+            chapter.rectTransform.anchorMax = new Vector2(0.750f, 0.930f);
+            chapter.rectTransform.offsetMin = Vector2.zero;
+            chapter.rectTransform.offsetMax = Vector2.zero;
+
+            RectTransform titleAura = CreatePanel(card, "TitleAura", new Color(accentColor.r, accentColor.g, accentColor.b, 0.10f));
+            titleAura.anchorMin = new Vector2(0.100f, 0.590f);
+            titleAura.anchorMax = new Vector2(0.900f, 0.820f);
+            titleAura.offsetMin = Vector2.zero;
+            titleAura.offsetMax = Vector2.zero;
+            Image auraImage = titleAura.GetComponent<Image>();
+            auraImage.sprite = GetStatusCapsuleSprite();
+            auraImage.type = Image.Type.Sliced;
+            SetRaycastTarget(titleAura, false);
+
+            TextMeshProUGUI title = CreateText(card, "Title", titleKey, 50f, FontStyles.Bold, Color.white);
+            title.alignment = TextAlignmentOptions.Center;
+            title.textWrappingMode = TextWrappingModes.Normal;
+            title.fontSizeMin = 36f;
+            title.fontSizeMax = 50f;
+            title.rectTransform.anchorMin = new Vector2(0.075f, 0.600f);
+            title.rectTransform.anchorMax = new Vector2(0.925f, 0.810f);
+            title.rectTransform.offsetMin = Vector2.zero;
+            title.rectTransform.offsetMax = Vector2.zero;
+            ApplyModeTitleEffect(title, accentColor, titleEffectStyle);
+
+            TextMeshProUGUI body = CreateText(card, "Body", bodyKey, 34f, FontStyles.Normal, new Color(0.90f, 0.95f, 1f, 1f));
+            body.alignment = TextAlignmentOptions.Center;
+            body.textWrappingMode = TextWrappingModes.Normal;
+            body.fontSizeMin = 25f;
+            body.fontSizeMax = 34f;
+            body.lineSpacing = 0f;
+            body.rectTransform.anchorMin = new Vector2(0.085f, 0.350f);
+            body.rectTransform.anchorMax = new Vector2(0.915f, 0.585f);
+            body.rectTransform.offsetMin = Vector2.zero;
+            body.rectTransform.offsetMax = Vector2.zero;
+
+            RectTransform difficultyRow = CreatePanel(card, "DifficultyRow", Color.clear);
+            difficultyRow.anchorMin = new Vector2(0.075f, 0.070f);
+            difficultyRow.anchorMax = new Vector2(0.925f, 0.340f);
+            difficultyRow.offsetMin = Vector2.zero;
+            difficultyRow.offsetMax = Vector2.zero;
+            SetRaycastTarget(difficultyRow, false);
+
+            CreateStoryDifficultyButton(difficultyRow, name + "Easy", K("difficulty.easy"), new Vector2(0.000f, 0.02f), new Vector2(0.310f, 0.98f), new Color(0.16f, 0.88f, 0.96f, 1f), () => BeginStoryLevel(level, StoryDifficulty.Easy));
+            CreateStoryDifficultyButton(difficultyRow, name + "Medium", K("difficulty.medium"), new Vector2(0.345f, 0.02f), new Vector2(0.655f, 0.98f), Gold, () => BeginStoryLevel(level, StoryDifficulty.Medium));
+            CreateStoryDifficultyButton(difficultyRow, name + "Hardcore", K("difficulty.hardcore"), new Vector2(0.690f, 0.02f), new Vector2(1.000f, 0.98f), new Color(1f, 0.34f, 0.18f, 1f), () => BeginStoryLevel(level, StoryDifficulty.Hardcore));
+        }
+
+        private Button CreateStoryDifficultyButton(Transform parent, string name, string label, Vector2 anchorMin, Vector2 anchorMax, Color accentColor, UnityEngine.Events.UnityAction action)
+        {
+            GameObject go = new GameObject(name, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Button));
+            go.transform.SetParent(parent, false);
+            RectTransform rect = go.GetComponent<RectTransform>();
+            rect.anchorMin = anchorMin;
+            rect.anchorMax = anchorMax;
+            rect.offsetMin = Vector2.zero;
+            rect.offsetMax = Vector2.zero;
+            rect.localScale = Vector3.one;
+
+            Image image = go.GetComponent<Image>();
+            image.sprite = GetStatusCapsuleSprite();
+            image.type = Image.Type.Sliced;
+            image.color = Color.Lerp(new Color(0.006f, 0.030f, 0.050f, 0.98f), accentColor, 0.17f);
+            image.raycastTarget = true;
+            AddOutline(rect, new Color(accentColor.r, accentColor.g, accentColor.b, 0.64f), new Vector2(1f, -1f));
+
+            Button button = go.GetComponent<Button>();
+            ColorBlock colors = button.colors;
+            colors.normalColor = Color.white;
+            colors.highlightedColor = Color.Lerp(Color.white, accentColor, 0.22f);
+            colors.pressedColor = Color.Lerp(Color.white, accentColor, 0.48f);
+            colors.colorMultiplier = 1f;
+            button.colors = colors;
+            button.targetGraphic = image;
+            button.onClick.AddListener(PlayButtonClick);
+            button.onClick.AddListener(action);
+
+            TextMeshProUGUI text = CreateText(go.transform, "Label", label, 29f, FontStyles.Bold, Color.white);
+            Stretch(text.rectTransform);
+            text.rectTransform.offsetMin = new Vector2(7f, 0f);
+            text.rectTransform.offsetMax = new Vector2(-7f, 0f);
+            text.fontSizeMin = 20f;
+            text.fontSizeMax = 29f;
+            text.outlineWidth = 0.10f;
+            text.outlineColor = new Color(0f, 0f, 0f, 0.65f);
+            text.raycastTarget = false;
+            return button;
         }
 
         private void BuildMenuHangarDoorOverlay(RectTransform root)
@@ -6500,7 +6764,15 @@ namespace MahjongGame.Orbiosis
             if (modeSelectRoot != null)
                 modeSelectRoot.gameObject.SetActive(false);
             if (storyLevelsRoot != null)
+            {
                 storyLevelsRoot.gameObject.SetActive(true);
+                storyLevelsRoot.SetAsLastSibling();
+            }
+            if (storyLevelsScrollRect != null)
+            {
+                storyLevelsScrollRect.StopMovement();
+                storyLevelsScrollRect.verticalNormalizedPosition = 1f;
+            }
             if (statusText != null)
                 statusText.text = L("status.story_select");
         }
@@ -8635,20 +8907,20 @@ namespace MahjongGame.Orbiosis
 
         private void SetupAudio()
         {
-            musicClip = Resources.Load<AudioClip>(MusicClipResourcePath);
-            buttonClickClip = Resources.Load<AudioClip>(ButtonClickClipResourcePath);
-            droneBreakClip = Resources.Load<AudioClip>(DroneBreakClipResourcePath);
-            enemyDeathClip = Resources.Load<AudioClip>(EnemyDeathClipResourcePath);
-            coreCannonShotClip = Resources.Load<AudioClip>(CoreCannonShotClipResourcePath);
-            rocketShotClip = Resources.Load<AudioClip>(RocketShotClipResourcePath);
-            repairWeldingClip = Resources.Load<AudioClip>(RepairWeldingClipResourcePath);
-            laserModuleLoopClip = Resources.Load<AudioClip>(LaserModuleLoopClipResourcePath);
-            generatorShieldChargeLoopClip = Resources.Load<AudioClip>(GeneratorShieldChargeLoopClipResourcePath);
-            arcElectricClip = Resources.Load<AudioClip>(ArcElectricClipResourcePath);
-            railSpikeShotClip = Resources.Load<AudioClip>(RailSpikeShotClipResourcePath);
-            partPickupClip = Resources.Load<AudioClip>(PartPickupClipResourcePath);
-            crafterCraftLoopClip = Resources.Load<AudioClip>(CrafterCraftLoopClipResourcePath);
-            victoryClip = Resources.Load<AudioClip>(VictoryClipResourcePath);
+            musicClip = global::DownloadedResources.Load<AudioClip>(MusicClipResourcePath);
+            buttonClickClip = global::DownloadedResources.Load<AudioClip>(ButtonClickClipResourcePath);
+            droneBreakClip = global::DownloadedResources.Load<AudioClip>(DroneBreakClipResourcePath);
+            enemyDeathClip = global::DownloadedResources.Load<AudioClip>(EnemyDeathClipResourcePath);
+            coreCannonShotClip = global::DownloadedResources.Load<AudioClip>(CoreCannonShotClipResourcePath);
+            rocketShotClip = global::DownloadedResources.Load<AudioClip>(RocketShotClipResourcePath);
+            repairWeldingClip = global::DownloadedResources.Load<AudioClip>(RepairWeldingClipResourcePath);
+            laserModuleLoopClip = global::DownloadedResources.Load<AudioClip>(LaserModuleLoopClipResourcePath);
+            generatorShieldChargeLoopClip = global::DownloadedResources.Load<AudioClip>(GeneratorShieldChargeLoopClipResourcePath);
+            arcElectricClip = global::DownloadedResources.Load<AudioClip>(ArcElectricClipResourcePath);
+            railSpikeShotClip = global::DownloadedResources.Load<AudioClip>(RailSpikeShotClipResourcePath);
+            partPickupClip = global::DownloadedResources.Load<AudioClip>(PartPickupClipResourcePath);
+            crafterCraftLoopClip = global::DownloadedResources.Load<AudioClip>(CrafterCraftLoopClipResourcePath);
+            victoryClip = global::DownloadedResources.Load<AudioClip>(VictoryClipResourcePath);
 
             musicSource = gameObject.AddComponent<AudioSource>();
             musicSource.playOnAwake = false;
@@ -8700,7 +8972,7 @@ namespace MahjongGame.Orbiosis
                 return;
 
             if (musicClip == null)
-                musicClip = Resources.Load<AudioClip>(MusicClipResourcePath);
+                musicClip = global::DownloadedResources.Load<AudioClip>(MusicClipResourcePath);
 
             if (musicSource.clip == null)
                 musicSource.clip = musicClip;
@@ -8722,7 +8994,7 @@ namespace MahjongGame.Orbiosis
                 return;
 
             if (buttonClickClip == null)
-                buttonClickClip = Resources.Load<AudioClip>(ButtonClickClipResourcePath);
+                buttonClickClip = global::DownloadedResources.Load<AudioClip>(ButtonClickClipResourcePath);
 
             if (buttonClickClip != null)
                 sfxSource.PlayOneShot(buttonClickClip, 0.82f);
@@ -8734,7 +9006,7 @@ namespace MahjongGame.Orbiosis
                 return;
 
             if (victoryClip == null)
-                victoryClip = Resources.Load<AudioClip>(VictoryClipResourcePath);
+                victoryClip = global::DownloadedResources.Load<AudioClip>(VictoryClipResourcePath);
 
             if (victoryClip != null)
                 sfxSource.PlayOneShot(victoryClip, 0.92f);
@@ -8746,7 +9018,7 @@ namespace MahjongGame.Orbiosis
                 return;
 
             if (droneBreakClip == null)
-                droneBreakClip = Resources.Load<AudioClip>(DroneBreakClipResourcePath);
+                droneBreakClip = global::DownloadedResources.Load<AudioClip>(DroneBreakClipResourcePath);
 
             if (droneBreakClip != null)
                 sfxSource.PlayOneShot(droneBreakClip, 0.95f);
@@ -8758,7 +9030,7 @@ namespace MahjongGame.Orbiosis
                 return;
 
             if (enemyDeathClip == null)
-                enemyDeathClip = Resources.Load<AudioClip>(EnemyDeathClipResourcePath);
+                enemyDeathClip = global::DownloadedResources.Load<AudioClip>(EnemyDeathClipResourcePath);
 
             if (enemyDeathClip != null)
                 sfxSource.PlayOneShot(enemyDeathClip, 0.86f);
@@ -8770,7 +9042,7 @@ namespace MahjongGame.Orbiosis
                 return;
 
             if (coreCannonShotClip == null)
-                coreCannonShotClip = Resources.Load<AudioClip>(CoreCannonShotClipResourcePath);
+                coreCannonShotClip = global::DownloadedResources.Load<AudioClip>(CoreCannonShotClipResourcePath);
 
             if (coreCannonShotClip != null)
                 sfxSource.PlayOneShot(coreCannonShotClip, 0.58f);
@@ -8782,7 +9054,7 @@ namespace MahjongGame.Orbiosis
                 return;
 
             if (rocketShotClip == null)
-                rocketShotClip = Resources.Load<AudioClip>(RocketShotClipResourcePath);
+                rocketShotClip = global::DownloadedResources.Load<AudioClip>(RocketShotClipResourcePath);
 
             if (rocketShotClip != null)
                 sfxSource.PlayOneShot(rocketShotClip, 0.78f);
@@ -8794,7 +9066,7 @@ namespace MahjongGame.Orbiosis
                 return;
 
             if (arcElectricClip == null)
-                arcElectricClip = Resources.Load<AudioClip>(ArcElectricClipResourcePath);
+                arcElectricClip = global::DownloadedResources.Load<AudioClip>(ArcElectricClipResourcePath);
 
             if (arcElectricClip != null)
                 sfxSource.PlayOneShot(arcElectricClip, 0.74f);
@@ -8806,7 +9078,7 @@ namespace MahjongGame.Orbiosis
                 return;
 
             if (railSpikeShotClip == null)
-                railSpikeShotClip = Resources.Load<AudioClip>(RailSpikeShotClipResourcePath);
+                railSpikeShotClip = global::DownloadedResources.Load<AudioClip>(RailSpikeShotClipResourcePath);
 
             if (railSpikeShotClip != null)
                 sfxSource.PlayOneShot(railSpikeShotClip, 0.72f);
@@ -8818,7 +9090,7 @@ namespace MahjongGame.Orbiosis
                 return;
 
             if (partPickupClip == null)
-                partPickupClip = Resources.Load<AudioClip>(PartPickupClipResourcePath);
+                partPickupClip = global::DownloadedResources.Load<AudioClip>(PartPickupClipResourcePath);
 
             if (partPickupClip != null)
                 sfxSource.PlayOneShot(partPickupClip, 0.56f);
@@ -8837,7 +9109,7 @@ namespace MahjongGame.Orbiosis
             }
 
             if (repairWeldingClip == null)
-                repairWeldingClip = Resources.Load<AudioClip>(RepairWeldingClipResourcePath);
+                repairWeldingClip = global::DownloadedResources.Load<AudioClip>(RepairWeldingClipResourcePath);
 
             if (repairSfxSource.clip == null)
                 repairSfxSource.clip = repairWeldingClip;
@@ -8859,7 +9131,7 @@ namespace MahjongGame.Orbiosis
             }
 
             if (laserModuleLoopClip == null)
-                laserModuleLoopClip = Resources.Load<AudioClip>(LaserModuleLoopClipResourcePath);
+                laserModuleLoopClip = global::DownloadedResources.Load<AudioClip>(LaserModuleLoopClipResourcePath);
 
             if (laserSfxSource.clip == null)
                 laserSfxSource.clip = laserModuleLoopClip;
@@ -8881,7 +9153,7 @@ namespace MahjongGame.Orbiosis
             }
 
             if (generatorShieldChargeLoopClip == null)
-                generatorShieldChargeLoopClip = Resources.Load<AudioClip>(GeneratorShieldChargeLoopClipResourcePath);
+                generatorShieldChargeLoopClip = global::DownloadedResources.Load<AudioClip>(GeneratorShieldChargeLoopClipResourcePath);
 
             if (generatorChargeSfxSource.clip == null)
                 generatorChargeSfxSource.clip = generatorShieldChargeLoopClip;
@@ -8904,7 +9176,7 @@ namespace MahjongGame.Orbiosis
             }
 
             if (crafterCraftLoopClip == null)
-                crafterCraftLoopClip = Resources.Load<AudioClip>(CrafterCraftLoopClipResourcePath);
+                crafterCraftLoopClip = global::DownloadedResources.Load<AudioClip>(CrafterCraftLoopClipResourcePath);
 
             if (crafterCraftSfxSource.clip == null)
                 crafterCraftSfxSource.clip = crafterCraftLoopClip;
@@ -11350,24 +11622,123 @@ namespace MahjongGame.Orbiosis
 
         private IEnumerator StoryWaveBannerRoutine(int wave)
         {
-            if (storyWaveBannerRoot == null || storyWaveBannerText == null)
+            if (storyWaveBannerRoot == null || storyWaveBannerText == null || storyWaveBannerCanvasGroup == null)
                 yield break;
 
             storyWaveBannerRoot.gameObject.SetActive(true);
             storyWaveBannerRoot.SetAsLastSibling();
             int maxWave = selectedStoryLevel == StoryLevel.ForwardDefense ? StoryForwardDefenseWaveCount : StoryMinesWaveCount;
-            storyWaveBannerText.text = "WAVE " + Mathf.Clamp(wave, 1, maxWave) + " / " + maxWave;
-            storyWaveBannerText.color = Gold;
+            int clampedWave = Mathf.Clamp(wave, 1, maxWave);
+            storyWaveBannerText.text = L("story.wave") + " " + clampedWave;
+            storyWaveBannerText.color = Ink;
+            if (storyWaveBannerChapterText != null)
+                storyWaveBannerChapterText.text = ResolveStoryWaveChapterTitle();
+            if (storyWaveBannerProgressText != null)
+                storyWaveBannerProgressText.text = clampedWave.ToString("00") + " / " + maxWave.ToString("00");
+            if (storyWaveBannerProgressFill != null)
+                storyWaveBannerProgressFill.anchorMax = new Vector2(clampedWave / (float)Mathf.Max(1, maxWave), 1f);
+
+            const float enterSeconds = 0.28f;
+            const float holdSeconds = 1.22f;
+            const float exitSeconds = 0.34f;
+            Vector2 restingPosition = Vector2.zero;
+
+            storyWaveBannerCanvasGroup.alpha = 0f;
+            storyWaveBannerRoot.anchoredPosition = restingPosition + Vector2.up * 44f;
+            storyWaveBannerRoot.localScale = Vector3.one * 0.88f;
 
             float t = 0f;
-            while (t < 1.6f)
+            while (t < enterSeconds)
             {
-                t += Time.deltaTime;
-                float pulse = 1f + Mathf.Sin(t * 10f) * 0.035f;
+                if (ShouldSuppressStoryWaveBanner())
+                {
+                    ResetStoryWaveBannerVisual();
+                    storyWaveBannerRoutine = null;
+                    yield break;
+                }
+
+                t += Time.unscaledDeltaTime;
+                float normalized = Mathf.Clamp01(t / enterSeconds);
+                float eased = 1f - Mathf.Pow(1f - normalized, 3f);
+                storyWaveBannerCanvasGroup.alpha = eased;
+                storyWaveBannerRoot.anchoredPosition = restingPosition + Vector2.up * Mathf.Lerp(44f, 0f, eased);
+                storyWaveBannerRoot.localScale = Vector3.one * Mathf.Lerp(0.88f, 1f, eased);
+                yield return null;
+            }
+
+            storyWaveBannerCanvasGroup.alpha = 1f;
+            storyWaveBannerRoot.anchoredPosition = restingPosition;
+            storyWaveBannerRoot.localScale = Vector3.one;
+
+            t = 0f;
+            while (t < holdSeconds)
+            {
+                if (ShouldSuppressStoryWaveBanner())
+                {
+                    ResetStoryWaveBannerVisual();
+                    storyWaveBannerRoutine = null;
+                    yield break;
+                }
+
+                t += Time.unscaledDeltaTime;
+                float pulse = 1f + Mathf.Sin(t * 5.5f) * 0.008f;
                 storyWaveBannerRoot.localScale = Vector3.one * pulse;
                 yield return null;
             }
 
+            t = 0f;
+            while (t < exitSeconds)
+            {
+                if (ShouldSuppressStoryWaveBanner())
+                {
+                    ResetStoryWaveBannerVisual();
+                    storyWaveBannerRoutine = null;
+                    yield break;
+                }
+
+                t += Time.unscaledDeltaTime;
+                float normalized = Mathf.Clamp01(t / exitSeconds);
+                float eased = normalized * normalized;
+                storyWaveBannerCanvasGroup.alpha = 1f - eased;
+                storyWaveBannerRoot.anchoredPosition = restingPosition + Vector2.up * Mathf.Lerp(0f, 26f, eased);
+                storyWaveBannerRoot.localScale = Vector3.one * Mathf.Lerp(1f, 0.96f, eased);
+                yield return null;
+            }
+
+            ResetStoryWaveBannerVisual();
+            storyWaveBannerRoutine = null;
+        }
+
+        private string ResolveStoryWaveChapterTitle()
+        {
+            switch (selectedStoryLevel)
+            {
+                case StoryLevel.ForwardDefense:
+                    return L("story.chapter_2") + "  ·  " + L("story.defense_title");
+                case StoryLevel.Mines:
+                    return L("story.chapter_1") + "  ·  " + L("story.mines_title");
+                default:
+                    return L("menu.tutorial");
+            }
+        }
+
+        private bool ShouldSuppressStoryWaveBanner()
+        {
+            return (settingsRoot != null && settingsRoot.gameObject.activeInHierarchy)
+                || (upgradeRoot != null && upgradeRoot.gameObject.activeInHierarchy)
+                || (storyDialogRoot != null && storyDialogRoot.gameObject.activeInHierarchy)
+                || (gameOverOverlay != null && gameOverOverlay.activeInHierarchy)
+                || (tutorialResultOverlay != null && tutorialResultOverlay.activeInHierarchy);
+        }
+
+        private void ResetStoryWaveBannerVisual()
+        {
+            if (storyWaveBannerCanvasGroup != null)
+                storyWaveBannerCanvasGroup.alpha = 0f;
+            if (storyWaveBannerRoot == null)
+                return;
+
+            storyWaveBannerRoot.anchoredPosition = Vector2.zero;
             storyWaveBannerRoot.localScale = Vector3.one;
             storyWaveBannerRoot.gameObject.SetActive(false);
         }
@@ -11379,11 +11750,7 @@ namespace MahjongGame.Orbiosis
                 StopCoroutine(storyWaveBannerRoutine);
                 storyWaveBannerRoutine = null;
             }
-            if (storyWaveBannerRoot != null)
-            {
-                storyWaveBannerRoot.localScale = Vector3.one;
-                storyWaveBannerRoot.gameObject.SetActive(false);
-            }
+            ResetStoryWaveBannerVisual();
         }
 
         private void ResetRunData(bool resetOrbVisual = true)
@@ -26290,10 +26657,15 @@ namespace MahjongGame.Orbiosis
             DoorFx doorFx = DoorFx.EnsureRuntime();
             if (doorFx != null && doorFx.isActiveAndEnabled && doorFx.IsReady())
             {
-                doorFx.LoadScene(MainSceneName, OrbiosisDoorSpriteResourcePath);
+                doorFx.LoadScene(
+                    MainSceneName,
+                    OrbiosisDoorSpriteResourcePath,
+                    false,
+                    MahjongGame.SceneOrientationPolicy.ApplyLandscapeOnly);
                 return;
             }
 
+            MahjongGame.SceneOrientationPolicy.ApplyLandscapeOnly();
             SceneManager.LoadScene(MainSceneName);
         }
 
@@ -26366,9 +26738,9 @@ namespace MahjongGame.Orbiosis
             if (string.Equals(resourcePath, OrbStationSpriteResourcePath, System.StringComparison.Ordinal) && orbStationSprite != null)
                 return orbStationSprite;
 
-            Sprite directSprite = Resources.Load<Sprite>(resourcePath);
+            Sprite directSprite = global::DownloadedResources.Load<Sprite>(resourcePath);
             if (directSprite == null)
-                directSprite = Resources.Load<Sprite>(resourcePath + "_0");
+                directSprite = global::DownloadedResources.Load<Sprite>(resourcePath + "_0");
             if (directSprite != null)
             {
                 resourceSpriteCache[resourcePath] = directSprite;
@@ -26377,7 +26749,7 @@ namespace MahjongGame.Orbiosis
                 return directSprite;
             }
 
-            Texture2D texture = Resources.Load<Texture2D>(resourcePath);
+            Texture2D texture = global::DownloadedResources.Load<Texture2D>(resourcePath);
             if (texture == null)
                 return null;
 

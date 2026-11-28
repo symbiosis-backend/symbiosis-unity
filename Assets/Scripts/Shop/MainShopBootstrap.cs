@@ -5,8 +5,6 @@ namespace MahjongGame
 {
     public static class MainShopBootstrap
     {
-        private const string MainSceneName = "Main";
-
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void Initialize()
         {
@@ -51,7 +49,7 @@ namespace MahjongGame
 
         private static bool ShouldCreateShop(string sceneName)
         {
-            return sceneName == MainSceneName;
+            return MainSceneResponsiveLayout.IsMainHubScene(sceneName);
         }
     }
 }

@@ -9,6 +9,8 @@ namespace Dynasty.Legacy.CorrosionCollapse.Players
         [SerializeField] private float moveSpeed = 4.5f;
         [SerializeField] private Renderer targetRenderer;
 
+        private MaterialPropertyBlock propertyBlock;
+
         public PlayerState State { get; private set; }
 
         public void Bind(PlayerState state, Color color)
@@ -22,7 +24,11 @@ namespace Dynasty.Legacy.CorrosionCollapse.Players
 
             if (targetRenderer != null)
             {
-                targetRenderer.material.color = color;
+                propertyBlock ??= new MaterialPropertyBlock();
+                targetRenderer.GetPropertyBlock(propertyBlock);
+                propertyBlock.SetColor("_BaseColor", color);
+                propertyBlock.SetColor("_Color", color);
+                targetRenderer.SetPropertyBlock(propertyBlock);
             }
 
             SnapToNode(state.currentNode);

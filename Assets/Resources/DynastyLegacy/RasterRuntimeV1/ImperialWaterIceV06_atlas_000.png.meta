@@ -1,0 +1,871 @@
+fileFormatVersion: 2
+guid: 5799af7a710b1324b99fc9f4bc8bdd00
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1719656289934659143
+    second: ImperialWaterIceV06_atlas_000_0
+  - first:
+      213: -5646544435484553525
+    second: ImperialWaterIceV06_atlas_000_1
+  - first:
+      213: -530030319402707254
+    second: ImperialWaterIceV06_atlas_000_2
+  - first:
+      213: -2261482299715738772
+    second: ImperialWaterIceV06_atlas_000_3
+  - first:
+      213: 8774653656615101616
+    second: ImperialWaterIceV06_atlas_000_4
+  - first:
+      213: -6281185708643170531
+    second: ImperialWaterIceV06_atlas_000_5
+  - first:
+      213: 727530195461749991
+    second: ImperialWaterIceV06_atlas_000_6
+  - first:
+      213: -8288259728763087360
+    second: ImperialWaterIceV06_atlas_000_7
+  - first:
+      213: 6095769886319456171
+    second: ImperialWaterIceV06_atlas_000_8
+  - first:
+      213: -1028193935901973749
+    second: ImperialWaterIceV06_atlas_000_9
+  - first:
+      213: 3280520348645642434
+    second: ImperialWaterIceV06_atlas_000_10
+  - first:
+      213: -7497652081784191948
+    second: ImperialWaterIceV06_atlas_000_11
+  - first:
+      213: 6207867351224304293
+    second: ImperialWaterIceV06_atlas_000_12
+  - first:
+      213: 2187409538953436470
+    second: ImperialWaterIceV06_atlas_000_13
+  - first:
+      213: 2284718435506314953
+    second: ImperialWaterIceV06_atlas_000_14
+  - first:
+      213: -6470228775037156135
+    second: ImperialWaterIceV06_atlas_000_15
+  - first:
+      213: -550167472045361743
+    second: ImperialWaterIceV06_atlas_000_16
+  - first:
+      213: 59397024757762068
+    second: ImperialWaterIceV06_atlas_000_17
+  - first:
+      213: -2479362429069440235
+    second: ImperialWaterIceV06_atlas_000_18
+  - first:
+      213: -4256654972994209220
+    second: ImperialWaterIceV06_atlas_000_19
+  - first:
+      213: 1559952207380667268
+    second: ImperialWaterIceV06_atlas_000_20
+  - first:
+      213: -6071699180838776533
+    second: ImperialWaterIceV06_atlas_000_21
+  - first:
+      213: 6610727446670969345
+    second: ImperialWaterIceV06_atlas_000_22
+  - first:
+      213: -1638189746999613588
+    second: ImperialWaterIceV06_atlas_000_23
+  - first:
+      213: 6198997779240895201
+    second: ImperialWaterIceV06_atlas_000_24
+  - first:
+      213: -652899584704358268
+    second: ImperialWaterIceV06_atlas_000_25
+  - first:
+      213: 6292683242232654142
+    second: ImperialWaterIceV06_atlas_000_26
+  - first:
+      213: 8453350158946332841
+    second: ImperialWaterIceV06_atlas_000_27
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 75
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ImperialWaterIceV06_atlas_000_0
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 1385
+        width: 86
+        height: 660
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b1bda627bd8228e0800000000000000
+      internalID: -1719656289934659143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialWaterIceV06_atlas_000_1
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 1462
+        width: 368
+        height: 583
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bce0c7aa0c173a1b0800000000000000
+      internalID: -5646544435484553525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialWaterIceV06_atlas_000_2
+      rect:
+        serializedVersion: 2
+        x: 469
+        y: 1563
+        width: 61
+        height: 482
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac690d39b34f4a8f0800000000000000
+      internalID: -530030319402707254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialWaterIceV06_atlas_000_3
+      rect:
+        serializedVersion: 2
+        x: 536
+        y: 1563
+        width: 61
+        height: 482
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c632c9b84d99d90e0800000000000000
+      internalID: -2261482299715738772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialWaterIceV06_atlas_000_4
+      rect:
+        serializedVersion: 2
+        x: 603
+        y: 1616
+        width: 44
+        height: 429
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b420a5b205d5c970800000000000000
+      internalID: 8774653656615101616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialWaterIceV06_atlas_000_5
+      rect:
+        serializedVersion: 2
+        x: 653
+        y: 1616
+        width: 44
+        height: 429
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d17401c80eeb4d8a0800000000000000
+      internalID: -6281185708643170531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialWaterIceV06_atlas_000_6
+      rect:
+        serializedVersion: 2
+        x: 703
+        y: 1826
+        width: 143
+        height: 219
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ec3edfabd4b81a00800000000000000
+      internalID: 727530195461749991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialWaterIceV06_atlas_000_7
+      rect:
+        serializedVersion: 2
+        x: 852
+        y: 1826
+        width: 143
+        height: 219
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00696e490bf2afc80800000000000000
+      internalID: -8288259728763087360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialWaterIceV06_atlas_000_8
+      rect:
+        serializedVersion: 2
+        x: 1001
+        y: 1826
+        width: 143
+        height: 219
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: baf28923a66889450800000000000000
+      internalID: 6095769886319456171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialWaterIceV06_atlas_000_9
+      rect:
+        serializedVersion: 2
+        x: 1150
+        y: 1826
+        width: 143
+        height: 219
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b032a5a101f1bb1f0800000000000000
+      internalID: -1028193935901973749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialWaterIceV06_atlas_000_10
+      rect:
+        serializedVersion: 2
+        x: 1299
+        y: 1834
+        width: 160
+        height: 211
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c0d67b40efb68d20800000000000000
+      internalID: 3280520348645642434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialWaterIceV06_atlas_000_11
+      rect:
+        serializedVersion: 2
+        x: 1465
+        y: 1893
+        width: 85
+        height: 152
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43409c7e72df2f790800000000000000
+      internalID: -7497652081784191948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialWaterIceV06_atlas_000_12
+      rect:
+        serializedVersion: 2
+        x: 1556
+        y: 1893
+        width: 85
+        height: 152
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a2487a1776c62650800000000000000
+      internalID: 6207867351224304293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialWaterIceV06_atlas_000_13
+      rect:
+        serializedVersion: 2
+        x: 1647
+        y: 2037
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63dde93e26d3b5e10800000000000000
+      internalID: 2187409538953436470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialWaterIceV06_atlas_000_14
+      rect:
+        serializedVersion: 2
+        x: 1696
+        y: 2037
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ced328ef43f4bf10800000000000000
+      internalID: 2284718435506314953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialWaterIceV06_atlas_000_15
+      rect:
+        serializedVersion: 2
+        x: 1710
+        y: 2037
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d44668b5312536a0800000000000000
+      internalID: -6470228775037156135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialWaterIceV06_atlas_000_16
+      rect:
+        serializedVersion: 2
+        x: 1760
+        y: 2037
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b5f2cd59996d58f0800000000000000
+      internalID: -550167472045361743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialWaterIceV06_atlas_000_17
+      rect:
+        serializedVersion: 2
+        x: 1773
+        y: 1923
+        width: 82
+        height: 122
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 418c661874503d000800000000000000
+      internalID: 59397024757762068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialWaterIceV06_atlas_000_18
+      rect:
+        serializedVersion: 2
+        x: 1861
+        y: 1923
+        width: 82
+        height: 122
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51bcdd9c109879dd0800000000000000
+      internalID: -2479362429069440235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialWaterIceV06_atlas_000_19
+      rect:
+        serializedVersion: 2
+        x: 1653
+        y: 1910
+        width: 46
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3ab743dad25de4c0800000000000000
+      internalID: -4256654972994209220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialWaterIceV06_atlas_000_20
+      rect:
+        serializedVersion: 2
+        x: 1715
+        y: 1910
+        width: 46
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48bd283844016a510800000000000000
+      internalID: 1559952207380667268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialWaterIceV06_atlas_000_21
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 1260
+        width: 105
+        height: 119
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b211317a3cdfcbba0800000000000000
+      internalID: -6071699180838776533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialWaterIceV06_atlas_000_22
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 1260
+        width: 105
+        height: 119
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10a8fbd66950ebb50800000000000000
+      internalID: 6610727446670969345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialWaterIceV06_atlas_000_23
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 1264
+        width: 66
+        height: 115
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c67a667ca1bf349e0800000000000000
+      internalID: -1638189746999613588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialWaterIceV06_atlas_000_24
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 1268
+        width: 89
+        height: 111
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e2c613f2a3470650800000000000000
+      internalID: 6198997779240895201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialWaterIceV06_atlas_000_25
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 1268
+        width: 89
+        height: 111
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48852b3794f60f6f0800000000000000
+      internalID: -652899584704358268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialWaterIceV06_atlas_000_26
+      rect:
+        serializedVersion: 2
+        x: 487
+        y: 1333
+        width: 34
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e39a459911a145750800000000000000
+      internalID: 6292683242232654142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialWaterIceV06_atlas_000_27
+      rect:
+        serializedVersion: 2
+        x: 527
+        y: 1333
+        width: 34
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a0fcf98e25505570800000000000000
+      internalID: 8453350158946332841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ImperialWaterIceV06_atlas_000_0: -1719656289934659143
+      ImperialWaterIceV06_atlas_000_1: -5646544435484553525
+      ImperialWaterIceV06_atlas_000_10: 3280520348645642434
+      ImperialWaterIceV06_atlas_000_11: -7497652081784191948
+      ImperialWaterIceV06_atlas_000_12: 6207867351224304293
+      ImperialWaterIceV06_atlas_000_13: 2187409538953436470
+      ImperialWaterIceV06_atlas_000_14: 2284718435506314953
+      ImperialWaterIceV06_atlas_000_15: -6470228775037156135
+      ImperialWaterIceV06_atlas_000_16: -550167472045361743
+      ImperialWaterIceV06_atlas_000_17: 59397024757762068
+      ImperialWaterIceV06_atlas_000_18: -2479362429069440235
+      ImperialWaterIceV06_atlas_000_19: -4256654972994209220
+      ImperialWaterIceV06_atlas_000_2: -530030319402707254
+      ImperialWaterIceV06_atlas_000_20: 1559952207380667268
+      ImperialWaterIceV06_atlas_000_21: -6071699180838776533
+      ImperialWaterIceV06_atlas_000_22: 6610727446670969345
+      ImperialWaterIceV06_atlas_000_23: -1638189746999613588
+      ImperialWaterIceV06_atlas_000_24: 6198997779240895201
+      ImperialWaterIceV06_atlas_000_25: -652899584704358268
+      ImperialWaterIceV06_atlas_000_26: 6292683242232654142
+      ImperialWaterIceV06_atlas_000_27: 8453350158946332841
+      ImperialWaterIceV06_atlas_000_3: -2261482299715738772
+      ImperialWaterIceV06_atlas_000_4: 8774653656615101616
+      ImperialWaterIceV06_atlas_000_5: -6281185708643170531
+      ImperialWaterIceV06_atlas_000_6: 727530195461749991
+      ImperialWaterIceV06_atlas_000_7: -8288259728763087360
+      ImperialWaterIceV06_atlas_000_8: 6095769886319456171
+      ImperialWaterIceV06_atlas_000_9: -1028193935901973749
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

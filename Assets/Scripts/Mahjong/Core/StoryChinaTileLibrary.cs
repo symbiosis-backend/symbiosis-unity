@@ -49,7 +49,7 @@ namespace MahjongGame
             for (int i = 0; i < TileIds.Length; i++)
             {
                 string id = TileIds[i];
-                Texture2D texture = Resources.Load<Texture2D>(ResourceRoot + id);
+                Texture2D texture = global::DownloadedResources.Load<Texture2D>(ResourceRoot + id);
                 if (texture == null)
                 {
                     Debug.LogWarning($"[StoryChinaTileLibrary] Missing China tile texture: {id}");

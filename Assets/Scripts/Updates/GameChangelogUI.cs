@@ -18,7 +18,7 @@ namespace MahjongGame
     {
         private const string ChangelogUrl = "https://dlsymbiosis.com/updates/changelog";
         private const string ChangelogPageUrl = "https://dlsymbiosis.com/changelog";
-        private const string VisibleSceneName = "Main";
+        private const string VisibleSceneName = "DynastyLegacy";
 
         private static GameChangelogUI instance;
 

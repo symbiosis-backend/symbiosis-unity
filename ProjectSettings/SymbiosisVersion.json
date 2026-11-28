@@ -1,7 +1,7 @@
 {
-  "versionName": "1.0.25",
-  "versionCode": 100027,
+  "versionName": "1.0.30",
+  "versionCode": 100047,
   "minimumVersionCode": 1,
   "forceUpdate": false,
-  "releaseNotes": "iOS App Review compliance update\n\nAdded Terms and Community Guidelines acceptance, full in-app account deletion, and clearer chat reporting and blocking guidance while retaining the latest gameplay fixes."
+  "releaseNotes": "A smaller initial installation with separate background resource downloads. Updated loading screen with progress, remaining packages and estimated time. First full installation reinitializes cached game content before entry. Illustrated stations, refreshed dialogue and rewards, home restoration, character needs, improved tooltips and localization."
 }

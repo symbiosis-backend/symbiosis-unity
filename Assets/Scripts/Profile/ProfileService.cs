@@ -7,6 +7,12 @@ using UnityEngine.Networking;
 
 namespace MahjongGame
 {
+    public enum ProfileRenameTarget
+    {
+        ProfileName = 0,
+        DynastyName = 1
+    }
+
     [DisallowMultipleComponent]
     public sealed class ProfileService : MonoBehaviour
     {
@@ -17,6 +23,8 @@ namespace MahjongGame
         private LocalProfileStorage storage;
         private PlayerProfile currentProfile;
         private string lastServerError = string.Empty;
+        private bool lastServerProfileLoadSucceeded;
+        private bool lastServerProfileLoadTemporarilyUnavailable;
         private string runtimeSessionToken = string.Empty;
         private bool sessionRecoveryInProgress;
         private bool lastSessionRecoverySucceeded;
@@ -34,6 +42,8 @@ namespace MahjongGame
         private const string KeyAppliedProfileResetId = "symbiosis_applied_profile_reset_id";
         private const string KeyDeviceId = "symbiosis_server_device_id";
         private const string KeySessionToken = "symbiosis_server_session_token";
+        private const string KeySessionTokenClearPending = "symbiosis_server_session_token_clear_pending";
+        private const string AndroidSecureSessionStoreClass = "com.ozkullar.symbiosis.auth.SecureSessionTokenStore";
         private const string KeyRememberProfile = "symbiosis_remember_profile";
         private const string KeyRememberedAccountEmail = "symbiosis_remembered_account_email";
         private const string KeyRememberedAccountPassword = "symbiosis_remembered_account_password";
@@ -41,7 +51,29 @@ namespace MahjongGame
 
         public PlayerProfile Current => currentProfile;
         public string LastServerError => lastServerError;
+        public bool LastServerProfileLoadSucceeded => lastServerProfileLoadSucceeded;
+        public bool LastServerProfileLoadTemporarilyUnavailable => lastServerProfileLoadTemporarilyUnavailable;
+        public bool RequiresInteractiveLogin { get; private set; }
         public string CurrentSessionToken => GetSessionToken();
+
+        public static string GetCurrentSessionToken()
+        {
+            return GetSessionToken();
+        }
+
+        public static void ApplySessionAuthorization(UnityWebRequest request)
+        {
+            ApplySessionAuthorization(request, GetSessionToken());
+        }
+
+        public static void ApplySessionAuthorization(UnityWebRequest request, string token)
+        {
+            if (request == null)
+                return;
+
+            if (!string.IsNullOrWhiteSpace(token))
+                request.SetRequestHeader("Authorization", "Bearer " + token);
+        }
         public bool RememberProfile => ShouldRememberProfile();
         public bool HasRememberedAccount => ShouldRememberProfile() && HasRememberedAccountCredentials();
         public bool HasVerifiedOzkullarDeveloperSession =>
@@ -63,6 +95,12 @@ namespace MahjongGame
             }
         }
         public bool CanAutoLoadProfile => ShouldRememberProfile() && (!string.IsNullOrWhiteSpace(GetSessionToken()) || HasProfile());
+        public bool LastAccountAllowsMultipleProfiles { get; private set; }
+
+        private static bool AllowsMultipleProfiles(ServerAccountDto account) =>
+            account != null && (account.isDeveloper ||
+                string.Equals(account.dynastyId, "DY-OZKULLAR-DEV", StringComparison.Ordinal));
+
         public AccountSlotInfo[] LastAccountSlots { get; private set; } = Array.Empty<AccountSlotInfo>();
         public string LastAccountDynastyName { get; private set; } = string.Empty;
 
@@ -162,6 +200,8 @@ namespace MahjongGame
         {
             int requestAuthenticationGeneration = authenticationGeneration;
             lastServerError = string.Empty;
+            lastServerProfileLoadSucceeded = false;
+            lastServerProfileLoadTemporarilyUnavailable = false;
 
             ServerBootstrapRequest payload = new ServerBootstrapRequest
             {
@@ -184,19 +224,32 @@ namespace MahjongGame
                     ApplyServerUser(response.user);
                     StoreSessionToken(response.token);
                     loaded = true;
+                    lastServerProfileLoadSucceeded = true;
                     Debug.Log("[ProfileService] Server profile loaded");
                 },
                 requestError =>
                 {
                     error = requestError;
                 },
-                logErrors: false
+                logErrors: false,
+                onTransportFailure: transient => lastServerProfileLoadTemporarilyUnavailable = transient
             );
 
             if (authenticationGeneration != requestAuthenticationGeneration)
                 yield break;
 
-            if (loaded || !IsProfileNotFoundError(error))
+            if (loaded)
+                yield break;
+
+            if (IsSessionAuthenticationError(error))
+            {
+                // Keep the local profile as an offline reserve, but never let a stale
+                // token make Entry treat that cache as a freshly authenticated user.
+                ClearSessionToken();
+                yield break;
+            }
+
+            if (!IsProfileNotFoundError(error))
                 yield break;
 
             ClearServerIdentityPrefs();
@@ -219,6 +272,7 @@ namespace MahjongGame
 
                     ApplyServerUser(response.user);
                     StoreSessionToken(response.token);
+                    lastServerProfileLoadSucceeded = true;
                     Debug.Log("[ProfileService] Server profile recreated after stale session");
                 }
             );
@@ -402,6 +456,162 @@ namespace MahjongGame
             {
                 EndExplicitAuthentication(loginGeneration);
             }
+        }
+
+        public IEnumerator RequestGoogleAuthChallenge(Action<bool, string, string> completed)
+        {
+            lastServerError = string.Empty;
+            ServerGoogleChallengeRequest payload = new ServerGoogleChallengeRequest
+            {
+                deviceId = GetOrCreateDeviceId()
+            };
+
+            bool ok = false;
+            string nonce = string.Empty;
+            string error = string.Empty;
+            yield return SendProfileRequest(
+                "/auth/google/challenge",
+                JsonUtility.ToJson(payload),
+                response =>
+                {
+                    nonce = response.nonce ?? string.Empty;
+                    ok = !string.IsNullOrWhiteSpace(nonce);
+                },
+                requestError => error = requestError,
+                requireUser: false
+            );
+
+            completed?.Invoke(ok, string.IsNullOrWhiteSpace(error) ? lastServerError : error, nonce);
+        }
+
+        public IEnumerator ExchangeGoogleIdToken(
+            string idToken,
+            string nonce,
+            Action<GoogleProfileAuthResult> completed)
+        {
+            lastServerError = string.Empty;
+            ServerGoogleExchangeRequest payload = new ServerGoogleExchangeRequest
+            {
+                deviceId = GetOrCreateDeviceId(),
+                idToken = idToken ?? string.Empty,
+                nonce = nonce ?? string.Empty
+            };
+
+            GoogleProfileAuthResult result = GoogleProfileAuthResult.Failed(string.Empty);
+            yield return SendProfileRequest(
+                "/auth/google/exchange",
+                JsonUtility.ToJson(payload),
+                response =>
+                {
+                    LastAccountDynastyName = response.account != null
+                        ? response.account.dynastyName ?? string.Empty
+                        : string.Empty;
+                    LastAccountAllowsMultipleProfiles = AllowsMultipleProfiles(response.account);
+                    LastAccountSlots = ToAccountSlotInfo(response.profiles);
+
+                    result = new GoogleProfileAuthResult
+                    {
+                        Success = true,
+                        NeedsRegistration = response.needsRegistration,
+                        NeedsProfileSelection = response.needsProfileSelection,
+                        Error = string.Empty,
+                        AuthFlowToken = response.authFlowToken ?? string.Empty,
+                        GoogleEmail = response.googleEmail ?? string.Empty,
+                        DynastyName = LastAccountDynastyName,
+                        Slots = LastAccountSlots
+                    };
+                },
+                requestError => result = GoogleProfileAuthResult.Failed(requestError),
+                requireUser: false
+            );
+
+            completed?.Invoke(result);
+        }
+
+        public IEnumerator SelectGoogleProfile(
+            string authFlowToken,
+            int slotIndex,
+            Action<bool, string> completed)
+        {
+            lastServerError = string.Empty;
+            ServerGoogleSelectRequest payload = new ServerGoogleSelectRequest
+            {
+                deviceId = GetOrCreateDeviceId(),
+                authFlowToken = authFlowToken ?? string.Empty,
+                slotIndex = Mathf.Clamp(slotIndex, 1, 3)
+            };
+
+            bool ok = false;
+            string error = string.Empty;
+            yield return SendProfileRequest(
+                "/auth/google/select-profile",
+                JsonUtility.ToJson(payload),
+                response =>
+                {
+                    ApplyServerUser(response.user);
+                    SetRememberProfile(true);
+                    StoreSessionToken(response.token);
+                    LastAccountDynastyName = response.account != null
+                        ? response.account.dynastyName ?? string.Empty
+                        : LastAccountDynastyName;
+                    LastAccountAllowsMultipleProfiles = AllowsMultipleProfiles(response.account);
+                    LastAccountSlots = ToAccountSlotInfo(response.profiles);
+                    ok = true;
+                },
+                requestError => error = requestError
+            );
+
+            completed?.Invoke(ok, string.IsNullOrWhiteSpace(error) ? lastServerError : error);
+        }
+
+        public IEnumerator CompleteGoogleProfile(
+            string authFlowToken,
+            string dynastyName,
+            string nickname,
+            int slotIndex,
+            int avatarId,
+            int age,
+            PlayerGender gender,
+            GameLanguage language,
+            Action<bool, string> completed)
+        {
+            lastServerError = string.Empty;
+            ServerGoogleCompleteProfileRequest payload = new ServerGoogleCompleteProfileRequest
+            {
+                deviceId = GetOrCreateDeviceId(),
+                authFlowToken = authFlowToken ?? string.Empty,
+                dynastyName = string.IsNullOrWhiteSpace(dynastyName) ? string.Empty : dynastyName.Trim(),
+                nickname = string.IsNullOrWhiteSpace(nickname) ? "Player" : nickname.Trim(),
+                slotIndex = Mathf.Clamp(slotIndex, 1, 3),
+                avatarId = Mathf.Max(0, avatarId),
+                age = Mathf.Clamp(age, 0, 120),
+                gender = ToServerGender(gender),
+                language = ToServerLanguage(language),
+                isProfilePublic = currentProfile == null || currentProfile.IsProfilePublic
+            };
+
+            bool ok = false;
+            string error = string.Empty;
+            yield return SendProfileRequest(
+                "/auth/google/complete-profile",
+                JsonUtility.ToJson(payload),
+                response =>
+                {
+                    ApplyServerUser(response.user);
+                    SetRememberProfile(true);
+                    StoreSessionToken(response.token);
+                    LastAccountDynastyName = response.account != null
+                        ? response.account.dynastyName ?? string.Empty
+                        : LastAccountDynastyName;
+                    LastAccountAllowsMultipleProfiles = AllowsMultipleProfiles(response.account);
+                    LastAccountSlots = ToAccountSlotInfo(response.profiles);
+                    ok = true;
+                },
+                requestError => error = requestError,
+                requireUser: false
+            );
+
+            completed?.Invoke(ok, string.IsNullOrWhiteSpace(error) ? lastServerError : error);
         }
 
         private IEnumerator LoginOnServerInternal(
@@ -611,8 +821,10 @@ namespace MahjongGame
                 return false;
 
             return error.IndexOf("invalid session", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                   error.IndexOf("invalid-session", StringComparison.OrdinalIgnoreCase) >= 0 ||
                    error.IndexOf("session expired", StringComparison.OrdinalIgnoreCase) >= 0 ||
                    error.IndexOf("unauthorized", StringComparison.OrdinalIgnoreCase) >= 0 ||
+                   error.Equals("Account authentication required", StringComparison.OrdinalIgnoreCase) ||
                    error.IndexOf("401", StringComparison.OrdinalIgnoreCase) >= 0;
         }
 
@@ -707,7 +919,8 @@ namespace MahjongGame
             if (ok && slotResponse != null)
             {
                 LastAccountDynastyName = slotResponse.account != null ? slotResponse.account.dynastyName ?? string.Empty : string.Empty;
-                LastAccountSlots = ToAccountSlotInfo(slotResponse.profiles);
+                LastAccountAllowsMultipleProfiles = AllowsMultipleProfiles(slotResponse.account);
+                    LastAccountSlots = ToAccountSlotInfo(slotResponse.profiles);
             }
 
             completed?.Invoke(ok, string.IsNullOrWhiteSpace(error) ? lastServerError : error, LastAccountSlots, LastAccountDynastyName);
@@ -752,7 +965,8 @@ namespace MahjongGame
             if (ok && slotResponse != null)
             {
                 LastAccountDynastyName = slotResponse.account != null ? slotResponse.account.dynastyName ?? string.Empty : LastAccountDynastyName;
-                LastAccountSlots = ToAccountSlotInfo(slotResponse.profiles);
+                LastAccountAllowsMultipleProfiles = AllowsMultipleProfiles(slotResponse.account);
+                    LastAccountSlots = ToAccountSlotInfo(slotResponse.profiles);
 
                 if (currentProfile != null && currentProfile.ProfileSlotIndex == payload.slotIndex)
                 {
@@ -861,6 +1075,82 @@ namespace MahjongGame
                 StartCoroutine(UpdateProfilePrivacyOnServer(token, isPublic));
         }
 
+        public IEnumerator RenameIdentityOnServer(
+            ProfileRenameTarget target,
+            string newName,
+            Action<bool, string, int> completed)
+        {
+            if (currentProfile == null)
+            {
+                completed?.Invoke(false, "profile.rename.profile_unavailable", 0);
+                yield break;
+            }
+
+            string token = GetSessionToken();
+            if (string.IsNullOrWhiteSpace(token))
+            {
+                completed?.Invoke(false, "profile.rename.invalid_session", 0);
+                yield break;
+            }
+
+            ProfileRenameRequest payload = new ProfileRenameRequest
+            {
+                token = token,
+                target = target == ProfileRenameTarget.DynastyName ? "dynasty" : "profile",
+                newName = string.IsNullOrWhiteSpace(newName) ? string.Empty : newName.Trim()
+            };
+
+            bool ok = false;
+            string error = string.Empty;
+            int spentAmethyst = 0;
+            yield return SendProfileRequest(
+                "/profiles/rename",
+                JsonUtility.ToJson(payload),
+                response =>
+                {
+                    spentAmethyst = Mathf.Max(0, response.spentAmethyst);
+                    ApplyServerUser(response.user);
+                    ok = true;
+                },
+                requestError => error = requestError,
+                logErrors: false
+            );
+
+            completed?.Invoke(ok, string.IsNullOrWhiteSpace(error) ? lastServerError : error, spentAmethyst);
+        }
+
+        public void SyncSelectedProfileTitle(string titleId)
+        {
+            if (currentProfile == null || !currentProfile.HasServerProfileTitle(titleId))
+                return;
+
+            string token = GetSessionToken();
+            if (string.IsNullOrWhiteSpace(token))
+                return;
+
+            StartCoroutine(UpdateSelectedProfileTitleOnServer(token, titleId.Trim()));
+        }
+
+        public void SyncBattleRankToServer()
+        {
+            if (currentProfile == null)
+                return;
+
+            currentProfile.EnsureData();
+            MahjongBattleData battle = currentProfile.Mahjong != null
+                ? currentProfile.Mahjong.Battle
+                : null;
+            if (battle == null)
+                return;
+
+            string token = GetSessionToken();
+            if (string.IsNullOrWhiteSpace(token))
+                return;
+
+            int rankPoints = Mathf.Max(0, battle.RankPoints);
+            StartCoroutine(UpdateBattleRankOnServer(token, rankPoints));
+        }
+
         private IEnumerator UpdateProfilePrivacyOnServer(string token, bool isPublic)
         {
             ProfilePrivacyRequest payload = new ProfilePrivacyRequest
@@ -875,6 +1165,41 @@ namespace MahjongGame
                 response => ApplyServerUser(response.user),
                 requestError => Debug.LogWarning("[ProfileService] Profile privacy update failed: " + requestError),
                 logErrors: false
+            );
+        }
+
+        private IEnumerator UpdateSelectedProfileTitleOnServer(string token, string titleId)
+        {
+            ProfileTitleRequest payload = new ProfileTitleRequest
+            {
+                token = token,
+                selectedProfileTitle = titleId
+            };
+
+            yield return SendProfileRequest(
+                "/profiles/title",
+                JsonUtility.ToJson(payload),
+                response => ApplyServerUser(response.user),
+                requestError => Debug.LogWarning("[ProfileService] Profile title update failed: " + requestError),
+                logErrors: false
+            );
+        }
+
+        private IEnumerator UpdateBattleRankOnServer(string token, int rankPoints)
+        {
+            BattleRankRequest payload = new BattleRankRequest
+            {
+                token = token,
+                rankPoints = Mathf.Max(0, rankPoints)
+            };
+
+            yield return SendProfileRequest(
+                "/profiles/battle-rank",
+                JsonUtility.ToJson(payload),
+                _ => { },
+                requestError => Debug.LogWarning("[ProfileService] Battle rank sync failed: " + requestError),
+                logErrors: false,
+                requireUser: false
             );
         }
 
@@ -977,6 +1302,13 @@ namespace MahjongGame
             PlayerPrefs.Save();
         }
 
+        public void PrepareForInteractiveLogin()
+        {
+            CancelPendingAuthentication();
+            ClearSessionToken();
+            RequiresInteractiveLogin = true;
+        }
+
         public void ChangeProfile()
         {
             CancelPendingAuthentication();
@@ -1016,12 +1348,14 @@ namespace MahjongGame
             Action<ServerProfileResponse> onSuccess,
             Action<string> onError = null,
             bool logErrors = true,
-            bool requireUser = true
+            bool requireUser = true,
+            Action<bool> onTransportFailure = null
         )
         {
             string responseText = string.Empty;
             string requestError = string.Empty;
             bool failed = true;
+            bool transient = false;
 
             for (int i = 0; i < BackendEndpoints.BaseUrls.Length; i++)
             {
@@ -1030,20 +1364,28 @@ namespace MahjongGame
                 request.uploadHandler = new UploadHandlerRaw(body);
                 request.downloadHandler = new DownloadHandlerBuffer();
                 request.SetRequestHeader("Content-Type", "application/json");
+                string sessionToken = GetSessionToken();
+                if (!string.IsNullOrWhiteSpace(sessionToken))
+                    request.SetRequestHeader("Authorization", "Bearer " + sessionToken);
                 BackendEndpoints.ApplyClientVersionHeaders(request);
                 request.timeout = 12;
 
+                long requestStarted = path == "/profiles/bootstrap" || path == "/account/slots" || path == "/login"
+                    ? global::Dynasty.Legacy.DLWRequestTimingDiagnostics.Begin() : 0;
                 yield return request.SendWebRequest();
+                global::Dynasty.Legacy.DLWRequestTimingDiagnostics.End(path, requestStarted, request);
 
                 responseText = request.downloadHandler != null ? request.downloadHandler.text : string.Empty;
                 requestError = request.error;
                 failed = BackendEndpoints.RequestFailed(request);
+                transient = request.result == UnityWebRequest.Result.ConnectionError || request.responseCode >= 500;
                 if (!failed || !BackendEndpoints.CanRetryWithFallback(request) || i == BackendEndpoints.BaseUrls.Length - 1)
                     break;
             }
 
             if (failed)
             {
+                onTransportFailure?.Invoke(transient);
                 lastServerError = string.IsNullOrWhiteSpace(responseText)
                     ? requestError
                     : ExtractError(responseText, requestError);
@@ -1135,6 +1477,7 @@ namespace MahjongGame
             currentProfile.AllianceName = user.allianceName ?? string.Empty;
             currentProfile.AllianceLevel = Mathf.Max(0, user.allianceLevel);
             currentProfile.ProfileSlotIndex = Mathf.Clamp(user.slotIndex <= 0 ? 1 : user.slotIndex, 1, 3);
+            currentProfile.HasUsedFreeProfileRename = user.hasUsedFreeProfileRename;
             currentProfile.IsProfilePublic = user.isProfilePublic;
             currentProfile.IsDeveloper = user.isDeveloper;
             currentProfile.HasInfiniteCurrency = user.hasInfiniteCurrency;
@@ -1158,6 +1501,8 @@ namespace MahjongGame
                 : user.createdAt;
             currentProfile.LastLoginUtc = DateTime.UtcNow.ToString("O");
             currentProfile.EnsureData();
+            ApplyServerBattleRank(user);
+            ApplyServerProfileTitles(user.profileTitleIds, user.selectedProfileTitle);
 
             if (CurrencyService.I != null)
             {
@@ -1176,6 +1521,76 @@ namespace MahjongGame
 
             SaveIfRemembered();
             NotifyProfileChanged();
+        }
+
+        private void ApplyServerBattleRank(ServerUserDto user)
+        {
+            if (currentProfile == null || user == null || !user.hasBattleRank)
+                return;
+
+            currentProfile.EnsureData();
+            MahjongBattleData battle = currentProfile.Mahjong != null
+                ? currentProfile.Mahjong.Battle
+                : null;
+            if (battle == null)
+                return;
+
+            int localRankPoints = Mathf.Max(0, battle.RankPoints);
+            int serverRankPoints = Mathf.Max(0, user.battleRankPoints);
+            int mergedRankPoints = Mathf.Max(localRankPoints, serverRankPoints);
+            string mergedRankTier = RankedBattleService.GetCurrentTier(mergedRankPoints);
+            bool shouldRestoreServerRank = localRankPoints > serverRankPoints;
+
+            battle.SetRank(mergedRankTier, mergedRankPoints);
+            currentProfile.GlobalRankTier = mergedRankTier;
+            currentProfile.GlobalRankPoints = mergedRankPoints;
+
+            if (shouldRestoreServerRank)
+                StartCoroutine(SyncRestoredBattleRankToServer());
+        }
+
+        private IEnumerator SyncRestoredBattleRankToServer()
+        {
+            // During login the session token is stored immediately after ApplyServerUser.
+            // Waiting one frame lets an older local rank repair a stale server snapshot.
+            yield return null;
+            SyncBattleRankToServer();
+        }
+
+        private void ApplyServerProfileTitles(string[] profileTitleIds, string selectedProfileTitle)
+        {
+            if (currentProfile == null || currentProfile.Mahjong == null)
+                return;
+
+            MahjongProfileData mahjong = currentProfile.Mahjong;
+            var serverTitleIds = new System.Collections.Generic.List<string>();
+            string selectedTitleId = string.IsNullOrWhiteSpace(selectedProfileTitle)
+                ? string.Empty
+                : selectedProfileTitle.Trim();
+            bool selectedTitleWasGranted = false;
+
+            for (int i = 0; profileTitleIds != null && i < profileTitleIds.Length; i++)
+            {
+                string titleId = string.IsNullOrWhiteSpace(profileTitleIds[i])
+                    ? string.Empty
+                    : profileTitleIds[i].Trim();
+
+                if (!MahjongTitleService.IsServerProfileTitle(titleId))
+                    continue;
+
+                if (!serverTitleIds.Contains(titleId))
+                    serverTitleIds.Add(titleId);
+                if (string.Equals(titleId, selectedTitleId, StringComparison.Ordinal))
+                    selectedTitleWasGranted = true;
+            }
+
+            currentProfile.SetServerProfileTitles(serverTitleIds);
+
+            if (!selectedTitleWasGranted)
+                return;
+
+            mahjong.SetSelectedTitle(selectedTitleId);
+            currentProfile.SetGlobalTitle(selectedTitleId);
         }
 
         private void EnsureLocalProfileForServerUser(ServerUserDto user)
@@ -1270,7 +1685,7 @@ namespace MahjongGame
         private static bool ShouldRememberProfile()
         {
             bool hasStoredIdentity =
-                !string.IsNullOrWhiteSpace(PlayerPrefs.GetString(ScopedKey(KeySessionToken), string.Empty)) ||
+                !string.IsNullOrWhiteSpace(GetSessionToken()) ||
                 HasRememberedAccountCredentials();
 
             int defaultValue = hasStoredIdentity ? 1 : 0;
@@ -1290,39 +1705,49 @@ namespace MahjongGame
 
         private static string GetRememberedAccountPassword()
         {
-            return PlayerPrefs.GetString(ScopedKey(KeyRememberedAccountPassword), string.Empty);
+            // Passwords are intentionally never persisted. This method remains so
+            // older callers keep their existing control flow and fall back to the
+            // normal login UI when a server session can no longer be renewed.
+            return string.Empty;
         }
 
         private static void StoreRememberedAccount(string email, string password)
         {
-            if (!ShouldRememberProfile())
-                return;
-
-            if (string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(password))
+            if (!ShouldRememberProfile() || string.IsNullOrWhiteSpace(email))
                 return;
 
             string normalizedEmail = email.Trim().ToLowerInvariant();
             if (normalizedEmail == "ozkullar" || normalizedEmail == "ozkullar@developer.symbiosis.local")
             {
-                // A privileged developer password must never be persisted in PlayerPrefs.
                 ClearRememberedAccount();
                 PlayerPrefs.Save();
                 return;
             }
 
             PlayerPrefs.SetString(ScopedKey(KeyRememberedAccountEmail), normalizedEmail);
-            PlayerPrefs.SetString(ScopedKey(KeyRememberedAccountPassword), password);
+            PlayerPrefs.DeleteKey(ScopedKey(KeyRememberedAccountPassword));
             PlayerPrefs.Save();
         }
 
         private static void ClearLegacyDeveloperCredentials()
         {
-            string identifier = GetRememberedAccountEmail().Trim().ToLowerInvariant();
-            if (identifier != "ozkullar" && identifier != "ozkullar@developer.symbiosis.local")
-                return;
+            bool changed = false;
+            string passwordKey = ScopedKey(KeyRememberedAccountPassword);
+            if (PlayerPrefs.HasKey(passwordKey))
+            {
+                PlayerPrefs.DeleteKey(passwordKey);
+                changed = true;
+            }
 
-            ClearRememberedAccount();
-            PlayerPrefs.Save();
+            string identifier = GetRememberedAccountEmail().Trim().ToLowerInvariant();
+            if (identifier == "ozkullar" || identifier == "ozkullar@developer.symbiosis.local")
+            {
+                PlayerPrefs.DeleteKey(ScopedKey(KeyRememberedAccountEmail));
+                changed = true;
+            }
+
+            if (changed)
+                PlayerPrefs.Save();
         }
 
         private static void ClearRememberedAccount()
@@ -1372,7 +1797,68 @@ namespace MahjongGame
             if (I != null && !string.IsNullOrWhiteSpace(I.runtimeSessionToken))
                 return I.runtimeSessionToken;
 
-            string storedToken = PlayerPrefs.GetString(ScopedKey(KeySessionToken), string.Empty);
+            string tokenKey = ScopedKey(KeySessionToken);
+            string clearPendingKey = ScopedKey(KeySessionTokenClearPending);
+            if (UsesSecureSessionStore() && PlayerPrefs.GetInt(clearPendingKey, 0) == 1)
+            {
+                PlayerPrefs.DeleteKey(tokenKey);
+                if (TryClearSecureSessionToken(tokenKey))
+                    PlayerPrefs.DeleteKey(clearPendingKey);
+                PlayerPrefs.Save();
+
+                return string.Empty;
+            }
+
+            string storedToken = string.Empty;
+            bool secureStoreAvailable = TryLoadSecureSessionToken(tokenKey, out storedToken);
+            if (secureStoreAvailable && string.IsNullOrWhiteSpace(storedToken))
+            {
+                string legacyToken = PlayerPrefs.GetString(tokenKey, string.Empty);
+                if (!string.IsNullOrWhiteSpace(legacyToken))
+                {
+                    if (Application.platform == RuntimePlatform.IPhonePlayer)
+                    {
+                        if (TryStoreSecureSessionToken(tokenKey, legacyToken))
+                        {
+                            storedToken = legacyToken;
+                            PlayerPrefs.DeleteKey(tokenKey);
+                            PlayerPrefs.Save();
+                        }
+                        else
+                        {
+                            // A native failure must never retain a plaintext iOS session.
+                            PlayerPrefs.DeleteKey(tokenKey);
+                            PlayerPrefs.SetInt(clearPendingKey, 1);
+                            PlayerPrefs.Save();
+                        }
+                    }
+                    else
+                    {
+                        // Preserve Android's established migration behavior: the current
+                        // session remains usable even if its secure rewrite must retry.
+                        storedToken = legacyToken;
+                        if (TryStoreSecureSessionToken(tokenKey, legacyToken))
+                        {
+                            PlayerPrefs.DeleteKey(tokenKey);
+                            PlayerPrefs.Save();
+                        }
+                    }
+                }
+            }
+            else if (!secureStoreAvailable && Application.platform == RuntimePlatform.IPhonePlayer)
+            {
+                // Do not let an unavailable native Keychain leave an old plaintext token
+                // available for a later launch. The tombstone also clears any stale item
+                // if the native store recovers.
+                PlayerPrefs.DeleteKey(tokenKey);
+                PlayerPrefs.SetInt(clearPendingKey, 1);
+                PlayerPrefs.Save();
+            }
+            else if (!secureStoreAvailable)
+            {
+                storedToken = PlayerPrefs.GetString(tokenKey, string.Empty);
+            }
+
             if (I != null)
                 I.runtimeSessionToken = storedToken;
             return storedToken;
@@ -1386,6 +1872,7 @@ namespace MahjongGame
             if (I != null)
             {
                 I.runtimeSessionToken = token;
+                I.RequiresInteractiveLogin = false;
                 I.sessionRecoveryBlockedUntilRealtime = 0f;
                 I.lastSessionRecoverySucceeded = true;
                 I.lastSessionRecoveryError = string.Empty;
@@ -1396,7 +1883,21 @@ namespace MahjongGame
             if (!ShouldRememberProfile())
                 return;
 
-            PlayerPrefs.SetString(ScopedKey(KeySessionToken), token);
+            string tokenKey = ScopedKey(KeySessionToken);
+            if (UsesSecureSessionStore())
+            {
+                string clearPendingKey = ScopedKey(KeySessionTokenClearPending);
+                bool storedSecurely = TryStoreSecureSessionToken(tokenKey, token);
+                PlayerPrefs.DeleteKey(tokenKey);
+                if (storedSecurely)
+                    PlayerPrefs.DeleteKey(clearPendingKey);
+                else
+                    PlayerPrefs.SetInt(clearPendingKey, 1);
+                PlayerPrefs.Save();
+                return;
+            }
+
+            PlayerPrefs.SetString(tokenKey, token);
             PlayerPrefs.Save();
         }
 
@@ -1410,7 +1911,107 @@ namespace MahjongGame
                 I.sessionRecoveryBlockedUntilRealtime = 0f;
             }
 
-            PlayerPrefs.DeleteKey(ScopedKey(KeySessionToken));
+            string tokenKey = ScopedKey(KeySessionToken);
+            string clearPendingKey = ScopedKey(KeySessionTokenClearPending);
+            if (UsesSecureSessionStore())
+                PlayerPrefs.SetInt(clearPendingKey, 1);
+            PlayerPrefs.DeleteKey(tokenKey);
+            PlayerPrefs.Save();
+
+            if (TryClearSecureSessionToken(tokenKey))
+            {
+                PlayerPrefs.DeleteKey(clearPendingKey);
+                PlayerPrefs.Save();
+            }
+        }
+
+        private static bool TryLoadAndroidSecureSessionToken(string tokenKey, out string token)
+        {
+            token = string.Empty;
+            if (Application.platform != RuntimePlatform.Android)
+                return false;
+
+            try
+            {
+                using AndroidJavaClass unityPlayer = new AndroidJavaClass("com.unity3d.player.UnityPlayer");
+                using AndroidJavaObject activity = unityPlayer.GetStatic<AndroidJavaObject>("currentActivity");
+                using AndroidJavaClass secureStore = new AndroidJavaClass(AndroidSecureSessionStoreClass);
+                token = secureStore.CallStatic<string>("load", activity, tokenKey) ?? string.Empty;
+                return true;
+            }
+            catch (Exception error)
+            {
+                Debug.LogWarning("[ProfileService] Android secure session load unavailable: " + error.GetType().Name);
+                return false;
+            }
+        }
+
+        private static bool TryStoreAndroidSecureSessionToken(string tokenKey, string token)
+        {
+            if (Application.platform != RuntimePlatform.Android || string.IsNullOrWhiteSpace(token))
+                return false;
+
+            try
+            {
+                using AndroidJavaClass unityPlayer = new AndroidJavaClass("com.unity3d.player.UnityPlayer");
+                using AndroidJavaObject activity = unityPlayer.GetStatic<AndroidJavaObject>("currentActivity");
+                using AndroidJavaClass secureStore = new AndroidJavaClass(AndroidSecureSessionStoreClass);
+                bool stored = secureStore.CallStatic<bool>("save", activity, tokenKey, token);
+                if (!stored)
+                    Debug.LogWarning("[ProfileService] Android secure session store rejected the token.");
+                return stored;
+            }
+            catch (Exception error)
+            {
+                Debug.LogWarning("[ProfileService] Android secure session save unavailable: " + error.GetType().Name);
+                return false;
+            }
+        }
+
+        private static bool TryClearAndroidSecureSessionToken(string tokenKey)
+        {
+            if (Application.platform != RuntimePlatform.Android)
+                return false;
+
+            try
+            {
+                using AndroidJavaClass unityPlayer = new AndroidJavaClass("com.unity3d.player.UnityPlayer");
+                using AndroidJavaObject activity = unityPlayer.GetStatic<AndroidJavaObject>("currentActivity");
+                using AndroidJavaClass secureStore = new AndroidJavaClass(AndroidSecureSessionStoreClass);
+                return secureStore.CallStatic<bool>("clear", activity, tokenKey);
+            }
+            catch (Exception error)
+            {
+                Debug.LogWarning("[ProfileService] Android secure session clear unavailable: " + error.GetType().Name);
+                return false;
+            }
+        }
+
+        private static bool UsesSecureSessionStore()
+        {
+            return Application.platform == RuntimePlatform.Android ||
+                   Application.platform == RuntimePlatform.IPhonePlayer;
+        }
+
+        private static bool TryLoadSecureSessionToken(string tokenKey, out string token)
+        {
+            if (Application.platform == RuntimePlatform.IPhonePlayer)
+                return IosSecureSessionTokenStore.TryLoad(tokenKey, out token);
+            return TryLoadAndroidSecureSessionToken(tokenKey, out token);
+        }
+
+        private static bool TryStoreSecureSessionToken(string tokenKey, string token)
+        {
+            if (Application.platform == RuntimePlatform.IPhonePlayer)
+                return IosSecureSessionTokenStore.TryStore(tokenKey, token);
+            return TryStoreAndroidSecureSessionToken(tokenKey, token);
+        }
+
+        private static bool TryClearSecureSessionToken(string tokenKey)
+        {
+            if (Application.platform == RuntimePlatform.IPhonePlayer)
+                return IosSecureSessionTokenStore.TryClear(tokenKey);
+            return TryClearAndroidSecureSessionToken(tokenKey);
         }
 
         private int BeginExplicitAuthentication(bool clearSessionToken = true)
@@ -1523,12 +2124,71 @@ namespace MahjongGame
         }
 
         [Serializable]
+        private sealed class ProfileRenameRequest
+        {
+            public string token;
+            public string target;
+            public string newName;
+        }
+
+        [Serializable]
+        private sealed class ProfileTitleRequest
+        {
+            public string token;
+            public string selectedProfileTitle;
+        }
+
+        [Serializable]
+        private sealed class BattleRankRequest
+        {
+            public string token;
+            public int rankPoints;
+        }
+
+        [Serializable]
         private sealed class ServerLoginRequest
         {
             public string deviceId;
             public string email;
             public string password;
             public int slotIndex;
+        }
+
+        [Serializable]
+        private sealed class ServerGoogleChallengeRequest
+        {
+            public string deviceId;
+        }
+
+        [Serializable]
+        private sealed class ServerGoogleExchangeRequest
+        {
+            public string deviceId;
+            public string idToken;
+            public string nonce;
+        }
+
+        [Serializable]
+        private sealed class ServerGoogleSelectRequest
+        {
+            public string deviceId;
+            public string authFlowToken;
+            public int slotIndex;
+        }
+
+        [Serializable]
+        private sealed class ServerGoogleCompleteProfileRequest
+        {
+            public string deviceId;
+            public string authFlowToken;
+            public string dynastyName;
+            public string nickname;
+            public int slotIndex;
+            public int avatarId;
+            public int age;
+            public string gender;
+            public string language;
+            public bool isProfilePublic;
         }
 
         [Serializable]
@@ -1552,9 +2212,15 @@ namespace MahjongGame
             public bool success;
             public string error;
             public string token;
+            public int spentAmethyst;
             public ServerUserDto user;
             public ServerAccountDto account;
             public ServerProfileSlotDto[] profiles;
+            public string nonce;
+            public bool needsProfileSelection;
+            public bool needsRegistration;
+            public string authFlowToken;
+            public string googleEmail;
         }
 
         [Serializable]
@@ -1563,6 +2229,7 @@ namespace MahjongGame
             public int id;
             public string email;
             public string nickname;
+            public bool hasUsedFreeProfileRename;
             public string publicPlayerId;
             public string deviceId;
             public int accountId;
@@ -1585,6 +2252,11 @@ namespace MahjongGame
             public bool isProfilePublic = true;
             public bool profileCompleted;
             public bool isGuest;
+            public bool hasBattleRank;
+            public string battleRankTier;
+            public int battleRankPoints;
+            public string[] profileTitleIds;
+            public string selectedProfileTitle;
             public string createdAt;
             public string updatedAt;
         }
@@ -1592,6 +2264,7 @@ namespace MahjongGame
         [Serializable]
         private sealed class ServerAccountDto
         {
+            public bool isDeveloper;
             public int id;
             public string dynastyName;
             public string dynastyId;
@@ -1642,6 +2315,33 @@ namespace MahjongGame
                     InUseByOtherDevice = false,
                     LastActiveAt = string.Empty,
                     CreatedAt = string.Empty
+                };
+            }
+        }
+
+        public struct GoogleProfileAuthResult
+        {
+            public bool Success;
+            public bool NeedsRegistration;
+            public bool NeedsProfileSelection;
+            public string Error;
+            public string AuthFlowToken;
+            public string GoogleEmail;
+            public string DynastyName;
+            public AccountSlotInfo[] Slots;
+
+            public static GoogleProfileAuthResult Failed(string error)
+            {
+                return new GoogleProfileAuthResult
+                {
+                    Success = false,
+                    NeedsRegistration = false,
+                    NeedsProfileSelection = false,
+                    Error = error ?? string.Empty,
+                    AuthFlowToken = string.Empty,
+                    GoogleEmail = string.Empty,
+                    DynastyName = string.Empty,
+                    Slots = Array.Empty<AccountSlotInfo>()
                 };
             }
         }

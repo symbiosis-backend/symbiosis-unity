@@ -947,10 +947,10 @@ public sealed class BattleLoreTutorialRuntime : MonoBehaviour
 		{
 			return cachedGuideOpponentHpBarSprite;
 		}
-		Texture2D texture2D = Resources.Load<Texture2D>("Mahjong/Sprites/BattleResult/HPBars");
+		Texture2D texture2D = global::DownloadedResources.Load<Texture2D>("Mahjong/Sprites/BattleResult/HPBars");
 		if (texture2D == null)
 		{
-			Sprite sprite = Resources.Load<Sprite>("Mahjong/Sprites/BattleResult/HPBars");
+			Sprite sprite = global::DownloadedResources.Load<Sprite>("Mahjong/Sprites/BattleResult/HPBars");
 			texture2D = ((sprite != null) ? sprite.texture : null);
 		}
 		if (texture2D == null)

@@ -1,0 +1,33 @@
+{
+  "artVersion": 21,
+  "width": 900,
+  "height": 900,
+  "runtimeId": "ImperialCitizenRegistrationStation",
+  "sector": 15,
+  "layers": [
+    {
+      "file": "argus_registry_v21_000.svg",
+      "paintStart": 0,
+      "paintEnd": 180,
+      "primitiveCount": 180
+    },
+    {
+      "file": "argus_registry_v21_001.svg",
+      "paintStart": 180,
+      "paintEnd": 360,
+      "primitiveCount": 180
+    },
+    {
+      "file": "argus_registry_v21_002.svg",
+      "paintStart": 360,
+      "paintEnd": 540,
+      "primitiveCount": 180
+    },
+    {
+      "file": "argus_registry_v21_003.svg",
+      "paintStart": 540,
+      "paintEnd": 570,
+      "primitiveCount": 30
+    }
+  ]
+}

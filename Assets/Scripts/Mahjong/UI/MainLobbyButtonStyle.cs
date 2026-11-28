@@ -248,14 +248,14 @@ namespace MahjongGame
             if (cachedSprite != null)
                 return cachedSprite;
 
-            Sprite sprite = Resources.Load<Sprite>(ButtonResourcePath);
+            Sprite sprite = global::DownloadedResources.Load<Sprite>(ButtonResourcePath);
             if (sprite != null)
             {
                 cachedSprite = sprite;
                 return cachedSprite;
             }
 
-            Sprite[] sprites = Resources.LoadAll<Sprite>(ButtonResourcePath);
+            Sprite[] sprites = global::DownloadedResources.LoadAll<Sprite>(ButtonResourcePath);
             if (sprites == null || sprites.Length == 0)
                 return null;
 
@@ -382,7 +382,7 @@ namespace MahjongGame
 
         private static Sprite LoadNamedSprite(string resourcePath, string spriteName)
         {
-            Sprite[] sprites = Resources.LoadAll<Sprite>(resourcePath);
+            Sprite[] sprites = global::DownloadedResources.LoadAll<Sprite>(resourcePath);
             if (sprites != null && sprites.Length > 0)
             {
                 for (int i = 0; i < sprites.Length; i++)
@@ -394,16 +394,16 @@ namespace MahjongGame
                 return sprites[0];
             }
 
-            return Resources.Load<Sprite>(resourcePath);
+            return global::DownloadedResources.Load<Sprite>(resourcePath);
         }
 
         private static Sprite LoadAnySprite(string resourcePath)
         {
-            Sprite[] sprites = Resources.LoadAll<Sprite>(resourcePath);
+            Sprite[] sprites = global::DownloadedResources.LoadAll<Sprite>(resourcePath);
             if (sprites != null && sprites.Length > 0)
                 return sprites[0];
 
-            return Resources.Load<Sprite>(resourcePath);
+            return global::DownloadedResources.Load<Sprite>(resourcePath);
         }
 
         private static void ApplySprite(Image image, Sprite sprite, bool preserveAspect)
@@ -426,10 +426,10 @@ namespace MahjongGame
                 return cachedMainFont;
             }
 
-            cachedMainFont = Resources.Load<TMP_FontAsset>(FontResourcePath);
+            cachedMainFont = global::DownloadedResources.Load<TMP_FontAsset>(FontResourcePath);
             if (cachedMainFont == null)
             {
-                Font sourceFont = Resources.Load<Font>(FontResourcePath);
+                Font sourceFont = global::DownloadedResources.Load<Font>(FontResourcePath);
                 if (sourceFont != null)
                 {
                     cachedMainFont = TMP_FontAsset.CreateFontAsset(sourceFont);
@@ -439,7 +439,7 @@ namespace MahjongGame
             }
 
             if (cachedMainFont == null)
-                cachedMainFont = Resources.Load<TMP_FontAsset>(FallbackFontResourcePath);
+                cachedMainFont = global::DownloadedResources.Load<TMP_FontAsset>(FallbackFontResourcePath);
 
             LocalizedTextStyle.EnsureRuntimeFallbacks(cachedMainFont);
             return cachedMainFont;

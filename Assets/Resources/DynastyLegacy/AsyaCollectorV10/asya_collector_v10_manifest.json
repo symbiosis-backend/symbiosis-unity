@@ -1,0 +1,161 @@
+{
+  "artVersion": 11,
+  "motionVersion": 18,
+  "installedDate": "2026-11-22",
+  "source": "Docs/art/sources/asya-collector-vector-2026-11-22/asya-collector-assembly-v11.svg",
+  "viewport": [
+    800,
+    1200
+  ],
+  "layerCount": 23,
+  "layers": [
+    {
+      "index": 0,
+      "name": "propulsion_flames",
+      "file": "asya_collector_v10_layer_000_propulsion_flames.svg",
+      "primitiveCount": 4
+    },
+    {
+      "index": 1,
+      "name": "propulsion_body",
+      "file": "asya_collector_v10_layer_001_propulsion_body.svg",
+      "primitiveCount": 340
+    },
+    {
+      "index": 2,
+      "name": "arm_left_lower",
+      "file": "asya_collector_v10_layer_002_arm_left_lower.svg",
+      "primitiveCount": 17
+    },
+    {
+      "index": 3,
+      "name": "arm_left_fore",
+      "file": "asya_collector_v10_layer_003_arm_left_fore.svg",
+      "primitiveCount": 15
+    },
+    {
+      "index": 4,
+      "name": "arm_left_hand",
+      "file": "asya_collector_v10_layer_004_arm_left_hand.svg",
+      "primitiveCount": 50
+    },
+    {
+      "index": 5,
+      "name": "arm_left_finger_a",
+      "file": "asya_collector_v10_layer_005_arm_left_finger_a.svg",
+      "primitiveCount": 39
+    },
+    {
+      "index": 6,
+      "name": "arm_left_finger_b",
+      "file": "asya_collector_v10_layer_006_arm_left_finger_b.svg",
+      "primitiveCount": 38
+    },
+    {
+      "index": 7,
+      "name": "arm_right_lower",
+      "file": "asya_collector_v10_layer_007_arm_right_lower.svg",
+      "primitiveCount": 17
+    },
+    {
+      "index": 8,
+      "name": "arm_right_fore",
+      "file": "asya_collector_v10_layer_008_arm_right_fore.svg",
+      "primitiveCount": 15
+    },
+    {
+      "index": 9,
+      "name": "arm_right_hand",
+      "file": "asya_collector_v10_layer_009_arm_right_hand.svg",
+      "primitiveCount": 50
+    },
+    {
+      "index": 10,
+      "name": "arm_right_finger_a",
+      "file": "asya_collector_v10_layer_010_arm_right_finger_a.svg",
+      "primitiveCount": 39
+    },
+    {
+      "index": 11,
+      "name": "arm_right_finger_b",
+      "file": "asya_collector_v10_layer_011_arm_right_finger_b.svg",
+      "primitiveCount": 38
+    },
+    {
+      "index": 12,
+      "name": "load_bearing_hull",
+      "file": "asya_collector_v10_layer_012_load_bearing_hull.svg",
+      "primitiveCount": 275
+    },
+    {
+      "index": 13,
+      "name": "side_shell_left",
+      "file": "asya_collector_v10_layer_013_side_shell_left.svg",
+      "primitiveCount": 155
+    },
+    {
+      "index": 14,
+      "name": "side_shell_right",
+      "file": "asya_collector_v10_layer_014_side_shell_right.svg",
+      "primitiveCount": 155
+    },
+    {
+      "index": 15,
+      "name": "fixed_shoulder_left",
+      "file": "asya_collector_v10_layer_015_fixed_shoulder_left.svg",
+      "primitiveCount": 14
+    },
+    {
+      "index": 16,
+      "name": "fixed_shoulder_right",
+      "file": "asya_collector_v10_layer_016_fixed_shoulder_right.svg",
+      "primitiveCount": 14
+    },
+    {
+      "index": 17,
+      "name": "hull_pipe_bundles",
+      "file": "asya_collector_v10_layer_017_hull_pipe_bundles.svg",
+      "primitiveCount": 100
+    },
+    {
+      "index": 18,
+      "name": "intake_back",
+      "file": "asya_collector_v10_layer_018_intake_back.svg",
+      "primitiveCount": 10
+    },
+    {
+      "index": 19,
+      "name": "intake_front",
+      "file": "asya_collector_v10_layer_019_intake_front.svg",
+      "primitiveCount": 82
+    },
+    {
+      "index": 20,
+      "name": "closed_cargo_hold",
+      "file": "asya_collector_v10_layer_020_closed_cargo_hold.svg",
+      "primitiveCount": 308
+    },
+    {
+      "index": 21,
+      "name": "rear_unloading_hatch",
+      "file": "asya_collector_v10_layer_021_rear_unloading_hatch.svg",
+      "primitiveCount": 68
+    },
+    {
+      "index": 22,
+      "name": "cockpit",
+      "file": "asya_collector_v10_layer_022_cockpit.svg",
+      "primitiveCount": 30
+    }
+  ],
+  "runtimeLayers": [
+    "dynamic cable left/right",
+    "actual debris proxy between intake_back/intake_front"
+  ],
+  "fallback": "DynastyLegacy/dlw_slums_hive_scrap_collector_v1",
+  "limits": [
+    "cockpit filter definitions omitted; shadow geometry and opacity remain",
+    "Unity/GameView/compilation not run",
+    "server rewards and collector balance unchanged"
+  ]
+}

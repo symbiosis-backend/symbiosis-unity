@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="720" viewBox="0 0 1500 720">
+<defs>
+<linearGradient id="bg" x2="0" y2="1">
+<stop stop-color="#15252b" />
+<stop offset="1" stop-color="#071218" />
+</linearGradient>
+<linearGradient id="panel" x2="0" y2="1">
+<stop stop-color="#293b3d" />
+<stop offset="1" stop-color="#112028" />
+</linearGradient>
+<linearGradient id="gold" x2="0" y2="1">
+<stop stop-color="#f2d99d" />
+<stop offset="1" stop-color="#a77b43" />
+</linearGradient>
+<radialGradient id="space-depth" cx="72%" cy="16%" r="95%"><stop offset="0" stop-color="#1a2338" /><stop offset=".58" stop-color="#0a111e" /><stop offset="1" stop-color="#03070d" /></radialGradient><radialGradient id="space-haze" cx="0%" cy="70%" r="95%"><stop offset="0" stop-color="#3b2d49" /><stop offset=".6" stop-color="#13172a" /><stop offset="1" stop-color="#060b14" /></radialGradient></defs>
+<g id="enlarged-gender-form-v05" transform="translate(750 378) scale(1.25) translate(-750 -378)"><path d="M275 101H1225L1250 126V592L1225 617H275L250 592V126Z" fill="#08151b" stroke="#6c817a" stroke-width="2" />
+<path d="M283 112H1217L1238 133V585L1217 606H283L262 585V133Z" fill="url(#panel)" stroke="#334e50" />
+<path d="M283 112H1217L1238 133H262Z" fill="#748279" stroke="#c2b894" />
+<path d="M397 269H1103" stroke="#60746d" transform="translate(0 -28)" />
+
+<path id="navigation-recess" d="M283 522H1217L1230 535V593L1217 606H283L270 593V535Z" fill="#10232a" stroke="#334b4e" stroke-width="1" /></g></svg>

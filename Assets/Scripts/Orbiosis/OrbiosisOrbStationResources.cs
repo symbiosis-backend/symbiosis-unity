@@ -25,7 +25,7 @@ namespace MahjongGame.Orbiosis
                 return CachedSprites[cacheIndex];
 
             string resourcePath = GetBattleEvolutionResourcePath(clampedLevel);
-            Texture2D texture = Resources.Load<Texture2D>(resourcePath);
+            Texture2D texture = global::DownloadedResources.Load<Texture2D>(resourcePath);
             Sprite sprite = null;
             if (texture != null)
             {
@@ -34,12 +34,12 @@ namespace MahjongGame.Orbiosis
             }
 
             if (sprite == null)
-                sprite = Resources.Load<Sprite>(resourcePath);
+                sprite = global::DownloadedResources.Load<Sprite>(resourcePath);
             if (sprite == null)
-                sprite = Resources.Load<Sprite>(resourcePath + "_0");
+                sprite = global::DownloadedResources.Load<Sprite>(resourcePath + "_0");
             if (sprite == null)
             {
-                Sprite[] sprites = Resources.LoadAll<Sprite>(resourcePath);
+                Sprite[] sprites = global::DownloadedResources.LoadAll<Sprite>(resourcePath);
                 if (sprites != null && sprites.Length > 0)
                     sprite = sprites[0];
             }

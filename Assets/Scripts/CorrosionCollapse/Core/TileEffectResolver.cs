@@ -7,6 +7,13 @@ namespace Dynasty.Legacy.CorrosionCollapse.Core
 {
     public sealed class TileEffectResolver
     {
+        private readonly IRandomSource random;
+
+        public TileEffectResolver(IRandomSource randomSource)
+        {
+            random = randomSource;
+        }
+
         public IEnumerator Resolve(PlayerState player, PlayerView view, BoardMover mover, CorrosionWaveSystem waveSystem)
         {
             if (player?.currentNode == null || view == null || mover == null)
@@ -52,11 +59,11 @@ namespace Dynasty.Legacy.CorrosionCollapse.Core
             }
         }
 
-        private static IEnumerator ResolveRed(PlayerState player, PlayerView view, BoardMover mover)
+        private IEnumerator ResolveRed(PlayerState player, PlayerView view, BoardMover mover)
         {
-            if (Random.Range(0, 2) == 0)
+            if (random.Range(0, 2) == 0)
             {
-                int stepsBack = Random.Range(7, 11);
+                const int stepsBack = 10;
                 Debug.Log($"[Tile] Red penalty: move back {stepsBack}");
                 Debug.Log($"[Tile] Red: Player moved back {stepsBack} cells.");
                 yield return mover.MoveBackBySteps(player, view, stepsBack);

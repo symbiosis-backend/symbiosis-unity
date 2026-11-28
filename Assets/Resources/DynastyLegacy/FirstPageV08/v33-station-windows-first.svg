@@ -1,0 +1,26 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800"><defs>
+<linearGradient id="shell" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#2b3e47" /><stop offset=".5" stop-color="#1b2c35" /><stop offset="1" stop-color="#0d1922" /></linearGradient>
+<linearGradient id="edge" x2=".6" y2="1"><stop stop-color="#50616a" /><stop offset=".45" stop-color="#2b3c45" /><stop offset="1" stop-color="#15242d" /></linearGradient>
+<radialGradient id="warm" cx="43%" cy="36%" r="65%"><stop stop-color="#c5b385" /><stop offset=".45" stop-color="#a38b5c" /><stop offset="1" stop-color="#625538" /></radialGradient>
+<radialGradient id="halo"><stop stop-color="#b9a16c" stop-opacity=".12" /><stop offset=".6" stop-color="#aa925f" stop-opacity=".05" /><stop offset="1" stop-color="#aa925f" stop-opacity="0" /></radialGradient>
+<linearGradient id="seat" x1="0" y1="0" x2=".6" y2="1"><stop stop-color="#354951" /><stop offset=".24" stop-color="#1d303a" /><stop offset=".7" stop-color="#0b1a24" /><stop offset="1" stop-color="#273b43" /></linearGradient>
+<linearGradient id="pod" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#354a54" /><stop offset=".3" stop-color="#243943" /><stop offset="1" stop-color="#12232d" /></linearGradient>
+<linearGradient id="window" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a4956c" /><stop offset=".5" stop-color="#7c795a" /><stop offset="1" stop-color="#4b574b" /></linearGradient>
+</defs>
+<g id="seed-illuminators">
+<g transform="rotate(26 400 400)">
+<path d="M362 261H438L434 278H366Z" fill="#0a1c26" stroke="#304953" stroke-width="1.5" />
+<path d="M370 266H384V273H372Z M391 266H407V273H391Z M414 266H430L428 273H414Z" fill="url(#window)" opacity=".78" />
+<path d="M369 277H431" stroke="#10212a" stroke-width="2" />
+</g>
+<g transform="rotate(154 400 400)">
+<path d="M368 262H432L429 277H371Z" fill="#0a1c26" stroke="#2c454f" stroke-width="1.5" />
+<path d="M375 266H387V272H376Z M394 266H407V272H394Z M414 266H425L424 272H414Z" fill="url(#window)" opacity=".6" />
+</g>
+<g transform="rotate(270 400 400)">
+<path d="M375 263H425L423 276H377Z" fill="#0a1c26" stroke="#2c454f" stroke-width="1.5" />
+<path d="M381 267H395V272H382Z M402 267H419L418 272H402Z" fill="url(#window)" opacity=".55" />
+</g>
+</g>
+</svg>

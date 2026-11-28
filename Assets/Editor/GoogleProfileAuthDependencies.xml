@@ -1,0 +1,19 @@
+<dependencies>
+  <androidPackages>
+    <androidPackage spec="androidx.credentials:credentials:1.7.0-alpha03">
+      <repositories>
+        <repository>https://maven.google.com</repository>
+      </repositories>
+    </androidPackage>
+    <androidPackage spec="androidx.credentials:credentials-play-services-auth:1.7.0-alpha03">
+      <repositories>
+        <repository>https://maven.google.com</repository>
+      </repositories>
+    </androidPackage>
+    <androidPackage spec="com.google.android.libraries.identity.googleid:googleid:1.1.1">
+      <repositories>
+        <repository>https://maven.google.com</repository>
+      </repositories>
+    </androidPackage>
+  </androidPackages>
+</dependencies>

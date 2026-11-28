@@ -1,7 +1,22 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+if [[ "$(uname -s)" != Darwin ]]; then
+  echo "This pipeline requires macOS, Xcode and Unity iOS Build Support." >&2
+  exit 2
+fi
+if [[ -z "${IOS_RELEASE_PROJECT_ROOT:-}" ]]; then
+  echo "Set IOS_RELEASE_PROJECT_ROOT to a fresh isolated -release- snapshot, not the open authoring project." >&2
+  exit 2
+fi
+PROJECT_ROOT="$(cd "$IOS_RELEASE_PROJECT_ROOT" && pwd -P)"
+case "$(basename "$PROJECT_ROOT")" in
+  *-release-*) ;;
+  *) echo "Refusing a non-release project directory." >&2; exit 2 ;;
+esac
+test -f "$PROJECT_ROOT/ios-snapshot-receipt.json" || {
+  echo "Missing isolated snapshot receipt." >&2; exit 2;
+}
 UNITY_BIN="${UNITY_BIN:-/Applications/Unity/Hub/Editor/6000.5.1f1/Unity.app/Contents/MacOS/Unity}"
 BUILD_ROOT="${BUILD_ROOT:-$PROJECT_ROOT/Builds/iOS}"
 XCODE_DIR="${BUILD_OUTPUT_PATH:-$BUILD_ROOT/Symbiosis-iOS}"
@@ -20,14 +35,13 @@ require_env() {
 
 export APPLE_DEVELOPER_TEAM_ID="${APPLE_DEVELOPER_TEAM_ID:-32VM68DZD8}"
 require_env APPLE_DEVELOPER_TEAM_ID
-require_env ADMOB_IOS_APP_ID
 
 mkdir -p "$BUILD_ROOT" "$IPA_DIR"
 
 export BUILD_OUTPUT_PATH="$XCODE_DIR"
 export IOS_AUTOMATIC_SIGNING="${IOS_AUTOMATIC_SIGNING:-true}"
 export IOS_BUNDLE_ID="${IOS_BUNDLE_ID:-com.ozkullar.dlsymbiosis}"
-export IOS_DISPLAY_NAME="${IOS_DISPLAY_NAME:-Symbiosis}"
+export IOS_DISPLAY_NAME="${IOS_DISPLAY_NAME:-Dynasty: Legacy – Symbiosis}"
 export IOS_MIN_TARGET="${IOS_MIN_TARGET:-15.0}"
 export REQUIRE_IOS_ADMOB_ID="${REQUIRE_IOS_ADMOB_ID:-true}"
 
@@ -36,10 +50,33 @@ if [[ ! -x "$UNITY_BIN" ]]; then
   exit 2
 fi
 
+export SYMBIOSIS_ISOLATED_CONTENT_BUILD=1
+if [[ "${BUILD_CONTENT_ONLY:-false}" == true ]]; then
+  "$UNITY_BIN" -batchmode -quit -projectPath "$PROJECT_ROOT" -buildTarget iOS \
+    -executeMethod FullGameContentBuild.BuildIos -logFile "$LOG_FILE"
+  python3 "$PROJECT_ROOT/Tools/Content/validate_full_content.py" \
+    "$PROJECT_ROOT/ServerData/content/full-game-v1/iOS"
+  echo "iOS content built and checked locally. Publish static packs and verify public integrity before player export."
+  exit 0
+fi
+require_env ADMOB_IOS_APP_ID
+# This checks the exact public manifest, every public pack size, sample complete
+# transfers and byte ranges. It changes no server state and never embeds content.
+python3 "$PROJECT_ROOT/Tools/Content/validate_full_content.py" \
+  "$PROJECT_ROOT/ServerData/content/full-game-v1/iOS"
+python3 "$PROJECT_ROOT/Tools/Content/verify_public_full_content.py" iOS \
+  "$PROJECT_ROOT/ServerData/content/full-game-v1/iOS/manifest.json"
+sdk_version="$(xcrun --sdk iphoneos --show-sdk-version)"
+if [[ "${sdk_version%%.*}" -lt 26 ]]; then
+  echo "iOS SDK 26 or newer is required for this 2026 release." >&2
+  exit 2
+fi
+
 "$UNITY_BIN" \
   -batchmode \
   -quit \
   -projectPath "$PROJECT_ROOT" \
+  -buildTarget iOS \
   -executeMethod IosCiBuild.BuildXcodeProject \
   -logFile "$LOG_FILE"
 

@@ -413,10 +413,10 @@ namespace MahjongGame.Orbiosis
             if (image == null)
                 return;
 
-            Sprite sprite = Resources.Load<Sprite>(resourcePath);
+            Sprite sprite = global::DownloadedResources.Load<Sprite>(resourcePath);
             if (sprite == null)
             {
-                Texture2D texture = Resources.Load<Texture2D>(resourcePath);
+                Texture2D texture = global::DownloadedResources.Load<Texture2D>(resourcePath);
                 if (texture != null)
                 {
                     sprite = Sprite.Create(texture, new Rect(0f, 0f, texture.width, texture.height), new Vector2(0.5f, 0.5f), 100f);

@@ -133,7 +133,8 @@ namespace MahjongGame
             if (IsPortraitLayout(screenSize))
                 return false;
 
-            return screenSize.x / Mathf.Max(1f, screenSize.y) < TabletLandscapeAspectLimit - 0.01f;
+            float aspect = screenSize.x / Mathf.Max(1f, screenSize.y);
+            return Mathf.Abs(aspect - TabletLandscapeAspectLimit) > 0.01f;
         }
 
         public static void LayoutMainCentered(RectTransform rect, Vector2 position, Vector2 size)

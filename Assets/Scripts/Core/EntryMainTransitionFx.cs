@@ -22,18 +22,26 @@ namespace MahjongGame
         private RectTransform rightDoor;
         private Image fadeImage;
         private bool running;
+        private bool blackFadeOnly;
         private static EntryMainTransitionFx activeInstance;
 
         public bool IsRunning => running;
         public static bool IsTransitionActive => activeInstance != null && activeInstance.running;
 
         public static bool TryPlay(string targetSceneName, string doorSpriteResourcePath = null)
+            => TryPlayInternal(targetSceneName, doorSpriteResourcePath, false);
+
+        public static bool TryPlayBlackFade(string targetSceneName)
+            => TryPlayInternal(targetSceneName, null, true);
+
+        private static bool TryPlayInternal(string targetSceneName, string doorSpriteResourcePath, bool blackFade)
         {
-            if (string.IsNullOrWhiteSpace(targetSceneName))
+            if (string.IsNullOrWhiteSpace(targetSceneName) || IsTransitionActive)
                 return false;
 
             GameObject host = new GameObject("EntryMainTransitionFx", typeof(RectTransform));
             EntryMainTransitionFx fx = host.AddComponent<EntryMainTransitionFx>();
+            fx.blackFadeOnly = blackFade;
             activeInstance = fx;
             fx.Build(doorSpriteResourcePath);
             DontDestroyOnLoad(host);
@@ -71,6 +79,8 @@ namespace MahjongGame
             fadeImage.raycastTarget = true;
             Stretch(fadeImage.rectTransform);
 
+            if (blackFadeOnly) return;
+
             Sprite doorSprite = LoadDoorSprite(doorSpriteResourcePath);
             leftDoor = CreateImage(canvasObject.transform, "LeftDoor", doorSprite, false).rectTransform;
             rightDoor = CreateImage(canvasObject.transform, "RightDoor", doorSprite, false).rectTransform;
@@ -92,16 +102,20 @@ namespace MahjongGame
 
             DestroyStaleRuntimeDoorFx();
 
-            AsyncOperation operation = SceneManager.LoadSceneAsync(targetSceneName, LoadSceneMode.Single);
-            if (operation != null)
+            AsyncOperation operation = null;
+            Exception loadError = null;
+            try { operation = SceneManager.LoadSceneAsync(targetSceneName, LoadSceneMode.Single); }
+            catch (Exception error) { loadError = error; }
+            if (loadError != null || operation == null)
             {
-                while (!operation.isDone)
-                    yield return null;
+                Debug.LogError("[EntryMainTransitionFx] Scene loading failed: " + targetSceneName + " " + loadError);
+                yield return Animate(1f, 0f, OpenSeconds);
+                SetTransitionOverlayActive(false);
+                Destroy(gameObject);
+                yield break;
             }
-            else
-            {
-                SceneManager.LoadScene(targetSceneName, LoadSceneMode.Single);
-            }
+            while (!operation.isDone)
+                yield return null;
 
             for (int i = 0; i < PostLoadWaitFrames; i++)
             {
@@ -115,7 +129,7 @@ namespace MahjongGame
             yield return Animate(1f, 0f, OpenSeconds);
 
             SetTransitionOverlayActive(false);
-            if (string.Equals(targetSceneName, "Main", StringComparison.Ordinal))
+            if (MainSceneResponsiveLayout.IsMainHubScene(targetSceneName))
                 MainSceneResponsiveLayout.ForceRefreshCurrentScene();
 
             Destroy(gameObject);
@@ -193,9 +207,9 @@ namespace MahjongGame
             if (fadeImage != null)
             {
                 Color color = fadeImage.color;
-                color.a = Mathf.Lerp(0f, FadeAlpha, t);
+                color.a = Mathf.Lerp(0f, blackFadeOnly ? 1f : FadeAlpha, t);
                 fadeImage.color = color;
-                fadeImage.raycastTarget = t > 0.01f;
+                fadeImage.raycastTarget = running || t > 0.01f;
             }
         }
 
@@ -254,15 +268,15 @@ namespace MahjongGame
             if (string.IsNullOrWhiteSpace(path))
                 return null;
 
-            Sprite sprite = Resources.Load<Sprite>(path);
+            Sprite sprite = global::DownloadedResources.Load<Sprite>(path);
             if (sprite != null)
                 return sprite;
 
-            Sprite[] sprites = Resources.LoadAll<Sprite>(path);
+            Sprite[] sprites = global::DownloadedResources.LoadAll<Sprite>(path);
             if (sprites != null && sprites.Length > 0)
                 return sprites[0];
 
-            Texture2D texture = Resources.Load<Texture2D>(path);
+            Texture2D texture = global::DownloadedResources.Load<Texture2D>(path);
             if (texture == null)
                 return null;
 
@@ -311,7 +325,7 @@ namespace MahjongGame
 
         private static void StabilizeMainSceneAfterEntry(string targetSceneName)
         {
-            if (!string.Equals(targetSceneName, "Main", StringComparison.Ordinal))
+            if (!MainSceneResponsiveLayout.IsMainHubScene(targetSceneName))
                 return;
 
             MainShopUI.ForceCloseAll();

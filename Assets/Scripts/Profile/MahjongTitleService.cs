@@ -14,6 +14,8 @@ namespace MahjongGame
         public const string TitleFirstBattle = "battle_first";
         public const string TitleBattleVeteran = "battle_veteran";
         public const string TitleBattleCenturion = "battle_centurion";
+        public const string TitleModerator = "moderator";
+        public const string TitleEmirinBasi = "emirin_basi";
 
         private void Awake()
         {
@@ -75,7 +77,8 @@ namespace MahjongGame
             if (mahjong == null)
                 return false;
 
-            if (!mahjong.HasUnlockedTitle(titleId))
+            bool isServerProfileTitle = profile.HasServerProfileTitle(titleId);
+            if (!mahjong.HasUnlockedTitle(titleId) && !isServerProfileTitle)
                 return false;
 
             mahjong.SetSelectedTitle(titleId);
@@ -85,6 +88,8 @@ namespace MahjongGame
             {
                 ProfileService.I.Save();
                 ProfileService.I.NotifyProfileChanged();
+                if (isServerProfileTitle)
+                    ProfileService.I.SyncSelectedProfileTitle(titleId);
             }
 
             return true;
@@ -108,10 +113,20 @@ namespace MahjongGame
                     return GameLocalization.Text("mahjong.title.battle_veteran");
                 case TitleBattleCenturion:
                     return GameLocalization.Text("mahjong.title.battle_centurion");
+                case TitleModerator:
+                    return GameLocalization.Text("mahjong.title.moderator");
+                case TitleEmirinBasi:
+                    return GameLocalization.Text("mahjong.title.emirin_basi");
 
                 default:
                     return titleId;
             }
+        }
+
+        public static bool IsServerProfileTitle(string titleId)
+        {
+            return string.Equals(titleId, TitleModerator, System.StringComparison.Ordinal) ||
+                   string.Equals(titleId, TitleEmirinBasi, System.StringComparison.Ordinal);
         }
 
         public string GetProfileDisplayTitle(PlayerProfile profile)

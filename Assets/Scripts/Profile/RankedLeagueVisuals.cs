@@ -35,17 +35,17 @@ namespace MahjongGame
                 return cached;
 
             string path = RankedSpriteRoot + GetSpriteName(leagueId);
-            Sprite sprite = Resources.Load<Sprite>(path);
+            Sprite sprite = global::DownloadedResources.Load<Sprite>(path);
             if (sprite == null)
             {
-                Sprite[] sprites = Resources.LoadAll<Sprite>(path);
+                Sprite[] sprites = global::DownloadedResources.LoadAll<Sprite>(path);
                 if (sprites != null && sprites.Length > 0)
                     sprite = sprites[0];
             }
 
             if (sprite == null)
             {
-                Texture2D texture = Resources.Load<Texture2D>(path);
+                Texture2D texture = global::DownloadedResources.Load<Texture2D>(path);
                 if (texture != null)
                 {
                     sprite = Sprite.Create(

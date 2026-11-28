@@ -22,19 +22,19 @@ namespace MahjongGame
             switch (language)
             {
                 case GameLanguage.Turkish:
-                    return turkish != null ? turkish : turkish = Resources.Load<Texture2D>(TurkishAtlas);
+                    return turkish != null ? turkish : turkish = global::DownloadedResources.Load<Texture2D>(TurkishAtlas);
                 case GameLanguage.German:
-                    return german != null ? german : german = Resources.Load<Texture2D>(GermanAtlas);
+                    return german != null ? german : german = global::DownloadedResources.Load<Texture2D>(GermanAtlas);
                 case GameLanguage.Russian:
-                    return russian != null ? russian : russian = Resources.Load<Texture2D>(RussianAtlas);
+                    return russian != null ? russian : russian = global::DownloadedResources.Load<Texture2D>(RussianAtlas);
                 default:
-                    return english != null ? english : english = Resources.Load<Texture2D>(EnglishAtlas);
+                    return english != null ? english : english = global::DownloadedResources.Load<Texture2D>(EnglishAtlas);
             }
         }
 
         public static Texture2D GetNumbersSymbolsAtlas()
         {
-            return numbersSymbols != null ? numbersSymbols : numbersSymbols = Resources.Load<Texture2D>(NumbersSymbolsAtlas);
+            return numbersSymbols != null ? numbersSymbols : numbersSymbols = global::DownloadedResources.Load<Texture2D>(NumbersSymbolsAtlas);
         }
     }
 }

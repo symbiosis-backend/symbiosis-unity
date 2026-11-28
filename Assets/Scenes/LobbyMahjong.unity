@@ -577,7 +577,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MahjongGame.SceneNavigator
   entryScene: Entry
-  mainScene: Main
+  mainScene: DynastyLegacy
   lobbyMahjongScene: LobbyMahjong
   battleLobbyMahjongScene: LobbyMahjongBattle
   gameMahjongScene: GameMahjong

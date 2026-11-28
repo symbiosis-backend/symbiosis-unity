@@ -22,6 +22,8 @@ namespace MahjongGame
             public TMP_Text Author;
             public TMP_Text Body;
             public TMP_Text Original;
+            public Button EditButton;
+            public long CommentId;
         }
 
         private sealed class StatusChipVisual
@@ -40,6 +42,7 @@ namespace MahjongGame
         private TMP_Text createdAtText;
         private TMP_Text bodyText;
         private TMP_Text originalBodyText;
+        private Button requestEditButton;
         private RectTransform statusChipsRoot;
         private readonly List<StatusChipVisual> statusChipVisuals = new List<StatusChipVisual>();
         private RectTransform votingRoot;
@@ -150,6 +153,8 @@ namespace MahjongGame
                 ? new Color(1f, 0.79f, 0.25f, 1f)
                 : new Color(0.45f, 0.85f, 1f, 1f);
             createdAtText.text = FormatCreatedAt(message.createdAt);
+            if (!string.IsNullOrWhiteSpace(message.editedAt))
+                createdAtText.text += " · " + GameLocalization.Text("chat.support.edited");
             string originalRequestText = string.IsNullOrWhiteSpace(message.text) ? string.Empty : message.text.Trim();
             bool showRequestTranslation = autoTranslation &&
                                           message.isTranslated &&
@@ -163,13 +168,21 @@ namespace MahjongGame
             authorText.fontSize = Mathf.Clamp(29f * widthScale, 26f, 34f);
             bodyText.lineSpacing = 6f;
 
+            bool showRequestEdit = canManage && message.isDeveloper;
+            float requestEditWidth = showRequestEdit ? 148f : 0f;
+            requestEditButton.gameObject.SetActive(showRequestEdit);
+            requestEditButton.interactable = showRequestEdit;
+            SetButtonLabel(requestEditButton, GameLocalization.Text("chat.support.edit"));
+
             float dateWidth = Mathf.Clamp(width * 0.24f, 190f, 250f);
-            float authorWidth = Mathf.Max(150f, width - HorizontalPadding * 2f - dateWidth - 22f);
+            float authorWidth = Mathf.Max(150f, width - HorizontalPadding * 2f - dateWidth - requestEditWidth - 34f);
             float authorHeight = Mathf.Max(34f, authorText.GetPreferredValues(authorText.text, authorWidth, 0f).y + 4f);
             float headerHeight = authorHeight;
 
-            SetTopRect(authorText.rectTransform, HorizontalPadding + 10f, TopPadding, -(HorizontalPadding + dateWidth + 12f), authorHeight);
+            SetTopRect(authorText.rectTransform, HorizontalPadding + 10f, TopPadding, -(HorizontalPadding + dateWidth + requestEditWidth + 24f), authorHeight);
             SetTopRightRect(createdAtText.rectTransform, HorizontalPadding, TopPadding, dateWidth, authorHeight);
+            if (showRequestEdit)
+                SetTopRightRect(requestEditButton.transform as RectTransform, HorizontalPadding + dateWidth + 10f, TopPadding - 2f, requestEditWidth, 46f);
 
             float bodyTop = TopPadding + headerHeight + SectionSpacing;
             float bodyWidth = width - HorizontalPadding * 2f;
@@ -267,6 +280,8 @@ namespace MahjongGame
                 visual.Author.text = comment.isDeveloper
                     ? developerName + "  OWNER"
                     : developerName;
+                if (!string.IsNullOrWhiteSpace(comment.editedAt))
+                    visual.Author.text += " · " + GameLocalization.Text("chat.support.edited");
                 string originalCommentText = comment.text.Trim();
                 bool showCommentTranslation = autoTranslation &&
                                               comment.isTranslated &&
@@ -282,13 +297,21 @@ namespace MahjongGame
 
                 float commentLeft = HorizontalPadding + 22f;
                 float commentWidth = Mathf.Max(260f, width - commentLeft - HorizontalPadding);
+                bool showCommentEdit = canManage && comment.isDeveloper;
+                visual.CommentId = comment.id;
+                visual.EditButton.gameObject.SetActive(showCommentEdit);
+                visual.EditButton.interactable = showCommentEdit;
+                SetButtonLabel(visual.EditButton, GameLocalization.Text("chat.support.edit"));
+                float commentEditWidth = showCommentEdit ? 136f : 0f;
                 float commentBodyWidth = commentWidth - 24f;
                 float commentBodyHeight = Mathf.Max(36f, visual.Body.GetPreferredValues(visual.Body.text, commentBodyWidth, 0f).y + 4f);
                 float commentOriginalHeight = 0f;
                 float commentAuthorHeight = 36f;
                 float commentHeight = 56f + commentBodyHeight + commentOriginalHeight;
                 SetTopRect(visual.Root, commentLeft, cursorY, -HorizontalPadding, commentHeight);
-                SetTopRect(visual.Author.rectTransform, 14f, 9f, -14f, commentAuthorHeight);
+                SetTopRect(visual.Author.rectTransform, 14f, 9f, -(14f + commentEditWidth), commentAuthorHeight);
+                if (showCommentEdit)
+                    SetTopRightRect(visual.EditButton.transform as RectTransform, 10f, 5f, 126f, 46f);
                 SetTopRect(visual.Body.rectTransform, 14f, 45f, -14f, commentBodyHeight);
                 cursorY += commentHeight + 10f;
             }
@@ -431,6 +454,9 @@ namespace MahjongGame
             bodyText = CreateText(transform, "RequestBody", 22f, new Color(0.92f, 0.96f, 0.98f, 1f), FontStyles.Normal);
             originalBodyText = CreateText(transform, "RequestOriginal", 18f, new Color(0.55f, 0.66f, 0.74f, 1f), FontStyles.Italic);
             originalBodyText.gameObject.SetActive(false);
+            requestEditButton = CreateTextButton(transform, "EditRequestButton");
+            requestEditButton.onClick.AddListener(RequestMessageEdit);
+            requestEditButton.gameObject.SetActive(false);
 
             GameObject chips = new GameObject("StatusChips", typeof(RectTransform));
             chips.transform.SetParent(transform, false);
@@ -466,6 +492,18 @@ namespace MahjongGame
             if (owner == null || boundVotePending)
                 return;
             owner.HandleSupportVote(messageId, vote);
+        }
+
+        private void RequestMessageEdit()
+        {
+            if (owner != null && messageId > 0L)
+                owner.HandleSupportMessageEdit(messageId);
+        }
+
+        private void RequestCommentEdit(CommentVisual visual)
+        {
+            if (owner != null && visual != null && messageId > 0L && visual.CommentId > 0L)
+                owner.HandleSupportCommentEdit(messageId, visual.CommentId);
         }
 
         private static void CreateVoteButton(
@@ -513,16 +551,16 @@ namespace MahjongGame
             if (VoteIconSprites.TryGetValue(resourcePath, out Sprite cached))
                 return cached;
 
-            Sprite sprite = Resources.Load<Sprite>(resourcePath);
+            Sprite sprite = global::DownloadedResources.Load<Sprite>(resourcePath);
             if (sprite == null)
             {
-                Sprite[] sprites = Resources.LoadAll<Sprite>(resourcePath);
+                Sprite[] sprites = global::DownloadedResources.LoadAll<Sprite>(resourcePath);
                 if (sprites != null && sprites.Length > 0)
                     sprite = sprites[0];
             }
             if (sprite == null)
             {
-                Texture2D texture = Resources.Load<Texture2D>(resourcePath);
+                Texture2D texture = global::DownloadedResources.Load<Texture2D>(resourcePath);
                 if (texture != null)
                 {
                     sprite = Sprite.Create(
@@ -565,10 +603,52 @@ namespace MahjongGame
                 TMP_Text body = CreateText(row, "CommentBody", 19f, new Color(0.92f, 0.89f, 1f, 1f), FontStyles.Normal);
                 TMP_Text original = CreateText(row, "CommentOriginal", 17f, new Color(0.62f, 0.57f, 0.74f, 1f), FontStyles.Italic);
                 original.gameObject.SetActive(false);
-                commentVisuals.Add(new CommentVisual { Root = row, Author = author, Body = body, Original = original });
+                Button editButton = CreateTextButton(row, "EditCommentButton");
+                CommentVisual visual = new CommentVisual
+                {
+                    Root = row,
+                    Author = author,
+                    Body = body,
+                    Original = original,
+                    EditButton = editButton
+                };
+                editButton.onClick.AddListener(() => RequestCommentEdit(visual));
+                editButton.gameObject.SetActive(false);
+                commentVisuals.Add(visual);
             }
 
             return commentVisuals[index];
+        }
+
+        private static Button CreateTextButton(Transform parent, string name)
+        {
+            GameObject root = new GameObject(name, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Outline), typeof(Button));
+            root.transform.SetParent(parent, false);
+            Image image = root.GetComponent<Image>();
+            GlobalChatUI.ApplyRoundedSurface(image);
+            image.color = new Color(0.09f, 0.28f, 0.39f, 0.98f);
+            Outline outline = root.GetComponent<Outline>();
+            outline.effectColor = new Color(0.36f, 0.76f, 0.96f, 0.72f);
+            outline.effectDistance = new Vector2(1f, -1f);
+            Button button = root.GetComponent<Button>();
+            button.targetGraphic = image;
+            TMP_Text label = CreateText(root.transform, "Label", 19f, Color.white, FontStyles.Bold);
+            label.alignment = TextAlignmentOptions.Center;
+            label.rectTransform.anchorMin = Vector2.zero;
+            label.rectTransform.anchorMax = Vector2.one;
+            label.rectTransform.offsetMin = new Vector2(8f, 2f);
+            label.rectTransform.offsetMax = new Vector2(-8f, -2f);
+            label.raycastTarget = false;
+            return button;
+        }
+
+        private static void SetButtonLabel(Button button, string value)
+        {
+            if (button == null)
+                return;
+            TMP_Text label = button.GetComponentInChildren<TMP_Text>(true);
+            if (label != null)
+                label.text = value ?? string.Empty;
         }
 
         private static string BuildTranslationSignature(GlobalChatService.GlobalChatMessage message)

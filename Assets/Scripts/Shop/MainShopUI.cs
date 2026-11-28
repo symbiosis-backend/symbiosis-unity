@@ -1,4 +1,4 @@
-using TMPro;
+﻿using TMPro;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -77,9 +77,13 @@ namespace MahjongGame
 
         public static MainShopUI CreateInScene()
         {
-            Canvas targetCanvas = ResolveMainCanvas();
+            // The cosmic lobby hides its own hierarchy when opening a section.
+            // Keep the shop host independent so its coroutines survive that transition.
+            Canvas targetCanvas = IsCosmicMainScene() ? CreateCanvas() : ResolveMainCanvas();
             if (targetCanvas == null)
                 targetCanvas = CreateCanvas();
+            if (IsCosmicMainScene())
+                targetCanvas.gameObject.name = "MainShopHostCanvas";
 
             GameObject host = new GameObject("MainShopUI", typeof(RectTransform));
             host.transform.SetParent(targetCanvas.transform, false);
@@ -197,13 +201,21 @@ namespace MahjongGame
 
         private void Build()
         {
-            CreateOpenButton();
+            // DynastyLegacy owns its navigation chrome. The shop is opened by the
+            // Sun satellite there, so the legacy standalone launcher must not exist.
+            if (!IsCosmicMainScene())
+                CreateOpenButton();
             CreateOverlay();
             RefreshBalance();
             RefreshTabColors();
             SetOverlayVisible(false);
             layoutReady = true;
             RememberCurrentScreenLayout();
+        }
+
+        private static bool IsCosmicMainScene()
+        {
+            return string.Equals(SceneManager.GetActiveScene().name, "DynastyLegacy", System.StringComparison.Ordinal);
         }
 
         private void CreateOpenButton()
@@ -564,18 +576,18 @@ namespace MahjongGame
             if (cache != null)
                 return cache;
 
-            cache = Resources.Load<Sprite>(resourcePath);
+            cache = global::DownloadedResources.Load<Sprite>(resourcePath);
             if (cache != null)
                 return cache;
 
-            Sprite[] sprites = Resources.LoadAll<Sprite>(resourcePath);
+            Sprite[] sprites = global::DownloadedResources.LoadAll<Sprite>(resourcePath);
             if (sprites != null && sprites.Length > 0)
             {
                 cache = sprites[0];
                 return cache;
             }
 
-            Texture2D texture = Resources.Load<Texture2D>(resourcePath);
+            Texture2D texture = global::DownloadedResources.Load<Texture2D>(resourcePath);
             if (texture == null)
                 return null;
 
@@ -753,10 +765,13 @@ namespace MahjongGame
 
         private void ClaimFreeAmetist()
         {
-            bool success = OzAmetistShopService.TryClaimFree();
-            RefreshBalance();
-            ShowSection(ShopSection.Ametist);
-            SetStatus(success ? "+" + FormatAmetistAmount(OzAmetistShopService.FreeAmetistAmount) : GameLocalization.Text("shop.free_claimed"));
+            ViolitShopBonusService.ClaimFree((success, message) =>
+            {
+                if (this == null) return;
+                RefreshBalance();
+                if (overlay != null && overlay.activeInHierarchy) ShowSection(ShopSection.Ametist);
+                SetStatus(success ? (ViolitShopBonusService.Current?.grantAmount > 0 ? "+1 VLT" : GameLocalization.Text("dlw.tablet.shop.free_done")) : GameLocalization.Text("dlw.tablet.shop.bonus_unavailable"));
+            });
         }
 
         private void ClaimRewardedAdAmetist()
@@ -893,7 +908,7 @@ namespace MahjongGame
 
         private static RewardedAdAvailability GetAmetistAdAvailability()
         {
-            return MonetizationService.Ensure().GetRewardedAdAvailability(MonetizationService.AmetistRewardedPlacementId);
+            return MonetizationService.Ensure().GetRewardedAdAvailability(MonetizationService.ViolitRewardedPlacementId);
         }
 
         private static bool CanClickAmetistAd(RewardedAdAvailability availability)
@@ -1065,6 +1080,11 @@ namespace MahjongGame
                 LayoutRebuilder.MarkLayoutForRebuild(tabsRect);
         }
 
+        public void OpenFromCosmic()
+        {
+            Open();
+        }
+
         private void Open()
         {
             if (!MainHubStateController.CanOpenMainWindow("Shop"))
@@ -1073,6 +1093,12 @@ namespace MahjongGame
                 return;
             }
 
+            EnsureActiveHost();
+            ViolitShopBonusService.Refresh((success, message) =>
+            {
+                if (this != null && overlay != null && overlay.activeInHierarchy && activeSection == ShopSection.Ametist)
+                    ShowSection(ShopSection.Ametist);
+            });
             SettingsMenuUI.ForceCloseAllSettingsMenus();
             SettingsMenuUI.SetMainSettingsButtonSuppressed(true);
             transform.SetAsLastSibling();
@@ -1081,18 +1107,25 @@ namespace MahjongGame
             RefreshBalance();
             ShowSection(activeSection);
             SetOverlayVisible(true);
-            StartLiveAdStatusRefresh();
 
-            Transform introParent = overlay != null ? overlay.transform : transform;
-            ChatFirstVisitDialogueUI intro = ChatFirstVisitDialogueUI.Ensure(introParent);
-            if (intro != null)
+        }
+
+        private void EnsureActiveHost()
+        {
+            // An already-created shop can still be under the old lobby hierarchy.
+            if (IsCosmicMainScene() && transform.parent != null &&
+                !transform.parent.gameObject.activeInHierarchy)
             {
-                intro.TryShowForCurrentProfile(
-                    "shop",
-                    "main.info.shop.title",
-                    "main.info.shop.body",
-                    "main.intro.shop.white");
+                Canvas hostCanvas = CreateCanvas();
+                hostCanvas.gameObject.name = "MainShopHostCanvas";
+                transform.SetParent(hostCanvas.transform, false);
+                RectTransform hostRect = (RectTransform)transform;
+                hostRect.anchorMin = Vector2.zero;
+                hostRect.anchorMax = Vector2.one;
+                hostRect.offsetMin = hostRect.offsetMax = Vector2.zero;
             }
+            if (!gameObject.activeSelf)
+                gameObject.SetActive(true);
         }
 
         private void Close()
@@ -1155,6 +1188,8 @@ namespace MahjongGame
 
         private void StartLiveAdStatusRefresh()
         {
+            if (!isActiveAndEnabled || overlay == null || !overlay.activeInHierarchy)
+                return;
             if (liveAdStatusRoutine == null)
                 liveAdStatusRoutine = StartCoroutine(LiveAdStatusRefreshRoutine());
         }

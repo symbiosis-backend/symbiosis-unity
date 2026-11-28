@@ -372,6 +372,12 @@ namespace MahjongGame
                 sendButton.onClick.RemoveListener(SendLetter);
         }
 
+        public void OpenFromCosmic()
+        {
+            if (panelRoot != null && !panelRoot.activeSelf)
+                TogglePanel();
+        }
+
         private void TogglePanel()
         {
             if (!IsMailboxAccessEnabled)
@@ -986,11 +992,11 @@ namespace MahjongGame
 
             if (!string.IsNullOrWhiteSpace(attachment.IconResourcePath))
             {
-                Sprite sprite = Resources.Load<Sprite>(attachment.IconResourcePath);
+                Sprite sprite = global::DownloadedResources.Load<Sprite>(attachment.IconResourcePath);
                 if (sprite != null)
                     return sprite;
 
-                Sprite[] sprites = Resources.LoadAll<Sprite>(attachment.IconResourcePath);
+                Sprite[] sprites = global::DownloadedResources.LoadAll<Sprite>(attachment.IconResourcePath);
                 if (sprites != null && sprites.Length > 0)
                     return sprites[0];
             }

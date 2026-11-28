@@ -1,0 +1,124 @@
+{
+  "artVersion": 10,
+  "width": 1400,
+  "height": 1400,
+  "runtimeId": "FarmlandsStation_04_ArchiveProcessor",
+  "sector": 33,
+  "layers": [
+    {
+      "file": "granary_v10_000.svg",
+      "source_group": "02-radial-bearing-frames",
+      "native_nodes": 43,
+      "definitions": 6
+    },
+    {
+      "file": "granary_v10_001.svg",
+      "source_group": "06-inner-manifolds",
+      "native_nodes": 241,
+      "definitions": 30
+    },
+    {
+      "file": "granary_v10_002.svg",
+      "source_group": "01-load-ring",
+      "native_nodes": 9,
+      "definitions": 3
+    },
+    {
+      "file": "granary_v10_003.svg",
+      "source_group": "03a-annular-armour04",
+      "native_nodes": 67,
+      "definitions": 12
+    },
+    {
+      "file": "granary_v10_004.svg",
+      "source_group": "03-ring-paneling",
+      "native_nodes": 97,
+      "definitions": 12
+    },
+    {
+      "file": "granary_v10_005.svg",
+      "source_group": "03b-ring-storage-seats",
+      "native_nodes": 61,
+      "definitions": 6
+    },
+    {
+      "file": "granary_v10_006.svg",
+      "source_group": "storage-bank-0",
+      "native_nodes": 213,
+      "definitions": 9
+    },
+    {
+      "file": "granary_v10_007.svg",
+      "source_group": "storage-bank-1",
+      "native_nodes": 191,
+      "definitions": 9
+    },
+    {
+      "file": "granary_v10_008.svg",
+      "source_group": "storage-bank-2",
+      "native_nodes": 210,
+      "definitions": 9
+    },
+    {
+      "file": "granary_v10_009.svg",
+      "source_group": "storage-bank-3",
+      "native_nodes": 213,
+      "definitions": 9
+    },
+    {
+      "file": "granary_v10_010.svg",
+      "source_group": "storage-bank-4",
+      "native_nodes": 191,
+      "definitions": 9
+    },
+    {
+      "file": "granary_v10_011.svg",
+      "source_group": "storage-bank-5",
+      "native_nodes": 210,
+      "definitions": 9
+    },
+    {
+      "file": "granary_v10_012.svg",
+      "source_group": "docking-port-0",
+      "native_nodes": 51,
+      "definitions": 8
+    },
+    {
+      "file": "granary_v10_013.svg",
+      "source_group": "docking-port-1",
+      "native_nodes": 51,
+      "definitions": 8
+    },
+    {
+      "file": "granary_v10_014.svg",
+      "source_group": "docking-port-2",
+      "native_nodes": 51,
+      "definitions": 8
+    },
+    {
+      "file": "granary_v10_015.svg",
+      "source_group": "docking-port-3",
+      "native_nodes": 51,
+      "definitions": 8
+    },
+    {
+      "file": "granary_v10_016.svg",
+      "source_group": "docking-port-4",
+      "native_nodes": 51,
+      "definitions": 8
+    },
+    {
+      "file": "granary_v10_017.svg",
+      "source_group": "docking-port-5",
+      "native_nodes": 51,
+      "definitions": 8
+    },
+    {
+      "file": "granary_v10_018.svg",
+      "source_group": "07-logistics-core",
+      "native_nodes": 161,
+      "definitions": 16
+    }
+  ],
+  "motion": "static layers; existing whole-station motion not modified"
+}

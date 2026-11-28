@@ -1,0 +1,14 @@
+{
+  "version": "home-interiors-v1",
+  "standaloneWindows64CatalogUrl": "https://dlsymbiosis.com/downloads/content/home-interiors-v1/StandaloneWindows64/catalog.bin",
+  "androidCatalogUrl": "https://dlsymbiosis.com/downloads/content/home-interiors-v1/Android/catalog.bin",
+  "packLabel": "dlw-home-interiors-v1",
+  "spriteAddresses": [
+    "DynastyLegacy/UI/dlw_home_entry_interior_v30",
+    "DynastyLegacy/UI/dlw_home_management_interior_v82",
+    "DynastyLegacy/dlw_lastlight_rest_interior_v117",
+    "DynastyLegacy/dlw_slums_hygiene_interior_v173",
+    "DynastyLegacy/UI/dlw_personal_storage_interior_v71",
+    "DynastyLegacy/UI/dlw_home_management_empty_shelf_v1"
+  ]
+}

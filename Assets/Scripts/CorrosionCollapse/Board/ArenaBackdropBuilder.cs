@@ -1,12 +1,14 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Dynasty.Legacy.CorrosionCollapse.Board
 {
     public sealed class ArenaBackdropBuilder : MonoBehaviour
     {
-        private static readonly Color Sand = new Color(0.72f, 0.6f, 0.42f, 1f);
-        private static readonly Color StoneDark = new Color(0.44f, 0.32f, 0.22f, 1f);
-        private static readonly Color StoneLight = new Color(0.66f, 0.53f, 0.38f, 1f);
+        private static readonly Dictionary<Color32, Material> SharedMaterials = new Dictionary<Color32, Material>();
+        private static readonly Color Sand = new Color(0.86f, 0.72f, 0.5f, 1f);
+        private static readonly Color StoneDark = new Color(0.55f, 0.4f, 0.27f, 1f);
+        private static readonly Color StoneLight = new Color(0.77f, 0.63f, 0.45f, 1f);
         private static readonly Color Gold = new Color(1f, 0.73f, 0.16f, 1f);
         private static readonly Color Red = new Color(0.86f, 0.09f, 0.06f, 1f);
         private static readonly Color Grass = new Color(0.42f, 0.62f, 0.2f, 1f);
@@ -23,6 +25,10 @@ namespace Dynasty.Legacy.CorrosionCollapse.Board
             {
                 Clear(root);
             }
+
+            root.localPosition = new Vector3(15.5f, 0f, 15.5f);
+            root.localRotation = Quaternion.identity;
+            root.localScale = Vector3.one;
 
             CreateBox(root, "ArenaFloor", new Vector3(0f, -0.09f, 0f), new Vector3(35f, 0.08f, 35f), Sand);
             CreateBox(root, "BackStoneWall", new Vector3(0f, 2.2f, 17.6f), new Vector3(36f, 4.6f, 0.65f), StoneDark);
@@ -145,11 +151,31 @@ namespace Dynasty.Legacy.CorrosionCollapse.Board
             }
 
             Renderer renderer = obj.GetComponent<Renderer>();
-            renderer.sharedMaterial = new Material(Shader.Find("Universal Render Pipeline/Unlit") ?? Shader.Find("Standard"))
-            {
-                color = color
-            };
+            renderer.sharedMaterial = GetSharedMaterial(color);
             return obj;
+        }
+
+        private static Material GetSharedMaterial(Color color)
+        {
+            Color32 key = color;
+            if (SharedMaterials.TryGetValue(key, out Material material) && material != null)
+            {
+                return material;
+            }
+
+            material = new Material(Shader.Find("Universal Render Pipeline/Unlit") ?? Shader.Find("Sprites/Default") ?? Shader.Find("Standard"));
+            material.color = color;
+            if (material.HasProperty("_BaseColor"))
+            {
+                material.SetColor("_BaseColor", color);
+            }
+
+            if (material.HasProperty("_Color"))
+            {
+                material.SetColor("_Color", color);
+            }
+            SharedMaterials[key] = material;
+            return material;
         }
     }
 }

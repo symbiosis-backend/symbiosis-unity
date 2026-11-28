@@ -11,6 +11,16 @@ namespace MahjongGame.Networking
     {
         public const string PrimaryBaseUrl = "https://dlsymbiosis.com";
         public const string FallbackBaseUrl = PrimaryBaseUrl;
+#if UNITY_EDITOR
+        public const string DynastyLocalBaseUrl = "http://127.0.0.1:8080";
+        private const string DynastyLocalPlayModeKey = "DynastyLegacy.UseLocalBackendInPlayMode";
+
+        public static bool UseLocalDynastyBackendInPlayMode
+        {
+            get => EditorPrefs.GetBool(DynastyLocalPlayModeKey, false);
+            set => EditorPrefs.SetBool(DynastyLocalPlayModeKey, value);
+        }
+#endif
 
         public static readonly string[] BaseUrls =
         {
@@ -19,6 +29,16 @@ namespace MahjongGame.Networking
 
         public static string BuildUrl(string baseUrl, string path)
         {
+#if UNITY_EDITOR
+            // Opt-in world-only routing. Account, shop and update requests stay on
+            // their normal endpoint, and a failed local world request never falls
+            // back to the public civilization by accident.
+            if (Application.isPlaying && UseLocalDynastyBackendInPlayMode &&
+                string.Equals(baseUrl, PrimaryBaseUrl, StringComparison.OrdinalIgnoreCase) &&
+                !string.IsNullOrEmpty(path) &&
+                path.StartsWith("/dynasty/", StringComparison.OrdinalIgnoreCase))
+                baseUrl = DynastyLocalBaseUrl;
+#endif
             if (string.IsNullOrWhiteSpace(path))
                 return baseUrl;
 

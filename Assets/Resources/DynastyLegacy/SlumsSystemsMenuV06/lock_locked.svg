@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="760" viewBox="0 0 1400 760">
+  <defs>
+    <linearGradient id="metal" x2="0.2" y2="1">
+      <stop stop-color="#766557" />
+      <stop offset=".15" stop-color="#473F3B" />
+      <stop offset="1" stop-color="#202729" />
+    </linearGradient>
+    <linearGradient id="card" x2="0" y2="1">
+      <stop stop-color="#474440" />
+      <stop offset=".13" stop-color="#333736" />
+      <stop offset="1" stop-color="#202729" />
+    </linearGradient>
+    <linearGradient id="iconwell" x2=".2" y2="1">
+      <stop stop-color="#1c2526" />
+      <stop offset="1" stop-color="#343b37" />
+    </linearGradient>
+    <linearGradient id="control" x2=".25" y2="1">
+      <stop stop-color="#49463e" />
+      <stop offset="1" stop-color="#293233" />
+    </linearGradient>
+  </defs>
+  <path d="M1140 24h92l12 12v58h-104Z" fill="#222c2d" stroke="#8b765a" stroke-width="1.5" stroke-linejoin="round" />
+  <path d="M1145 29h84l10 10" fill="none" stroke="#ac9471" stroke-width="1" stroke-linejoin="round" />
+  <path d="M1173 54h33v27h-33Z" fill="#303835" stroke="#d1ad73" stroke-width="2.9" stroke-linejoin="round" />
+  <path d="M1180 54V43a10 10 0 0 1 20 0v11" fill="none" stroke="#d1ad73" stroke-width="3" stroke-linejoin="round" />
+  <path d="M1189 63v8" fill="none" stroke="#d1ad73" stroke-width="3" stroke-linejoin="round" />
+</svg>

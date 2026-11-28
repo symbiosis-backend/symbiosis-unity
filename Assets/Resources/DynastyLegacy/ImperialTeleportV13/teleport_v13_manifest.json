@@ -1,0 +1,56 @@
+{
+  "artVersion": 13,
+  "runtimeId": "ImperialTeleportPlatform",
+  "width": 900,
+  "height": 900,
+  "layers": [
+    {
+      "file": "teleport_v13_000.svg",
+      "role": "fixed",
+      "angle": 0
+    },
+    {
+      "file": "teleport_v13_001.svg",
+      "role": "moving",
+      "angle": 0
+    },
+    {
+      "file": "teleport_v13_002.svg",
+      "role": "moving",
+      "angle": 45
+    },
+    {
+      "file": "teleport_v13_003.svg",
+      "role": "moving",
+      "angle": 90
+    },
+    {
+      "file": "teleport_v13_004.svg",
+      "role": "moving",
+      "angle": 135
+    },
+    {
+      "file": "teleport_v13_005.svg",
+      "role": "moving",
+      "angle": 180
+    },
+    {
+      "file": "teleport_v13_006.svg",
+      "role": "moving",
+      "angle": 225
+    },
+    {
+      "file": "teleport_v13_007.svg",
+      "role": "moving",
+      "angle": 270
+    },
+    {
+      "file": "teleport_v13_008.svg",
+      "role": "moving",
+      "angle": 315
+    }
+  ],
+  "date": "2026-11-23",
+  "source": "imperial-teleport-top-v13.svg",
+  "maxTravel": 140
+}

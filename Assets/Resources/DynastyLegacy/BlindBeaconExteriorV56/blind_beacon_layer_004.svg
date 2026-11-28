@@ -1,0 +1,203 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="1024" viewBox="0 0 1536 1024">
+  <defs>
+    <linearGradient id="metal" x1=".15" y1="0" x2=".7" y2="1">
+      <stop stop-color="#a88d6d" />
+      <stop offset=".34" stop-color="#766557" />
+      <stop offset=".7" stop-color="#473f3b" />
+      <stop offset="1" stop-color="#202729" />
+    </linearGradient>
+    <linearGradient id="paint" x2=".4" y2="1">
+      <stop stop-color="#766557" />
+      <stop offset=".5" stop-color="#473f3b" />
+      <stop offset="1" stop-color="#303638" />
+    </linearGradient>
+    <linearGradient id="tube" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#473f3b" />
+      <stop offset=".24" stop-color="#a88d6d" />
+      <stop offset=".48" stop-color="#766557" />
+      <stop offset="1" stop-color="#202729" />
+    </linearGradient>
+    <radialGradient id="dome" cx=".32" cy=".25" r=".85">
+      <stop stop-color="#766557" />
+      <stop offset=".4" stop-color="#473f3b" />
+      <stop offset=".75" stop-color="#293338" />
+      <stop offset="1" stop-color="#202729" />
+    </radialGradient>
+    <linearGradient id="amber" x2="0" y2="1">
+      <stop stop-color="#ffe4a1" />
+      <stop offset=".22" stop-color="#f6a42c" />
+      <stop offset=".6" stop-color="#a75c11" />
+      <stop offset="1" stop-color="#342515" />
+    </linearGradient>
+    <linearGradient id="verticalCouplingNeck" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#293338" />
+      <stop offset=".45" stop-color="#66574b" />
+      <stop offset=".73" stop-color="#897562" />
+      <stop offset="1" stop-color="#473f3b" />
+    </linearGradient>
+    <linearGradient id="neck345" gradientUnits="userSpaceOnUse" x1="0" y1="-57" x2="0" y2="52">
+      <stop stop-color="#473f3b" />
+      <stop offset=".24" stop-color="#a88d6d" />
+      <stop offset=".48" stop-color="#766557" />
+      <stop offset="1" stop-color="#202729" />
+    </linearGradient>
+    <linearGradient id="neck707" gradientUnits="userSpaceOnUse" x1="0" y1="-57" x2="0" y2="52">
+      <stop stop-color="#473f3b" />
+      <stop offset=".24" stop-color="#a88d6d" />
+      <stop offset=".48" stop-color="#766557" />
+      <stop offset="1" stop-color="#202729" />
+    </linearGradient>
+    <linearGradient id="ringField" gradientUnits="userSpaceOnUse" x1="420" y1="260" x2="865" y2="720">
+      <stop stop-color="#a88d6d" />
+      <stop offset=".38" stop-color="#766557" />
+      <stop offset=".72" stop-color="#473f3b" />
+      <stop offset="1" stop-color="#293338" />
+    </linearGradient>
+    <radialGradient id="centralCover" cx=".32" cy=".25" r=".85">
+      <stop stop-color="#625e56" />
+      <stop offset=".4" stop-color="#393b3b" />
+      <stop offset=".75" stop-color="#293338" />
+      <stop offset="1" stop-color="#202729" />
+    </radialGradient>
+    <filter id="coverSoftFields" x="-.2" y="-.2" width="1.4" height="1.4">
+      <feGaussianBlur stdDeviation="5" />
+    </filter>
+    <clipPath id="coverFieldClip">
+      <circle cx="650" cy="470" r="183" />
+    </clipPath>
+    <linearGradient id="coverRecess" x1="0" y1="0" x2=".3" y2="1">
+      <stop stop-color="#131a1c" />
+      <stop offset=".55" stop-color="#192124" />
+      <stop offset="1" stop-color="#252d2e" />
+    </linearGradient>
+    <linearGradient id="upperLeftShell" gradientUnits="userSpaceOnUse" x1="-10" y1="-48" x2="10" y2="40">
+      <stop stop-color="#473f3b" />
+      <stop offset=".21" stop-color="#a88d6d" />
+      <stop offset=".43" stop-color="#766557" />
+      <stop offset=".7" stop-color="#514740" />
+      <stop offset="1" stop-color="#293338" />
+    </linearGradient>
+    <linearGradient id="leftMatte145" x1=".1" y1="0" x2=".7" y2="1">
+      <stop stop-color="#82715e" />
+      <stop offset=".55" stop-color="#62574c" />
+      <stop offset="1" stop-color="#393a3b" />
+    </linearGradient>
+    <linearGradient id="leftMatte180" x1=".1" y1="0" x2=".7" y2="1">
+      <stop stop-color="#756b60" />
+      <stop offset=".55" stop-color="#514b46" />
+      <stop offset="1" stop-color="#303638" />
+    </linearGradient>
+    <linearGradient id="leftVerticalTank" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#473f3b" />
+      <stop offset=".24" stop-color="#a88d6d" />
+      <stop offset=".5" stop-color="#766557" />
+      <stop offset="1" stop-color="#202729" />
+    </linearGradient>
+    <linearGradient id="leftReceiverField" gradientUnits="userSpaceOnUse" x1="0" y1="-31.5" x2="0" y2="31.5">
+      <stop stop-color="#473f3b" />
+      <stop offset=".24" stop-color="#897562" />
+      <stop offset=".48" stop-color="#766557" />
+      <stop offset="1" stop-color="#293338" />
+    </linearGradient>
+    <linearGradient id="softVessel155" gradientUnits="userSpaceOnUse" x1="0" y1="-27.5" x2="0" y2="27.5">
+      <stop stop-color="#473f3b" />
+      <stop offset=".23" stop-color="#96816a" />
+      <stop offset=".43" stop-color="#766557" />
+      <stop offset=".7" stop-color="#473f3b" />
+      <stop offset="1" stop-color="#202729" />
+    </linearGradient>
+    <linearGradient id="softVessel147" gradientUnits="userSpaceOnUse" x1="0" y1="-28.5" x2="0" y2="28.5">
+      <stop stop-color="#473f3b" />
+      <stop offset=".23" stop-color="#96816a" />
+      <stop offset=".43" stop-color="#766557" />
+      <stop offset=".7" stop-color="#473f3b" />
+      <stop offset="1" stop-color="#202729" />
+    </linearGradient>
+    <linearGradient id="lowerTankPaint" gradientUnits="userSpaceOnUse" x1="0" y1="-35.5" x2="0" y2="35.5">
+      <stop stop-color="#413b37" />
+      <stop offset=".24" stop-color="#897562" />
+      <stop offset=".48" stop-color="#6c5b4d" />
+      <stop offset="1" stop-color="#293338" />
+    </linearGradient>
+    <linearGradient id="softVessel141" gradientUnits="userSpaceOnUse" x1="0" y1="-32.5" x2="0" y2="32.5">
+      <stop stop-color="#473f3b" />
+      <stop offset=".23" stop-color="#96816a" />
+      <stop offset=".43" stop-color="#766557" />
+      <stop offset=".7" stop-color="#473f3b" />
+      <stop offset="1" stop-color="#202729" />
+    </linearGradient>
+    <radialGradient id="dishBowl" cx=".42" cy=".36" r=".72">
+      <stop stop-color="#303638" />
+      <stop offset=".48" stop-color="#514740" />
+      <stop offset=".85" stop-color="#766557" />
+      <stop offset="1" stop-color="#473f3b" />
+    </radialGradient>
+    <linearGradient id="statusStrip" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#a8c7bd" />
+      <stop offset=".23" stop-color="#5df9e6" />
+      <stop offset=".8" stop-color="#5df9e6" />
+      <stop offset="1" stop-color="#54b8aa" />
+    </linearGradient>
+  </defs>
+  <circle cx="507.836807922022" cy="294.3138399924459" r="1.3" fill="#897562" stroke="#202729" stroke-width="0.8" />
+  <path d="M513.5837491273307,277.421168095128 A236,236 0 0 1 574.3839126680674,246.44193743769932 L587.8410129559537,286.22769433438 A194,194 0 0 0 537.8612175029753,311.69367207819846 Z" fill="url(#ringField)" stroke="#202729" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M513.5837491273307,277.421168095128 A236,236 0 0 1 574.3839126680674,246.44193743769932 L576.6267627160485,253.07289692047942 A229,229 0 0 0 517.6299938566048,283.1332520923064 Z" fill="#897562" stroke="#473f3b" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M534.393007735026,306.7976000806169 A200,200 0 0 1 585.9185700576843,280.5440147777113 L587.8410129559537,286.22769433438 A194,194 0 0 0 537.8612175029753,311.69367207819846 Z" fill="#303638" stroke="#473f3b" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M537.8612175029753,311.69367207819846 A194,194 0 0 1 587.8410129559537,286.22769433438 L589.4430487045116,290.9640939649372 A189,189 0 0 0 540.7513923095996,315.773732076183 Z" fill="#303638" stroke="#202729" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" />
+  <circle cx="526.8433750286276" cy="280.504760678109" r="1.3" fill="#897562" stroke="#202729" stroke-width="0.8" />
+  <circle cx="569.0847789157299" cy="258.9816903752575" r="1.3" fill="#897562" stroke="#202729" stroke-width="0.8" />
+  <path d="M579.7705674944751,244.6917071877914 A236,236 0 0 1 647.1680679675106,234.016991796097 L647.6720558715978,276.0139678323848 A194,194 0 0 0 592.2690258217297,284.7889457391167 Z" fill="url(#ringField)" stroke="#202729" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M579.7705674944751,244.6917071877914 A236,236 0 0 1 647.1680679675106,234.016991796097 L647.2520659515252,241.01648780214495 A229,229 0 0 0 581.8536438823509,251.37458027967895 Z" fill="#897562" stroke="#473f3b" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M590.4835317749789,279.060768803213 A200,200 0 0 1 647.6000575995853,270.0143998272008 L647.6720558715978,276.0139678323848 A194,194 0 0 0 592.2690258217297,284.7889457391167 Z" fill="#303638" stroke="#473f3b" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M592.2690258217297,284.7889457391167 A194,194 0 0 1 647.6720558715978,276.0139678323848 L647.7320544316082,281.0136078367048 A189,189 0 0 0 593.7569375273551,289.5624265190363 Z" fill="#303638" stroke="#202729" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" />
+  <circle cx="591.42833859967" cy="251.72182774998987" r="1.3" fill="#897562" stroke="#202729" stroke-width="0.8" />
+  <circle cx="638.2532955186618" cy="244.3054831551548" r="1.3" fill="#897562" stroke="#202729" stroke-width="0.8" />
+  <path d="M652.8319320324892,234.01699179609696 A236,236 0 0 1 720.2294325055248,244.69170718779137 L707.7309741782703,284.7889457391166 A194,194 0 0 0 652.3279441284021,276.01396783238476 Z" fill="url(#ringField)" stroke="#202729" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M652.8319320324892,234.01699179609696 A236,236 0 0 1 720.2294325055248,244.69170718779137 L718.146356117649,251.37458027967892 A229,229 0 0 0 652.7479340484747,241.01648780214492 Z" fill="#7b6a58" stroke="#473f3b" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M652.3999424004146,270.0143998272008 A200,200 0 0 1 709.516468225021,279.060768803213 L707.7309741782703,284.7889457391166 A194,194 0 0 0 652.3279441284021,276.01396783238476 Z" fill="#514740" stroke="#473f3b" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M652.3279441284021,276.01396783238476 A194,194 0 0 1 707.7309741782703,284.7889457391166 L706.2430624726449,289.5624265190363 A189,189 0 0 0 652.2679455683918,281.01360783670475 Z" fill="#303638" stroke="#202729" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" />
+  <circle cx="661.746704481338" cy="244.3054831551548" r="1.3" fill="#897562" stroke="#202729" stroke-width="0.8" />
+  <circle cx="708.57166140033" cy="251.72182774998984" r="1.3" fill="#897562" stroke="#202729" stroke-width="0.8" />
+  <path d="M725.6160873319325,246.4419374376993 A236,236 0 0 1 786.4162508726693,277.42116809512794 L762.1387824970247,311.6936720781984 A194,194 0 0 0 712.1589870440462,286.22769433438 Z" fill="url(#ringField)" stroke="#202729" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M725.6160873319325,246.4419374376993 A236,236 0 0 1 786.4162508726693,277.42116809512794 L782.3700061433951,283.13325209230635 A229,229 0 0 0 723.3732372839514,253.07289692047942 Z" fill="#7b6a58" stroke="#473f3b" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M714.0814299423157,280.54401477771125 A200,200 0 0 1 765.606992264974,306.7976000806169 L762.1387824970247,311.6936720781984 A194,194 0 0 0 712.1589870440462,286.22769433438 Z" fill="#514740" stroke="#473f3b" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M712.1589870440462,286.22769433438 A194,194 0 0 1 762.1387824970247,311.6936720781984 L759.2486076904004,315.77373207618297 A189,189 0 0 0 710.5569512954884,290.96409396493715 Z" fill="#303638" stroke="#202729" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" />
+  <circle cx="730.91522108427" cy="258.9816903752575" r="1.3" fill="#897562" stroke="#202729" stroke-width="0.8" />
+  <circle cx="773.1566249713723" cy="280.50476067810894" r="1.3" fill="#897562" stroke="#202729" stroke-width="0.8" />
+  <path d="M790.9984131550665,280.7503038635116 A236,236 0 0 1 839.2496961364883,329.00158684493346 L805.5696654681302,354.0945247793097 A194,194 0 0 0 765.9054752206903,314.43033453186973 Z" fill="url(#ringField)" stroke="#202729" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M790.9984131550665,280.7503038635116 A236,236 0 0 1 839.2496961364883,329.00158684493346 L833.636357691762,333.1837431673295 A229,229 0 0 0 786.8162568326704,286.363642308238 Z" fill="#66574b" stroke="#473f3b" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M769.4901806398868,309.6189015792471 A200,200 0 0 1 810.3810984207528,350.5098193601131 L805.5696654681302,354.0945247793097 A194,194 0 0 0 765.9054752206903,314.43033453186973 Z" fill="#66574b" stroke="#473f3b" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M765.9054752206903,314.43033453186973 A194,194 0 0 1 805.5696654681302,354.0945247793097 L801.5601380076114,357.0817792953069 A189,189 0 0 0 762.9182207046931,318.43986199238856 Z" fill="#303638" stroke="#202729" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" />
+  <circle cx="792.163192077978" cy="294.31383999244576" r="1.3" fill="#897562" stroke="#202729" stroke-width="0.8" />
+  <circle cx="825.6861600075541" cy="327.836807922022" r="1.3" fill="#897562" stroke="#202729" stroke-width="0.8" />
+  <path d="M842.578831904872,333.58374912733063 A236,236 0 0 1 873.5580625623006,394.3839126680674 L833.77230566562,407.8410129559537 A194,194 0 0 0 808.3063279218015,357.8612175029752 Z" fill="url(#ringField)" stroke="#202729" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M842.578831904872,333.58374912733063 A236,236 0 0 1 873.5580625623006,394.3839126680674 L866.9271030795205,396.62676271604846 A229,229 0 0 0 836.8667479076936,337.62999385660476 Z" fill="#514740" stroke="#473f3b" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M813.202399919383,354.393007735026 A200,200 0 0 1 839.4559852222887,405.91857005768424 L833.77230566562,407.8410129559537 A194,194 0 0 0 808.3063279218015,357.8612175029752 Z" fill="#7b6a58" stroke="#473f3b" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M808.3063279218015,357.8612175029752 A194,194 0 0 1 833.77230566562,407.8410129559537 L829.0359060350628,409.44304870451157 A189,189 0 0 0 804.226267923817,360.75139230959957 Z" fill="#303638" stroke="#202729" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" />
+  <circle cx="839.495239321891" cy="346.84337502862763" r="1.3" fill="#897562" stroke="#202729" stroke-width="0.8" />
+  <circle cx="861.0183096247425" cy="389.0847789157299" r="1.3" fill="#897562" stroke="#202729" stroke-width="0.8" />
+  <path d="M875.3082928122086,399.77056749447513 A236,236 0 0 1 885.983008203903,467.1680679675107 L843.9860321676151,467.67205587159776 A194,194 0 0 0 835.2110542608833,412.2690258217296 Z" fill="url(#ringField)" stroke="#202729" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M875.3082928122086,399.77056749447513 A236,236 0 0 1 885.983008203903,467.1680679675107 L878.983512197855,467.2520659515252 A229,229 0 0 0 868.625419720321,401.8536438823509 Z" fill="#514740" stroke="#473f3b" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M840.939231196787,410.4835317749789 A200,200 0 0 1 849.9856001727992,467.60005759958534 L843.9860321676151,467.67205587159776 A194,194 0 0 0 835.2110542608833,412.2690258217296 Z" fill="#7b6a58" stroke="#473f3b" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M835.2110542608833,412.2690258217296 A194,194 0 0 1 843.9860321676151,467.67205587159776 L838.9863921632952,467.7320544316081 A189,189 0 0 0 830.4375734809637,413.7569375273551 Z" fill="#303638" stroke="#202729" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" />
+  <circle cx="868.2781722500101" cy="411.42833859967" r="1.3" fill="#897562" stroke="#202729" stroke-width="0.8" />
+  <circle cx="875.6945168448452" cy="458.25329551866184" r="1.3" fill="#897562" stroke="#202729" stroke-width="0.8" />
+  <circle cx="650" cy="470" r="194" fill="#202729" stroke="#202729" stroke-width="2" />
+  <circle cx="650" cy="472" r="186" fill="#131a1c" stroke="#202729" stroke-width="1" />
+  <circle cx="650" cy="470" r="181" fill="url(#ringField)" stroke="#473f3b" stroke-width="1" />
+  <circle cx="650" cy="470" r="168" fill="#303638" stroke="#202729" stroke-width="1" />
+  <circle cx="650" cy="470" r="163" fill="#131a1c" stroke="#202729" stroke-width="1" />
+  <path d="M816.9193295605783,496.437424591799 L827.7839013071248,498.15820370724157" fill="none" stroke="#473f3b" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+  <circle cx="821.2612164813291" cy="505.9804909546176" r="1" fill="#897562" stroke="#202729" stroke-width="0.8" />
+  <path d="M800.5801025878342,546.7243944559834 L810.3811743539062,551.7182899531184" fill="none" stroke="#473f3b" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+  <circle cx="801.7605127522721" cy="557.1421067519454" r="1" fill="#897562" stroke="#202729" stroke-width="0.8" />
+  <path d="M769.5010460205266,589.5010460205266 L777.2792206135786,597.2792206135786" fill="none" stroke="#473f3b" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+  <circle cx="767.4044326573552" cy="599.7736459856336" r="1" fill="#897562" stroke="#202729" stroke-width="0.8" />
+  <path d="M726.7243944559834,620.5801025878342 L731.7182899531184,630.3811743539062" fill="none" stroke="#473f3b" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+  <circle cx="721.5559886891542" cy="629.702036564089" r="1" fill="#897562" stroke="#202729" stroke-width="0.8" />
+  <path d="M676.4374245917991,636.9193295605783 L678.1582037072416,647.7839013071248" fill="none" stroke="#473f3b" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+  <circle cx="668.7031459881697" cy="643.9976790941339" r="1" fill="#897562" stroke="#202729" stroke-width="0.8" />
+  <path d="M623.5625754082009,636.9193295605783 L621.8417962927584,647.7839013071248" fill="none" stroke="#473f3b" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+  <circle cx="614.0195090453824" cy="641.2612164813291" r="1" fill="#897562" stroke="#202729" stroke-width="0.8" />
+</svg>

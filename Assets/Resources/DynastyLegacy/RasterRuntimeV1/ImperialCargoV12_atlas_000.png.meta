@@ -1,0 +1,871 @@
+fileFormatVersion: 2
+guid: c06ae7fb879102b4daf4dd34c52848ba
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2690576387958388691
+    second: ImperialCargoV12_atlas_000_0
+  - first:
+      213: -7704213005377637260
+    second: ImperialCargoV12_atlas_000_1
+  - first:
+      213: 206527372961922505
+    second: ImperialCargoV12_atlas_000_2
+  - first:
+      213: -6412254232304067532
+    second: ImperialCargoV12_atlas_000_3
+  - first:
+      213: -8923389904029520723
+    second: ImperialCargoV12_atlas_000_4
+  - first:
+      213: -5632071281385089090
+    second: ImperialCargoV12_atlas_000_5
+  - first:
+      213: -9000966577062920581
+    second: ImperialCargoV12_atlas_000_6
+  - first:
+      213: 9126906077802038576
+    second: ImperialCargoV12_atlas_000_7
+  - first:
+      213: -1890416183896929171
+    second: ImperialCargoV12_atlas_000_8
+  - first:
+      213: -4805364270522867887
+    second: ImperialCargoV12_atlas_000_9
+  - first:
+      213: -5545890355787063097
+    second: ImperialCargoV12_atlas_000_10
+  - first:
+      213: -2035432287237869085
+    second: ImperialCargoV12_atlas_000_11
+  - first:
+      213: 750520154466051105
+    second: ImperialCargoV12_atlas_000_12
+  - first:
+      213: -430519673612041928
+    second: ImperialCargoV12_atlas_000_13
+  - first:
+      213: 8886349459927550993
+    second: ImperialCargoV12_atlas_000_14
+  - first:
+      213: -1500061817651689714
+    second: ImperialCargoV12_atlas_000_15
+  - first:
+      213: -2394290800028285072
+    second: ImperialCargoV12_atlas_000_16
+  - first:
+      213: -2966020184266243634
+    second: ImperialCargoV12_atlas_000_17
+  - first:
+      213: -169558174585451430
+    second: ImperialCargoV12_atlas_000_18
+  - first:
+      213: 1929024719127224612
+    second: ImperialCargoV12_atlas_000_19
+  - first:
+      213: -5271339308009520936
+    second: ImperialCargoV12_atlas_000_20
+  - first:
+      213: -2513469913058486374
+    second: ImperialCargoV12_atlas_000_21
+  - first:
+      213: -1482139341222894319
+    second: ImperialCargoV12_atlas_000_22
+  - first:
+      213: 5218613768206902586
+    second: ImperialCargoV12_atlas_000_23
+  - first:
+      213: -3281741331550834333
+    second: ImperialCargoV12_atlas_000_24
+  - first:
+      213: -1194064911204214482
+    second: ImperialCargoV12_atlas_000_25
+  - first:
+      213: -6960920257146069613
+    second: ImperialCargoV12_atlas_000_26
+  - first:
+      213: -6910581982606700375
+    second: ImperialCargoV12_atlas_000_27
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 75
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ImperialCargoV12_atlas_000_0
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 1385
+        width: 86
+        height: 660
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d28cfaac70729aad0800000000000000
+      internalID: -2690576387958388691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialCargoV12_atlas_000_1
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 1462
+        width: 368
+        height: 583
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 474758c1713251590800000000000000
+      internalID: -7704213005377637260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialCargoV12_atlas_000_2
+      rect:
+        serializedVersion: 2
+        x: 469
+        y: 1563
+        width: 61
+        height: 482
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cd3acd2d8bbdd200800000000000000
+      internalID: 206527372961922505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialCargoV12_atlas_000_3
+      rect:
+        serializedVersion: 2
+        x: 536
+        y: 1563
+        width: 61
+        height: 482
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43c5502dfb81307a0800000000000000
+      internalID: -6412254232304067532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialCargoV12_atlas_000_4
+      rect:
+        serializedVersion: 2
+        x: 603
+        y: 1616
+        width: 44
+        height: 429
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dac63021920c92480800000000000000
+      internalID: -8923389904029520723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialCargoV12_atlas_000_5
+      rect:
+        serializedVersion: 2
+        x: 653
+        y: 1616
+        width: 44
+        height: 429
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb7dc53720dd6d1b0800000000000000
+      internalID: -5632071281385089090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialCargoV12_atlas_000_6
+      rect:
+        serializedVersion: 2
+        x: 703
+        y: 1826
+        width: 143
+        height: 219
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7e300b5694261380800000000000000
+      internalID: -9000966577062920581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialCargoV12_atlas_000_7
+      rect:
+        serializedVersion: 2
+        x: 852
+        y: 1826
+        width: 143
+        height: 219
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0358eb9a8b849ae70800000000000000
+      internalID: 9126906077802038576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialCargoV12_atlas_000_8
+      rect:
+        serializedVersion: 2
+        x: 1001
+        y: 1826
+        width: 143
+        height: 219
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6c8c212f74e3c5e0800000000000000
+      internalID: -1890416183896929171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialCargoV12_atlas_000_9
+      rect:
+        serializedVersion: 2
+        x: 1150
+        y: 1826
+        width: 143
+        height: 219
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15f5127e7aaef4db0800000000000000
+      internalID: -4805364270522867887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialCargoV12_atlas_000_10
+      rect:
+        serializedVersion: 2
+        x: 1299
+        y: 1834
+        width: 160
+        height: 211
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c02c04da1a0903b0800000000000000
+      internalID: -5545890355787063097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialCargoV12_atlas_000_11
+      rect:
+        serializedVersion: 2
+        x: 1465
+        y: 1893
+        width: 85
+        height: 152
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e173d27e11b0c3e0800000000000000
+      internalID: -2035432287237869085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialCargoV12_atlas_000_12
+      rect:
+        serializedVersion: 2
+        x: 1556
+        y: 1893
+        width: 85
+        height: 152
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12468b3aa126a6a00800000000000000
+      internalID: 750520154466051105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialCargoV12_atlas_000_13
+      rect:
+        serializedVersion: 2
+        x: 1647
+        y: 2037
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 831898943ac760af0800000000000000
+      internalID: -430519673612041928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialCargoV12_atlas_000_14
+      rect:
+        serializedVersion: 2
+        x: 1696
+        y: 2037
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11c47fc70c7a25b70800000000000000
+      internalID: 8886349459927550993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialCargoV12_atlas_000_15
+      rect:
+        serializedVersion: 2
+        x: 1710
+        y: 2037
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e078eb979b5be2be0800000000000000
+      internalID: -1500061817651689714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialCargoV12_atlas_000_16
+      rect:
+        serializedVersion: 2
+        x: 1760
+        y: 2037
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 077045fe335c5ced0800000000000000
+      internalID: -2394290800028285072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialCargoV12_atlas_000_17
+      rect:
+        serializedVersion: 2
+        x: 1773
+        y: 1923
+        width: 82
+        height: 122
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec10c286b5496d6d0800000000000000
+      internalID: -2966020184266243634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialCargoV12_atlas_000_18
+      rect:
+        serializedVersion: 2
+        x: 1861
+        y: 1923
+        width: 82
+        height: 122
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5c02131dbb95adf0800000000000000
+      internalID: -169558174585451430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialCargoV12_atlas_000_19
+      rect:
+        serializedVersion: 2
+        x: 1653
+        y: 1910
+        width: 46
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 421a68af2c545ca10800000000000000
+      internalID: 1929024719127224612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialCargoV12_atlas_000_20
+      rect:
+        serializedVersion: 2
+        x: 1715
+        y: 1910
+        width: 46
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d00a8ff3d078d6b0800000000000000
+      internalID: -5271339308009520936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialCargoV12_atlas_000_21
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 1260
+        width: 105
+        height: 119
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9754865e6c5e1dd0800000000000000
+      internalID: -2513469913058486374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialCargoV12_atlas_000_22
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 1260
+        width: 105
+        height: 119
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11527c23f126e6be0800000000000000
+      internalID: -1482139341222894319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialCargoV12_atlas_000_23
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 1264
+        width: 66
+        height: 115
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a356fe1a29d3c6840800000000000000
+      internalID: 5218613768206902586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialCargoV12_atlas_000_24
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 1268
+        width: 89
+        height: 111
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 361f13875a9e472d0800000000000000
+      internalID: -3281741331550834333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialCargoV12_atlas_000_25
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 1268
+        width: 89
+        height: 111
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e291ae82a44dd6fe0800000000000000
+      internalID: -1194064911204214482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialCargoV12_atlas_000_26
+      rect:
+        serializedVersion: 2
+        x: 487
+        y: 1333
+        width: 34
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39ddcfa18e7d56f90800000000000000
+      internalID: -6960920257146069613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ImperialCargoV12_atlas_000_27
+      rect:
+        serializedVersion: 2
+        x: 527
+        y: 1333
+        width: 34
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a05387fc4ea810a0800000000000000
+      internalID: -6910581982606700375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ImperialCargoV12_atlas_000_0: -2690576387958388691
+      ImperialCargoV12_atlas_000_1: -7704213005377637260
+      ImperialCargoV12_atlas_000_10: -5545890355787063097
+      ImperialCargoV12_atlas_000_11: -2035432287237869085
+      ImperialCargoV12_atlas_000_12: 750520154466051105
+      ImperialCargoV12_atlas_000_13: -430519673612041928
+      ImperialCargoV12_atlas_000_14: 8886349459927550993
+      ImperialCargoV12_atlas_000_15: -1500061817651689714
+      ImperialCargoV12_atlas_000_16: -2394290800028285072
+      ImperialCargoV12_atlas_000_17: -2966020184266243634
+      ImperialCargoV12_atlas_000_18: -169558174585451430
+      ImperialCargoV12_atlas_000_19: 1929024719127224612
+      ImperialCargoV12_atlas_000_2: 206527372961922505
+      ImperialCargoV12_atlas_000_20: -5271339308009520936
+      ImperialCargoV12_atlas_000_21: -2513469913058486374
+      ImperialCargoV12_atlas_000_22: -1482139341222894319
+      ImperialCargoV12_atlas_000_23: 5218613768206902586
+      ImperialCargoV12_atlas_000_24: -3281741331550834333
+      ImperialCargoV12_atlas_000_25: -1194064911204214482
+      ImperialCargoV12_atlas_000_26: -6960920257146069613
+      ImperialCargoV12_atlas_000_27: -6910581982606700375
+      ImperialCargoV12_atlas_000_3: -6412254232304067532
+      ImperialCargoV12_atlas_000_4: -8923389904029520723
+      ImperialCargoV12_atlas_000_5: -5632071281385089090
+      ImperialCargoV12_atlas_000_6: -9000966577062920581
+      ImperialCargoV12_atlas_000_7: 9126906077802038576
+      ImperialCargoV12_atlas_000_8: -1890416183896929171
+      ImperialCargoV12_atlas_000_9: -4805364270522867887
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

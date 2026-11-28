@@ -2125,7 +2125,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MahjongGame.BattleLobbyUI
   battleGameSceneName: GameMahjongBattle
-  mainLobbySceneName: Main
+  mainLobbySceneName: DynastyLegacy
   friendLobbySceneName: 
   localWifiSceneName: 
   returnToLobbyButton: {fileID: 3000000004}

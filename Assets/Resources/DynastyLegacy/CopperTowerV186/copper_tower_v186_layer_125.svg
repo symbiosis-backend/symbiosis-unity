@@ -1,0 +1,264 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" version="1.1" id="svg10603"><defs><radialGradient id="floor14" gradientUnits="userSpaceOnUse" cx="1214" cy="565" r="720" gradientTransform="translate(1214 565) scale(1 .72) translate(-1214 -565)">
+      <stop stop-color="#a88d6d" id="stop1" />
+      <stop offset=".38" stop-color="#80604b" id="stop2" />
+      <stop offset=".72" stop-color="#59483e" id="stop3" />
+      <stop offset="1" stop-color="#303033" id="stop4" />
+    </radialGradient>
+    <radialGradient id="rear14" gradientUnits="userSpaceOnUse" cx="1175" cy="276" r="710">
+      <stop stop-color="#a88d6d" id="stop5" />
+      <stop offset=".48" stop-color="#766557" id="stop6" />
+      <stop offset="1" stop-color="#473f3b" id="stop7" />
+    </radialGradient>
+    <linearGradient id="left14" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#766557" id="stop8" />
+      <stop offset="1" stop-color="#473f3b" id="stop9" />
+    </linearGradient>
+    <linearGradient id="right14" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#988064" id="stop10" />
+      <stop offset="1" stop-color="#514740" id="stop11" />
+    </linearGradient>
+    <filter id="contact14" x="-0.32876712" y="-1.220339" width="1.6575342" height="3.440678">
+      <feGaussianBlur stdDeviation="3" id="feGaussianBlur11" />
+    </filter>
+  <linearGradient id="hull26" x1="0" y1="0" x2=".1" y2="1">
+      <stop stop-color="#c4c6ac" id="stop12" />
+      <stop offset=".35" stop-color="#7c8f7b" id="stop13" />
+      <stop offset="1" stop-color="#263f41" id="stop14" />
+    </linearGradient>
+    <linearGradient id="jaw26" x1="0" y1="0" x2=".25" y2="1">
+      <stop stop-color="#e1d8b8" id="stop15" />
+      <stop offset=".46" stop-color="#a0aa98" id="stop16" />
+      <stop offset="1" stop-color="#2d4444" id="stop17" />
+    </linearGradient>
+    <linearGradient id="trolleyTop26" gradientUnits="userSpaceOnUse" x1="80" y1="570" x2="580" y2="690">
+      <stop stop-color="#506a5c" id="stop18" />
+      <stop offset=".40" stop-color="#617669" id="stop19" />
+      <stop offset=".62" stop-color="#7a8775" id="stop20" />
+      <stop offset="1" stop-color="#4e685d" id="stop21" />
+    </linearGradient>
+    <linearGradient id="trolleyLower26" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#425b4c" id="stop22" />
+      <stop offset=".47" stop-color="#526c55" id="stop23" />
+      <stop offset="1" stop-color="#627a60" id="stop24" />
+    </linearGradient>
+    <linearGradient id="terminal26" x1="0" y1="0" x2=".2" y2="1">
+      <stop stop-color="#b3b08a" id="stop25" />
+      <stop offset=".30" stop-color="#7c906e" id="stop26" />
+      <stop offset="1" stop-color="#415e4d" id="stop27" />
+    </linearGradient>
+    <linearGradient id="load26" x1="0" y1="0" x2=".2" y2="1">
+      <stop stop-color="#8c9577" id="stop28" />
+      <stop offset="1" stop-color="#586f53" id="stop29" />
+    </linearGradient>
+  <radialGradient id="farFloor87" gradientUnits="userSpaceOnUse" cx="495" cy="507" r="560" gradientTransform="translate(495 507) scale(1 .63) translate(-495 -507)">
+      <stop stop-color="#a88d6d" stop-opacity=".31" id="stop30" />
+      <stop offset=".40" stop-color="#8a7560" stop-opacity=".19" id="stop31" />
+      <stop offset="1" stop-color="#8a7560" stop-opacity="0" id="stop32" />
+    </radialGradient>
+  <linearGradient id="deckLeaf56" x1="0" y1="0" x2=".2" y2="1">
+      <stop stop-color="#89725d" id="stop127" />
+      <stop offset=".45" stop-color="#766557" id="stop128" />
+      <stop offset="1" stop-color="#514740" id="stop129" />
+    </linearGradient>
+  <filter id="wear31" x="-0.088794926" y="-0.19399538" width="1.1775899" height="1.3879908">
+      <feGaussianBlur stdDeviation="3.5" id="feGaussianBlur8165" />
+    </filter>
+  <clipPath id="floorReceiver35">
+      <polygon points="-1135.4838709677415,1082.2580645161288 2735.4838709677415,1082.2580645161288 1326.3157894736842,476.31578947368416 273.68421052631584,476.31578947368416" id="polygon8179" />
+    </clipPath>
+    <filter id="cast35" x="-0.01108545" y="-0.086330935" width="1.0221709" height="1.1726619">
+      <feGaussianBlur stdDeviation="4" id="feGaussianBlur8179" />
+    </filter>
+  <linearGradient id="cover33" x1="0" y1="0" x2=".3" y2="1">
+        <stop stop-color="#a49d7c" id="stop8265" />
+        <stop offset=".45" stop-color="#8d8c6d" id="stop8266" />
+        <stop offset="1" stop-color="#64765a" id="stop8267" />
+      </linearGradient>
+    <linearGradient id="hatchPaint15" x1="0" y1="0" x2=".2" y2="1">
+        <stop stop-color="#969e99" id="stop8313" />
+        <stop offset=".45" stop-color="#71877f" id="stop8314" />
+        <stop offset="1" stop-color="#405c56" id="stop8315" />
+      </linearGradient>
+    <linearGradient id="hatchField124" x1="0" y1="0" x2=".15" y2="1">
+        <stop stop-color="#82978d" id="stop8316" />
+        <stop offset=".5" stop-color="#6b8578" id="stop8317" />
+        <stop offset="1" stop-color="#4e6a61" id="stop8318" />
+      </linearGradient>
+    <linearGradient id="guard34" x1="0" y1="0" x2=".6" y2="1">
+        <stop stop-color="#a0aa8d" id="stop8341" />
+        <stop offset=".5" stop-color="#829879" id="stop8342" />
+        <stop offset="1" stop-color="#5c795c" id="stop8343" />
+      </linearGradient>
+    <linearGradient id="hingeMetal80">
+        <stop stop-color="#526a53" id="stop8355" />
+        <stop offset=".38" stop-color="#b0b193" id="stop8356" />
+        <stop offset=".68" stop-color="#8e9e7c" id="stop8357" />
+        <stop offset="1" stop-color="#4a6650" id="stop8358" />
+      </linearGradient>
+    <clipPath id="bay03">
+      <polygon points="329.5154185022027,468.8546255506607 762.9955947136564,468.8546255506607 762.9955947136564,196.079295154185 329.5154185022027,196.079295154185" id="polygon8402" />
+    </clipPath>
+  <filter id="frameFar107" color-interpolation-filters="sRGB" x="-0.0036117382" y="-0.0056338029" width="1.0072235" height="1.0112676">
+        <feColorMatrix type="matrix" values=".58 0 0 0 0  0 .64 0 0 0  0 0 .69 0 0  0 0 0 1 0" id="feColorMatrix8418" />
+      </filter>
+      <filter id="frameMid107" color-interpolation-filters="sRGB" x="-0.068376069" y="-0.0047337279" width="1.1367521" height="1.0094675">
+        <feColorMatrix type="matrix" values=".76 0 0 0 0  0 .80 0 0 0  0 0 .83 0 0  0 0 0 1 0" id="feColorMatrix8419" />
+      </filter>
+    <clipPath id="dockFloor48">
+        <polygon points="329.5154185022027,477.31277533039645 762.9955947136564,477.31277533039645 782.0512820512821,360.2564102564103 571.7948717948718,360.2564102564103" id="polygon8443" />
+      </clipPath>
+      <filter id="dockSoft48" x="-0.015216139" y="-0.070119523" width="1.0304323" height="1.140239">
+        <feGaussianBlur stdDeviation="2.2" id="feGaussianBlur8443" />
+      </filter>
+    <linearGradient id="scarabSteel161" x1="0" y1="0" x2=".2" y2="1">
+            <stop stop-color="#8c7963" id="stop8750" />
+            <stop offset=".35" stop-color="#62554b" id="stop8751" />
+            <stop offset="1" stop-color="#303537" id="stop8752" />
+          </linearGradient>
+          <linearGradient id="scarabGlass161" x1="0" y1="0" x2=".8" y2="1">
+            <stop stop-color="#ffe4a1" id="stop8753" />
+            <stop offset=".28" stop-color="#f6a42c" id="stop8754" />
+            <stop offset=".73" stop-color="#a75c11" id="stop8755" />
+            <stop offset="1" stop-color="#342515" id="stop8756" />
+          </linearGradient>
+        <linearGradient id="scarabCoat172" gradientUnits="userSpaceOnUse" x1="440" y1="275" x2="725" y2="420">
+            <stop stop-color="#766557" id="stop8757" />
+            <stop offset=".48" stop-color="#514740" id="stop8758" />
+            <stop offset="1" stop-color="#423f3b" id="stop8759" />
+          </linearGradient>
+          <linearGradient id="clawCoat172" gradientUnits="userSpaceOnUse" x1="425" y1="235" x2="755" y2="335">
+            <stop stop-color="#82715f" id="stop8760" />
+            <stop offset=".40" stop-color="#66574b" id="stop8761" />
+            <stop offset="1" stop-color="#5a4f46" id="stop8762" />
+          </linearGradient>
+        <linearGradient id="portalLeft63" x1="0" y1="0" x2="0" y2="1">
+        <stop stop-color="#9e9e80" id="stop9490" />
+        <stop offset=".45" stop-color="#7d8b70" id="stop9491" />
+        <stop offset="1" stop-color="#4c6250" id="stop9492" />
+      </linearGradient>
+      <linearGradient id="portalRight63" x1="0" y1="0" x2="0" y2="1">
+        <stop stop-color="#a39b7b" id="stop9493" />
+        <stop offset=".45" stop-color="#7b886c" id="stop9494" />
+        <stop offset="1" stop-color="#50654f" id="stop9495" />
+      </linearGradient>
+      <linearGradient id="portalHeader63" x1="0" y1="0" x2="1" y2="0">
+        <stop stop-color="#9d9070" id="stop9496" />
+        <stop offset=".52" stop-color="#c0ad83" id="stop9497" />
+        <stop offset="1" stop-color="#9c9274" id="stop9498" />
+      </linearGradient>
+    <linearGradient id="desk17" x1="0" y1="0" x2=".2" y2="1">
+        <stop stop-color="#807052" id="stop9721" />
+        <stop offset=".5" stop-color="#66583f" id="stop9722" />
+        <stop offset="1" stop-color="#453f31" id="stop9723" />
+      </linearGradient>
+      <linearGradient id="top17" x1="0" y1="0" x2=".15" y2="1">
+        <stop stop-color="#b6b19b" id="stop9724" />
+        <stop offset=".30" stop-color="#aaa995" id="stop9725" />
+        <stop offset=".70" stop-color="#969d8b" id="stop9726" />
+        <stop offset="1" stop-color="#859381" id="stop9727" />
+      </linearGradient>
+    <linearGradient id="counterFront41" x1="0" y1="0" x2=".3" y2="1">
+        <stop stop-color="#6c7b67" id="stop9731" />
+        <stop offset=".48" stop-color="#58715b" id="stop9732" />
+        <stop offset="1" stop-color="#3b5545" id="stop9733" />
+      </linearGradient>
+      <linearGradient id="counterSide41" x1="0" y1="0" x2=".7" y2="1">
+        <stop stop-color="#7e8975" id="stop9734" />
+        <stop offset=".43" stop-color="#6a7c67" id="stop9735" />
+        <stop offset="1" stop-color="#49634f" id="stop9736" />
+      </linearGradient>
+    <linearGradient id="infillSteel81" x1="0" y1="0" x2=".25" y2="1">
+        <stop stop-color="#879080" id="stop9748" />
+        <stop offset=".45" stop-color="#66786b" id="stop9749" />
+        <stop offset="1" stop-color="#3d584d" id="stop9750" />
+      </linearGradient>
+    <linearGradient id="gaugeRim135" x1="0" y1="1" x2="1" y2="0">
+        <stop stop-color="#667767" id="stop10182" />
+        <stop offset=".65" stop-color="#939e85" id="stop10183" />
+        <stop offset="1" stop-color="#bfc0a3" id="stop10184" />
+      </linearGradient>
+    <clipPath id="lowerTray115">
+      <polygon points="37.08609271523187,757.2847682119204 513.9072847682119,757.2847682119204 569.8046181172291,658.1705150976909 186.145648312611,658.1705150976909" id="polygon10347" />
+    </clipPath>
+    <filter id="trayNear116" x="-0.042296073" y="-0.064690027" width="1.0845921" height="1.1293801">
+      <feGaussianBlur stdDeviation="14 4" id="feGaussianBlur10347" />
+    </filter>
+    <filter id="trayFar116" x="-0.066448528" y="-0.05510907" width="1.1328971" height="1.1102181">
+      <feGaussianBlur stdDeviation="22 4" id="feGaussianBlur10348" />
+    </filter>
+  <linearGradient id="postFront117" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#425d4b" id="stop10349" />
+      <stop offset="1" stop-color="#657c60" id="stop10350" />
+    </linearGradient>
+    <linearGradient id="postSide117" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#4b6652" id="stop10351" />
+      <stop offset="1" stop-color="#79866e" id="stop10352" />
+    </linearGradient>
+  <filter id="caseContact141" x="-0.0095930235" y="-0.066666668" width="1.019186" height="1.1333333">
+      <feGaussianBlur stdDeviation="1.1" id="feGaussianBlur10393" />
+    </filter>
+  <linearGradient id="caseSide29" x1="0" y1="0" x2=".5" y2="1">
+        <stop stop-color="#93a184" id="stop10394" />
+        <stop offset="1" stop-color="#5e7659" id="stop10395" />
+      </linearGradient>
+      <linearGradient id="caseTop29" x1="0" y1="0" x2=".7" y2="1">
+        <stop stop-color="#8d9c81" id="stop10396" />
+        <stop offset=".43" stop-color="#b5b79d" id="stop10397" />
+        <stop offset=".7" stop-color="#a5ae91" id="stop10398" />
+        <stop offset="1" stop-color="#879b7b" id="stop10399" />
+      </linearGradient>
+    <linearGradient id="beam49" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#697369" id="stop10486" />
+      <stop offset=".34" stop-color="#4c5b51" id="stop10487" />
+      <stop offset="1" stop-color="#344a40" id="stop10488" />
+    </linearGradient>
+  </defs><polygon points="1300.4,724.3 1291.7,721.9 1285.0,718.8 1293.6,721.2" fill="#354f45" stroke="#424941" stroke-width="0" stroke-linejoin="round" opacity=".28" id="polygon6012" />
+  <polygon points="1299.8,723.5 1291.1,721.1 1284.4,718.0 1293.0,720.4" fill="#a0a38a" stroke="#424941" stroke-width="0" stroke-linejoin="round" opacity=".23" id="polygon6013" />
+  <polygon points="1319.0,724.3 1319.1,721.2 1322.6,718.8 1322.5,721.9" fill="#354f45" stroke="#424941" stroke-width="0" stroke-linejoin="round" opacity=".28" id="polygon6014" />
+  <polygon points="1318.4,723.5 1318.5,720.4 1321.9,718.0 1321.9,721.1" fill="#a0a38a" stroke="#424941" stroke-width="0" stroke-linejoin="round" opacity=".23" id="polygon6015" />
+  <polygon points="1357.0,724.3 1348.0,721.9 1340.9,718.8 1349.8,721.2" fill="#354f45" stroke="#424941" stroke-width="0" stroke-linejoin="round" opacity=".28" id="polygon6016" />
+  <polygon points="1356.4,723.5 1347.4,721.1 1340.3,718.0 1349.2,720.4" fill="#a0a38a" stroke="#424941" stroke-width="0" stroke-linejoin="round" opacity=".23" id="polygon6017" />
+  <polygon points="1375.6,724.3 1375.3,721.2 1378.5,718.8 1378.8,721.9" fill="#354f45" stroke="#424941" stroke-width="0" stroke-linejoin="round" opacity=".28" id="polygon6018" />
+  <polygon points="1374.9,723.5 1374.6,720.4 1377.8,718.0 1378.1,721.1" fill="#a0a38a" stroke="#424941" stroke-width="0" stroke-linejoin="round" opacity=".23" id="polygon6019" />
+  <polygon points="1413.6,724.3 1404.3,721.9 1396.8,718.8 1406.0,721.2" fill="#354f45" stroke="#424941" stroke-width="0" stroke-linejoin="round" opacity=".28" id="polygon6020" />
+  <polygon points="1412.9,723.5 1403.6,721.1 1396.2,718.0 1405.4,720.4" fill="#a0a38a" stroke="#424941" stroke-width="0" stroke-linejoin="round" opacity=".23" id="polygon6021" />
+  <polygon points="1432.2,724.3 1431.5,721.2 1434.4,718.8 1435.1,721.9" fill="#354f45" stroke="#424941" stroke-width="0" stroke-linejoin="round" opacity=".28" id="polygon6022" />
+  <polygon points="1431.5,723.5 1430.8,720.4 1433.7,718.0 1434.4,721.1" fill="#a0a38a" stroke="#424941" stroke-width="0" stroke-linejoin="round" opacity=".23" id="polygon6023" />
+  <polygon points="1470.2,724.3 1460.6,721.9 1452.8,718.8 1462.3,721.2" fill="#354f45" stroke="#424941" stroke-width="0" stroke-linejoin="round" opacity=".28" id="polygon6024" />
+  <polygon points="1469.5,723.5 1459.9,721.1 1452.1,718.0 1461.6,720.4" fill="#a0a38a" stroke="#424941" stroke-width="0" stroke-linejoin="round" opacity=".23" id="polygon6025" />
+  <polygon points="1220.3,713.0 1221.0,710.0 1224.9,707.7 1224.2,710.7" fill="#354f45" stroke="#424941" stroke-width="0" stroke-linejoin="round" opacity=".28" id="polygon6026" />
+  <polygon points="1219.7,712.2 1220.4,709.2 1224.3,706.9 1223.6,709.9" fill="#a0a38a" stroke="#424941" stroke-width="0" stroke-linejoin="round" opacity=".23" id="polygon6027" />
+  <polygon points="1257.4,713.0 1249.1,710.7 1242.8,707.7 1251.0,710.0" fill="#354f45" stroke="#424941" stroke-width="0" stroke-linejoin="round" opacity=".28" id="polygon6028" />
+  <polygon points="1256.8,712.2 1248.5,709.9 1242.2,706.9 1250.4,709.2" fill="#a0a38a" stroke="#424941" stroke-width="0" stroke-linejoin="round" opacity=".23" id="polygon6029" />
+  <polygon points="1275.5,713.0 1275.9,710.0 1279.5,707.7 1279.1,710.7" fill="#354f45" stroke="#424941" stroke-width="0" stroke-linejoin="round" opacity=".28" id="polygon6030" />
+  <polygon points="1274.9,712.2 1275.3,709.2 1278.9,706.9 1278.5,709.9" fill="#a0a38a" stroke="#424941" stroke-width="0" stroke-linejoin="round" opacity=".23" id="polygon6031" />
+  <polygon points="1312.6,713.0 1304.0,710.7 1297.4,707.7 1305.9,710.0" fill="#354f45" stroke="#424941" stroke-width="0" stroke-linejoin="round" opacity=".28" id="polygon6032" />
+  <polygon points="1312.0,712.2 1303.4,709.9 1296.8,706.9 1305.3,709.2" fill="#a0a38a" stroke="#424941" stroke-width="0" stroke-linejoin="round" opacity=".23" id="polygon6033" />
+  <polygon points="1330.7,713.0 1330.8,710.0 1334.1,707.7 1334.1,710.7" fill="#354f45" stroke="#424941" stroke-width="0" stroke-linejoin="round" opacity=".28" id="polygon6034" />
+  <polygon points="1330.1,712.2 1330.1,709.2 1333.5,706.9 1333.5,709.9" fill="#a0a38a" stroke="#424941" stroke-width="0" stroke-linejoin="round" opacity=".23" id="polygon6035" />
+  <polygon points="1367.9,713.0 1359.0,710.7 1352.0,707.7 1360.8,710.0" fill="#354f45" stroke="#424941" stroke-width="0" stroke-linejoin="round" opacity=".28" id="polygon6036" />
+  <polygon points="1367.2,712.2 1358.4,709.9 1351.4,706.9 1360.1,709.2" fill="#a0a38a" stroke="#424941" stroke-width="0" stroke-linejoin="round" opacity=".23" id="polygon6037" />
+  <polygon points="1386.0,713.0 1385.6,710.0 1388.7,707.7 1389.1,710.7" fill="#354f45" stroke="#424941" stroke-width="0" stroke-linejoin="round" opacity=".28" id="polygon6038" />
+  <polygon points="1385.3,712.2 1385.0,709.2 1388.1,706.9 1388.4,709.9" fill="#a0a38a" stroke="#424941" stroke-width="0" stroke-linejoin="round" opacity=".23" id="polygon6039" />
+  <polygon points="1423.1,713.0 1414.0,710.7 1406.6,707.7 1415.6,710.0" fill="#354f45" stroke="#424941" stroke-width="0" stroke-linejoin="round" opacity=".28" id="polygon6040" />
+  <polygon points="1422.4,712.2 1413.3,709.9 1406.0,706.9 1415.0,709.2" fill="#a0a38a" stroke="#424941" stroke-width="0" stroke-linejoin="round" opacity=".23" id="polygon6041" />
+  <polygon points="1441.2,713.0 1440.5,710.0 1443.3,707.7 1444.0,710.7" fill="#354f45" stroke="#424941" stroke-width="0" stroke-linejoin="round" opacity=".28" id="polygon6042" />
+  <polygon points="1440.5,712.2 1439.9,709.2 1442.6,706.9 1443.3,709.9" fill="#a0a38a" stroke="#424941" stroke-width="0" stroke-linejoin="round" opacity=".23" id="polygon6043" />
+  <polygon points="1223.1,702.2 1215.2,700.0 1209.2,697.2 1217.1,699.3" fill="#354f45" stroke="#424941" stroke-width="0" stroke-linejoin="round" opacity=".28" id="polygon6044" />
+  <polygon points="1222.5,701.4 1214.6,699.2 1208.7,696.4 1216.5,698.6" fill="#a0a38a" stroke="#424941" stroke-width="0" stroke-linejoin="round" opacity=".23" id="polygon6045" />
+  <polygon points="1240.8,702.2 1241.4,699.3 1245.1,697.2 1244.5,700.0" fill="#354f45" stroke="#424941" stroke-width="0" stroke-linejoin="round" opacity=".28" id="polygon6046" />
+  <polygon points="1240.2,701.4 1240.8,698.6 1244.5,696.4 1243.9,699.2" fill="#a0a38a" stroke="#424941" stroke-width="0" stroke-linejoin="round" opacity=".23" id="polygon6047" />
+  <polygon points="1277.1,702.2 1268.8,700.0 1262.6,697.2 1270.7,699.3" fill="#354f45" stroke="#424941" stroke-width="0" stroke-linejoin="round" opacity=".28" id="polygon6048" />
+  <polygon points="1276.5,701.4 1268.3,699.2 1262.0,696.4 1270.1,698.6" fill="#a0a38a" stroke="#424941" stroke-width="0" stroke-linejoin="round" opacity=".23" id="polygon6049" />
+  <polygon points="1294.7,702.2 1295.0,699.3 1298.4,697.2 1298.2,700.0" fill="#354f45" stroke="#424941" stroke-width="0" stroke-linejoin="round" opacity=".28" id="polygon6050" />
+  <polygon points="1294.2,701.4 1294.4,698.6 1297.8,696.4 1297.6,699.2" fill="#a0a38a" stroke="#424941" stroke-width="0" stroke-linejoin="round" opacity=".23" id="polygon6051" />
+  <polygon points="1331.0,702.2 1322.5,700.0 1315.9,697.2 1324.3,699.3" fill="#354f45" stroke="#424941" stroke-width="0" stroke-linejoin="round" opacity=".28" id="polygon6052" />
+  <polygon points="1330.4,701.4 1321.9,699.2 1315.3,696.4 1323.7,698.6" fill="#a0a38a" stroke="#424941" stroke-width="0" stroke-linejoin="round" opacity=".23" id="polygon6053" />
+  <polygon points="1348.7,702.2 1348.6,699.3 1351.8,697.2 1351.9,700.0" fill="#354f45" stroke="#424941" stroke-width="0" stroke-linejoin="round" opacity=".28" id="polygon6054" />
+  <polygon points="1348.1,701.4 1348.0,698.6 1351.2,696.4 1351.3,699.2" fill="#a0a38a" stroke="#424941" stroke-width="0" stroke-linejoin="round" opacity=".23" id="polygon6055" />
+  <polygon points="1384.9,702.2 1376.2,700.0 1369.3,697.2 1377.9,699.3" fill="#354f45" stroke="#424941" stroke-width="0" stroke-linejoin="round" opacity=".28" id="polygon6056" />
+  <polygon points="1384.3,701.4 1375.6,699.2 1368.7,696.4 1377.3,698.6" fill="#a0a38a" stroke="#424941" stroke-width="0" stroke-linejoin="round" opacity=".23" id="polygon6057" />
+  <polygon points="1402.6,702.2 1402.2,699.3 1405.1,697.2 1405.6,700.0" fill="#354f45" stroke="#424941" stroke-width="0" stroke-linejoin="round" opacity=".28" id="polygon6058" />
+  <polygon points="1402.0,701.4 1401.6,698.6 1404.5,696.4 1404.9,699.2" fill="#a0a38a" stroke="#424941" stroke-width="0" stroke-linejoin="round" opacity=".23" id="polygon6059" />
+  </svg>

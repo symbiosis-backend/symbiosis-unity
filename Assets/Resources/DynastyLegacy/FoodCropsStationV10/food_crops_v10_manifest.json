@@ -1,0 +1,105 @@
+{
+  "artVersion": 10,
+  "width": 1600,
+  "height": 1600,
+  "runtimeId": "FarmlandsStation_01_FoodCrops",
+  "sector": 33,
+  "layers": [
+    {
+      "file": "food_crops_v10_000.svg",
+      "paintStart": 0,
+      "paintEnd": 300,
+      "primitiveCount": 300
+    },
+    {
+      "file": "food_crops_v10_001.svg",
+      "paintStart": 300,
+      "paintEnd": 600,
+      "primitiveCount": 300
+    },
+    {
+      "file": "food_crops_v10_002.svg",
+      "paintStart": 600,
+      "paintEnd": 900,
+      "primitiveCount": 300
+    },
+    {
+      "file": "food_crops_v10_003.svg",
+      "paintStart": 900,
+      "paintEnd": 1200,
+      "primitiveCount": 300
+    },
+    {
+      "file": "food_crops_v10_004.svg",
+      "paintStart": 1200,
+      "paintEnd": 1500,
+      "primitiveCount": 300
+    },
+    {
+      "file": "food_crops_v10_005.svg",
+      "paintStart": 1500,
+      "paintEnd": 1800,
+      "primitiveCount": 300
+    },
+    {
+      "file": "food_crops_v10_006.svg",
+      "paintStart": 1800,
+      "paintEnd": 2100,
+      "primitiveCount": 300
+    },
+    {
+      "file": "food_crops_v10_007.svg",
+      "paintStart": 2100,
+      "paintEnd": 2400,
+      "primitiveCount": 300
+    },
+    {
+      "file": "food_crops_v10_008.svg",
+      "paintStart": 2400,
+      "paintEnd": 2700,
+      "primitiveCount": 300
+    },
+    {
+      "file": "food_crops_v10_009.svg",
+      "paintStart": 2700,
+      "paintEnd": 3000,
+      "primitiveCount": 300
+    },
+    {
+      "file": "food_crops_v10_010.svg",
+      "paintStart": 3000,
+      "paintEnd": 3300,
+      "primitiveCount": 300
+    },
+    {
+      "file": "food_crops_v10_011.svg",
+      "paintStart": 3300,
+      "paintEnd": 3600,
+      "primitiveCount": 300
+    },
+    {
+      "file": "food_crops_v10_012.svg",
+      "paintStart": 3600,
+      "paintEnd": 3900,
+      "primitiveCount": 300
+    },
+    {
+      "file": "food_crops_v10_013.svg",
+      "paintStart": 3900,
+      "paintEnd": 4200,
+      "primitiveCount": 300
+    },
+    {
+      "file": "food_crops_v10_014.svg",
+      "paintStart": 4200,
+      "paintEnd": 4500,
+      "primitiveCount": 300
+    },
+    {
+      "file": "food_crops_v10_015.svg",
+      "paintStart": 4500,
+      "paintEnd": 4777,
+      "primitiveCount": 277
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "artVersion": 21,
+  "width": 1600,
+  "height": 1100,
+  "runtimeId": "ImperialIceCryoRefinery",
+  "sector": 31,
+  "layers": [
+    {
+      "file": "thaw_v21_000.svg",
+      "paintStart": 0,
+      "paintEnd": 300,
+      "primitiveCount": 300
+    },
+    {
+      "file": "thaw_v21_001.svg",
+      "paintStart": 300,
+      "paintEnd": 557,
+      "primitiveCount": 257
+    },
+    {
+      "file": "thaw_v21_002.svg",
+      "paintStart": 557,
+      "paintEnd": 820,
+      "primitiveCount": 263
+    },
+    {
+      "file": "thaw_v21_003.svg",
+      "paintStart": 820,
+      "paintEnd": 945,
+      "primitiveCount": 125
+    },
+    {
+      "file": "thaw_v21_004.svg",
+      "paintStart": 945,
+      "paintEnd": 1245,
+      "primitiveCount": 300
+    },
+    {
+      "file": "thaw_v21_005.svg",
+      "paintStart": 1245,
+      "paintEnd": 1358,
+      "primitiveCount": 113
+    }
+  ]
+}

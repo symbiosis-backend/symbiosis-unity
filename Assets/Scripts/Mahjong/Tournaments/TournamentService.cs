@@ -11,8 +11,6 @@ namespace MahjongGame.Tournaments
     [DisallowMultipleComponent]
     public sealed class TournamentService : MonoBehaviour
     {
-        private const string KeySessionToken = "symbiosis_server_session_token";
-
         public static TournamentService I { get; private set; }
 
         public TournamentListResponse LastList { get; private set; }
@@ -174,13 +172,8 @@ namespace MahjongGame.Tournaments
 
         private IEnumerator GetListRoutine()
         {
-            string token = GetSessionToken();
-            string path = string.IsNullOrWhiteSpace(token)
-                ? "/tournaments"
-                : "/tournaments?token=" + UnityWebRequest.EscapeURL(token);
-
             yield return GetJson<TournamentListResponse>(
-                path,
+                "/tournaments",
                 response =>
                 {
                     if (response == null || !response.success)
@@ -207,9 +200,8 @@ namespace MahjongGame.Tournaments
 
         private IEnumerator GetActiveRoutine()
         {
-            string token = GetSessionToken();
             yield return GetJson<TournamentActiveResponse>(
-                "/tournaments/me/active?token=" + UnityWebRequest.EscapeURL(token),
+                "/tournaments/me/active",
                 response =>
                 {
                     if (response == null || !response.success)
@@ -246,6 +238,7 @@ namespace MahjongGame.Tournaments
             {
                 using UnityWebRequest request = UnityWebRequest.Get(BackendEndpoints.BuildUrl(BackendEndpoints.BaseUrls[i], path));
                 BackendEndpoints.ApplyClientVersionHeaders(request);
+                ProfileService.ApplySessionAuthorization(request);
                 request.timeout = 10;
                 yield return request.SendWebRequest();
 
@@ -352,7 +345,7 @@ namespace MahjongGame.Tournaments
 
         private static string GetSessionToken()
         {
-            return PlayerPrefs.GetString(KeySessionToken, string.Empty);
+            return ProfileService.GetCurrentSessionToken();
         }
 
         private static string ReadError(UnityWebRequest request)

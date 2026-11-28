@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using MahjongGame.Cosmic;
 using MahjongGame.Monetization;
 using TMPro;
 using UnityEngine;
@@ -17,6 +18,8 @@ namespace MahjongGame
         private static SettingsMenuUI instance;
         private static GameObject persistentRoot;
         private static bool mainSettingsButtonSuppressed;
+        // Candidate layout stays dormant until the in-chat motion/layout preview is approved.
+        private const bool UseNewMainMenuSettings = true;
         private const string BattleSettingsButtonResourcePath = "Mahjong/Sprites/BattleSettingsButton";
         private const string BattleLobbySettingsWindowResourcePath = "Mahjong/Sprites/BattleLobbyUI/SettingsBattleWindow";
         private const string BattleLobbyPopupWindowResourcePath = "Mahjong/Sprites/BattleLobbyUI/WindowBattle";
@@ -29,8 +32,8 @@ namespace MahjongGame
         private const string MahjongLobbySettingsButtonSetResourcePath = "Mahjong/Sprites/MainSettings/MahjongLobbySettingsButtons";
         private const string MahjongLobbySettingsGearResourcePath = "Mahjong/Sprites/MainSettings/MahjongLobbySettingsGear";
         private const string MahjongLobbySettingsWindowResourcePath = "Mahjong/Sprites/MainSettings/MahjongLobbySettingsWindow";
-        private const string BambooSettingsGearResourcePath = "Mahjong/Sprites/BambooLobby/Mahjong_Lobby_SettingsGearFrame";
         private const string BambooSettingsWindowResourcePath = "Mahjong/Sprites/BambooLobby/Mahjong_Lobby_PopupWindowPanel";
+        private const string BambooFullscreenWindowResourcePath = "Mahjong/Sprites/BambooLobby/Mahjong_Bamboo_FullscreenPanel";
         private const string BambooSettingsMediumButtonResourcePath = "Mahjong/Sprites/BambooLobby/Mahjong_Bamboo_MediumButton";
         private const string BambooSettingsLongButtonResourcePath = "Mahjong/Sprites/BambooLobby/Mahjong_Bamboo_LongButton";
         private const string BambooSettingsGearIconResourcePath = "Mahjong/Sprites/BambooLobby/Mahjong_Lobby_SettingsGearIcon";
@@ -108,13 +111,12 @@ namespace MahjongGame
         private Sprite cachedMahjongLobbySettingsWindowSprite;
         private Sprite cachedMahjongLobbySettingsSmallButtonSprite;
         private Sprite cachedMahjongLobbySettingsLargeButtonSprite;
-        private Sprite cachedBambooSettingsGearSprite;
         private Sprite cachedBambooSettingsWindowSprite;
+        private Sprite cachedBambooFullscreenWindowSprite;
         private Sprite cachedBambooSettingsMediumButtonSprite;
         private Sprite cachedBambooSettingsLongButtonSprite;
         private Sprite cachedBambooSettingsGearIconSprite;
         private Image openButtonInnerGearImage;
-        private Coroutine openButtonGearSpinRoutine;
         private Sprite cachedRussianLanguageButtonSprite;
         private Sprite cachedEnglishLanguageButtonSprite;
         private Sprite cachedTurkishLanguageButtonSprite;
@@ -306,6 +308,7 @@ namespace MahjongGame
         private void OnEnable()
         {
             SceneManager.sceneLoaded += OnSceneLoaded;
+            AppSettings.OnLanguageChanged += OnExternalLanguageChanged;
 
             RefreshButtons();
             ApplySceneMode();
@@ -325,6 +328,12 @@ namespace MahjongGame
         private void OnDisable()
         {
             SceneManager.sceneLoaded -= OnSceneLoaded;
+            AppSettings.OnLanguageChanged -= OnExternalLanguageChanged;
+        }
+
+        private void OnExternalLanguageChanged(GameLanguage language)
+        {
+            RefreshButtons();
         }
 
         private void OnDestroy()
@@ -366,6 +375,62 @@ namespace MahjongGame
                 AppSettings.I.RefreshAndApplyAudio();
         }
 
+        private RectTransform tabletHost;
+        private Transform settingsOriginalParent;
+        private Coroutine tabletTransition;
+
+        internal void OpenOnTablet(RectTransform tablet)
+        {
+            if (tablet == null || tabletHost != null) return;
+            EnsureRuntimeUi();
+            AutoResolveVisualTargets();
+            if (panelRoot == null) return;
+            tabletHost = tablet;
+            settingsOriginalParent = panelRoot.transform.parent;
+            panelRoot.transform.SetParent(tablet, false);
+            panelRoot.transform.SetAsLastSibling();
+            Open();
+            if (panelRoot.activeSelf)
+                tabletTransition = StartCoroutine(TransitionTabletSettings(true));
+            else
+                RestoreSettingsParent();
+        }
+
+        private IEnumerator TransitionTabletSettings(bool opening)
+        {
+            if (UseNewMainMenuSettings && IsDynastyTabletSettingsContext)
+                yield return DLWAnimatedMainMenuRuntime.AnimateSettingsPage(windowRect, opening);
+            else
+                yield return DLWAnimatedMainMenuRuntime.AnimateTabletPage(windowRect, opening);
+            tabletTransition = null;
+            if (!opening) CloseInstant();
+        }
+
+        private void RestoreSettingsParent()
+        {
+            if (tabletHost == null) return;
+            if (UseNewMainMenuSettings)
+                DLWMainMenuSettingsSkin.Deactivate(windowRect, soundButton, musicButton, vibrationButton,
+                    infoHintsButton, russianLanguageButton, englishLanguageButton, turkishLanguageButton,
+                    germanLanguageButton, changeProfileButton, logoutButton, deleteAccountButton, closeButton);
+            panelRoot.transform.SetParent(settingsOriginalParent, false);
+            tabletHost = null;
+            if (windowRect != null)
+            {
+                windowRect.localScale = Vector3.one;
+                if (windowRect.TryGetComponent<CanvasGroup>(out var group))
+                {
+                    group.alpha = 1f;
+                    group.interactable = true;
+                    group.blocksRaycasts = true;
+                }
+            }
+            var screen = windowRect != null ? windowRect.Find("TabletScreen") : null;
+            if (screen != null) screen.gameObject.SetActive(false);
+            var glass = windowRect != null ? windowRect.Find("GlassSurface") : null;
+            if (glass != null) glass.gameObject.SetActive(true);
+        }
+
         public void Open()
         {
             bool isBattleLobby = string.Equals(
@@ -386,13 +451,13 @@ namespace MahjongGame
             ApplySceneVisualStyle();
             RefreshOpenButtonVisibility();
 
-            if (!IsBattleGameScene && IsBlockedByIntro)
+            if (tabletHost == null && !IsBattleGameScene && IsBlockedByIntro)
                 return;
 
             if (!IsBattleGameScene && !MainHubStateController.CanOpenMainWindow("Settings"))
                 return;
 
-            if (string.Equals(SceneManager.GetActiveScene().name, "Main", System.StringComparison.Ordinal))
+            if (IsPlatformMainSceneName(SceneManager.GetActiveScene().name))
             {
                 MainLobbyUiCoordinator.SetRightStackSuppressed(true);
                 SetMainSettingsButtonSuppressed(true);
@@ -435,6 +500,12 @@ namespace MahjongGame
 
         public void Close()
         {
+            if (tabletHost != null)
+            {
+                if (tabletTransition == null)
+                    tabletTransition = StartCoroutine(TransitionTabletSettings(false));
+                return;
+            }
             SetBattleLobbyMatchButtonsSuppressed(SceneManager.GetActiveScene().name, false);
 
             if (panelRoot != null)
@@ -444,7 +515,7 @@ namespace MahjongGame
             if (IsGameScene && pauseGameWhenOpened)
                 Time.timeScale = cachedTimeScale;
 
-            if (string.Equals(SceneManager.GetActiveScene().name, "Main", System.StringComparison.Ordinal))
+            if (IsPlatformMainSceneName(SceneManager.GetActiveScene().name))
                 MainHubStateController.NotifyMainWindowClosed();
         }
 
@@ -469,7 +540,7 @@ namespace MahjongGame
                 if (menus[i] == null)
                     continue;
 
-                if (suppressed)
+                if (suppressed && menus[i].tabletHost == null)
                     menus[i].CloseInstant(false);
                 menus[i].RefreshOpenButtonVisibility();
             }
@@ -506,16 +577,22 @@ namespace MahjongGame
 
         private void CloseInstant(bool notifyMainHub = true)
         {
+            if (tabletTransition != null)
+            {
+                StopCoroutine(tabletTransition);
+                tabletTransition = null;
+            }
             bool wasOpen = panelRoot != null && panelRoot.activeSelf;
             SetBattleLobbyMatchButtonsSuppressed(SceneManager.GetActiveScene().name, false);
 
             if (panelRoot != null)
                 SetPanelRootActive(false);
             SetPanelBackdropRaycastActive(false);
+            RestoreSettingsParent();
 
             Time.timeScale = 1f;
 
-            if (notifyMainHub && wasOpen && string.Equals(SceneManager.GetActiveScene().name, "Main", System.StringComparison.Ordinal))
+            if (notifyMainHub && wasOpen && IsPlatformMainSceneName(SceneManager.GetActiveScene().name))
                 MainHubStateController.NotifyMainWindowClosed();
         }
 
@@ -771,6 +848,8 @@ namespace MahjongGame
         {
             CloseInstant();
 
+            GoogleIdentityService.SignOut();
+
             if (ProfileService.I != null)
                 ProfileService.I.Logout();
 
@@ -832,12 +911,56 @@ namespace MahjongGame
             ApplyButtonColor(soundButton, AppSettings.I.SoundEnabled);
             ApplyButtonColor(musicButton, AppSettings.I.MusicEnabled);
             ApplyButtonColor(vibrationButton, AppSettings.I.VibrationEnabled);
+            if (IsPlatformMainSceneName(sceneName))
+            {
+                ApplyTabletToggleIcon(soundButton, "sound", AppSettings.I.SoundEnabled);
+                ApplyTabletToggleIcon(musicButton, "music", AppSettings.I.MusicEnabled);
+                ApplyTabletToggleIcon(vibrationButton, "vibration", AppSettings.I.VibrationEnabled);
+            }
             ApplyButtonColor(infoHintsButton, AppSettings.I.InfoHintsEnabled);
             RefreshInfoHintsButtonLabel();
             ApplyLanguageButtonColor(russianLanguageButton, AppSettings.I.Language == GameLanguage.Russian);
             ApplyLanguageButtonColor(englishLanguageButton, AppSettings.I.Language == GameLanguage.English);
             ApplyLanguageButtonColor(turkishLanguageButton, AppSettings.I.Language == GameLanguage.Turkish);
             ApplyLanguageButtonColor(germanLanguageButton, AppSettings.I.Language == GameLanguage.German);
+            if (UseNewMainMenuSettings && IsDynastyTabletSettingsContext)
+                ApplyDynastyTabletSettingsSkin();
+        }
+
+        private static void ApplyTabletToggleIcon(Button button, string key, bool enabled)
+        {
+            if (button == null) return;
+            Sprite sprite = DLWPhoneHudStyle.GetIcon(enabled ? key : key + "-off");
+            if (sprite == null) return;
+            Transform existing = button.transform.Find("SettingToggleIcon");
+            Image icon = existing != null ? existing.GetComponent<Image>() : null;
+            if (icon == null)
+            {
+                icon = new GameObject("SettingToggleIcon", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image)).GetComponent<Image>();
+                icon.rectTransform.SetParent(button.transform, false);
+                icon.preserveAspect = true;
+                icon.raycastTarget = false;
+            }
+            icon.sprite = sprite;
+            icon.color = Color.white;
+            icon.rectTransform.anchorMin = Vector2.zero;
+            icon.rectTransform.anchorMax = Vector2.one;
+            icon.rectTransform.offsetMin = icon.rectTransform.offsetMax = Vector2.zero;
+            Image surface = button.image;
+            if (surface != null)
+            {
+                surface.overrideSprite = null;
+                surface.sprite = null;
+                surface.color = Color.clear;
+                surface.raycastTarget = true;
+                foreach (Shadow effect in surface.GetComponents<Shadow>())
+                    effect.enabled = false;
+                Transform glass = surface.transform.Find("GlassSurface");
+                if (glass != null) glass.gameObject.SetActive(false);
+            }
+            button.transition = Selectable.Transition.None;
+            SetButtonLabelVisible(button, false);
+            // Off is a setting value, not a disabled interaction: it must remain clickable.
         }
 
         private void RefreshInfoHintsButtonLabel()
@@ -859,7 +982,9 @@ namespace MahjongGame
             if (button == null || button.image == null)
                 return;
 
-            button.image.color = isEnabled ? enabledColor : disabledColor;
+            button.image.color = IsPlatformMainSceneName(SceneManager.GetActiveScene().name)
+                ? (isEnabled ? new Color(.77f, .94f, 1f) : new Color(.63f, .66f, .72f))
+                : (isEnabled ? enabledColor : disabledColor);
         }
 
         private static void ApplyUntintedButtonColor(Button button)
@@ -1191,7 +1316,7 @@ namespace MahjongGame
                 },
                 new SettingsSceneVisualStyle
                 {
-                    SceneName = "Main",
+                    SceneName = "DynastyLegacy",
                     ApplyOpenButtonRect = true,
                     OpenButtonAnchorMin = new Vector2(1f, 1f),
                     OpenButtonAnchorMax = new Vector2(1f, 1f),
@@ -1379,6 +1504,20 @@ namespace MahjongGame
 
         private void ApplyMainSettingsVisuals(string sceneName)
         {
+            Transform guideButton = windowRect != null ? windowRect.Find("ChangeGuide") : null;
+            if (guideButton != null)
+                guideButton.gameObject.SetActive(IsPlatformMainSceneName(sceneName));
+
+            Transform dynastyTitle = windowRect != null ? windowRect.Find("DynastySettingsTitle") : null;
+            if (dynastyTitle != null)
+                dynastyTitle.gameObject.SetActive(IsPlatformMainSceneName(sceneName));
+
+            if (IsPlatformMainSceneName(sceneName))
+            {
+                ApplyDynastySettingsVisuals();
+                return;
+            }
+
             if (IsMahjongLobbySceneName(sceneName))
             {
                 ApplyBambooMahjongSettingsVisuals(sceneName);
@@ -1421,6 +1560,159 @@ namespace MahjongGame
             RefreshButtons();
         }
 
+        private void ApplyDynastySettingsVisuals()
+        {
+            if (windowRect == null) return;
+
+            if (UseNewMainMenuSettings && IsDynastyTabletSettingsContext)
+            {
+                ApplyDynastyTabletSettingsVisuals();
+                return;
+            }
+
+            SetMainSettingsWindowGraphicVisible(false);
+            SetDecorativeLineVisible("TopAmberLine", false);
+            SetDecorativeLineVisible("BottomJadeLine", false);
+            Image backdrop = windowImage != null ? windowImage : windowRect.GetComponent<Image>();
+            if (backdrop != null)
+            {
+                backdrop.color = new Color(.012f, .03f, .045f, 1f);
+                DLWPhoneHudStyle.GlassPanel(backdrop, 34f);
+            }
+            ApplyMainFullscreenWindowLayout();
+            if (tabletHost != null)
+            {
+                if (panelBackgroundImage != null) panelBackgroundImage.color = Color.clear;
+                SetRuntimeChildVisible(panelRoot.transform, "WindowShadow", false);
+                DLWAnimatedMainMenuRuntime.ApplyTabletScreen(backdrop);
+            }
+
+            Transform existingGuide = windowRect.Find("ChangeGuide");
+            if (existingGuide == null)
+            {
+                Button guide = DLWObjectWindowUi.Button(windowRect, "ChangeGuide", GameLocalization.Text("dlw.main.change_guide"), () =>
+                {
+                    var menu = FindAnyObjectByType<DLWAnimatedMainMenuRuntime>();
+                    if (menu == null) return;
+                    CloseInstant();
+                    menu.OpenGuideSelection();
+                }, new Vector2(.33f, .08f), new Vector2(.67f, .19f));
+                guide.GetComponentInChildren<TMP_Text>().gameObject.AddComponent<LocalizedText>()
+                    .SetKey("dlw.main.change_guide");
+            }
+            else
+            {
+                existingGuide.gameObject.SetActive(true);
+                existingGuide.GetComponentInChildren<TMP_Text>(true).text = GameLocalization.Text("dlw.main.change_guide");
+            }
+
+
+            foreach (Button button in new[] { soundButton, musicButton, vibrationButton,
+                changeProfileButton, logoutButton, deleteAccountButton, closeButton })
+            {
+                if (button != null)
+                    DLWPhoneHudStyle.Button(button, null, null, false);
+            }
+
+            if (tabletHost != null && closeButton != null)
+            {
+                closeButton.image.overrideSprite = null;
+                DLWPhoneHudStyle.ApplyGlass(closeButton.image);
+                SetButtonLabelVisible(closeButton, false);
+                Image icon = DLWPhoneHudStyle.Icon((RectTransform)closeButton.transform, "close",
+                    new Color(1f, .78f, .43f), 38f, 0f, "TabletCloseIcon");
+                icon.rectTransform.anchorMin = icon.rectTransform.anchorMax = icon.rectTransform.pivot = new Vector2(.5f, .5f);
+                icon.rectTransform.anchoredPosition = Vector2.zero;
+                icon.enabled = true;
+            }
+            else
+                MainLobbyButtonStyle.ApplyCloseIconButton(closeButton);
+            TMP_Text title = windowRect.Find("DynastySettingsTitle")?.GetComponent<TMP_Text>();
+            if (title == null)
+            {
+                var titleObject = new GameObject("DynastySettingsTitle", typeof(RectTransform), typeof(TextMeshProUGUI));
+                titleObject.transform.SetParent(windowRect, false);
+                title = titleObject.GetComponent<TMP_Text>();
+                title.raycastTarget = false;
+                title.alignment = TextAlignmentOptions.MidlineLeft;
+                title.fontSize = 56f;
+                title.fontStyle = FontStyles.Bold;
+                MainLobbyButtonStyle.ApplyFont(title);
+                ApplyRect(title.rectTransform, new Vector2(0f, 1f), new Vector2(0.75f, 1f),
+                    new Vector2(0f, 1f), new Vector2(60f, -38f), new Vector2(-60f, 94f));
+                titleObject.AddComponent<LocalizedText>().SetKey("main.info.settings.title");
+            }
+            RefreshButtons();
+        }
+
+        private bool IsDynastyTabletSettingsContext =>
+            tabletHost != null && IsPlatformMainSceneName(SceneManager.GetActiveScene().name);
+
+        private void ApplyDynastyTabletSettingsVisuals()
+        {
+            SetMainSettingsWindowGraphicVisible(false);
+            SetDecorativeLineVisible("TopAmberLine", false);
+            SetDecorativeLineVisible("BottomJadeLine", false);
+            SetRuntimeChildVisible(panelRoot != null ? panelRoot.transform : null, "WindowShadow", false);
+
+            Transform guideTransform = windowRect.Find("ChangeGuide");
+            if (guideTransform == null)
+            {
+                Button guide = DLWObjectWindowUi.Button(windowRect, "ChangeGuide",
+                    GameLocalization.Text("dlw.main.change_guide"), () =>
+                    {
+                        DLWAnimatedMainMenuRuntime menu = FindAnyObjectByType<DLWAnimatedMainMenuRuntime>();
+                        if (menu == null) return;
+                        CloseInstant();
+                        menu.OpenGuideSelection();
+                    }, new Vector2(.33f, .08f), new Vector2(.67f, .19f));
+                guide.GetComponentInChildren<TMP_Text>().gameObject.AddComponent<LocalizedText>()
+                    .SetKey("dlw.main.change_guide");
+            }
+
+            TMP_Text title = windowRect.Find("DynastySettingsTitle")?.GetComponent<TMP_Text>();
+            if (title == null)
+            {
+                GameObject titleObject = new GameObject("DynastySettingsTitle", typeof(RectTransform), typeof(TextMeshProUGUI));
+                titleObject.transform.SetParent(windowRect, false);
+                title = titleObject.GetComponent<TMP_Text>();
+                title.raycastTarget = false;
+                titleObject.AddComponent<LocalizedText>().SetKey("main.info.settings.title");
+            }
+
+            ApplyDynastyTabletSettingsSkin();
+        }
+
+        private void ApplyDynastyTabletSettingsSkin()
+        {
+            if (windowRect == null || AppSettings.I == null)
+                return;
+
+            Button guide = windowRect.Find("ChangeGuide")?.GetComponent<Button>();
+            DLWMainMenuSettingsSkin.Apply(
+                windowRect,
+                windowImage,
+                panelBackgroundImage,
+                soundButton,
+                musicButton,
+                vibrationButton,
+                infoHintsButton,
+                russianLanguageButton,
+                englishLanguageButton,
+                turkishLanguageButton,
+                germanLanguageButton,
+                changeProfileButton,
+                logoutButton,
+                deleteAccountButton,
+                guide,
+                closeButton,
+                AppSettings.I.SoundEnabled,
+                AppSettings.I.MusicEnabled,
+                AppSettings.I.VibrationEnabled,
+                AppSettings.I.InfoHintsEnabled,
+                AppSettings.I.Language);
+        }
+
         private void SetDecorativeLineVisible(string objectName, bool visible)
         {
             if (windowRect == null || string.IsNullOrWhiteSpace(objectName))
@@ -1436,7 +1728,7 @@ namespace MahjongGame
             if (panelBackgroundImage == null)
                 return;
 
-            if (string.Equals(sceneName, "Main", StringComparison.Ordinal))
+            if (IsPlatformMainSceneName(sceneName))
             {
                 panelBackgroundImage.enabled = true;
                 panelBackgroundImage.sprite = null;
@@ -1476,7 +1768,7 @@ namespace MahjongGame
             ApplyTextButtonGraphic(changeProfileButton, LoadMainSettingsWideTextButtonSprite(sceneName) ?? textButtonSprite);
             ApplyTextButtonGraphic(logoutButton, LoadMainSettingsWideTextButtonSprite(sceneName) ?? textButtonSprite);
             ApplyTextButtonGraphic(deleteAccountButton, LoadMainSettingsWideTextButtonSprite(sceneName) ?? textButtonSprite);
-            if (string.Equals(sceneName, "Main", StringComparison.Ordinal))
+            if (IsPlatformMainSceneName(sceneName))
                 MainLobbyButtonStyle.ApplyCloseIconButton(closeButton);
             else
                 ApplyTextButtonGraphic(closeButton, textButtonSprite);
@@ -1484,14 +1776,14 @@ namespace MahjongGame
 
         private void ApplyMainSettingsWindowLayout(string sceneName)
         {
-            if (string.Equals(sceneName, "Main", StringComparison.Ordinal))
+            if (IsPlatformMainSceneName(sceneName))
             {
                 ApplyMainFullscreenWindowLayout();
                 return;
             }
 
             bool isMahjongLobby = IsMahjongLobbySceneName(sceneName);
-            Vector2 openButtonPosition = string.Equals(sceneName, "Main", StringComparison.Ordinal)
+            Vector2 openButtonPosition = IsPlatformMainSceneName(sceneName)
                 ? new Vector2(-46f, -30f)
                 : new Vector2(-48f, -28f);
 
@@ -1501,7 +1793,7 @@ namespace MahjongGame
                 new Vector2(1f, 1f),
                 new Vector2(1f, 1f),
                 openButtonPosition,
-                string.Equals(sceneName, "Main", StringComparison.Ordinal) ? new Vector2(82.5f, 82.5f) : new Vector2(104f, 104f));
+                IsPlatformMainSceneName(sceneName) ? new Vector2(82.5f, 82.5f) : new Vector2(104f, 104f));
 
             if (isMahjongLobby)
             {
@@ -1532,8 +1824,8 @@ namespace MahjongGame
 
         private void ApplyMainFullscreenWindowLayout()
         {
-            Vector2 canvasSize = ResolveMainSettingsCanvasSize();
-            Vector4 safeInsets = ResolveMainSafeAreaInsets(canvasSize);
+            Vector2 canvasSize = tabletHost != null ? tabletHost.rect.size : ResolveMainSettingsCanvasSize();
+            Vector4 safeInsets = tabletHost != null ? Vector4.zero : ResolveMainSafeAreaInsets(canvasSize);
             const float horizontalMargin = 28f;
             const float verticalMargin = 24f;
 
@@ -1557,9 +1849,9 @@ namespace MahjongGame
                 0.78f,
                 1.12f);
 
-            ApplyButtonRect(soundButton, new Vector2(-440f, 245f) * layoutScale, new Vector2(340f, 104f) * layoutScale);
-            ApplyButtonRect(musicButton, new Vector2(0f, 245f) * layoutScale, new Vector2(340f, 104f) * layoutScale);
-            ApplyButtonRect(vibrationButton, new Vector2(440f, 245f) * layoutScale, new Vector2(340f, 104f) * layoutScale);
+            ApplyButtonRect(soundButton, new Vector2(-440f, 245f) * layoutScale, new Vector2(256f, 176f) * layoutScale);
+            ApplyButtonRect(musicButton, new Vector2(0f, 245f) * layoutScale, new Vector2(256f, 176f) * layoutScale);
+            ApplyButtonRect(vibrationButton, new Vector2(440f, 245f) * layoutScale, new Vector2(256f, 176f) * layoutScale);
 
             ApplyButtonRect(russianLanguageButton, new Vector2(-330f, 65f) * layoutScale, new Vector2(160f, 104f) * layoutScale);
             ApplyButtonRect(englishLanguageButton, new Vector2(-110f, 65f) * layoutScale, new Vector2(160f, 104f) * layoutScale);
@@ -1570,7 +1862,11 @@ namespace MahjongGame
             ApplyButtonRect(logoutButton, new Vector2(0f, -135f) * layoutScale, new Vector2(350f, 112f) * layoutScale);
             ApplyButtonRect(deleteAccountButton, new Vector2(430f, -135f) * layoutScale, new Vector2(350f, 112f) * layoutScale);
             ApplyButtonRect(infoHintsButton, new Vector2(0f, -330f) * layoutScale, new Vector2(420f, 96f) * layoutScale);
-            ApplyAnchoredButtonRect(
+            if (tabletHost != null)
+                DLWAnimatedMainMenuRuntime.LayoutTabletCorner(closeButton != null ? closeButton.image.rectTransform : null,
+                    canvasSize.y, new Vector2(horizontalMargin, verticalMargin));
+            else
+                ApplyAnchoredButtonRect(
                 closeButton,
                 Vector2.one,
                 Vector2.one,
@@ -1607,7 +1903,7 @@ namespace MahjongGame
         private void RefreshMainFullscreenLayoutIfNeeded()
         {
             if (panelRoot == null || !panelRoot.activeSelf ||
-                !string.Equals(SceneManager.GetActiveScene().name, "Main", StringComparison.Ordinal))
+                !IsPlatformMainSceneName(SceneManager.GetActiveScene().name))
                 return;
 
             Rect safeArea = Screen.safeArea;
@@ -1616,7 +1912,7 @@ namespace MahjongGame
                 cachedMainLayoutSafeArea == safeArea)
                 return;
 
-            ApplyMainSettingsVisuals("Main");
+            ApplyMainSettingsVisuals(SceneManager.GetActiveScene().name);
         }
 
         private void CacheMainLayoutScreenState()
@@ -1771,7 +2067,7 @@ namespace MahjongGame
             if (targetImage == null)
                 return;
 
-            bool isMainFullscreen = string.Equals(sceneName, "Main", StringComparison.Ordinal);
+            bool isMainFullscreen = IsPlatformMainSceneName(sceneName);
             ApplyMainSettingsWindowImage(windowImage, windowSprite, true);
             if (isMainFullscreen || IsMahjongLobbySceneName(sceneName))
                 ApplyTransparentRaycastImage(windowImage);
@@ -2136,15 +2432,6 @@ namespace MahjongGame
             return cachedMahjongLobbySettingsLargeButtonSprite;
         }
 
-        private Sprite LoadBambooSettingsGearSprite()
-        {
-            if (cachedBambooSettingsGearSprite != null)
-                return cachedBambooSettingsGearSprite;
-
-            cachedBambooSettingsGearSprite = LoadFirstSprite(BambooSettingsGearResourcePath, "Mahjong_Lobby_SettingsGearFrame");
-            return cachedBambooSettingsGearSprite;
-        }
-
         private Sprite LoadBambooSettingsWindowSprite()
         {
             if (cachedBambooSettingsWindowSprite != null && IsUsableSettingsWindowSprite(cachedBambooSettingsWindowSprite))
@@ -2152,6 +2439,17 @@ namespace MahjongGame
 
             cachedBambooSettingsWindowSprite = LoadLargestSprite(BambooSettingsWindowResourcePath, "Mahjong_Lobby_PopupWindowPanel");
             return cachedBambooSettingsWindowSprite;
+        }
+
+        private Sprite LoadBambooFullscreenWindowSprite()
+        {
+            if (cachedBambooFullscreenWindowSprite != null)
+                return cachedBambooFullscreenWindowSprite;
+
+            cachedBambooFullscreenWindowSprite = LoadFirstSprite(
+                BambooFullscreenWindowResourcePath,
+                "Mahjong_Bamboo_FullscreenPanel_0");
+            return cachedBambooFullscreenWindowSprite;
         }
 
         private Sprite LoadBambooSettingsMediumButtonSprite()
@@ -2233,11 +2531,11 @@ namespace MahjongGame
 
         private static Sprite LoadFirstSprite(string resourcePath, string preferredSpriteName)
         {
-            Sprite sprite = Resources.Load<Sprite>(resourcePath);
+            Sprite sprite = global::DownloadedResources.Load<Sprite>(resourcePath);
             if (sprite != null)
                 return sprite;
 
-            Sprite[] sprites = Resources.LoadAll<Sprite>(resourcePath);
+            Sprite[] sprites = global::DownloadedResources.LoadAll<Sprite>(resourcePath);
             if (sprites == null || sprites.Length == 0)
                 return null;
 
@@ -2263,7 +2561,7 @@ namespace MahjongGame
                 }
             }
 
-            Texture2D texture = Resources.Load<Texture2D>(resourcePath);
+            Texture2D texture = global::DownloadedResources.Load<Texture2D>(resourcePath);
             return texture != null
                 ? Sprite.Create(texture, new Rect(0f, 0f, texture.width, texture.height), new Vector2(0.5f, 0.5f), 100f)
                 : first;
@@ -2271,7 +2569,7 @@ namespace MahjongGame
 
         private static Sprite LoadLargestSprite(string resourcePath, string preferredSpriteName)
         {
-            Sprite[] sprites = Resources.LoadAll<Sprite>(resourcePath);
+            Sprite[] sprites = global::DownloadedResources.LoadAll<Sprite>(resourcePath);
             if (sprites != null && sprites.Length > 0)
             {
                 if (!string.IsNullOrWhiteSpace(preferredSpriteName))
@@ -2303,7 +2601,7 @@ namespace MahjongGame
                     return largest;
             }
 
-            return Resources.Load<Sprite>(resourcePath);
+            return global::DownloadedResources.Load<Sprite>(resourcePath);
         }
 
         private void ApplyLanguageButtonSprite(Button button, Sprite sprite)
@@ -2330,8 +2628,13 @@ namespace MahjongGame
 
         private bool IsMainSettingsSceneName(string sceneName)
         {
-            return string.Equals(sceneName, "Main", StringComparison.Ordinal)
+            return IsPlatformMainSceneName(sceneName)
                 || string.Equals(sceneName, mahjongLobbySceneName, StringComparison.Ordinal);
+        }
+
+        private static bool IsPlatformMainSceneName(string sceneName)
+        {
+            return string.Equals(sceneName, "DynastyLegacy", StringComparison.Ordinal);
         }
 
         private bool IsRegularMahjongGameplaySceneName(string sceneName)
@@ -2353,7 +2656,7 @@ namespace MahjongGame
 
         private static bool IsLanguageSettingsSceneName(string sceneName)
         {
-            return string.Equals(sceneName, "Main", StringComparison.Ordinal);
+            return IsPlatformMainSceneName(sceneName);
         }
 
         private void SetOpenButtonLabelVisible(bool visible)
@@ -2525,7 +2828,7 @@ namespace MahjongGame
         {
             string sceneName = SceneManager.GetActiveScene().name;
             bool shouldUseTopRight =
-                string.Equals(sceneName, "Main", StringComparison.Ordinal) ||
+                IsPlatformMainSceneName(sceneName) ||
                 IsRegularMahjongGameplaySceneName(sceneName);
 
             if (!shouldUseTopRight)
@@ -2569,9 +2872,11 @@ namespace MahjongGame
             if (!isGameplay && !isLobby)
                 return;
 
-            float scale = ResolveBambooSettingsScale();
+            Vector2 canvasSize = ResolveBambooSettingsCanvasSize();
+            float layoutScale = Mathf.Clamp(Mathf.Min(canvasSize.x / 1920f, canvasSize.y / 1080f), 0.72f, 1.15f);
+            float columnOffset = Mathf.Min(canvasSize.x * 0.29f, 620f) * layoutScale;
 
-            Sprite openSprite = LoadBambooSettingsGearIconSprite() ?? LoadMahjongLobbySettingsGearSprite() ?? LoadMainSettingsButtonSprite();
+            Sprite openSprite = LoadMahjongLobbySettingsGearSprite() ?? LoadBambooSettingsGearIconSprite() ?? LoadMainSettingsButtonSprite();
             if (openSprite != null && openButton != null && openButton.image != null)
             {
                 openButton.image.enabled = true;
@@ -2586,10 +2891,124 @@ namespace MahjongGame
                 EnsureOpenButtonInnerGear(true);
             }
 
+            if (isGameplay)
+            {
+                ApplyBambooCompactGameplaySettingsVisuals();
+                return;
+            }
+
             if (panelBackgroundImage != null)
             {
                 panelBackgroundImage.enabled = true;
-                panelBackgroundImage.color = isGameplay ? new Color(0f, 0f, 0f, 0.34f) : Color.clear;
+                panelBackgroundImage.sprite = null;
+                panelBackgroundImage.color = Color.black;
+                panelBackgroundImage.raycastTarget = true;
+            }
+
+            SetRuntimeChildVisible(panelRoot != null ? panelRoot.transform : null, "WindowShadow", false);
+
+            if (windowImage != null)
+            {
+                windowImage.enabled = true;
+                windowImage.sprite = null;
+                windowImage.color = Color.black;
+                windowImage.raycastTarget = true;
+            }
+
+            ApplyRect(
+                windowRect,
+                Vector2.zero,
+                Vector2.one,
+                new Vector2(0.5f, 0.5f),
+                Vector2.zero,
+                Vector2.zero);
+
+            ApplyBambooFullscreenSettingsWindow();
+
+            Sprite smallButtonSprite = LoadBambooSettingsMediumButtonSprite()
+                                      ?? LoadBambooSettingsLongButtonSprite()
+                                      ?? LoadMahjongLobbySettingsLargeButtonSprite()
+                                      ?? LoadMainSettingsTextButtonSprite();
+            Sprite wideButtonSprite = LoadBambooSettingsLongButtonSprite() ?? smallButtonSprite;
+
+            ApplyBambooFullscreenButtonGraphic(soundButton, smallButtonSprite);
+            ApplyBambooFullscreenButtonGraphic(musicButton, smallButtonSprite);
+            ApplyBambooFullscreenButtonGraphic(vibrationButton, smallButtonSprite);
+            ApplyBambooFullscreenButtonGraphic(changeProfileButton, wideButtonSprite);
+            ApplyBambooFullscreenButtonGraphic(logoutButton, wideButtonSprite);
+            ApplyBambooFullscreenButtonGraphic(closeButton, wideButtonSprite);
+
+            Vector2 toggleSize = new Vector2(560f, 190f) * layoutScale;
+            ApplyButtonRect(soundButton, new Vector2(-columnOffset, 225f * layoutScale), toggleSize);
+            ApplyButtonRect(musicButton, new Vector2(0f, 225f * layoutScale), toggleSize);
+            ApplyButtonRect(vibrationButton, new Vector2(columnOffset, 225f * layoutScale), toggleSize);
+
+            ApplyButtonRect(changeProfileButton, new Vector2(-380f, -25f) * layoutScale, new Vector2(720f, 195f) * layoutScale);
+            ApplyButtonRect(logoutButton, new Vector2(380f, -25f) * layoutScale, new Vector2(720f, 195f) * layoutScale);
+
+            ApplyButtonRect(closeButton, new Vector2(0f, -290f) * layoutScale, new Vector2(560f, 170f) * layoutScale);
+
+            ApplyBambooFullscreenButtonLabel(soundButton);
+            ApplyBambooFullscreenButtonLabel(musicButton);
+            ApplyBambooFullscreenButtonLabel(vibrationButton);
+            ApplyBambooFullscreenButtonLabel(changeProfileButton);
+            ApplyBambooFullscreenButtonLabel(logoutButton);
+            ApplyBambooFullscreenButtonLabel(closeButton);
+
+            SetDecorativeLineVisible("TopAmberLine", false);
+            SetDecorativeLineVisible("BottomJadeLine", false);
+            RefreshButtons();
+        }
+
+        private void ApplyBambooFullscreenSettingsWindow()
+        {
+            Image frameImage = EnsureMainSettingsWindowGraphicImage();
+            Sprite frameSprite = LoadBambooFullscreenWindowSprite();
+            if (frameImage == null || frameSprite == null)
+            {
+                SetMainSettingsWindowGraphicVisible(false);
+                return;
+            }
+
+            RectTransform frameRect = frameImage.rectTransform;
+            frameRect.anchorMin = Vector2.zero;
+            frameRect.anchorMax = Vector2.one;
+            frameRect.pivot = new Vector2(0.5f, 0.5f);
+            frameRect.anchoredPosition = Vector2.zero;
+            frameRect.offsetMin = new Vector2(12f, 12f);
+            frameRect.offsetMax = new Vector2(-12f, -12f);
+            frameRect.localScale = Vector3.one;
+
+            frameImage.enabled = true;
+            frameImage.sprite = frameSprite;
+            frameImage.type = Image.Type.Sliced;
+            frameImage.preserveAspect = false;
+            frameImage.pixelsPerUnitMultiplier = 1f;
+            frameImage.color = Color.white;
+            frameImage.raycastTarget = false;
+            frameImage.transform.SetAsFirstSibling();
+            SetMainSettingsWindowGraphicVisible(true);
+        }
+
+        private static void ApplyBambooFullscreenButtonGraphic(Button button, Sprite sprite)
+        {
+            ApplyTextButtonGraphic(button, sprite);
+            if (button == null || button.image == null || sprite == null)
+                return;
+
+            button.image.type = Image.Type.Simple;
+            button.image.preserveAspect = false;
+        }
+
+        private void ApplyBambooCompactGameplaySettingsVisuals()
+        {
+            float scale = ResolveBambooSettingsScale();
+
+            if (panelBackgroundImage != null)
+            {
+                panelBackgroundImage.enabled = true;
+                panelBackgroundImage.sprite = null;
+                panelBackgroundImage.color = new Color(0f, 0f, 0f, 0.34f);
                 panelBackgroundImage.raycastTarget = true;
             }
 
@@ -2615,38 +3034,23 @@ namespace MahjongGame
                 new Vector2(1000f, 610f) * scale);
 
             Sprite smallButtonSprite = LoadBambooSettingsMediumButtonSprite()
-                                      ?? LoadBambooSettingsLongButtonSprite()
-                                      ?? LoadMahjongLobbySettingsLargeButtonSprite()
-                                      ?? LoadMainSettingsTextButtonSprite();
+                                       ?? LoadBambooSettingsLongButtonSprite()
+                                       ?? LoadMahjongLobbySettingsLargeButtonSprite()
+                                       ?? LoadMainSettingsTextButtonSprite();
             Sprite wideButtonSprite = LoadBambooSettingsLongButtonSprite() ?? smallButtonSprite;
 
             ApplyTextButtonGraphic(soundButton, smallButtonSprite);
             ApplyTextButtonGraphic(musicButton, smallButtonSprite);
             ApplyTextButtonGraphic(vibrationButton, smallButtonSprite);
-            ApplyTextButtonGraphic(returnToMenuButton, wideButtonSprite);
-            ApplyTextButtonGraphic(restartButton, wideButtonSprite);
-            ApplyTextButtonGraphic(changeProfileButton, wideButtonSprite);
-            ApplyTextButtonGraphic(logoutButton, wideButtonSprite);
+            ApplyTextButtonGraphic(returnToMenuButton, smallButtonSprite);
+            ApplyTextButtonGraphic(restartButton, smallButtonSprite);
             ApplyTextButtonGraphic(closeButton, wideButtonSprite);
 
             ApplyButtonRect(soundButton, new Vector2(-255f, 112f) * scale, new Vector2(250f, 86f) * scale);
             ApplyButtonRect(musicButton, new Vector2(0f, 112f) * scale, new Vector2(250f, 86f) * scale);
             ApplyButtonRect(vibrationButton, new Vector2(255f, 112f) * scale, new Vector2(250f, 86f) * scale);
-
-            if (isGameplay)
-            {
-                ApplyTextButtonGraphic(returnToMenuButton, smallButtonSprite);
-                ApplyTextButtonGraphic(restartButton, smallButtonSprite);
-                ApplyButtonRect(returnToMenuButton, new Vector2(-145f, -34f) * scale, new Vector2(260f, 86f) * scale);
-                ApplyButtonRect(restartButton, new Vector2(145f, -34f) * scale, new Vector2(260f, 86f) * scale);
-            }
-            else
-            {
-                ApplyButtonRect(changeProfileButton, new Vector2(-190f, -42f) * scale, new Vector2(350f, 92f) * scale);
-                ApplyButtonRect(logoutButton, new Vector2(190f, -42f) * scale, new Vector2(350f, 92f) * scale);
-            }
-
-            ApplyTextButtonGraphic(closeButton, smallButtonSprite);
+            ApplyButtonRect(returnToMenuButton, new Vector2(-145f, -34f) * scale, new Vector2(260f, 86f) * scale);
+            ApplyButtonRect(restartButton, new Vector2(145f, -34f) * scale, new Vector2(260f, 86f) * scale);
             ApplyButtonRect(closeButton, new Vector2(0f, -168f) * scale, new Vector2(250f, 82f) * scale);
 
             SetDecorativeLineVisible("TopAmberLine", false);
@@ -2662,12 +3066,14 @@ namespace MahjongGame
             if (!visible)
             {
                 if (openButtonInnerGearImage != null)
+                {
+                    openButtonInnerGearImage.rectTransform.localRotation = Quaternion.identity;
                     openButtonInnerGearImage.gameObject.SetActive(false);
-                StopOpenButtonGearSpin();
+                }
                 return;
             }
 
-            Sprite gearSprite = LoadBambooSettingsGearIconSprite() ?? LoadMahjongLobbySettingsGearSprite() ?? LoadMainSettingsButtonSprite();
+            Sprite gearSprite = LoadMahjongLobbySettingsGearSprite() ?? LoadBambooSettingsGearIconSprite() ?? LoadMainSettingsButtonSprite();
             if (gearSprite == null)
                 return;
 
@@ -2692,7 +3098,7 @@ namespace MahjongGame
             rect.pivot = new Vector2(0.5f, 0.5f);
             rect.anchoredPosition = Vector2.zero;
             rect.localPosition = Vector3.zero;
-            rect.sizeDelta = new Vector2(62f, 62f);
+            rect.sizeDelta = new Vector2(72f, 72f);
             rect.localScale = Vector3.one;
             rect.localRotation = Quaternion.identity;
 
@@ -2702,60 +3108,37 @@ namespace MahjongGame
             openButtonInnerGearImage.color = Color.white;
             openButtonInnerGearImage.gameObject.SetActive(true);
             openButtonInnerGearImage.transform.SetAsLastSibling();
-
-            if (openButtonGearSpinRoutine == null && gameObject.activeInHierarchy)
-                openButtonGearSpinRoutine = StartCoroutine(OpenButtonGearSpinRoutine(rect));
         }
 
-        private IEnumerator OpenButtonGearSpinRoutine(RectTransform gearRect)
+        private Vector2 ResolveBambooSettingsCanvasSize()
         {
-            float direction = 1f;
-            float elapsed = 0f;
-            float angle = 0f;
-            const float switchSeconds = 4.25f;
-            const float speed = 18f;
-
-            while (gearRect != null && gearRect.gameObject.activeInHierarchy)
-            {
-                float delta = Time.unscaledDeltaTime;
-                elapsed += delta;
-                if (elapsed >= switchSeconds)
-                {
-                    elapsed = 0f;
-                    direction *= -1f;
-                }
-
-                gearRect.anchoredPosition = Vector2.zero;
-                gearRect.localPosition = Vector3.zero;
-                angle += direction * speed * delta;
-                gearRect.localRotation = Quaternion.Euler(0f, 0f, angle);
-                yield return null;
-            }
-
-            openButtonGearSpinRoutine = null;
-        }
-
-        private void StopOpenButtonGearSpin()
-        {
-            if (openButtonGearSpinRoutine == null)
-                return;
-
-            StopCoroutine(openButtonGearSpinRoutine);
-            openButtonGearSpinRoutine = null;
+            RectTransform basis = panelRootRect != null ? panelRootRect : transform as RectTransform;
+            return basis != null && basis.rect.width > 0f && basis.rect.height > 0f
+                ? basis.rect.size
+                : new Vector2(1920f, 1080f);
         }
 
         private float ResolveBambooSettingsScale()
         {
-            RectTransform basis = panelRootRect != null ? panelRootRect : transform as RectTransform;
-            Vector2 size = basis != null && basis.rect.width > 0f && basis.rect.height > 0f
-                ? basis.rect.size
-                : new Vector2(1920f, 1080f);
-
+            Vector2 size = ResolveBambooSettingsCanvasSize();
             float widthScale = (size.x - 180f) / 1000f;
             float heightScale = (size.y - 190f) / 610f;
-            float scale = Mathf.Min(widthScale, heightScale);
+            return Mathf.Clamp(Mathf.Min(widthScale, heightScale), 0.74f, 1.04f);
+        }
 
-            return Mathf.Clamp(scale, 0.74f, 1.04f);
+        private static void ApplyBambooFullscreenButtonLabel(Button button)
+        {
+            TMP_Text label = button != null ? button.GetComponentInChildren<TMP_Text>(true) : null;
+            if (label == null)
+                return;
+
+            label.enableAutoSizing = true;
+            label.fontSize = 52f;
+            label.fontSizeMin = 30f;
+            label.fontSizeMax = 58f;
+            label.margin = new Vector4(38f, 14f, 38f, 16f);
+            label.alignment = TextAlignmentOptions.Center;
+            label.textWrappingMode = TextWrappingModes.NoWrap;
         }
 
         private void ApplyBattleSettingsWindowLayout()
@@ -2961,7 +3344,7 @@ namespace MahjongGame
             bool showGameButtons = IsGameScene;
             bool showSurrender = IsBattleGameScene;
             bool showProfileActions = !IsGameScene;
-            bool showDeleteAccount = string.Equals(SceneManager.GetActiveScene().name, "Main", StringComparison.Ordinal);
+            bool showDeleteAccount = IsPlatformMainSceneName(SceneManager.GetActiveScene().name);
 
             if (gameButtonsRoot != null)
                 gameButtonsRoot.SetActive(showGameButtons);
@@ -2987,7 +3370,7 @@ namespace MahjongGame
             if (infoHintsButton != null)
                 infoHintsButton.gameObject.SetActive(
                     MainInfoHintTarget.FeatureEnabled &&
-                    string.Equals(SceneManager.GetActiveScene().name, "Main", StringComparison.Ordinal));
+                    IsPlatformMainSceneName(SceneManager.GetActiveScene().name));
 
             bool showLanguageButtons = IsLanguageSettingsSceneName(SceneManager.GetActiveScene().name);
             SetLanguageButtonsActive(showLanguageButtons);
@@ -3048,7 +3431,7 @@ namespace MahjongGame
                 openButton.interactable = shouldShow;
             }
 
-            if (!available && panelOpen)
+            if (!available && panelOpen && tabletHost == null)
                 CloseInstant();
         }
 

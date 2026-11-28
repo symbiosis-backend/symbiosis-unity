@@ -174,11 +174,11 @@ namespace MahjongGame
 
         private static Sprite LoadFirstSprite(string resourcePath)
         {
-            Sprite sprite = Resources.Load<Sprite>(resourcePath);
+            Sprite sprite = global::DownloadedResources.Load<Sprite>(resourcePath);
             if (sprite != null)
                 return sprite;
 
-            Sprite[] sprites = Resources.LoadAll<Sprite>(resourcePath);
+            Sprite[] sprites = global::DownloadedResources.LoadAll<Sprite>(resourcePath);
             return sprites != null && sprites.Length > 0 ? sprites[0] : null;
         }
 

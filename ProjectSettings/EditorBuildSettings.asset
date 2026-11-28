@@ -12,9 +12,6 @@ EditorBuildSettings:
     path: Assets/Scenes/Entry.unity
     guid: 5bb7694831aea614481c28b12ebec772
   - enabled: 1
-    path: Assets/Scenes/Main.unity
-    guid: ef30b7449f7a0354497c9f2f0e58cdf5
-  - enabled: 1
     path: Assets/Scenes/Alliance.unity
     guid: a1c3d7f20e9b4c2486f41ad58c9e7301
   - enabled: 1
@@ -45,8 +42,308 @@ EditorBuildSettings:
     path: Assets/Scenes/Orbiosis.unity
     guid: 664ca5de5b6245499e15ea5ce26c9a81
   - enabled: 1
+    path: Assets/Scenes/CorrosionCollapse.unity
+    guid: 3f19805a357662c4f8214cae064f230e
+  - enabled: 1
     path: Assets/Scenes/SymbiozFlagship.unity
     guid: 1720de2489384531beb5a867fa3fa058
+  - enabled: 1
+    path: Assets/Scenes/DynastyCouncilLobby.unity
+    guid: b1dc0a5b7b8247819f0d2f4633110001
+  - enabled: 1
+    path: Assets/Scenes/DynastyCouncilGame.unity
+    guid: b1dc0a5b7b8247819f0d2f4633110002
+  - enabled: 1
+    path: Assets/Scenes/Prototypes/CosmicLobby/DynastyLegacy.unity
+    guid: ff895bc7bbd44d57afafa7d13755a5f4
+  - enabled: 1
+    path: Assets/Scenes/DynastyLegacyWorld.unity
+    guid: d9a8f0b2c3e44f04a3a76d8fd2c90001
+  - enabled: 1
+    path: Assets/Scenes/DLW_Slums.unity
+    guid: 2481906dc910449282dbc79bdf86f484
+  - enabled: 1
+    path: Assets/Scenes/DLW_Wasteland.unity
+    guid: 8d714a76f5844edeb710ae6b2f8fe165
+  - enabled: 1
+    path: Assets/Scenes/DLW_Gate.unity
+    guid: a21f913612ea4cc5a44110fc1f1d0201
+  - enabled: 1
+    path: Assets/Scenes/DLW_CapitalCenter.unity
+    guid: 74cf91e79ea94c5bb8b49c4a32ef7012
+  - enabled: 1
+    path: Assets/Scenes/DLW_DynastyQuarter.unity
+    guid: b32fa24723fb4dd6b55221ad2a2e1302
+  - enabled: 1
+    path: Assets/Scenes/DLW_ImperialPalace.unity
+    guid: c430b358340c4ee7c66332be3b3f2403
+  - enabled: 1
+    path: Assets/Scenes/DLW_Market.unity
+    guid: d541c469451d4ff8d77443cf4c405504
+  - enabled: 1
+    path: Assets/Scenes/DLW_ImperialWall.unity
+    guid: e652d57a562e4009e88554d05d516605
+  - enabled: 1
+    path: Assets/Scenes/DLW_CorrosionFront.unity
+    guid: f763e68b673f411af99665e16e627706
+  - enabled: 1
+    path: Assets/Scenes/DLW_ChronicleArchive.unity
+    guid: 1874f79c7840422b8aa776f27f738807
+  - enabled: 1
+    path: Assets/Scenes/DLW_LibraryMagicHouse.unity
+    guid: 0c0682e0093648fa8aa36a33f4f8caee
+  - enabled: 1
+    path: Assets/Scenes/DLW_ImperialStorage.unity
+    guid: c603a90d776445659e6d718c00bc4ab0
+  - enabled: 1
+    path: Assets/Scenes/DLW_MilitaryDistrict.unity
+    guid: b8fa91ea06cd41449c5207ad1a16ecb0
+  - enabled: 1
+    path: Assets/Scenes/DLW_MilitaryInfirmary.unity
+    guid: af47cb135578480299b084ce1a329357
+  - enabled: 1
+    path: Assets/Scenes/DLW_MercenaryGuild.unity
+    guid: aaadb0b9e80440e697606b0d65a34cd5
+  - enabled: 1
+    path: Assets/Scenes/DLW_DiplomaticDistrict.unity
+    guid: 3a625890ef3a45d1aef1928821771558
+  - enabled: 1
+    path: Assets/Scenes/DLW_RichQuarter.unity
+    guid: c67fa8d36c7a45e6852832fb6fba9978
+  - enabled: 1
+    path: Assets/Scenes/DLW_MerchantsGuild.unity
+    guid: 3202d0cbcaed4c71ae54f3c503b28c8b
+  - enabled: 1
+    path: Assets/Scenes/DLW_Academies.unity
+    guid: 63886540f21e4d56bf35c1e653edd66c
+  - enabled: 1
+    path: Assets/Scenes/DLW_SacredQuarter.unity
+    guid: aa790c229af9477a9063a99e7227ecd5
+  - enabled: 1
+    path: Assets/Scenes/DLW_AlchemyQuarter.unity
+    guid: ad1b4bf5d69d4505a2c53e33e59465cb
+  - enabled: 1
+    path: Assets/Scenes/DLW_DoctorsGuild.unity
+    guid: 897a7294d6154bf5ae1a3ec1efd08fd1
+  - enabled: 1
+    path: Assets/Scenes/DLW_AlchemistsGuild.unity
+    guid: 0cc306cbbb924ba8872c98bcdc2f465c
+  - enabled: 1
+    path: Assets/Scenes/DLW_CraftsmenDistrict.unity
+    guid: 5863b30f80034b73aa817e366e7b8dd0
+  - enabled: 1
+    path: Assets/Scenes/DLW_EngineeringSector.unity
+    guid: 194dfc62f42f491a8074f7000baf20b7
+  - enabled: 1
+    path: Assets/Scenes/DLW_AntNest.unity
+    guid: 6ec34a60c9424da39cb2f509bc9c0ba7
+  - enabled: 1
+    path: Assets/Scenes/DLW_CraftsmenGuild.unity
+    guid: 24119d0771a24ab1954c4925235e8e43
+  - enabled: 1
+    path: Assets/Scenes/DLW_ResidentialDistrict.unity
+    guid: 462178cdb016451eab00b51b21af5cb4
+  - enabled: 1
+    path: Assets/Scenes/DLW_RecreationZone.unity
+    guid: 40c1f6665b3b4d9bab306551424c065f
+  - enabled: 1
+    path: Assets/Scenes/DLW_Arena.unity
+    guid: 89bdec2e5c5d4bd9bb3153782575b28d
+  - enabled: 1
+    path: Assets/Scenes/DLW_ResourceFields.unity
+    guid: 10a5e1e3b9074d20938ea3330e34e0c3
+  - enabled: 1
+    path: Assets/Scenes/DLW_MinersGuild.unity
+    guid: 3978523c78264f7280800b16f68e636b
+  - enabled: 1
+    path: Assets/Scenes/DLW_Docks.unity
+    guid: 9c4a5f99622a4eb78d440d27f2d57563
+  - enabled: 1
+    path: Assets/Scenes/DLW_SailorsGuild.unity
+    guid: 86f72c46eadc46f39be4282d577da710
+  - enabled: 1
+    path: Assets/Scenes/DLW_HerbFields.unity
+    guid: a02c44796f714dc1a06bdb7e432feaa6
+  - enabled: 1
+    path: Assets/Scenes/DLW_HerbalistsGuild.unity
+    guid: e67937b399d14eea91e8cfcab7550cf9
+  - enabled: 1
+    path: Assets/Scenes/DLW_Stables.unity
+    guid: 340186c7d1a5449a95e62586c64eafa3
+  - enabled: 1
+    path: Assets/Scenes/DLW_SpyGuild.unity
+    guid: bbff9c279cf14825911437b027cd3398
+  - enabled: 1
+    path: Assets/Scenes/DLW_ImperialGarrison.unity
+    guid: 8b33de2c95134972a27731383f1838c8
+  - enabled: 1
+    path: Assets/Scenes/DLW_GateGuard.unity
+    guid: 723f5499941a4ebabc3fac5e6e170bd2
+  - enabled: 1
+    path: Assets/Scenes/DLW_CityHospital.unity
+    guid: 221d33f8d03247d0bb9cfcf7aaf46832
+  - enabled: 1
+    path: Assets/Scenes/DLW_Temple.unity
+    guid: 664a4f8771ae4a38af2635f853d42316
+  - enabled: 1
+    path: Assets/Scenes/DLW_TreasuryMint.unity
+    guid: ada104377cfa461e85af12e16e266d74
+  - enabled: 1
+    path: Assets/Scenes/DLW_Prison.unity
+    guid: e660c86497684b36b64c824670f9b46d
+  - enabled: 1
+    path: Assets/Scenes/DLW_Baths.unity
+    guid: 6200ed8d470741a886fb63693af10b05
+  - enabled: 1
+    path: Assets/Scenes/DLW_Vineyards.unity
+    guid: f601fee5d3404e4c977f4d1ddc3522b3
+  - enabled: 1
+    path: Assets/Scenes/DLW_Caravanserai.unity
+    guid: 5435f77cd53d443f82f179748716a6c2
+  - enabled: 1
+    path: Assets/Scenes/DLW_Farmlands.unity
+    guid: 3cf074f11e0f48a4b636c98da47f2c5a
+  - enabled: 1
+    path: Assets/Scenes/DLW_FarmersGuild.unity
+    guid: acd4b88b15fd428fac3b3a5b89cc8c06
+  - enabled: 1
+    path: Assets/Scenes/DLW_ShadowsQuarter.unity
+    guid: aab927314d4d4abdbbead2f77c85a88e
+  - enabled: 1
+    path: Assets/Scenes/DLW_ThievesGuild.unity
+    guid: 1ad667a30b924f51afc45bcf5c4c16f7
+  - enabled: 1
+    path: Assets/Scenes/DLW_OuterSector101.unity
+    guid: 6330bfd8c57b4a368595c0c3c8ccde48
+  - enabled: 1
+    path: Assets/Scenes/DLW_OuterSector102.unity
+    guid: 28e7070ebbf9478095046dd0039343c5
+  - enabled: 1
+    path: Assets/Scenes/DLW_OuterSector103.unity
+    guid: a4ac393a51024c6d82690380093b519f
+  - enabled: 1
+    path: Assets/Scenes/DLW_OuterSector104.unity
+    guid: 7a4e4f6c14604f7981d8fd67d9853821
+  - enabled: 1
+    path: Assets/Scenes/DLW_OuterSector105.unity
+    guid: a31fbf7b87444fc6be6bf5b711ce07e9
+  - enabled: 1
+    path: Assets/Scenes/DLW_OuterSector106.unity
+    guid: 2661556f3fbc48c6ab241e52eec637e6
+  - enabled: 1
+    path: Assets/Scenes/DLW_OuterSector107.unity
+    guid: b0106fb749b34dbdb4481ad93721ffe4
+  - enabled: 1
+    path: Assets/Scenes/DLW_OuterSector108.unity
+    guid: 30bd548561e549cc90a1e963d32f60d8
+  - enabled: 1
+    path: Assets/Scenes/DLW_OuterSector109.unity
+    guid: 8d9e06e918ed4263bbc455692a6088df
+  - enabled: 1
+    path: Assets/Scenes/DLW_OuterSector110.unity
+    guid: 838f448cf48a499383a8070a923e95f0
+  - enabled: 1
+    path: Assets/Scenes/DLW_OuterSector111.unity
+    guid: ee32bedad51a49298dffb15c5e13210b
+  - enabled: 1
+    path: Assets/Scenes/DLW_OuterSector112.unity
+    guid: 1e1dbd8270ce45069a293057db8a7f47
+  - enabled: 1
+    path: Assets/Scenes/DLW_OuterSector113.unity
+    guid: 07e8d51592db4edfb75ed8fe925c9e53
+  - enabled: 1
+    path: Assets/Scenes/DLW_OuterSector114.unity
+    guid: 820f1ae68dfb424aa27bfbbed74b68b8
+  - enabled: 1
+    path: Assets/Scenes/DLW_OuterSector115.unity
+    guid: efe1504f21f446dcb27035074e8b4a2b
+  - enabled: 1
+    path: Assets/Scenes/DLW_OuterSector116.unity
+    guid: f25e2b0a26f2475f9d6ee3f96daba869
+  - enabled: 1
+    path: Assets/Scenes/DLW_OuterSector117.unity
+    guid: 2ffdbf34c6934d969ec71315b86b1152
+  - enabled: 1
+    path: Assets/Scenes/DLW_OuterSector118.unity
+    guid: 44ee15207a3a4a31be3ec9995256546a
+  - enabled: 1
+    path: Assets/Scenes/DLW_OuterSector119.unity
+    guid: 20a48530e4144319865a9371477b0135
+  - enabled: 1
+    path: Assets/Scenes/DLW_OuterSector120.unity
+    guid: e70081ee608c442eb800bb30e766752f
+  - enabled: 1
+    path: Assets/Scenes/DLW_OuterSector121.unity
+    guid: 5bd468071a7147c5931402bc492e63b4
+  - enabled: 1
+    path: Assets/Scenes/DLW_OuterSector122.unity
+    guid: 477868325f264205b650077dbcbcf452
+  - enabled: 1
+    path: Assets/Scenes/DLW_OuterSector123.unity
+    guid: 7ca3f2c21a0a4a97b730eed51058a2d2
+  - enabled: 1
+    path: Assets/Scenes/DLW_OuterSector124.unity
+    guid: d17c4d6081984681a0cc0e71079d6fde
+  - enabled: 1
+    path: Assets/Scenes/DLW_OuterSector125.unity
+    guid: aeeaf313cde54b53866e5169d6b5a51b
+  - enabled: 1
+    path: Assets/Scenes/DLW_OuterSector126.unity
+    guid: 2a31cb7e07d7434baeb4ecf6706f5d78
+  - enabled: 1
+    path: Assets/Scenes/DLW_OuterSector127.unity
+    guid: 6e4440a8465d4f59ba5447ff240a5890
+  - enabled: 1
+    path: Assets/Scenes/DLW_OuterSector128.unity
+    guid: 8b99867327e948798f5538e6f018b1ff
+  - enabled: 1
+    path: Assets/Scenes/DLW_OuterSector129.unity
+    guid: 94f9fdd931744c3e8194fba61f9dac57
+  - enabled: 1
+    path: Assets/Scenes/DLW_OuterSector130.unity
+    guid: 1d63320855d1442c8352c9604902f771
+  - enabled: 1
+    path: Assets/Scenes/DLW_OuterSector131.unity
+    guid: 3a690b1c16e84ccc83892b3183fbf2be
+  - enabled: 1
+    path: Assets/Scenes/DLW_OuterSector132.unity
+    guid: 8f49bebcffe841018be4275e9b0dfc06
+  - enabled: 1
+    path: Assets/Scenes/DLW_OuterSector133.unity
+    guid: 2afca8fea6da43dbb6b04f0d2d658229
+  - enabled: 1
+    path: Assets/Scenes/DLW_OuterSector134.unity
+    guid: 46ce6ab5700b41e39a7678109308502c
+  - enabled: 1
+    path: Assets/Scenes/DLW_OuterSector135.unity
+    guid: ee7ceac6e0ab468b816946fddebd042c
+  - enabled: 1
+    path: Assets/Scenes/DLW_OuterSector136.unity
+    guid: ac82fb21190746a8a7684b3c86f04ebb
+  - enabled: 1
+    path: Assets/Scenes/DLW_OuterSector137.unity
+    guid: 6842565deaf2411bbedc840b57c2bae6
+  - enabled: 1
+    path: Assets/Scenes/DLW_OuterSector138.unity
+    guid: d3f548bd74b2418687303250fe9c74bf
+  - enabled: 1
+    path: Assets/Scenes/DLW_OuterSector139.unity
+    guid: dc1b871029244ff2b92b02cb8a4ab5ca
+  - enabled: 1
+    path: Assets/Scenes/DLW_OuterSector140.unity
+    guid: 628fc5830f204c9a8b8423706649bc85
+  - enabled: 1
+    path: Assets/Scenes/DLW_OuterSector141.unity
+    guid: cdbee7b3de844b73b66aea91a94d4527
+  - enabled: 1
+    path: Assets/Scenes/DLW_OuterSector142.unity
+    guid: 090b894dde754b4dab0d2cb67c61ad93
+  - enabled: 1
+    path: Assets/Scenes/DLW_OuterSector143.unity
+    guid: 75044d25a9214506afa6a55388db0bf8
+  - enabled: 1
+    path: Assets/Scenes/DLW_SolarCrown.unity
+    guid: 36e77d58dd534d83ab65810482103487
   m_configObjects:
     com.unity.addressableassets: {fileID: 11400000, guid: e20224d5d22530748a2b06a4480d266b, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 3590b91b4603b465dbb4216d601bff33, type: 3}

@@ -1,0 +1,871 @@
+fileFormatVersion: 2
+guid: 672a25af32d2ad446bdb78cf951ddc00
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3839413518497061797
+    second: AsyaCollectorV10_atlas_000_0
+  - first:
+      213: -7452131180613716788
+    second: AsyaCollectorV10_atlas_000_1
+  - first:
+      213: 6015038109002941155
+    second: AsyaCollectorV10_atlas_000_2
+  - first:
+      213: -4798428494491167591
+    second: AsyaCollectorV10_atlas_000_3
+  - first:
+      213: 340958545404447316
+    second: AsyaCollectorV10_atlas_000_4
+  - first:
+      213: 2528269259022952624
+    second: AsyaCollectorV10_atlas_000_5
+  - first:
+      213: -5489254354013831512
+    second: AsyaCollectorV10_atlas_000_6
+  - first:
+      213: -3245162866652309755
+    second: AsyaCollectorV10_atlas_000_7
+  - first:
+      213: -5920557401646851541
+    second: AsyaCollectorV10_atlas_000_8
+  - first:
+      213: -67937982185524046
+    second: AsyaCollectorV10_atlas_000_9
+  - first:
+      213: -4519085330270893776
+    second: AsyaCollectorV10_atlas_000_10
+  - first:
+      213: 4178684313737971971
+    second: AsyaCollectorV10_atlas_000_11
+  - first:
+      213: -5360370743072157993
+    second: AsyaCollectorV10_atlas_000_12
+  - first:
+      213: -6135155972678603719
+    second: AsyaCollectorV10_atlas_000_13
+  - first:
+      213: -7176999866935102349
+    second: AsyaCollectorV10_atlas_000_14
+  - first:
+      213: 4736228762398219387
+    second: AsyaCollectorV10_atlas_000_15
+  - first:
+      213: -4218190698916011649
+    second: AsyaCollectorV10_atlas_000_16
+  - first:
+      213: -6887065875822652060
+    second: AsyaCollectorV10_atlas_000_17
+  - first:
+      213: -1422479052513224097
+    second: AsyaCollectorV10_atlas_000_18
+  - first:
+      213: -8698084277270173830
+    second: AsyaCollectorV10_atlas_000_19
+  - first:
+      213: 4663652976144382394
+    second: AsyaCollectorV10_atlas_000_20
+  - first:
+      213: -2672031708407693013
+    second: AsyaCollectorV10_atlas_000_21
+  - first:
+      213: -1339700822435497401
+    second: AsyaCollectorV10_atlas_000_22
+  - first:
+      213: -8868020187148432842
+    second: AsyaCollectorV10_atlas_000_23
+  - first:
+      213: -5424417041765089482
+    second: AsyaCollectorV10_atlas_000_24
+  - first:
+      213: 1191912465120487984
+    second: AsyaCollectorV10_atlas_000_25
+  - first:
+      213: -5732275137200783232
+    second: AsyaCollectorV10_atlas_000_26
+  - first:
+      213: 671977061909816078
+    second: AsyaCollectorV10_atlas_000_27
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 75
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: AsyaCollectorV10_atlas_000_0
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 1439
+        width: 313
+        height: 606
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ab99d3c046584530800000000000000
+      internalID: 3839413518497061797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AsyaCollectorV10_atlas_000_1
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 1561
+        width: 101
+        height: 484
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc438ef9c26b49890800000000000000
+      internalID: -7452131180613716788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AsyaCollectorV10_atlas_000_2
+      rect:
+        serializedVersion: 2
+        x: 429
+        y: 1561
+        width: 101
+        height: 484
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e2ce858a45b97350800000000000000
+      internalID: 6015038109002941155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AsyaCollectorV10_atlas_000_3
+      rect:
+        serializedVersion: 2
+        x: 536
+        y: 1606
+        width: 189
+        height: 439
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 994ddb915be886db0800000000000000
+      internalID: -4798428494491167591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AsyaCollectorV10_atlas_000_4
+      rect:
+        serializedVersion: 2
+        x: 731
+        y: 1781
+        width: 30
+        height: 264
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45a47f59df35bb400800000000000000
+      internalID: 340958545404447316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AsyaCollectorV10_atlas_000_5
+      rect:
+        serializedVersion: 2
+        x: 1090
+        y: 1781
+        width: 30
+        height: 264
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b86a98ee77361320800000000000000
+      internalID: 2528269259022952624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AsyaCollectorV10_atlas_000_6
+      rect:
+        serializedVersion: 2
+        x: 1126
+        y: 1858
+        width: 88
+        height: 187
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ae3d339f3042d3b0800000000000000
+      internalID: -5489254354013831512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AsyaCollectorV10_atlas_000_7
+      rect:
+        serializedVersion: 2
+        x: 1343
+        y: 1858
+        width: 88
+        height: 187
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50796eef09dd6f2d0800000000000000
+      internalID: -3245162866652309755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AsyaCollectorV10_atlas_000_8
+      rect:
+        serializedVersion: 2
+        x: 1437
+        y: 1898
+        width: 107
+        height: 147
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2a97826964f5dda0800000000000000
+      internalID: -5920557401646851541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AsyaCollectorV10_atlas_000_9
+      rect:
+        serializedVersion: 2
+        x: 1550
+        y: 1930
+        width: 82
+        height: 115
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b43311e3c2ae0ff0800000000000000
+      internalID: -67937982185524046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AsyaCollectorV10_atlas_000_10
+      rect:
+        serializedVersion: 2
+        x: 1638
+        y: 1930
+        width: 82
+        height: 115
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0394683d5dbf841c0800000000000000
+      internalID: -4519085330270893776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AsyaCollectorV10_atlas_000_11
+      rect:
+        serializedVersion: 2
+        x: 1726
+        y: 1933
+        width: 97
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30949d46e3badf930800000000000000
+      internalID: 4178684313737971971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AsyaCollectorV10_atlas_000_12
+      rect:
+        serializedVersion: 2
+        x: 1829
+        y: 1933
+        width: 96
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7de89caa5332c95b0800000000000000
+      internalID: -5360370743072157993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AsyaCollectorV10_atlas_000_13
+      rect:
+        serializedVersion: 2
+        x: 771
+        y: 1807
+        width: 21
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93c20e6f52c8bdaa0800000000000000
+      internalID: -6135155972678603719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AsyaCollectorV10_atlas_000_14
+      rect:
+        serializedVersion: 2
+        x: 1046
+        y: 1807
+        width: 21
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 374be4a75ac266c90800000000000000
+      internalID: -7176999866935102349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AsyaCollectorV10_atlas_000_15
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 1331
+        width: 172
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7cdbbd37f67ab140800000000000000
+      internalID: 4736228762398219387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AsyaCollectorV10_atlas_000_16
+      rect:
+        serializedVersion: 2
+        x: 181
+        y: 1342
+        width: 160
+        height: 91
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f71214488e9f575c0800000000000000
+      internalID: -4218190698916011649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AsyaCollectorV10_atlas_000_17
+      rect:
+        serializedVersion: 2
+        x: 347
+        y: 1353
+        width: 142
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46550ee331a3c60a0800000000000000
+      internalID: -6887065875822652060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AsyaCollectorV10_atlas_000_18
+      rect:
+        serializedVersion: 2
+        x: 495
+        y: 1356
+        width: 67
+        height: 77
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5ad38e96d6524ce0800000000000000
+      internalID: -1422479052513224097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AsyaCollectorV10_atlas_000_19
+      rect:
+        serializedVersion: 2
+        x: 568
+        y: 1356
+        width: 67
+        height: 77
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a77a6ea2f623a4780800000000000000
+      internalID: -8698084277270173830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AsyaCollectorV10_atlas_000_20
+      rect:
+        serializedVersion: 2
+        x: 641
+        y: 1359
+        width: 69
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab977c63caf98b040800000000000000
+      internalID: 4663652976144382394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AsyaCollectorV10_atlas_000_21
+      rect:
+        serializedVersion: 2
+        x: 716
+        y: 1359
+        width: 69
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2187c771590bead0800000000000000
+      internalID: -2672031708407693013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AsyaCollectorV10_atlas_000_22
+      rect:
+        serializedVersion: 2
+        x: 791
+        y: 1367
+        width: 30
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74afe65333d686de0800000000000000
+      internalID: -1339700822435497401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AsyaCollectorV10_atlas_000_23
+      rect:
+        serializedVersion: 2
+        x: 996
+        y: 1367
+        width: 30
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63a4604ef967ee480800000000000000
+      internalID: -8868020187148432842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AsyaCollectorV10_atlas_000_24
+      rect:
+        serializedVersion: 2
+        x: 1032
+        y: 1383
+        width: 78
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63f3408b07998b4b0800000000000000
+      internalID: -5424417041765089482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AsyaCollectorV10_atlas_000_25
+      rect:
+        serializedVersion: 2
+        x: 1116
+        y: 1383
+        width: 78
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03aedde62168a8010800000000000000
+      internalID: 1191912465120487984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AsyaCollectorV10_atlas_000_26
+      rect:
+        serializedVersion: 2
+        x: 1200
+        y: 1384
+        width: 82
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0800854322ed270b0800000000000000
+      internalID: -5732275137200783232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AsyaCollectorV10_atlas_000_27
+      rect:
+        serializedVersion: 2
+        x: 1288
+        y: 1384
+        width: 81
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e036858d397535900800000000000000
+      internalID: 671977061909816078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      AsyaCollectorV10_atlas_000_0: 3839413518497061797
+      AsyaCollectorV10_atlas_000_1: -7452131180613716788
+      AsyaCollectorV10_atlas_000_10: -4519085330270893776
+      AsyaCollectorV10_atlas_000_11: 4178684313737971971
+      AsyaCollectorV10_atlas_000_12: -5360370743072157993
+      AsyaCollectorV10_atlas_000_13: -6135155972678603719
+      AsyaCollectorV10_atlas_000_14: -7176999866935102349
+      AsyaCollectorV10_atlas_000_15: 4736228762398219387
+      AsyaCollectorV10_atlas_000_16: -4218190698916011649
+      AsyaCollectorV10_atlas_000_17: -6887065875822652060
+      AsyaCollectorV10_atlas_000_18: -1422479052513224097
+      AsyaCollectorV10_atlas_000_19: -8698084277270173830
+      AsyaCollectorV10_atlas_000_2: 6015038109002941155
+      AsyaCollectorV10_atlas_000_20: 4663652976144382394
+      AsyaCollectorV10_atlas_000_21: -2672031708407693013
+      AsyaCollectorV10_atlas_000_22: -1339700822435497401
+      AsyaCollectorV10_atlas_000_23: -8868020187148432842
+      AsyaCollectorV10_atlas_000_24: -5424417041765089482
+      AsyaCollectorV10_atlas_000_25: 1191912465120487984
+      AsyaCollectorV10_atlas_000_26: -5732275137200783232
+      AsyaCollectorV10_atlas_000_27: 671977061909816078
+      AsyaCollectorV10_atlas_000_3: -4798428494491167591
+      AsyaCollectorV10_atlas_000_4: 340958545404447316
+      AsyaCollectorV10_atlas_000_5: 2528269259022952624
+      AsyaCollectorV10_atlas_000_6: -5489254354013831512
+      AsyaCollectorV10_atlas_000_7: -3245162866652309755
+      AsyaCollectorV10_atlas_000_8: -5920557401646851541
+      AsyaCollectorV10_atlas_000_9: -67937982185524046
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

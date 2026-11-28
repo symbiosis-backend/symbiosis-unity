@@ -9,6 +9,9 @@ namespace Dynasty.Legacy.CorrosionCollapse.Players
         public string nickname;
         public BoardNode currentNode;
         public int score;
+        public int placement;
+        public int reward;
+        public int matchCoins;
         public bool finished;
         public bool skipNextTurn;
         public bool hasShortcutPass;

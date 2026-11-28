@@ -24,7 +24,9 @@ namespace MahjongGame
                 return;
 
             Application.runInBackground = true;
+#if !UNITY_EDITOR
             Screen.SetResolution(1280, 720, false);
+#endif
             installedAtRealtime = Time.realtimeSinceStartup;
 
             GameObject root = new GameObject("DLSDesktopClientBootstrap");

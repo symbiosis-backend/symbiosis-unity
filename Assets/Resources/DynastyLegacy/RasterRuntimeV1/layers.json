@@ -1,0 +1,5046 @@
+{
+  "version": 1,
+  "date": "2026-11-24",
+  "layers": [
+    {
+      "names": [
+        "asya_collector_v10_layer_012_load_bearing_hull",
+        "asya_collector_v10_layer_012_load_bearing_hullSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/AsyaCollectorV10/asya_collector_v10_layer_012_load_bearing_hull.svg",
+      "sourceSHA256": "ca67a19dc0f08b7101fe14e45f4636c46cea890e01245767fa09113ae83723f0",
+      "cropX": 0.26939970717423134,
+      "cropY": 0.1611328125,
+      "cropWidth": 0.4612005856515373,
+      "cropHeight": 0.59375,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/AsyaCollectorV10_atlas_000",
+      "uvX": 0.001953125,
+      "uvY": 0.701171875,
+      "uvWidth": 0.15380859375,
+      "uvHeight": 0.296875
+    },
+    {
+      "names": [
+        "asya_collector_v10_layer_013_side_shell_left",
+        "asya_collector_v10_layer_013_side_shell_leftSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/AsyaCollectorV10/asya_collector_v10_layer_013_side_shell_left.svg",
+      "sourceSHA256": "4f82f64b595531476850a56fec4cca4cbbcd33e2d73f7e8b848429aad3dff79b",
+      "cropX": 0.232796486090776,
+      "cropY": 0.189453125,
+      "cropWidth": 0.15080527086383602,
+      "cropHeight": 0.474609375,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/AsyaCollectorV10_atlas_000",
+      "uvX": 0.15966796875,
+      "uvY": 0.7607421875,
+      "uvWidth": 0.05029296875,
+      "uvHeight": 0.2373046875
+    },
+    {
+      "names": [
+        "asya_collector_v10_layer_014_side_shell_right",
+        "asya_collector_v10_layer_014_side_shell_rightSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/AsyaCollectorV10/asya_collector_v10_layer_014_side_shell_right.svg",
+      "sourceSHA256": "17d4988da7fb4a5120c6b4e3fcca57435da14ea16bec76083c95291e86c36410",
+      "cropX": 0.6339677891654466,
+      "cropY": 0.189453125,
+      "cropWidth": 0.15080527086383602,
+      "cropHeight": 0.474609375,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/AsyaCollectorV10_atlas_000",
+      "uvX": 0.2138671875,
+      "uvY": 0.7607421875,
+      "uvWidth": 0.05029296875,
+      "uvHeight": 0.2373046875
+    },
+    {
+      "names": [
+        "asya_collector_v10_layer_020_closed_cargo_hold",
+        "asya_collector_v10_layer_020_closed_cargo_holdSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/AsyaCollectorV10/asya_collector_v10_layer_020_closed_cargo_hold.svg",
+      "sourceSHA256": "0c593902c0d1b5e410a009092f72bee65f2349e48097ae72b3e24f01a88ca91c",
+      "cropX": 0.3718887262079063,
+      "cropY": 0.228515625,
+      "cropWidth": 0.2796486090775988,
+      "cropHeight": 0.4306640625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/AsyaCollectorV10_atlas_000",
+      "uvX": 0.26806640625,
+      "uvY": 0.78271484375,
+      "uvWidth": 0.09326171875,
+      "uvHeight": 0.21533203125
+    },
+    {
+      "names": [
+        "asya_collector_v10_layer_017_hull_pipe_bundles",
+        "asya_collector_v10_layer_017_hull_pipe_bundlesSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/AsyaCollectorV10/asya_collector_v10_layer_017_hull_pipe_bundles.svg",
+      "sourceSHA256": "34fb56923e0887171b5e682a70a8ec1885cc94b241b2d95db15d99bf6c323b15",
+      "cropX": 0.2225475841874085,
+      "cropY": 0.259765625,
+      "cropWidth": 0.5724743777452416,
+      "cropHeight": 0.259765625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/AsyaCollectorV10_atlas_000",
+      "uvX": 0.365234375,
+      "uvY": 0.8681640625,
+      "uvWidth": 0.19091796875,
+      "uvHeight": 0.1298828125
+    },
+    {
+      "names": [
+        "asya_collector_v10_layer_001_propulsion_body",
+        "asya_collector_v10_layer_001_propulsion_bodySprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/AsyaCollectorV10/asya_collector_v10_layer_001_propulsion_body.svg",
+      "sourceSHA256": "df77d4b9bf364ae2ecf4c86ccd939eda9a252f932b1b8f64937707e535a7df8e",
+      "cropX": 0.2840409956076135,
+      "cropY": 0.0537109375,
+      "cropWidth": 0.4494875549048316,
+      "cropHeight": 0.1845703125,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/AsyaCollectorV10_atlas_000",
+      "uvX": 0.56005859375,
+      "uvY": 0.90576171875,
+      "uvWidth": 0.14990234375,
+      "uvHeight": 0.09228515625
+    },
+    {
+      "names": [
+        "asya_collector_v10_layer_022_cockpit",
+        "asya_collector_v10_layer_022_cockpitSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/AsyaCollectorV10/asya_collector_v10_layer_022_cockpit.svg",
+      "sourceSHA256": "b7870491fed7971a4059f17473ccf222247a2e62b4708c8d092807930c4b5e21",
+      "cropX": 0.25768667642752563,
+      "cropY": 0.515625,
+      "cropWidth": 0.1595900439238653,
+      "cropHeight": 0.1455078125,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/AsyaCollectorV10_atlas_000",
+      "uvX": 0.7138671875,
+      "uvY": 0.92529296875,
+      "uvWidth": 0.05322265625,
+      "uvHeight": 0.07275390625
+    },
+    {
+      "names": [
+        "asya_collector_v10_layer_003_arm_left_fore",
+        "asya_collector_v10_layer_003_arm_left_foreSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/AsyaCollectorV10/asya_collector_v10_layer_003_arm_left_fore.svg",
+      "sourceSHA256": "7c4d261f375d38961913d48dc07ebd211a4d59b7a50b79ddafa755759b4b078c",
+      "cropX": 0.23133235724743778,
+      "cropY": 0.7880859375,
+      "cropWidth": 0.12298682284040996,
+      "cropHeight": 0.1142578125,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/AsyaCollectorV10_atlas_000",
+      "uvX": 0.77099609375,
+      "uvY": 0.94091796875,
+      "uvWidth": 0.041015625,
+      "uvHeight": 0.05712890625
+    },
+    {
+      "names": [
+        "asya_collector_v10_layer_008_arm_right_fore",
+        "asya_collector_v10_layer_008_arm_right_foreSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/AsyaCollectorV10/asya_collector_v10_layer_008_arm_right_fore.svg",
+      "sourceSHA256": "e7f6e55a07ecd90606bb2829c2fc28cc776c4bb653fae9abccb9d023200e2664",
+      "cropX": 0.6617862371888726,
+      "cropY": 0.7880859375,
+      "cropWidth": 0.12298682284040996,
+      "cropHeight": 0.1142578125,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/AsyaCollectorV10_atlas_000",
+      "uvX": 0.81591796875,
+      "uvY": 0.94091796875,
+      "uvWidth": 0.041015625,
+      "uvHeight": 0.05712890625
+    },
+    {
+      "names": [
+        "asya_collector_v10_layer_002_arm_left_lower",
+        "asya_collector_v10_layer_002_arm_left_lowerSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/AsyaCollectorV10/asya_collector_v10_layer_002_arm_left_lower.svg",
+      "sourceSHA256": "04224344b4f127105bfe846e3494d2ca80d4377f0f02e34a7e45f9306188b270",
+      "cropX": 0.21376281112737922,
+      "cropY": 0.7060546875,
+      "cropWidth": 0.14494875549048317,
+      "cropHeight": 0.111328125,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/AsyaCollectorV10_atlas_000",
+      "uvX": 0.86083984375,
+      "uvY": 0.9423828125,
+      "uvWidth": 0.04833984375,
+      "uvHeight": 0.0556640625
+    },
+    {
+      "names": [
+        "asya_collector_v10_layer_007_arm_right_lower",
+        "asya_collector_v10_layer_007_arm_right_lowerSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/AsyaCollectorV10/asya_collector_v10_layer_007_arm_right_lower.svg",
+      "sourceSHA256": "d6c2d3d515a837f189ee8c8f3ecaedfa6fdb13edbb1de1d853f697cc0a0a741f",
+      "cropX": 0.6588579795021962,
+      "cropY": 0.7060546875,
+      "cropWidth": 0.14348462664714495,
+      "cropHeight": 0.111328125,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/AsyaCollectorV10_atlas_000",
+      "uvX": 0.9130859375,
+      "uvY": 0.9423828125,
+      "uvWidth": 0.0478515625,
+      "uvHeight": 0.0556640625
+    },
+    {
+      "names": [
+        "asya_collector_v10_layer_019_intake_front",
+        "asya_collector_v10_layer_019_intake_frontSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/AsyaCollectorV10/asya_collector_v10_layer_019_intake_front.svg",
+      "sourceSHA256": "205ebe0daea776503399609ff8a9e45eb3defc740704f550c32a88153ad068f9",
+      "cropX": 0.3938506588579795,
+      "cropY": 0.6728515625,
+      "cropWidth": 0.2547584187408492,
+      "cropHeight": 0.1015625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/AsyaCollectorV10_atlas_000",
+      "uvX": 0.001953125,
+      "uvY": 0.646484375,
+      "uvWidth": 0.0849609375,
+      "uvHeight": 0.05078125
+    },
+    {
+      "names": [
+        "asya_collector_v10_layer_021_rear_unloading_hatch",
+        "asya_collector_v10_layer_021_rear_unloading_hatchSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/AsyaCollectorV10/asya_collector_v10_layer_021_rear_unloading_hatch.svg",
+      "sourceSHA256": "836b480dae7efa576f2578b6dbcb2f96ea6e3f85a52aef407a65b2f834ed01c8",
+      "cropX": 0.4011713030746706,
+      "cropY": 0.1279296875,
+      "cropWidth": 0.23718887262079064,
+      "cropHeight": 0.0908203125,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/AsyaCollectorV10_atlas_000",
+      "uvX": 0.0908203125,
+      "uvY": 0.65185546875,
+      "uvWidth": 0.0791015625,
+      "uvHeight": 0.04541015625
+    },
+    {
+      "names": [
+        "asya_collector_v10_layer_018_intake_back",
+        "asya_collector_v10_layer_018_intake_backSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/AsyaCollectorV10/asya_collector_v10_layer_018_intake_back.svg",
+      "sourceSHA256": "16db9a483f77c27b6f7520740c1be89491e6115c990137fc161f8bd413d04300",
+      "cropX": 0.40702781844802344,
+      "cropY": 0.6708984375,
+      "cropWidth": 0.2108345534407028,
+      "cropHeight": 0.080078125,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/AsyaCollectorV10_atlas_000",
+      "uvX": 0.173828125,
+      "uvY": 0.6572265625,
+      "uvWidth": 0.0703125,
+      "uvHeight": 0.0400390625
+    },
+    {
+      "names": [
+        "asya_collector_v10_layer_015_fixed_shoulder_left",
+        "asya_collector_v10_layer_015_fixed_shoulder_leftSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/AsyaCollectorV10/asya_collector_v10_layer_015_fixed_shoulder_left.svg",
+      "sourceSHA256": "575d7962755f234b282953e1261d783b3b00dca3b1b1cbc39972e4f80ea70e57",
+      "cropX": 0.2913616398243045,
+      "cropY": 0.6591796875,
+      "cropWidth": 0.10102489019033675,
+      "cropHeight": 0.0771484375,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/AsyaCollectorV10_atlas_000",
+      "uvX": 0.248046875,
+      "uvY": 0.65869140625,
+      "uvWidth": 0.03369140625,
+      "uvHeight": 0.03857421875
+    },
+    {
+      "names": [
+        "asya_collector_v10_layer_016_fixed_shoulder_right",
+        "asya_collector_v10_layer_016_fixed_shoulder_rightSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/AsyaCollectorV10/asya_collector_v10_layer_016_fixed_shoulder_right.svg",
+      "sourceSHA256": "a4b58548be91fadc7a9b6acbc8548b90b438b1bc04808267c5ef7170a5a14643",
+      "cropX": 0.623718887262079,
+      "cropY": 0.6591796875,
+      "cropWidth": 0.10102489019033675,
+      "cropHeight": 0.0771484375,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/AsyaCollectorV10_atlas_000",
+      "uvX": 0.28564453125,
+      "uvY": 0.65869140625,
+      "uvWidth": 0.03369140625,
+      "uvHeight": 0.03857421875
+    },
+    {
+      "names": [
+        "asya_collector_v10_layer_004_arm_left_hand",
+        "asya_collector_v10_layer_004_arm_left_handSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/AsyaCollectorV10/asya_collector_v10_layer_004_arm_left_hand.svg",
+      "sourceSHA256": "6288c8f3349f242390ea4b73af16e2135a3ffe06c8095c16595d8121327f1a48",
+      "cropX": 0.2796486090775988,
+      "cropY": 0.845703125,
+      "cropWidth": 0.10395314787701318,
+      "cropHeight": 0.07421875,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/AsyaCollectorV10_atlas_000",
+      "uvX": 0.3232421875,
+      "uvY": 0.66015625,
+      "uvWidth": 0.03466796875,
+      "uvHeight": 0.037109375
+    },
+    {
+      "names": [
+        "asya_collector_v10_layer_009_arm_right_hand",
+        "asya_collector_v10_layer_009_arm_right_handSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/AsyaCollectorV10/asya_collector_v10_layer_009_arm_right_hand.svg",
+      "sourceSHA256": "bbee5ae73e02d04d56a5aa573ed5089d80dad85a1e5e17f6ccf32782ed633ce0",
+      "cropX": 0.6325036603221084,
+      "cropY": 0.845703125,
+      "cropWidth": 0.10395314787701318,
+      "cropHeight": 0.07421875,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/AsyaCollectorV10_atlas_000",
+      "uvX": 0.36181640625,
+      "uvY": 0.66015625,
+      "uvWidth": 0.03466796875,
+      "uvHeight": 0.037109375
+    },
+    {
+      "names": [
+        "asya_collector_v10_layer_000_propulsion_flames",
+        "asya_collector_v10_layer_000_propulsion_flamesSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/AsyaCollectorV10/asya_collector_v10_layer_000_propulsion_flames.svg",
+      "sourceSHA256": "9fc3597a1cde901cf2ba768392dbe36d0b02a758a00172af3c7cc22b4e4776e5",
+      "cropX": 0.33528550512445093,
+      "cropY": 0.0029296875,
+      "cropWidth": 0.34699853587115664,
+      "cropHeight": 0.06640625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/AsyaCollectorV10_atlas_000",
+      "uvX": 0.400390625,
+      "uvY": 0.6640625,
+      "uvWidth": 0.11572265625,
+      "uvHeight": 0.033203125
+    },
+    {
+      "names": [
+        "asya_collector_v10_layer_006_arm_left_finger_b",
+        "asya_collector_v10_layer_006_arm_left_finger_bSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/AsyaCollectorV10/asya_collector_v10_layer_006_arm_left_finger_b.svg",
+      "sourceSHA256": "75a9f42008ca8cd92afcc6ac7a2a3ba41099e353560091f1c13db2e5718352a1",
+      "cropX": 0.3528550512445095,
+      "cropY": 0.8369140625,
+      "cropWidth": 0.1171303074670571,
+      "cropHeight": 0.05078125,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/AsyaCollectorV10_atlas_000",
+      "uvX": 0.52001953125,
+      "uvY": 0.671875,
+      "uvWidth": 0.0390625,
+      "uvHeight": 0.025390625
+    },
+    {
+      "names": [
+        "asya_collector_v10_layer_011_arm_right_finger_b",
+        "asya_collector_v10_layer_011_arm_right_finger_bSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/AsyaCollectorV10/asya_collector_v10_layer_011_arm_right_finger_b.svg",
+      "sourceSHA256": "eced01e72e58b12bb33fd4ee6efcec90d84bb81716580dd52040c56d3abf990a",
+      "cropX": 0.5461200585651538,
+      "cropY": 0.8369140625,
+      "cropWidth": 0.1171303074670571,
+      "cropHeight": 0.05078125,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/AsyaCollectorV10_atlas_000",
+      "uvX": 0.56298828125,
+      "uvY": 0.671875,
+      "uvWidth": 0.0390625,
+      "uvHeight": 0.025390625
+    },
+    {
+      "names": [
+        "asya_collector_v10_layer_005_arm_left_finger_a",
+        "asya_collector_v10_layer_005_arm_left_finger_aSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/AsyaCollectorV10/asya_collector_v10_layer_005_arm_left_finger_a.svg",
+      "sourceSHA256": "d1898f07893942f30f0cc51c9d0b4a29e085f93a8f4d0ebd10fa74401076e0aa",
+      "cropX": 0.34553440702781846,
+      "cropY": 0.8701171875,
+      "cropWidth": 0.12298682284040996,
+      "cropHeight": 0.0498046875,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/AsyaCollectorV10_atlas_000",
+      "uvX": 0.60595703125,
+      "uvY": 0.67236328125,
+      "uvWidth": 0.041015625,
+      "uvHeight": 0.02490234375
+    },
+    {
+      "names": [
+        "asya_collector_v10_layer_010_arm_right_finger_a",
+        "asya_collector_v10_layer_010_arm_right_finger_aSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/AsyaCollectorV10/asya_collector_v10_layer_010_arm_right_finger_a.svg",
+      "sourceSHA256": "6bcec45ec2f924dd4e8371aff1a5146635b135ca692f274a2f9fcf832a6fc308",
+      "cropX": 0.5490483162518301,
+      "cropY": 0.8701171875,
+      "cropWidth": 0.12152269399707175,
+      "cropHeight": 0.0498046875,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/AsyaCollectorV10_atlas_000",
+      "uvX": 0.65087890625,
+      "uvY": 0.67236328125,
+      "uvWidth": 0.04052734375,
+      "uvHeight": 0.02490234375
+    },
+    {
+      "names": [
+        "bobo_freighter_v29_layer_011_flight_spine",
+        "bobo_freighter_v29_layer_011_flight_spineSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/BoboFreighterV29/bobo_freighter_v29_layer_011_flight_spine.svg",
+      "sourceSHA256": "86d0eae10842fda3f4c4215bc7706b9ab167081e927ed3d26db57a8dde7d86c7",
+      "cropX": 0.41603630862329805,
+      "cropY": 0.0595703125,
+      "cropWidth": 0.16792738275340394,
+      "cropHeight": 0.76953125,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/BoboFreighterV29_atlas_000",
+      "uvX": 0.001953125,
+      "uvY": 0.61328125,
+      "uvWidth": 0.05419921875,
+      "uvHeight": 0.384765625
+    },
+    {
+      "names": [
+        "bobo_freighter_v29_layer_000_01_rear_frame",
+        "bobo_freighter_v29_layer_000_01_rear_frameSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/BoboFreighterV29/bobo_freighter_v29_layer_000_01_rear_frame.svg",
+      "sourceSHA256": "0bcdd164580b76ec137499367efae9a531d1ad8e4ff3d8533ba1c6ed61f9f54a",
+      "cropX": 0.10287443267776097,
+      "cropY": 0.1484375,
+      "cropWidth": 0.794251134644478,
+      "cropHeight": 0.6787109375,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/BoboFreighterV29_atlas_000",
+      "uvX": 0.06005859375,
+      "uvY": 0.65869140625,
+      "uvWidth": 0.25634765625,
+      "uvHeight": 0.33935546875
+    },
+    {
+      "names": [
+        "bobo_freighter_v29_layer_002_flight_rail_left",
+        "bobo_freighter_v29_layer_002_flight_rail_leftSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/BoboFreighterV29/bobo_freighter_v29_layer_002_flight_rail_left.svg",
+      "sourceSHA256": "d79e578792d1be6765f9d7c09951da958532c4d72c7238b4ef27c5468af3ec37",
+      "cropX": 0.060514372163388806,
+      "cropY": 0.212890625,
+      "cropWidth": 0.12405446293494705,
+      "cropHeight": 0.572265625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/BoboFreighterV29_atlas_000",
+      "uvX": 0.3203125,
+      "uvY": 0.7119140625,
+      "uvWidth": 0.0400390625,
+      "uvHeight": 0.2861328125
+    },
+    {
+      "names": [
+        "bobo_freighter_v29_layer_004_flight_rail_right",
+        "bobo_freighter_v29_layer_004_flight_rail_rightSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/BoboFreighterV29/bobo_freighter_v29_layer_004_flight_rail_right.svg",
+      "sourceSHA256": "ad0b2b3d149727cecefe3727d67a09a8090e22124ef0deead1b05ab532642784",
+      "cropX": 0.8154311649016641,
+      "cropY": 0.212890625,
+      "cropWidth": 0.12405446293494705,
+      "cropHeight": 0.572265625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/BoboFreighterV29_atlas_000",
+      "uvX": 0.3642578125,
+      "uvY": 0.7119140625,
+      "uvWidth": 0.0400390625,
+      "uvHeight": 0.2861328125
+    },
+    {
+      "names": [
+        "bobo_freighter_v29_layer_007_04_eight_cargo_bays",
+        "bobo_freighter_v29_layer_007_04_eight_cargo_baysSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/BoboFreighterV29/bobo_freighter_v29_layer_007_04_eight_cargo_bays.svg",
+      "sourceSHA256": "b574c29d68206bcf04d855d0a77d0b6a659779d09464cb9ec58e4626e8f8c68c",
+      "cropX": 0.1361573373676248,
+      "cropY": 0.4814453125,
+      "cropWidth": 0.7276853252647504,
+      "cropHeight": 0.302734375,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/BoboFreighterV29_atlas_000",
+      "uvX": 0.408203125,
+      "uvY": 0.8466796875,
+      "uvWidth": 0.23486328125,
+      "uvHeight": 0.1513671875
+    },
+    {
+      "names": [
+        "bobo_freighter_v29_layer_008_04_eight_cargo_bays",
+        "bobo_freighter_v29_layer_008_04_eight_cargo_baysSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/BoboFreighterV29/bobo_freighter_v29_layer_008_04_eight_cargo_bays.svg",
+      "sourceSHA256": "47e5e478ebe6457d02ca10b18f32eb7284ec48171ca576a2671afc3526476019",
+      "cropX": 0.1361573373676248,
+      "cropY": 0.3359375,
+      "cropWidth": 0.7276853252647504,
+      "cropHeight": 0.302734375,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/BoboFreighterV29_atlas_000",
+      "uvX": 0.64697265625,
+      "uvY": 0.8466796875,
+      "uvWidth": 0.23486328125,
+      "uvHeight": 0.1513671875
+    },
+    {
+      "names": [
+        "bobo_freighter_v29_layer_013_flight_cockpit",
+        "bobo_freighter_v29_layer_013_flight_cockpitSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/BoboFreighterV29/bobo_freighter_v29_layer_013_flight_cockpit.svg",
+      "sourceSHA256": "f172dbf0d18b4d94e639c94de032405ebe08d575c10e7fcb2344344308384722",
+      "cropX": 0.2980332829046899,
+      "cropY": 0.7734375,
+      "cropWidth": 0.4039334341906203,
+      "cropHeight": 0.2255859375,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/BoboFreighterV29_atlas_000",
+      "uvX": 0.001953125,
+      "uvY": 0.49658203125,
+      "uvWidth": 0.13037109375,
+      "uvHeight": 0.11279296875
+    },
+    {
+      "names": [
+        "bobo_freighter_v29_layer_012_flight_spine",
+        "bobo_freighter_v29_layer_012_flight_spineSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/BoboFreighterV29/bobo_freighter_v29_layer_012_flight_spine.svg",
+      "sourceSHA256": "de3263585996826a8d374640ee4f3b0f1e80699a95c5433116266f95eade9033",
+      "cropX": 0.44175491679273826,
+      "cropY": 0.111328125,
+      "cropWidth": 0.11649016641452345,
+      "cropHeight": 0.2236328125,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/BoboFreighterV29_atlas_000",
+      "uvX": 0.13623046875,
+      "uvY": 0.49755859375,
+      "uvWidth": 0.03759765625,
+      "uvHeight": 0.11181640625
+    },
+    {
+      "names": [
+        "bobo_freighter_v29_layer_005_flight_engine_left",
+        "bobo_freighter_v29_layer_005_flight_engine_leftSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/BoboFreighterV29/bobo_freighter_v29_layer_005_flight_engine_left.svg",
+      "sourceSHA256": "248c1906169130aa5deeede9af8648ff3c446848287cef1f0b34a2e203375049",
+      "cropX": 0.1800302571860817,
+      "cropY": 0.001953125,
+      "cropWidth": 0.22390317700453857,
+      "cropHeight": 0.2158203125,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/BoboFreighterV29_atlas_000",
+      "uvX": 0.177734375,
+      "uvY": 0.50146484375,
+      "uvWidth": 0.072265625,
+      "uvHeight": 0.10791015625
+    },
+    {
+      "names": [
+        "bobo_freighter_v29_layer_006_flight_engine_right",
+        "bobo_freighter_v29_layer_006_flight_engine_rightSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/BoboFreighterV29/bobo_freighter_v29_layer_006_flight_engine_right.svg",
+      "sourceSHA256": "7d2c6d02bd39234bd5421721e454623b391b555b7b17e9b4d9f91b6b8e1e3a8f",
+      "cropX": 0.5960665658093798,
+      "cropY": 0.001953125,
+      "cropWidth": 0.22390317700453857,
+      "cropHeight": 0.2158203125,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/BoboFreighterV29_atlas_000",
+      "uvX": 0.25390625,
+      "uvY": 0.50146484375,
+      "uvWidth": 0.072265625,
+      "uvHeight": 0.10791015625
+    },
+    {
+      "names": [
+        "bobo_freighter_v29_layer_009_04_eight_cargo_bays",
+        "bobo_freighter_v29_layer_009_04_eight_cargo_baysSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/BoboFreighterV29/bobo_freighter_v29_layer_009_04_eight_cargo_bays.svg",
+      "sourceSHA256": "5a77362645df2811566f6a204cd849b93162ce25d5ed65237ba6d405aa385d3a",
+      "cropX": 0.1361573373676248,
+      "cropY": 0.189453125,
+      "cropWidth": 0.7276853252647504,
+      "cropHeight": 0.15625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/BoboFreighterV29_atlas_000",
+      "uvX": 0.330078125,
+      "uvY": 0.53125,
+      "uvWidth": 0.23486328125,
+      "uvHeight": 0.078125
+    },
+    {
+      "names": [
+        "bobo_freighter_v29_layer_010_fixed_spine_slide_receivers",
+        "bobo_freighter_v29_layer_010_fixed_spine_slide_receiversSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/BoboFreighterV29/bobo_freighter_v29_layer_010_fixed_spine_slide_receivers.svg",
+      "sourceSHA256": "539f278f101ed91ee6df93a3ab2a1043d14d622c7b5023227061a2dbffc25735",
+      "cropX": 0.44478063540090773,
+      "cropY": 0.75,
+      "cropWidth": 0.11043872919818457,
+      "cropHeight": 0.099609375,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/BoboFreighterV29_atlas_000",
+      "uvX": 0.56884765625,
+      "uvY": 0.5595703125,
+      "uvWidth": 0.03564453125,
+      "uvHeight": 0.0498046875
+    },
+    {
+      "names": [
+        "bobo_freighter_v29_layer_016_07_pod_clamps",
+        "bobo_freighter_v29_layer_016_07_pod_clampsSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/BoboFreighterV29/bobo_freighter_v29_layer_016_07_pod_clamps.svg",
+      "sourceSHA256": "5b221a17f7e298096c1051cffe1fcc8dfd0c322323e74363faae4672df939749",
+      "cropX": 0.12708018154311648,
+      "cropY": 0.3427734375,
+      "cropWidth": 0.745839636913767,
+      "cropHeight": 0.0888671875,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/BoboFreighterV29_atlas_000",
+      "uvX": 0.6083984375,
+      "uvY": 0.56494140625,
+      "uvWidth": 0.24072265625,
+      "uvHeight": 0.04443359375
+    },
+    {
+      "names": [
+        "bobo_freighter_v29_layer_014_07_pod_clamps",
+        "bobo_freighter_v29_layer_014_07_pod_clampsSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/BoboFreighterV29/bobo_freighter_v29_layer_014_07_pod_clamps.svg",
+      "sourceSHA256": "1deeb7124b90a34b1af75c5c85edb5a289a6153a3ae2747fca6b70f597ce9e62",
+      "cropX": 0.12708018154311648,
+      "cropY": 0.6357421875,
+      "cropWidth": 0.745839636913767,
+      "cropHeight": 0.087890625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/BoboFreighterV29_atlas_000",
+      "uvX": 0.001953125,
+      "uvY": 0.44873046875,
+      "uvWidth": 0.24072265625,
+      "uvHeight": 0.0439453125
+    },
+    {
+      "names": [
+        "bobo_freighter_v29_layer_015_07_pod_clamps",
+        "bobo_freighter_v29_layer_015_07_pod_clampsSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/BoboFreighterV29/bobo_freighter_v29_layer_015_07_pod_clamps.svg",
+      "sourceSHA256": "093e8628bd42e7250f53917e150144ef13620e268ce0d563f4d0e5524a931990",
+      "cropX": 0.12708018154311648,
+      "cropY": 0.4892578125,
+      "cropWidth": 0.745839636913767,
+      "cropHeight": 0.087890625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/BoboFreighterV29_atlas_000",
+      "uvX": 0.24658203125,
+      "uvY": 0.44873046875,
+      "uvWidth": 0.24072265625,
+      "uvHeight": 0.0439453125
+    },
+    {
+      "names": [
+        "bobo_freighter_v29_layer_017_07_pod_clamps",
+        "bobo_freighter_v29_layer_017_07_pod_clampsSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/BoboFreighterV29/bobo_freighter_v29_layer_017_07_pod_clamps.svg",
+      "sourceSHA256": "b54644212af5361cd36a344ac6a714dfb88b8ab165bee0b3a13ced3d37ffef58",
+      "cropX": 0.12708018154311648,
+      "cropY": 0.197265625,
+      "cropWidth": 0.745839636913767,
+      "cropHeight": 0.087890625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/BoboFreighterV29_atlas_000",
+      "uvX": 0.4912109375,
+      "uvY": 0.44873046875,
+      "uvWidth": 0.24072265625,
+      "uvHeight": 0.0439453125
+    },
+    {
+      "names": [
+        "bobo_freighter_v29_layer_001_flight_upper_feed_left",
+        "bobo_freighter_v29_layer_001_flight_upper_feed_leftSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/BoboFreighterV29/bobo_freighter_v29_layer_001_flight_upper_feed_left.svg",
+      "sourceSHA256": "2a300c8138ea1317c38eedd7b973763c66cff93659c6785cbea6c947e6de8277",
+      "cropX": 0.18305597579425115,
+      "cropY": 0.7763671875,
+      "cropWidth": 0.1664145234493192,
+      "cropHeight": 0.0859375,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/BoboFreighterV29_atlas_000",
+      "uvX": 0.73583984375,
+      "uvY": 0.44970703125,
+      "uvWidth": 0.0537109375,
+      "uvHeight": 0.04296875
+    },
+    {
+      "names": [
+        "bobo_freighter_v29_layer_003_flight_upper_feed_right",
+        "bobo_freighter_v29_layer_003_flight_upper_feed_rightSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/BoboFreighterV29/bobo_freighter_v29_layer_003_flight_upper_feed_right.svg",
+      "sourceSHA256": "84928ee50e7bf95011c0bd98370e6418cb9908168fc7f32eb2d294f0751d5e9f",
+      "cropX": 0.6505295007564297,
+      "cropY": 0.7763671875,
+      "cropWidth": 0.1664145234493192,
+      "cropHeight": 0.0859375,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/BoboFreighterV29_atlas_000",
+      "uvX": 0.79345703125,
+      "uvY": 0.44970703125,
+      "uvWidth": 0.0537109375,
+      "uvHeight": 0.04296875
+    },
+    {
+      "names": [
+        "imperial_biocargo_v09_013",
+        "imperial_biocargo_v09_013Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialBiocargoV09/imperial_biocargo_v09_013.svg",
+      "sourceSHA256": "9f6d6232d5d00494388b518b9dfc9e9aed840960267f3dac8202d19744aab09d",
+      "cropX": 0.4278688524590164,
+      "cropY": 0.154296875,
+      "cropWidth": 0.14426229508196722,
+      "cropHeight": 0.646484375,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialBiocargoV09_atlas_000",
+      "uvX": 0.001953125,
+      "uvY": 0.6748046875,
+      "uvWidth": 0.04296875,
+      "uvHeight": 0.3232421875
+    },
+    {
+      "names": [
+        "imperial_biocargo_v09_002",
+        "imperial_biocargo_v09_002Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialBiocargoV09/imperial_biocargo_v09_002.svg",
+      "sourceSHA256": "e704b3ed6b3a27720bd549838ebc5fe4d717a581c2de420fb612f413a0dd8a6e",
+      "cropX": 0.19672131147540983,
+      "cropY": 0.24609375,
+      "cropWidth": 0.6065573770491803,
+      "cropHeight": 0.5712890625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialBiocargoV09_atlas_000",
+      "uvX": 0.048828125,
+      "uvY": 0.71240234375,
+      "uvWidth": 0.1806640625,
+      "uvHeight": 0.28564453125
+    },
+    {
+      "names": [
+        "imperial_biocargo_v09_005",
+        "imperial_biocargo_v09_005Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialBiocargoV09/imperial_biocargo_v09_005.svg",
+      "sourceSHA256": "29a3be4e84d811ca9061b9370bcd3136884267ae2ba037f420a19dacb34ab7a4",
+      "cropX": 0.1721311475409836,
+      "cropY": 0.2841796875,
+      "cropWidth": 0.10327868852459017,
+      "cropHeight": 0.47265625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialBiocargoV09_atlas_000",
+      "uvX": 0.2333984375,
+      "uvY": 0.76171875,
+      "uvWidth": 0.03076171875,
+      "uvHeight": 0.236328125
+    },
+    {
+      "names": [
+        "imperial_biocargo_v09_006",
+        "imperial_biocargo_v09_006Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialBiocargoV09/imperial_biocargo_v09_006.svg",
+      "sourceSHA256": "183dc3a6912e26d9ea761e5d00503f8bb87b44e84991c37e87135a61041c9311",
+      "cropX": 0.7245901639344262,
+      "cropY": 0.2841796875,
+      "cropWidth": 0.10327868852459017,
+      "cropHeight": 0.47265625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialBiocargoV09_atlas_000",
+      "uvX": 0.26806640625,
+      "uvY": 0.76171875,
+      "uvWidth": 0.03076171875,
+      "uvHeight": 0.236328125
+    },
+    {
+      "names": [
+        "imperial_biocargo_v09_007",
+        "imperial_biocargo_v09_007Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialBiocargoV09/imperial_biocargo_v09_007.svg",
+      "sourceSHA256": "368241fabc189f0d1a1473345e01711b57cda5157df9a33e9e58f48b13e8d36a",
+      "cropX": 0.21311475409836064,
+      "cropY": 0.302734375,
+      "cropWidth": 0.07540983606557378,
+      "cropHeight": 0.4208984375,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialBiocargoV09_atlas_000",
+      "uvX": 0.302734375,
+      "uvY": 0.78759765625,
+      "uvWidth": 0.0224609375,
+      "uvHeight": 0.21044921875
+    },
+    {
+      "names": [
+        "imperial_biocargo_v09_008",
+        "imperial_biocargo_v09_008Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialBiocargoV09/imperial_biocargo_v09_008.svg",
+      "sourceSHA256": "5f05520211f565de200ef2bb754929672af92c6016d60bf0714dda54307b08b2",
+      "cropX": 0.7114754098360656,
+      "cropY": 0.302734375,
+      "cropWidth": 0.07540983606557378,
+      "cropHeight": 0.4208984375,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialBiocargoV09_atlas_000",
+      "uvX": 0.3291015625,
+      "uvY": 0.78759765625,
+      "uvWidth": 0.0224609375,
+      "uvHeight": 0.21044921875
+    },
+    {
+      "names": [
+        "imperial_biocargo_v09_009",
+        "imperial_biocargo_v09_009Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialBiocargoV09/imperial_biocargo_v09_009.svg",
+      "sourceSHA256": "d4fc79f41f491713def3d73512da52f3d0c2e9922e5cf27b9a258715f01e9ce4",
+      "cropX": 0.24098360655737705,
+      "cropY": 0.517578125,
+      "cropWidth": 0.23770491803278687,
+      "cropHeight": 0.2158203125,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialBiocargoV09_atlas_000",
+      "uvX": 0.35546875,
+      "uvY": 0.89013671875,
+      "uvWidth": 0.07080078125,
+      "uvHeight": 0.10791015625
+    },
+    {
+      "names": [
+        "imperial_biocargo_v09_010",
+        "imperial_biocargo_v09_010Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialBiocargoV09/imperial_biocargo_v09_010.svg",
+      "sourceSHA256": "665c8b12d7bb1b153c1cf9d23960077c11afbbbd0b4470d6425f0c42dc37a094",
+      "cropX": 0.521311475409836,
+      "cropY": 0.517578125,
+      "cropWidth": 0.23770491803278687,
+      "cropHeight": 0.2158203125,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialBiocargoV09_atlas_000",
+      "uvX": 0.43017578125,
+      "uvY": 0.89013671875,
+      "uvWidth": 0.07080078125,
+      "uvHeight": 0.10791015625
+    },
+    {
+      "names": [
+        "imperial_biocargo_v09_011",
+        "imperial_biocargo_v09_011Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialBiocargoV09/imperial_biocargo_v09_011.svg",
+      "sourceSHA256": "caf4d5e6b24b1103ca0e00b24a5c3569593b09790c2c9590eb1ed5361684b2be",
+      "cropX": 0.24098360655737705,
+      "cropY": 0.302734375,
+      "cropWidth": 0.23770491803278687,
+      "cropHeight": 0.2158203125,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialBiocargoV09_atlas_000",
+      "uvX": 0.5048828125,
+      "uvY": 0.89013671875,
+      "uvWidth": 0.07080078125,
+      "uvHeight": 0.10791015625
+    },
+    {
+      "names": [
+        "imperial_biocargo_v09_012",
+        "imperial_biocargo_v09_012Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialBiocargoV09/imperial_biocargo_v09_012.svg",
+      "sourceSHA256": "c8c6d11701e239dd77df4b93879426d044248e0cff1bb70da1dbea8d33e040be",
+      "cropX": 0.521311475409836,
+      "cropY": 0.302734375,
+      "cropWidth": 0.23770491803278687,
+      "cropHeight": 0.2158203125,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialBiocargoV09_atlas_000",
+      "uvX": 0.57958984375,
+      "uvY": 0.89013671875,
+      "uvWidth": 0.07080078125,
+      "uvHeight": 0.10791015625
+    },
+    {
+      "names": [
+        "imperial_biocargo_v09_014",
+        "imperial_biocargo_v09_014Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialBiocargoV09/imperial_biocargo_v09_014.svg",
+      "sourceSHA256": "7d24003671f6403e1c42631ada4fc1d0c0d14fd2fe0b73b766e72b83c6e315cd",
+      "cropX": 0.36721311475409835,
+      "cropY": 0.755859375,
+      "cropWidth": 0.26557377049180325,
+      "cropHeight": 0.2080078125,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialBiocargoV09_atlas_000",
+      "uvX": 0.654296875,
+      "uvY": 0.89404296875,
+      "uvWidth": 0.0791015625,
+      "uvHeight": 0.10400390625
+    },
+    {
+      "names": [
+        "imperial_biocargo_v09_017",
+        "imperial_biocargo_v09_017Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialBiocargoV09/imperial_biocargo_v09_017.svg",
+      "sourceSHA256": "df9d84e7fe6de69e12cd75d23dbc945db0b6a74adc97578eda9947f5d3336083",
+      "cropX": 0.2901639344262295,
+      "cropY": 0.1171875,
+      "cropWidth": 0.14262295081967213,
+      "cropHeight": 0.150390625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialBiocargoV09_atlas_000",
+      "uvX": 0.7373046875,
+      "uvY": 0.9228515625,
+      "uvWidth": 0.04248046875,
+      "uvHeight": 0.0751953125
+    },
+    {
+      "names": [
+        "imperial_biocargo_v09_020",
+        "imperial_biocargo_v09_020Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialBiocargoV09/imperial_biocargo_v09_020.svg",
+      "sourceSHA256": "efcce170bba2f1206668541e35b5c56197455fed0091d7339309eb94dab44b26",
+      "cropX": 0.5672131147540984,
+      "cropY": 0.1171875,
+      "cropWidth": 0.14262295081967213,
+      "cropHeight": 0.150390625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialBiocargoV09_atlas_000",
+      "uvX": 0.78369140625,
+      "uvY": 0.9228515625,
+      "uvWidth": 0.04248046875,
+      "uvHeight": 0.0751953125
+    },
+    {
+      "names": [
+        "imperial_biocargo_v09_019",
+        "imperial_biocargo_v09_019Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialBiocargoV09/imperial_biocargo_v09_019.svg",
+      "sourceSHA256": "ba216fcb9b9cc89c298c1167854bc1d2ca014a2c2cb5e40b35c6f93e7b7c7bf0",
+      "cropX": 0.3114754098360656,
+      "cropY": 0.1181640625,
+      "cropWidth": 0.09672131147540984,
+      "cropHeight": 0.1337890625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialBiocargoV09_atlas_000",
+      "uvX": 0.830078125,
+      "uvY": 0.93115234375,
+      "uvWidth": 0.02880859375,
+      "uvHeight": 0.06689453125
+    },
+    {
+      "names": [
+        "imperial_biocargo_v09_022",
+        "imperial_biocargo_v09_022Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialBiocargoV09/imperial_biocargo_v09_022.svg",
+      "sourceSHA256": "f162b266b2d3c2c2a97ea4e44c46d2941e30635acc29529bc4cacbd3e29b62b7",
+      "cropX": 0.5918032786885246,
+      "cropY": 0.1181640625,
+      "cropWidth": 0.09672131147540984,
+      "cropHeight": 0.1337890625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialBiocargoV09_atlas_000",
+      "uvX": 0.86279296875,
+      "uvY": 0.93115234375,
+      "uvWidth": 0.02880859375,
+      "uvHeight": 0.06689453125
+    },
+    {
+      "names": [
+        "imperial_biocargo_v09_000",
+        "imperial_biocargo_v09_000Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialBiocargoV09/imperial_biocargo_v09_000.svg",
+      "sourceSHA256": "e0a125d5599a8bd73adc2b08949f20b6368b078f2a9532f804910cab3e347d1e",
+      "cropX": 0.2180327868852459,
+      "cropY": 0.46875,
+      "cropWidth": 0.1377049180327869,
+      "cropHeight": 0.12109375,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialBiocargoV09_atlas_000",
+      "uvX": 0.8955078125,
+      "uvY": 0.9375,
+      "uvWidth": 0.041015625,
+      "uvHeight": 0.060546875
+    },
+    {
+      "names": [
+        "imperial_biocargo_v09_001",
+        "imperial_biocargo_v09_001Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialBiocargoV09/imperial_biocargo_v09_001.svg",
+      "sourceSHA256": "4051fd225846dd5506b5a166eb503e77d7fa9bb857143f70c6039c73cd4ae1a8",
+      "cropX": 0.6442622950819672,
+      "cropY": 0.46875,
+      "cropWidth": 0.1377049180327869,
+      "cropHeight": 0.12109375,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialBiocargoV09_atlas_000",
+      "uvX": 0.9404296875,
+      "uvY": 0.9375,
+      "uvWidth": 0.041015625,
+      "uvHeight": 0.060546875
+    },
+    {
+      "names": [
+        "imperial_biocargo_v09_015",
+        "imperial_biocargo_v09_015Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialBiocargoV09/imperial_biocargo_v09_015.svg",
+      "sourceSHA256": "ba09d5dd2945216f729335f654dbc7d2a48eed836351beb6f05bc36aca728f0e",
+      "cropX": 0.2278688524590164,
+      "cropY": 0.7275390625,
+      "cropWidth": 0.17540983606557378,
+      "cropHeight": 0.1181640625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialBiocargoV09_atlas_000",
+      "uvX": 0.001953125,
+      "uvY": 0.61181640625,
+      "uvWidth": 0.05224609375,
+      "uvHeight": 0.05908203125
+    },
+    {
+      "names": [
+        "imperial_biocargo_v09_016",
+        "imperial_biocargo_v09_016Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialBiocargoV09/imperial_biocargo_v09_016.svg",
+      "sourceSHA256": "e088ecb823ca961dd54ac2043935bd49cd2317c005b4cc66fc398878418e619d",
+      "cropX": 0.5967213114754099,
+      "cropY": 0.7275390625,
+      "cropWidth": 0.17540983606557378,
+      "cropHeight": 0.1181640625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialBiocargoV09_atlas_000",
+      "uvX": 0.05810546875,
+      "uvY": 0.61181640625,
+      "uvWidth": 0.05224609375,
+      "uvHeight": 0.05908203125
+    },
+    {
+      "names": [
+        "imperial_biocargo_v09_023",
+        "imperial_biocargo_v09_023Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialBiocargoV09/imperial_biocargo_v09_023.svg",
+      "sourceSHA256": "cdd1cea79bd3baf99651d5998ce7a96533471c677c0eb7255c8a898513e3e212",
+      "cropX": 0.44426229508196724,
+      "cropY": 0.126953125,
+      "cropWidth": 0.11147540983606558,
+      "cropHeight": 0.1142578125,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialBiocargoV09_atlas_000",
+      "uvX": 0.1142578125,
+      "uvY": 0.61376953125,
+      "uvWidth": 0.033203125,
+      "uvHeight": 0.05712890625
+    },
+    {
+      "names": [
+        "imperial_biocargo_v09_003",
+        "imperial_biocargo_v09_003Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialBiocargoV09/imperial_biocargo_v09_003.svg",
+      "sourceSHA256": "98e2f27cdd7b88edf7bfd7d1ffb7b7a1200b927424641a0ae59d86435ed9ca1c",
+      "cropX": 0.28688524590163933,
+      "cropY": 0.1923828125,
+      "cropWidth": 0.14918032786885246,
+      "cropHeight": 0.1103515625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialBiocargoV09_atlas_000",
+      "uvX": 0.1513671875,
+      "uvY": 0.61572265625,
+      "uvWidth": 0.04443359375,
+      "uvHeight": 0.05517578125
+    },
+    {
+      "names": [
+        "imperial_biocargo_v09_004",
+        "imperial_biocargo_v09_004Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialBiocargoV09/imperial_biocargo_v09_004.svg",
+      "sourceSHA256": "95d95919e1325f2832b37f4e4f4c6e768842c6497d33ba998f53c46a6d50e492",
+      "cropX": 0.5639344262295082,
+      "cropY": 0.1923828125,
+      "cropWidth": 0.14918032786885246,
+      "cropHeight": 0.1103515625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialBiocargoV09_atlas_000",
+      "uvX": 0.19970703125,
+      "uvY": 0.61572265625,
+      "uvWidth": 0.04443359375,
+      "uvHeight": 0.05517578125
+    },
+    {
+      "names": [
+        "imperial_biocargo_v09_018",
+        "imperial_biocargo_v09_018Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialBiocargoV09/imperial_biocargo_v09_018.svg",
+      "sourceSHA256": "57f8d171bb72326ee83ed91e727d02615b39f795211f643a1510e7cdb90b9777",
+      "cropX": 0.33114754098360655,
+      "cropY": 0.08984375,
+      "cropWidth": 0.05901639344262295,
+      "cropHeight": 0.046875,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialBiocargoV09_atlas_000",
+      "uvX": 0.248046875,
+      "uvY": 0.6474609375,
+      "uvWidth": 0.017578125,
+      "uvHeight": 0.0234375
+    },
+    {
+      "names": [
+        "imperial_biocargo_v09_021",
+        "imperial_biocargo_v09_021Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialBiocargoV09/imperial_biocargo_v09_021.svg",
+      "sourceSHA256": "0e832a9d7d65ca030b453f985ee9ec49452a8feff48570b2f46bb79b23c7a9c4",
+      "cropX": 0.6098360655737705,
+      "cropY": 0.08984375,
+      "cropWidth": 0.05901639344262295,
+      "cropHeight": 0.046875,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialBiocargoV09_atlas_000",
+      "uvX": 0.26953125,
+      "uvY": 0.6474609375,
+      "uvWidth": 0.017578125,
+      "uvHeight": 0.0234375
+    },
+    {
+      "names": [
+        "imperial_cargo_v12_013",
+        "imperial_cargo_v12_013Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialCargoV12/imperial_cargo_v12_013.svg",
+      "sourceSHA256": "4b897973647aa5b91490cc2fa2de809dbe280dbbe2a3a27560ea77f34226cd78",
+      "cropX": 0.4278688524590164,
+      "cropY": 0.154296875,
+      "cropWidth": 0.14426229508196722,
+      "cropHeight": 0.646484375,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialCargoV12_atlas_000",
+      "uvX": 0.001953125,
+      "uvY": 0.6748046875,
+      "uvWidth": 0.04296875,
+      "uvHeight": 0.3232421875
+    },
+    {
+      "names": [
+        "imperial_cargo_v12_002",
+        "imperial_cargo_v12_002Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialCargoV12/imperial_cargo_v12_002.svg",
+      "sourceSHA256": "755c5c9efa8c56e6122c9a376cd9bd4d17f90c90bbf57a7540f745639206bff0",
+      "cropX": 0.19672131147540983,
+      "cropY": 0.24609375,
+      "cropWidth": 0.6065573770491803,
+      "cropHeight": 0.5712890625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialCargoV12_atlas_000",
+      "uvX": 0.048828125,
+      "uvY": 0.71240234375,
+      "uvWidth": 0.1806640625,
+      "uvHeight": 0.28564453125
+    },
+    {
+      "names": [
+        "imperial_cargo_v12_005",
+        "imperial_cargo_v12_005Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialCargoV12/imperial_cargo_v12_005.svg",
+      "sourceSHA256": "a653a35da8577ecca9a18a4960383bf69a087f52dc73b348a9b0878ac42aa937",
+      "cropX": 0.1721311475409836,
+      "cropY": 0.2841796875,
+      "cropWidth": 0.10327868852459017,
+      "cropHeight": 0.47265625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialCargoV12_atlas_000",
+      "uvX": 0.2333984375,
+      "uvY": 0.76171875,
+      "uvWidth": 0.03076171875,
+      "uvHeight": 0.236328125
+    },
+    {
+      "names": [
+        "imperial_cargo_v12_006",
+        "imperial_cargo_v12_006Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialCargoV12/imperial_cargo_v12_006.svg",
+      "sourceSHA256": "8fd517c5d5c7cd55aaff4377fd1e07f216f77906bf9516e0e12c7d503af17ae1",
+      "cropX": 0.7245901639344262,
+      "cropY": 0.2841796875,
+      "cropWidth": 0.10327868852459017,
+      "cropHeight": 0.47265625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialCargoV12_atlas_000",
+      "uvX": 0.26806640625,
+      "uvY": 0.76171875,
+      "uvWidth": 0.03076171875,
+      "uvHeight": 0.236328125
+    },
+    {
+      "names": [
+        "imperial_cargo_v12_007",
+        "imperial_cargo_v12_007Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialCargoV12/imperial_cargo_v12_007.svg",
+      "sourceSHA256": "c9f395664626df1011a35025b98db1b19852cda861169965ba8f7cf9294ed2d0",
+      "cropX": 0.21311475409836064,
+      "cropY": 0.302734375,
+      "cropWidth": 0.07540983606557378,
+      "cropHeight": 0.4208984375,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialCargoV12_atlas_000",
+      "uvX": 0.302734375,
+      "uvY": 0.78759765625,
+      "uvWidth": 0.0224609375,
+      "uvHeight": 0.21044921875
+    },
+    {
+      "names": [
+        "imperial_cargo_v12_008",
+        "imperial_cargo_v12_008Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialCargoV12/imperial_cargo_v12_008.svg",
+      "sourceSHA256": "cf4a91916b9a0a2494faceb872929cc886cb6a147843ec2d6ab6dd0dd101e866",
+      "cropX": 0.7114754098360656,
+      "cropY": 0.302734375,
+      "cropWidth": 0.07540983606557378,
+      "cropHeight": 0.4208984375,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialCargoV12_atlas_000",
+      "uvX": 0.3291015625,
+      "uvY": 0.78759765625,
+      "uvWidth": 0.0224609375,
+      "uvHeight": 0.21044921875
+    },
+    {
+      "names": [
+        "imperial_cargo_v12_009",
+        "imperial_cargo_v12_009Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialCargoV12/imperial_cargo_v12_009.svg",
+      "sourceSHA256": "c3ff4ee81f44bbf09ab05c66f7422a18200821246df84bd87c3e422e5281a9a2",
+      "cropX": 0.24098360655737705,
+      "cropY": 0.517578125,
+      "cropWidth": 0.23770491803278687,
+      "cropHeight": 0.2158203125,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialCargoV12_atlas_000",
+      "uvX": 0.35546875,
+      "uvY": 0.89013671875,
+      "uvWidth": 0.07080078125,
+      "uvHeight": 0.10791015625
+    },
+    {
+      "names": [
+        "imperial_cargo_v12_010",
+        "imperial_cargo_v12_010Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialCargoV12/imperial_cargo_v12_010.svg",
+      "sourceSHA256": "e3695b3d85dcbd5ceec6be72ee16b208c05e4f0a6873a7f2d1fc2bdc23445b2a",
+      "cropX": 0.521311475409836,
+      "cropY": 0.517578125,
+      "cropWidth": 0.23770491803278687,
+      "cropHeight": 0.2158203125,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialCargoV12_atlas_000",
+      "uvX": 0.43017578125,
+      "uvY": 0.89013671875,
+      "uvWidth": 0.07080078125,
+      "uvHeight": 0.10791015625
+    },
+    {
+      "names": [
+        "imperial_cargo_v12_011",
+        "imperial_cargo_v12_011Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialCargoV12/imperial_cargo_v12_011.svg",
+      "sourceSHA256": "488ad5013ff2f7d91f635d54848c1366cf6afda4f682bd04efc6f80f87c854cb",
+      "cropX": 0.24098360655737705,
+      "cropY": 0.302734375,
+      "cropWidth": 0.23770491803278687,
+      "cropHeight": 0.2158203125,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialCargoV12_atlas_000",
+      "uvX": 0.5048828125,
+      "uvY": 0.89013671875,
+      "uvWidth": 0.07080078125,
+      "uvHeight": 0.10791015625
+    },
+    {
+      "names": [
+        "imperial_cargo_v12_012",
+        "imperial_cargo_v12_012Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialCargoV12/imperial_cargo_v12_012.svg",
+      "sourceSHA256": "56e1d4e47a9c22b1c4e44882d62cf75be97ce06e9dc09e4baa74e58425435ef2",
+      "cropX": 0.521311475409836,
+      "cropY": 0.302734375,
+      "cropWidth": 0.23770491803278687,
+      "cropHeight": 0.2158203125,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialCargoV12_atlas_000",
+      "uvX": 0.57958984375,
+      "uvY": 0.89013671875,
+      "uvWidth": 0.07080078125,
+      "uvHeight": 0.10791015625
+    },
+    {
+      "names": [
+        "imperial_cargo_v12_014",
+        "imperial_cargo_v12_014Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialCargoV12/imperial_cargo_v12_014.svg",
+      "sourceSHA256": "dc8f635689bbc43ba1a5223dcea60e76baea82f3614c417691a94ceacafa5821",
+      "cropX": 0.36721311475409835,
+      "cropY": 0.755859375,
+      "cropWidth": 0.26557377049180325,
+      "cropHeight": 0.2080078125,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialCargoV12_atlas_000",
+      "uvX": 0.654296875,
+      "uvY": 0.89404296875,
+      "uvWidth": 0.0791015625,
+      "uvHeight": 0.10400390625
+    },
+    {
+      "names": [
+        "imperial_cargo_v12_017",
+        "imperial_cargo_v12_017Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialCargoV12/imperial_cargo_v12_017.svg",
+      "sourceSHA256": "23b21e6aac68b17b9cc2a8c17dbc52f12888f9f330db2da3cdbc41dccbcde68a",
+      "cropX": 0.2901639344262295,
+      "cropY": 0.1171875,
+      "cropWidth": 0.14262295081967213,
+      "cropHeight": 0.150390625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialCargoV12_atlas_000",
+      "uvX": 0.7373046875,
+      "uvY": 0.9228515625,
+      "uvWidth": 0.04248046875,
+      "uvHeight": 0.0751953125
+    },
+    {
+      "names": [
+        "imperial_cargo_v12_020",
+        "imperial_cargo_v12_020Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialCargoV12/imperial_cargo_v12_020.svg",
+      "sourceSHA256": "66112064e68dff8f1b598d998988dbe8f6002d46f2021bee3ce18c1d7e2b28eb",
+      "cropX": 0.5672131147540984,
+      "cropY": 0.1171875,
+      "cropWidth": 0.14262295081967213,
+      "cropHeight": 0.150390625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialCargoV12_atlas_000",
+      "uvX": 0.78369140625,
+      "uvY": 0.9228515625,
+      "uvWidth": 0.04248046875,
+      "uvHeight": 0.0751953125
+    },
+    {
+      "names": [
+        "imperial_cargo_v12_019",
+        "imperial_cargo_v12_019Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialCargoV12/imperial_cargo_v12_019.svg",
+      "sourceSHA256": "161b0dd86d9d33c229840289fdd32b98e8c1e27fc81931231885caf083632d53",
+      "cropX": 0.3114754098360656,
+      "cropY": 0.1181640625,
+      "cropWidth": 0.09672131147540984,
+      "cropHeight": 0.1337890625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialCargoV12_atlas_000",
+      "uvX": 0.830078125,
+      "uvY": 0.93115234375,
+      "uvWidth": 0.02880859375,
+      "uvHeight": 0.06689453125
+    },
+    {
+      "names": [
+        "imperial_cargo_v12_022",
+        "imperial_cargo_v12_022Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialCargoV12/imperial_cargo_v12_022.svg",
+      "sourceSHA256": "2546b7a804ff0e372fad0fd50ac620a525e5b539df2e819189e9620b4f5e0cbd",
+      "cropX": 0.5918032786885246,
+      "cropY": 0.1181640625,
+      "cropWidth": 0.09672131147540984,
+      "cropHeight": 0.1337890625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialCargoV12_atlas_000",
+      "uvX": 0.86279296875,
+      "uvY": 0.93115234375,
+      "uvWidth": 0.02880859375,
+      "uvHeight": 0.06689453125
+    },
+    {
+      "names": [
+        "imperial_cargo_v12_000",
+        "imperial_cargo_v12_000Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialCargoV12/imperial_cargo_v12_000.svg",
+      "sourceSHA256": "cce7ae392d2f2c4aa1784f1ad1353fc0982ff598a164510ce485adcd57968c78",
+      "cropX": 0.2180327868852459,
+      "cropY": 0.46875,
+      "cropWidth": 0.1377049180327869,
+      "cropHeight": 0.12109375,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialCargoV12_atlas_000",
+      "uvX": 0.8955078125,
+      "uvY": 0.9375,
+      "uvWidth": 0.041015625,
+      "uvHeight": 0.060546875
+    },
+    {
+      "names": [
+        "imperial_cargo_v12_001",
+        "imperial_cargo_v12_001Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialCargoV12/imperial_cargo_v12_001.svg",
+      "sourceSHA256": "f856628bcdac256f67db240208647da9084ce0355d902d10e52ec8e0ec21563e",
+      "cropX": 0.6442622950819672,
+      "cropY": 0.46875,
+      "cropWidth": 0.1377049180327869,
+      "cropHeight": 0.12109375,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialCargoV12_atlas_000",
+      "uvX": 0.9404296875,
+      "uvY": 0.9375,
+      "uvWidth": 0.041015625,
+      "uvHeight": 0.060546875
+    },
+    {
+      "names": [
+        "imperial_cargo_v12_015",
+        "imperial_cargo_v12_015Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialCargoV12/imperial_cargo_v12_015.svg",
+      "sourceSHA256": "bef0a7d2e8e3e02ac9b3c50a26563e5e95d992490cdb1a8ed9308774f60a5636",
+      "cropX": 0.2278688524590164,
+      "cropY": 0.7275390625,
+      "cropWidth": 0.17540983606557378,
+      "cropHeight": 0.1181640625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialCargoV12_atlas_000",
+      "uvX": 0.001953125,
+      "uvY": 0.61181640625,
+      "uvWidth": 0.05224609375,
+      "uvHeight": 0.05908203125
+    },
+    {
+      "names": [
+        "imperial_cargo_v12_016",
+        "imperial_cargo_v12_016Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialCargoV12/imperial_cargo_v12_016.svg",
+      "sourceSHA256": "799cabada2fd87743d3ea2976d159bbbcb41e163c98d4ce6a150a1b563118901",
+      "cropX": 0.5967213114754099,
+      "cropY": 0.7275390625,
+      "cropWidth": 0.17540983606557378,
+      "cropHeight": 0.1181640625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialCargoV12_atlas_000",
+      "uvX": 0.05810546875,
+      "uvY": 0.61181640625,
+      "uvWidth": 0.05224609375,
+      "uvHeight": 0.05908203125
+    },
+    {
+      "names": [
+        "imperial_cargo_v12_023",
+        "imperial_cargo_v12_023Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialCargoV12/imperial_cargo_v12_023.svg",
+      "sourceSHA256": "f3582758be9945d20f24528e1e12300931c63914ea5b18468a3b1ae57c4f5073",
+      "cropX": 0.44426229508196724,
+      "cropY": 0.126953125,
+      "cropWidth": 0.11147540983606558,
+      "cropHeight": 0.1142578125,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialCargoV12_atlas_000",
+      "uvX": 0.1142578125,
+      "uvY": 0.61376953125,
+      "uvWidth": 0.033203125,
+      "uvHeight": 0.05712890625
+    },
+    {
+      "names": [
+        "imperial_cargo_v12_003",
+        "imperial_cargo_v12_003Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialCargoV12/imperial_cargo_v12_003.svg",
+      "sourceSHA256": "3a03b14720334f61db0c94defe224aea2fa74731c55901216a2a2b6aaaea924f",
+      "cropX": 0.28688524590163933,
+      "cropY": 0.1923828125,
+      "cropWidth": 0.14918032786885246,
+      "cropHeight": 0.1103515625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialCargoV12_atlas_000",
+      "uvX": 0.1513671875,
+      "uvY": 0.61572265625,
+      "uvWidth": 0.04443359375,
+      "uvHeight": 0.05517578125
+    },
+    {
+      "names": [
+        "imperial_cargo_v12_004",
+        "imperial_cargo_v12_004Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialCargoV12/imperial_cargo_v12_004.svg",
+      "sourceSHA256": "9a1817b14cb432532a24ccc5eed26c106925864afb66650c62ea466a2fcdbf32",
+      "cropX": 0.5639344262295082,
+      "cropY": 0.1923828125,
+      "cropWidth": 0.14918032786885246,
+      "cropHeight": 0.1103515625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialCargoV12_atlas_000",
+      "uvX": 0.19970703125,
+      "uvY": 0.61572265625,
+      "uvWidth": 0.04443359375,
+      "uvHeight": 0.05517578125
+    },
+    {
+      "names": [
+        "imperial_cargo_v12_018",
+        "imperial_cargo_v12_018Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialCargoV12/imperial_cargo_v12_018.svg",
+      "sourceSHA256": "bd2e5ed6efad945fd18a3b5ec69029ef9cbafd19d6df10758bf7fa7986f02bca",
+      "cropX": 0.33114754098360655,
+      "cropY": 0.08984375,
+      "cropWidth": 0.05901639344262295,
+      "cropHeight": 0.046875,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialCargoV12_atlas_000",
+      "uvX": 0.248046875,
+      "uvY": 0.6474609375,
+      "uvWidth": 0.017578125,
+      "uvHeight": 0.0234375
+    },
+    {
+      "names": [
+        "imperial_cargo_v12_021",
+        "imperial_cargo_v12_021Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialCargoV12/imperial_cargo_v12_021.svg",
+      "sourceSHA256": "8aae524a76c0fa3455f94944a2e3283984512ab457a2fbc59af8d564b313ef5a",
+      "cropX": 0.6098360655737705,
+      "cropY": 0.08984375,
+      "cropWidth": 0.05901639344262295,
+      "cropHeight": 0.046875,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialCargoV12_atlas_000",
+      "uvX": 0.26953125,
+      "uvY": 0.6474609375,
+      "uvWidth": 0.017578125,
+      "uvHeight": 0.0234375
+    },
+    {
+      "names": [
+        "patrol_v27_069",
+        "patrol_v27_069Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_069.svg",
+      "sourceSHA256": "945110eb72b2709799c60561c3757c9f024cd9513fa4e92568974deddfee29b6",
+      "cropX": 0.347008547008547,
+      "cropY": 0.287109375,
+      "cropWidth": 0.305982905982906,
+      "cropHeight": 0.6669921875,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.001953125,
+      "uvY": 0.66455078125,
+      "uvWidth": 0.08740234375,
+      "uvHeight": 0.33349609375
+    },
+    {
+      "names": [
+        "patrol_v27_000",
+        "patrol_v27_000Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_000.svg",
+      "sourceSHA256": "3254d22989efe63ea6007c3d63376f3718b72ff8dc0220bff9f4b087ca6854da",
+      "cropX": 0.28376068376068375,
+      "cropY": 0.3212890625,
+      "cropWidth": 0.4324786324786325,
+      "cropHeight": 0.501953125,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.09326171875,
+      "uvY": 0.7470703125,
+      "uvWidth": 0.12353515625,
+      "uvHeight": 0.2509765625
+    },
+    {
+      "names": [
+        "patrol_v27_072",
+        "patrol_v27_072Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_072.svg",
+      "sourceSHA256": "a2353c79db0afc26023a4baa3a1523efa44c475ae1ce576153499122b72312f8",
+      "cropX": 0.4017094017094017,
+      "cropY": 0.390625,
+      "cropWidth": 0.0735042735042735,
+      "cropHeight": 0.33203125,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.220703125,
+      "uvY": 0.83203125,
+      "uvWidth": 0.02099609375,
+      "uvHeight": 0.166015625
+    },
+    {
+      "names": [
+        "patrol_v27_073",
+        "patrol_v27_073Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_073.svg",
+      "sourceSHA256": "51714dc465e0378fe66fb43b8c56b6874835c1b47e3384ed162adc5e1db60df7",
+      "cropX": 0.5247863247863248,
+      "cropY": 0.390625,
+      "cropWidth": 0.0735042735042735,
+      "cropHeight": 0.33203125,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.24560546875,
+      "uvY": 0.83203125,
+      "uvWidth": 0.02099609375,
+      "uvHeight": 0.166015625
+    },
+    {
+      "names": [
+        "patrol_v27_012",
+        "patrol_v27_012Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_012.svg",
+      "sourceSHA256": "d250c26abbf074eb5212be38cc21955f6b539e060d88a000d1a0584a3988b1e2",
+      "cropX": 0.1282051282051282,
+      "cropY": 0.421875,
+      "cropWidth": 0.28205128205128205,
+      "cropHeight": 0.3291015625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.2705078125,
+      "uvY": 0.83349609375,
+      "uvWidth": 0.08056640625,
+      "uvHeight": 0.16455078125
+    },
+    {
+      "names": [
+        "patrol_v27_038",
+        "patrol_v27_038Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_038.svg",
+      "sourceSHA256": "03a3b27d07c355b172ce2bdbf9bd6909e0c6d881be26cd839bed0a421d1e4ab7",
+      "cropX": 0.5897435897435898,
+      "cropY": 0.421875,
+      "cropWidth": 0.28205128205128205,
+      "cropHeight": 0.3291015625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.35498046875,
+      "uvY": 0.83349609375,
+      "uvWidth": 0.08056640625,
+      "uvHeight": 0.16455078125
+    },
+    {
+      "names": [
+        "patrol_v27_071",
+        "patrol_v27_071Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_071.svg",
+      "sourceSHA256": "fc2d5c6e71071f02d2ec30e738cfbcc237ca493300cf8e366647129c4b0f8ef5",
+      "cropX": 0.4547008547008547,
+      "cropY": 0.423828125,
+      "cropWidth": 0.0905982905982906,
+      "cropHeight": 0.3212890625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.439453125,
+      "uvY": 0.83740234375,
+      "uvWidth": 0.02587890625,
+      "uvHeight": 0.16064453125
+    },
+    {
+      "names": [
+        "patrol_v27_013",
+        "patrol_v27_013Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_013.svg",
+      "sourceSHA256": "5898fc79c6499c172450c06a680e9a83cbabd05931f46b5e967fab089e9d8f0b",
+      "cropX": 0.15555555555555556,
+      "cropY": 0.44140625,
+      "cropWidth": 0.22905982905982905,
+      "cropHeight": 0.2861328125,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.46923828125,
+      "uvY": 0.85498046875,
+      "uvWidth": 0.0654296875,
+      "uvHeight": 0.14306640625
+    },
+    {
+      "names": [
+        "patrol_v27_039",
+        "patrol_v27_039Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_039.svg",
+      "sourceSHA256": "5c5516f316e347bf383b8ff794ec53b8f3b476d7b6e240f134110d5214b8225b",
+      "cropX": 0.6153846153846154,
+      "cropY": 0.44140625,
+      "cropWidth": 0.22905982905982905,
+      "cropHeight": 0.2861328125,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.53857421875,
+      "uvY": 0.85498046875,
+      "uvWidth": 0.0654296875,
+      "uvHeight": 0.14306640625
+    },
+    {
+      "names": [
+        "patrol_v27_014",
+        "patrol_v27_014Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_014.svg",
+      "sourceSHA256": "f8fd9a7adf776ed953729d878a069a120d300f28efd977bd03f1d79629ce3b93",
+      "cropX": 0.1675213675213675,
+      "cropY": 0.4482421875,
+      "cropWidth": 0.21196581196581196,
+      "cropHeight": 0.2763671875,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.60791015625,
+      "uvY": 0.85986328125,
+      "uvWidth": 0.060546875,
+      "uvHeight": 0.13818359375
+    },
+    {
+      "names": [
+        "patrol_v27_040",
+        "patrol_v27_040Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_040.svg",
+      "sourceSHA256": "b5d29e106738e5ff017afa499be47abad92a592ca358b7aaf66927ff82510027",
+      "cropX": 0.6205128205128205,
+      "cropY": 0.4482421875,
+      "cropWidth": 0.21196581196581196,
+      "cropHeight": 0.2763671875,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.67236328125,
+      "uvY": 0.85986328125,
+      "uvWidth": 0.060546875,
+      "uvHeight": 0.13818359375
+    },
+    {
+      "names": [
+        "patrol_v27_015",
+        "patrol_v27_015Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_015.svg",
+      "sourceSHA256": "5f97322b76ea225ad4b638540bf139832331818534823bd0381bd60409de27e4",
+      "cropX": 0.147008547008547,
+      "cropY": 0.4609375,
+      "cropWidth": 0.18974358974358974,
+      "cropHeight": 0.2607421875,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.73681640625,
+      "uvY": 0.86767578125,
+      "uvWidth": 0.05419921875,
+      "uvHeight": 0.13037109375
+    },
+    {
+      "names": [
+        "patrol_v27_041",
+        "patrol_v27_041Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_041.svg",
+      "sourceSHA256": "89cec7286d8446e43658ade50b632134b0ff1cb0268b86a6b740200701191870",
+      "cropX": 0.6632478632478632,
+      "cropY": 0.4609375,
+      "cropWidth": 0.18974358974358974,
+      "cropHeight": 0.2607421875,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.794921875,
+      "uvY": 0.86767578125,
+      "uvWidth": 0.05419921875,
+      "uvHeight": 0.13037109375
+    },
+    {
+      "names": [
+        "patrol_v27_011",
+        "patrol_v27_011Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_011.svg",
+      "sourceSHA256": "c3aaf66cd68db59603ea1ea4ee2e7e9ea219ee3c5df95bfc69b43fc9275c555e",
+      "cropX": 0.30427350427350425,
+      "cropY": 0.509765625,
+      "cropWidth": 0.252991452991453,
+      "cropHeight": 0.177734375,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.85302734375,
+      "uvY": 0.9091796875,
+      "uvWidth": 0.072265625,
+      "uvHeight": 0.0888671875
+    },
+    {
+      "names": [
+        "patrol_v27_037",
+        "patrol_v27_037Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_037.svg",
+      "sourceSHA256": "5669b956cdfcfffd4fab62fae8f6cee038de3ce215dc9bbe83a653213c0cf805",
+      "cropX": 0.4427350427350427,
+      "cropY": 0.509765625,
+      "cropWidth": 0.252991452991453,
+      "cropHeight": 0.177734375,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.001953125,
+      "uvY": 0.57177734375,
+      "uvWidth": 0.072265625,
+      "uvHeight": 0.0888671875
+    },
+    {
+      "names": [
+        "patrol_v27_002",
+        "patrol_v27_002Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_002.svg",
+      "sourceSHA256": "9d73e901f9f37551652b62073ce7e75146877bf5dbfe6a9ad7a507e253d6723a",
+      "cropX": 0.26666666666666666,
+      "cropY": 0.2265625,
+      "cropWidth": 0.15897435897435896,
+      "cropHeight": 0.1708984375,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.078125,
+      "uvY": 0.5751953125,
+      "uvWidth": 0.04541015625,
+      "uvHeight": 0.08544921875
+    },
+    {
+      "names": [
+        "patrol_v27_007",
+        "patrol_v27_007Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_007.svg",
+      "sourceSHA256": "5f7f84b87868a2a9e5b589730ed77c8c955f1ca202c9241bf1f0230a78bc3958",
+      "cropX": 0.5743589743589743,
+      "cropY": 0.2265625,
+      "cropWidth": 0.15897435897435896,
+      "cropHeight": 0.1708984375,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.12744140625,
+      "uvY": 0.5751953125,
+      "uvWidth": 0.04541015625,
+      "uvHeight": 0.08544921875
+    },
+    {
+      "names": [
+        "patrol_v27_070",
+        "patrol_v27_070Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_070.svg",
+      "sourceSHA256": "826853d8bf4a415484816dd0479ca5f524e999bf1e884668ead7462127847237",
+      "cropX": 0.4461538461538462,
+      "cropY": 0.74609375,
+      "cropWidth": 0.1076923076923077,
+      "cropHeight": 0.169921875,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.1767578125,
+      "uvY": 0.57568359375,
+      "uvWidth": 0.03076171875,
+      "uvHeight": 0.0849609375
+    },
+    {
+      "names": [
+        "patrol_v27_075",
+        "patrol_v27_075Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_075.svg",
+      "sourceSHA256": "5f81a2133ea85b5711d290f4875fa36c9d799a87c989858e2b21ec97cf818013",
+      "cropX": 0.4358974358974359,
+      "cropY": 0.2958984375,
+      "cropWidth": 0.1282051282051282,
+      "cropHeight": 0.1123046875,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.21142578125,
+      "uvY": 0.6044921875,
+      "uvWidth": 0.03662109375,
+      "uvHeight": 0.05615234375
+    },
+    {
+      "names": [
+        "patrol_v27_033",
+        "patrol_v27_033Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_033.svg",
+      "sourceSHA256": "8a6b59901a42849b7b233a65ebb3dfc996fc499b1bd989b2f4a5bc7d5cad3a53",
+      "cropX": 0.2341880341880342,
+      "cropY": 0.5625,
+      "cropWidth": 0.04786324786324787,
+      "cropHeight": 0.109375,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.251953125,
+      "uvY": 0.60595703125,
+      "uvWidth": 0.013671875,
+      "uvHeight": 0.0546875
+    },
+    {
+      "names": [
+        "patrol_v27_059",
+        "patrol_v27_059Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_059.svg",
+      "sourceSHA256": "9f1a862ca4d22181cf1f4edcdd1b098b31a6c774b01e14cfe4750f342e641636",
+      "cropX": 0.717948717948718,
+      "cropY": 0.5625,
+      "cropWidth": 0.04786324786324787,
+      "cropHeight": 0.109375,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.26953125,
+      "uvY": 0.60595703125,
+      "uvWidth": 0.013671875,
+      "uvHeight": 0.0546875
+    },
+    {
+      "names": [
+        "patrol_v27_020",
+        "patrol_v27_020Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_020.svg",
+      "sourceSHA256": "7136ec6b5d7e29b76dd018de9c1f41e5df1b90b50df7557fbf5dd49c5f9a93fa",
+      "cropX": 0.21025641025641026,
+      "cropY": 0.5224609375,
+      "cropWidth": 0.09743589743589744,
+      "cropHeight": 0.1015625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.287109375,
+      "uvY": 0.60986328125,
+      "uvWidth": 0.02783203125,
+      "uvHeight": 0.05078125
+    },
+    {
+      "names": [
+        "patrol_v27_046",
+        "patrol_v27_046Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_046.svg",
+      "sourceSHA256": "bc956a85ba280f9a3d211f183d17816e2768377b15c60b82030a3ec755ac21c1",
+      "cropX": 0.6923076923076923,
+      "cropY": 0.5224609375,
+      "cropWidth": 0.09743589743589744,
+      "cropHeight": 0.1015625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.31884765625,
+      "uvY": 0.60986328125,
+      "uvWidth": 0.02783203125,
+      "uvHeight": 0.05078125
+    },
+    {
+      "names": [
+        "patrol_v27_016",
+        "patrol_v27_016Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_016.svg",
+      "sourceSHA256": "564214ae77ffc2fd41a70a00e9ee2ed31817f4c8870fd881cfa8174f3e59ada3",
+      "cropX": 0.17264957264957265,
+      "cropY": 0.46484375,
+      "cropWidth": 0.1111111111111111,
+      "cropHeight": 0.091796875,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.3505859375,
+      "uvY": 0.61474609375,
+      "uvWidth": 0.03173828125,
+      "uvHeight": 0.0458984375
+    },
+    {
+      "names": [
+        "patrol_v27_042",
+        "patrol_v27_042Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_042.svg",
+      "sourceSHA256": "6551b5abf81a5f72a09948b7cb32a55a139feba03b5ec2bf3d18d8ea5ad5e380",
+      "cropX": 0.7162393162393162,
+      "cropY": 0.46484375,
+      "cropWidth": 0.1111111111111111,
+      "cropHeight": 0.091796875,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.38623046875,
+      "uvY": 0.61474609375,
+      "uvWidth": 0.03173828125,
+      "uvHeight": 0.0458984375
+    },
+    {
+      "names": [
+        "patrol_v27_019",
+        "patrol_v27_019Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_019.svg",
+      "sourceSHA256": "9e714a332126b41185493d45a5e682c5434f92d2ff29576433cb2004651b43b5",
+      "cropX": 0.28888888888888886,
+      "cropY": 0.6064453125,
+      "cropWidth": 0.06153846153846154,
+      "cropHeight": 0.0908203125,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.421875,
+      "uvY": 0.615234375,
+      "uvWidth": 0.017578125,
+      "uvHeight": 0.04541015625
+    },
+    {
+      "names": [
+        "patrol_v27_045",
+        "patrol_v27_045Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_045.svg",
+      "sourceSHA256": "a05308f8f008a852f971e26d75bb2e22a8c3bee9d6f670b01d1af03ef87d5f61",
+      "cropX": 0.6495726495726496,
+      "cropY": 0.6064453125,
+      "cropWidth": 0.06153846153846154,
+      "cropHeight": 0.0908203125,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.443359375,
+      "uvY": 0.615234375,
+      "uvWidth": 0.017578125,
+      "uvHeight": 0.04541015625
+    },
+    {
+      "names": [
+        "patrol_v27_001",
+        "patrol_v27_001Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_001.svg",
+      "sourceSHA256": "560d38e01d77926e5285feb81f7d4f856edec80d87aa04b2204dfabdb391a2d0",
+      "cropX": 0.31965811965811963,
+      "cropY": 0.3828125,
+      "cropWidth": 0.08717948717948718,
+      "cropHeight": 0.0830078125,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.46484375,
+      "uvY": 0.619140625,
+      "uvWidth": 0.02490234375,
+      "uvHeight": 0.04150390625
+    },
+    {
+      "names": [
+        "patrol_v27_006",
+        "patrol_v27_006Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_006.svg",
+      "sourceSHA256": "55051c537167f01481ed4c68b3b060334febf6f2a04d1ef36fae16995b2dd334",
+      "cropX": 0.5931623931623932,
+      "cropY": 0.3828125,
+      "cropWidth": 0.08717948717948718,
+      "cropHeight": 0.0830078125,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.49365234375,
+      "uvY": 0.619140625,
+      "uvWidth": 0.02490234375,
+      "uvHeight": 0.04150390625
+    },
+    {
+      "names": [
+        "patrol_v27_034",
+        "patrol_v27_034Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_034.svg",
+      "sourceSHA256": "8c447fba0fdd7134df688ef04adea818838233ef30477cb00d1b6cf8cee0daba",
+      "cropX": 0.22735042735042735,
+      "cropY": 0.5703125,
+      "cropWidth": 0.06837606837606838,
+      "cropHeight": 0.078125,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.5224609375,
+      "uvY": 0.62158203125,
+      "uvWidth": 0.01953125,
+      "uvHeight": 0.0390625
+    },
+    {
+      "names": [
+        "patrol_v27_060",
+        "patrol_v27_060Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_060.svg",
+      "sourceSHA256": "a8aeb7bca2a7f947894d2d3a93d1893fd06c301942bb944a4aca584034e3b5e2",
+      "cropX": 0.7042735042735043,
+      "cropY": 0.5703125,
+      "cropWidth": 0.06837606837606838,
+      "cropHeight": 0.078125,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.5458984375,
+      "uvY": 0.62158203125,
+      "uvWidth": 0.01953125,
+      "uvHeight": 0.0390625
+    },
+    {
+      "names": [
+        "patrol_v27_063",
+        "patrol_v27_063Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_063.svg",
+      "sourceSHA256": "25a790925d80bc372b96f5a6f2f2aa153479487dab12058204e48ae5e35e2912",
+      "cropX": 0.41196581196581195,
+      "cropY": 0.7451171875,
+      "cropWidth": 0.1623931623931624,
+      "cropHeight": 0.07421875,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.5693359375,
+      "uvY": 0.62353515625,
+      "uvWidth": 0.04638671875,
+      "uvHeight": 0.037109375
+    },
+    {
+      "names": [
+        "patrol_v27_064",
+        "patrol_v27_064Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_064.svg",
+      "sourceSHA256": "99f1652717bd54f5b60f0e263791b8e5d56f9a4437941cb2ad1d85429559be6c",
+      "cropX": 0.4256410256410256,
+      "cropY": 0.7451171875,
+      "cropWidth": 0.1623931623931624,
+      "cropHeight": 0.07421875,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.61962890625,
+      "uvY": 0.62353515625,
+      "uvWidth": 0.04638671875,
+      "uvHeight": 0.037109375
+    },
+    {
+      "names": [
+        "patrol_v27_065",
+        "patrol_v27_065Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_065.svg",
+      "sourceSHA256": "aeb8bd72a1c4927e5f615530d292c595c6c723afd18206405e8c425e3eac405f",
+      "cropX": 0.41196581196581195,
+      "cropY": 0.4794921875,
+      "cropWidth": 0.1623931623931624,
+      "cropHeight": 0.07421875,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.669921875,
+      "uvY": 0.62353515625,
+      "uvWidth": 0.04638671875,
+      "uvHeight": 0.037109375
+    },
+    {
+      "names": [
+        "patrol_v27_066",
+        "patrol_v27_066Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_066.svg",
+      "sourceSHA256": "6abdb433c867d0d4c2934d913a7bb1411d272eb8c3cada746afce2e1e723f5c2",
+      "cropX": 0.4256410256410256,
+      "cropY": 0.4794921875,
+      "cropWidth": 0.1623931623931624,
+      "cropHeight": 0.07421875,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.72021484375,
+      "uvY": 0.62353515625,
+      "uvWidth": 0.04638671875,
+      "uvHeight": 0.037109375
+    },
+    {
+      "names": [
+        "patrol_v27_067",
+        "patrol_v27_067Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_067.svg",
+      "sourceSHA256": "0dbcf73dede49cefffbf24c089feb2827647b1efd631c66357cc893f3904f360",
+      "cropX": 0.41196581196581195,
+      "cropY": 0.37109375,
+      "cropWidth": 0.1623931623931624,
+      "cropHeight": 0.07421875,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.7705078125,
+      "uvY": 0.62353515625,
+      "uvWidth": 0.04638671875,
+      "uvHeight": 0.037109375
+    },
+    {
+      "names": [
+        "patrol_v27_068",
+        "patrol_v27_068Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_068.svg",
+      "sourceSHA256": "23f85f7aea80c68cbad034a5b1ab40f29cd9526308ad392ebc4548cb1a29d423",
+      "cropX": 0.4256410256410256,
+      "cropY": 0.37109375,
+      "cropWidth": 0.1623931623931624,
+      "cropHeight": 0.07421875,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.82080078125,
+      "uvY": 0.62353515625,
+      "uvWidth": 0.04638671875,
+      "uvHeight": 0.037109375
+    },
+    {
+      "names": [
+        "patrol_v27_003",
+        "patrol_v27_003Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_003.svg",
+      "sourceSHA256": "9b58ff30128dffbb395d42e0e7bf5cf143483486264c84ed029983dca49db8bc",
+      "cropX": 0.30427350427350425,
+      "cropY": 0.1748046875,
+      "cropWidth": 0.08376068376068375,
+      "cropHeight": 0.0634765625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.87109375,
+      "uvY": 0.62890625,
+      "uvWidth": 0.02392578125,
+      "uvHeight": 0.03173828125
+    },
+    {
+      "names": [
+        "patrol_v27_008",
+        "patrol_v27_008Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_008.svg",
+      "sourceSHA256": "7ccf1fa456d1c6749265d61496a96c7b6c046767db8c2d5752e4231b976412e8",
+      "cropX": 0.611965811965812,
+      "cropY": 0.1748046875,
+      "cropWidth": 0.08376068376068375,
+      "cropHeight": 0.0634765625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.89892578125,
+      "uvY": 0.62890625,
+      "uvWidth": 0.02392578125,
+      "uvHeight": 0.03173828125
+    },
+    {
+      "names": [
+        "patrol_v27_021",
+        "patrol_v27_021Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_021.svg",
+      "sourceSHA256": "afbb021c6a3f88303a6f018e7351bc646eae9018e5592d5a4a0ed78b40235315",
+      "cropX": 0.2153846153846154,
+      "cropY": 0.5419921875,
+      "cropWidth": 0.09230769230769231,
+      "cropHeight": 0.060546875,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.9267578125,
+      "uvY": 0.63037109375,
+      "uvWidth": 0.0263671875,
+      "uvHeight": 0.0302734375
+    },
+    {
+      "names": [
+        "patrol_v27_047",
+        "patrol_v27_047Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_047.svg",
+      "sourceSHA256": "10769b053765b848621173983a360d0aa3d30b3878ae1c88bc3982ae09d6788a",
+      "cropX": 0.6923076923076923,
+      "cropY": 0.5419921875,
+      "cropWidth": 0.09230769230769231,
+      "cropHeight": 0.060546875,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.95703125,
+      "uvY": 0.63037109375,
+      "uvWidth": 0.0263671875,
+      "uvHeight": 0.0302734375
+    },
+    {
+      "names": [
+        "patrol_v27_017",
+        "patrol_v27_017Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_017.svg",
+      "sourceSHA256": "389bb17fa9f3be21e58679b3a2c44d14769f9a69d1547689fd462514574b4f20",
+      "cropX": 0.2,
+      "cropY": 0.4931640625,
+      "cropWidth": 0.06666666666666667,
+      "cropHeight": 0.0576171875,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.001953125,
+      "uvY": 0.5390625,
+      "uvWidth": 0.01904296875,
+      "uvHeight": 0.02880859375
+    },
+    {
+      "names": [
+        "patrol_v27_043",
+        "patrol_v27_043Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_043.svg",
+      "sourceSHA256": "42abefaae9c0909696a322c50207f1cc24a602f2c0b08e374c7cc3ed3bd0b0aa",
+      "cropX": 0.7333333333333333,
+      "cropY": 0.4931640625,
+      "cropWidth": 0.06666666666666667,
+      "cropHeight": 0.0576171875,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.02490234375,
+      "uvY": 0.5390625,
+      "uvWidth": 0.01904296875,
+      "uvHeight": 0.02880859375
+    },
+    {
+      "names": [
+        "patrol_v27_074",
+        "patrol_v27_074Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_074.svg",
+      "sourceSHA256": "6eb624b3c9947591f03daaca27c143f1ac6561050584059fbfe380223615c42e",
+      "cropX": 0.4598290598290598,
+      "cropY": 0.6103515625,
+      "cropWidth": 0.08034188034188035,
+      "cropHeight": 0.0537109375,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.0478515625,
+      "uvY": 0.541015625,
+      "uvWidth": 0.02294921875,
+      "uvHeight": 0.02685546875
+    },
+    {
+      "names": [
+        "patrol_v27_035",
+        "patrol_v27_035Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_035.svg",
+      "sourceSHA256": "040dda7d64cd356d2fc5fcd9083c6cdad91a069421e69538f381e9ba60e96400",
+      "cropX": 0.31794871794871793,
+      "cropY": 0.65625,
+      "cropWidth": 0.04786324786324787,
+      "cropHeight": 0.048828125,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.07470703125,
+      "uvY": 0.54345703125,
+      "uvWidth": 0.013671875,
+      "uvHeight": 0.0244140625
+    },
+    {
+      "names": [
+        "patrol_v27_061",
+        "patrol_v27_061Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_061.svg",
+      "sourceSHA256": "8adb73c5c7ed99e31112e853520fd61f8b73d687aead7a617e71c097b38c0767",
+      "cropX": 0.6341880341880342,
+      "cropY": 0.65625,
+      "cropWidth": 0.04786324786324787,
+      "cropHeight": 0.048828125,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.09228515625,
+      "uvY": 0.54345703125,
+      "uvWidth": 0.013671875,
+      "uvHeight": 0.0244140625
+    },
+    {
+      "names": [
+        "patrol_v27_022",
+        "patrol_v27_022Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_022.svg",
+      "sourceSHA256": "81e9e41d0da3c594b868b0bb2efbdec964f19919634fc15991a59c90c31e4506",
+      "cropX": 0.22735042735042735,
+      "cropY": 0.5498046875,
+      "cropWidth": 0.06666666666666667,
+      "cropHeight": 0.044921875,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.10986328125,
+      "uvY": 0.54541015625,
+      "uvWidth": 0.01904296875,
+      "uvHeight": 0.0224609375
+    },
+    {
+      "names": [
+        "patrol_v27_048",
+        "patrol_v27_048Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_048.svg",
+      "sourceSHA256": "2eec25fb5df5b05ce318e84b1beee86b7b23f8610517b22454415259c919966f",
+      "cropX": 0.705982905982906,
+      "cropY": 0.5498046875,
+      "cropWidth": 0.06666666666666667,
+      "cropHeight": 0.044921875,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.1328125,
+      "uvY": 0.54541015625,
+      "uvWidth": 0.01904296875,
+      "uvHeight": 0.0224609375
+    },
+    {
+      "names": [
+        "patrol_v27_018",
+        "patrol_v27_018Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_018.svg",
+      "sourceSHA256": "795b667f2e2b22383369789829fbf3b8e45550d97c004cc9163fc6777a411e35",
+      "cropX": 0.29572649572649573,
+      "cropY": 0.5751953125,
+      "cropWidth": 0.05811965811965812,
+      "cropHeight": 0.04296875,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.15576171875,
+      "uvY": 0.54638671875,
+      "uvWidth": 0.0166015625,
+      "uvHeight": 0.021484375
+    },
+    {
+      "names": [
+        "patrol_v27_044",
+        "patrol_v27_044Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_044.svg",
+      "sourceSHA256": "b4a28cb4d78873c537f2ba2feff9e2542cf656453e87a93aa83275b5108566a7",
+      "cropX": 0.6461538461538462,
+      "cropY": 0.5751953125,
+      "cropWidth": 0.05811965811965812,
+      "cropHeight": 0.04296875,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.17626953125,
+      "uvY": 0.54638671875,
+      "uvWidth": 0.0166015625,
+      "uvHeight": 0.021484375
+    },
+    {
+      "names": [
+        "patrol_v27_036",
+        "patrol_v27_036Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_036.svg",
+      "sourceSHA256": "9f2429c4d41d74dd8ab1cc802e12d581cf2bd8ea9ee2a8711c5f1b3b6e0ca937",
+      "cropX": 0.2188034188034188,
+      "cropY": 0.462890625,
+      "cropWidth": 0.039316239316239315,
+      "cropHeight": 0.0322265625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.19677734375,
+      "uvY": 0.5517578125,
+      "uvWidth": 0.01123046875,
+      "uvHeight": 0.01611328125
+    },
+    {
+      "names": [
+        "patrol_v27_062",
+        "patrol_v27_062Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_062.svg",
+      "sourceSHA256": "6b65cc4fcdda3fb8b2a04398b5ee19339e10ba6ca729d280e6ce1cfe13597ee7",
+      "cropX": 0.7418803418803419,
+      "cropY": 0.462890625,
+      "cropWidth": 0.039316239316239315,
+      "cropHeight": 0.0322265625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.2119140625,
+      "uvY": 0.5517578125,
+      "uvWidth": 0.01123046875,
+      "uvHeight": 0.01611328125
+    },
+    {
+      "names": [
+        "patrol_v27_005",
+        "patrol_v27_005Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_005.svg",
+      "sourceSHA256": "2cb3790fa1e87be5c5cb81556bcf16199be1d6220c3d0d7284752e8c47451552",
+      "cropX": 0.37948717948717947,
+      "cropY": 0.2724609375,
+      "cropWidth": 0.03418803418803419,
+      "cropHeight": 0.025390625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.22705078125,
+      "uvY": 0.55517578125,
+      "uvWidth": 0.009765625,
+      "uvHeight": 0.0126953125
+    },
+    {
+      "names": [
+        "patrol_v27_010",
+        "patrol_v27_010Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_010.svg",
+      "sourceSHA256": "3f69b71aafdc30f0fcc9603b736760846560cbac3afec989dde526049e4193db",
+      "cropX": 0.5863247863247864,
+      "cropY": 0.2724609375,
+      "cropWidth": 0.03418803418803419,
+      "cropHeight": 0.025390625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.24072265625,
+      "uvY": 0.55517578125,
+      "uvWidth": 0.009765625,
+      "uvHeight": 0.0126953125
+    },
+    {
+      "names": [
+        "patrol_v27_004",
+        "patrol_v27_004Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_004.svg",
+      "sourceSHA256": "10434995fc249a11081735bdcba96f5d6e2402ea49412a9597870088657cea55",
+      "cropX": 0.30256410256410254,
+      "cropY": 0.228515625,
+      "cropWidth": 0.08717948717948718,
+      "cropHeight": 0.0126953125,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.25439453125,
+      "uvY": 0.5615234375,
+      "uvWidth": 0.02490234375,
+      "uvHeight": 0.00634765625
+    },
+    {
+      "names": [
+        "patrol_v27_009",
+        "patrol_v27_009Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_009.svg",
+      "sourceSHA256": "890f1df1e9819ca376704d21180f593a553c6d02d9c4add3787e9fd91f320ac6",
+      "cropX": 0.6102564102564103,
+      "cropY": 0.228515625,
+      "cropWidth": 0.08717948717948718,
+      "cropHeight": 0.0126953125,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.283203125,
+      "uvY": 0.5615234375,
+      "uvWidth": 0.02490234375,
+      "uvHeight": 0.00634765625
+    },
+    {
+      "names": [
+        "patrol_v27_025",
+        "patrol_v27_025Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_025.svg",
+      "sourceSHA256": "1520583eb5e6c5dcbac2a5a35fec386bffe7c848552aa5b1904d302c8425bba1",
+      "cropX": 0.28888888888888886,
+      "cropY": 0.623046875,
+      "cropWidth": 0.017094017094017096,
+      "cropHeight": 0.009765625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.31201171875,
+      "uvY": 0.56298828125,
+      "uvWidth": 0.0048828125,
+      "uvHeight": 0.0048828125
+    },
+    {
+      "names": [
+        "patrol_v27_027",
+        "patrol_v27_027Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_027.svg",
+      "sourceSHA256": "f1d79cbfe122217ac5c6a775aad23f9c8b9573e076f85360c94d9310f5e91283",
+      "cropX": 0.15897435897435896,
+      "cropY": 0.4560546875,
+      "cropWidth": 0.017094017094017096,
+      "cropHeight": 0.009765625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.32080078125,
+      "uvY": 0.56298828125,
+      "uvWidth": 0.0048828125,
+      "uvHeight": 0.0048828125
+    },
+    {
+      "names": [
+        "patrol_v27_029",
+        "patrol_v27_029Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_029.svg",
+      "sourceSHA256": "b0df5cfd1f913b5e9f503aa4c0e973eae4db2bb7fab4c40e4666309bdaf8d8a3",
+      "cropX": 0.2358974358974359,
+      "cropY": 0.5458984375,
+      "cropWidth": 0.017094017094017096,
+      "cropHeight": 0.009765625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.32958984375,
+      "uvY": 0.56298828125,
+      "uvWidth": 0.0048828125,
+      "uvHeight": 0.0048828125
+    },
+    {
+      "names": [
+        "patrol_v27_031",
+        "patrol_v27_031Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_031.svg",
+      "sourceSHA256": "ed5b60fc776441110eefca66060de82f1b20d68d134e9c2dd64ac1e8f4dadbc9",
+      "cropX": 0.27692307692307694,
+      "cropY": 0.5498046875,
+      "cropWidth": 0.017094017094017096,
+      "cropHeight": 0.009765625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.33837890625,
+      "uvY": 0.56298828125,
+      "uvWidth": 0.0048828125,
+      "uvHeight": 0.0048828125
+    },
+    {
+      "names": [
+        "patrol_v27_051",
+        "patrol_v27_051Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_051.svg",
+      "sourceSHA256": "49eb0144db5acdeaadbfb7baea0479951d3737139d07b60a2a31011087cd6849",
+      "cropX": 0.694017094017094,
+      "cropY": 0.623046875,
+      "cropWidth": 0.017094017094017096,
+      "cropHeight": 0.009765625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.34716796875,
+      "uvY": 0.56298828125,
+      "uvWidth": 0.0048828125,
+      "uvHeight": 0.0048828125
+    },
+    {
+      "names": [
+        "patrol_v27_053",
+        "patrol_v27_053Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_053.svg",
+      "sourceSHA256": "c4dec47ed1795d27f8d5340656475f4e471e5f21b9c324e2f2a143ecba7f2d66",
+      "cropX": 0.8239316239316239,
+      "cropY": 0.4560546875,
+      "cropWidth": 0.017094017094017096,
+      "cropHeight": 0.009765625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.35595703125,
+      "uvY": 0.56298828125,
+      "uvWidth": 0.0048828125,
+      "uvHeight": 0.0048828125
+    },
+    {
+      "names": [
+        "patrol_v27_055",
+        "patrol_v27_055Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_055.svg",
+      "sourceSHA256": "dd691228ca6cdd9f29afd8a8b91b8ef4e2a5962c30bb13a7afd2c3fa98c89c07",
+      "cropX": 0.747008547008547,
+      "cropY": 0.5458984375,
+      "cropWidth": 0.017094017094017096,
+      "cropHeight": 0.009765625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.36474609375,
+      "uvY": 0.56298828125,
+      "uvWidth": 0.0048828125,
+      "uvHeight": 0.0048828125
+    },
+    {
+      "names": [
+        "patrol_v27_057",
+        "patrol_v27_057Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_057.svg",
+      "sourceSHA256": "cfb2961c652d0af97307d2545a64a06ed5bb7cfd310cd80ac893c5cc5e625819",
+      "cropX": 0.705982905982906,
+      "cropY": 0.5498046875,
+      "cropWidth": 0.017094017094017096,
+      "cropHeight": 0.009765625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.37353515625,
+      "uvY": 0.56298828125,
+      "uvWidth": 0.0048828125,
+      "uvHeight": 0.0048828125
+    },
+    {
+      "names": [
+        "patrol_v27_023",
+        "patrol_v27_023Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_023.svg",
+      "sourceSHA256": "3fbe262005609edb678cca132d34eaaadecd9dd4169e76815525e7ef36919124",
+      "cropX": 0.3333333333333333,
+      "cropY": 0.7001953125,
+      "cropWidth": 0.015384615384615385,
+      "cropHeight": 0.009765625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.38232421875,
+      "uvY": 0.56298828125,
+      "uvWidth": 0.00439453125,
+      "uvHeight": 0.0048828125
+    },
+    {
+      "names": [
+        "patrol_v27_049",
+        "patrol_v27_049Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_049.svg",
+      "sourceSHA256": "efb533db64786fb26095fdd5d0123f2ac97bc19faf2022dfe8466c952d760ac5",
+      "cropX": 0.6512820512820513,
+      "cropY": 0.7001953125,
+      "cropWidth": 0.015384615384615385,
+      "cropHeight": 0.009765625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.390625,
+      "uvY": 0.56298828125,
+      "uvWidth": 0.00439453125,
+      "uvHeight": 0.0048828125
+    },
+    {
+      "names": [
+        "patrol_v27_024",
+        "patrol_v27_024Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_024.svg",
+      "sourceSHA256": "27670d93d0d2dfbb774c23d018195f82db3411d5ad6f6dc511c56ec0488ea3ef",
+      "cropX": 0.335042735042735,
+      "cropY": 0.7021484375,
+      "cropWidth": 0.011965811965811967,
+      "cropHeight": 0.005859375,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.39892578125,
+      "uvY": 0.56494140625,
+      "uvWidth": 0.00341796875,
+      "uvHeight": 0.0029296875
+    },
+    {
+      "names": [
+        "patrol_v27_026",
+        "patrol_v27_026Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_026.svg",
+      "sourceSHA256": "3c8eed2c6de5807b624ec7c3cdac5a8ed8df0400de6c08487ac90f6c7c3101e0",
+      "cropX": 0.2905982905982906,
+      "cropY": 0.625,
+      "cropWidth": 0.011965811965811967,
+      "cropHeight": 0.005859375,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.40625,
+      "uvY": 0.56494140625,
+      "uvWidth": 0.00341796875,
+      "uvHeight": 0.0029296875
+    },
+    {
+      "names": [
+        "patrol_v27_030",
+        "patrol_v27_030Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_030.svg",
+      "sourceSHA256": "c652a4ec6a3f9f82c48ac988f43b2c203e8165cb3b0ed9db9fa809874126a9de",
+      "cropX": 0.2376068376068376,
+      "cropY": 0.5478515625,
+      "cropWidth": 0.011965811965811967,
+      "cropHeight": 0.005859375,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.41357421875,
+      "uvY": 0.56494140625,
+      "uvWidth": 0.00341796875,
+      "uvHeight": 0.0029296875
+    },
+    {
+      "names": [
+        "patrol_v27_050",
+        "patrol_v27_050Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_050.svg",
+      "sourceSHA256": "752c1dc3f5b0bb11d0e681d811e9dfcb198f38632b031fbf00ac66a2f756ad16",
+      "cropX": 0.652991452991453,
+      "cropY": 0.7021484375,
+      "cropWidth": 0.011965811965811967,
+      "cropHeight": 0.005859375,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.4208984375,
+      "uvY": 0.56494140625,
+      "uvWidth": 0.00341796875,
+      "uvHeight": 0.0029296875
+    },
+    {
+      "names": [
+        "patrol_v27_052",
+        "patrol_v27_052Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_052.svg",
+      "sourceSHA256": "b79e12a42ec942de31bcf060602096a57a72b581ead5151fafeeb335f93baaea",
+      "cropX": 0.6974358974358974,
+      "cropY": 0.625,
+      "cropWidth": 0.011965811965811967,
+      "cropHeight": 0.005859375,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.42822265625,
+      "uvY": 0.56494140625,
+      "uvWidth": 0.00341796875,
+      "uvHeight": 0.0029296875
+    },
+    {
+      "names": [
+        "patrol_v27_056",
+        "patrol_v27_056Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_056.svg",
+      "sourceSHA256": "e61ce12021ec52605a862eacce09b726a8ccd430f3fdd6823e9eda089d458eea",
+      "cropX": 0.7504273504273504,
+      "cropY": 0.5478515625,
+      "cropWidth": 0.011965811965811967,
+      "cropHeight": 0.005859375,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.435546875,
+      "uvY": 0.56494140625,
+      "uvWidth": 0.00341796875,
+      "uvHeight": 0.0029296875
+    },
+    {
+      "names": [
+        "patrol_v27_028",
+        "patrol_v27_028Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_028.svg",
+      "sourceSHA256": "b6c2e6264c060209cf7f146869a8f605a40a0c020fefccf1442bf29962e4b1db",
+      "cropX": 0.1606837606837607,
+      "cropY": 0.4580078125,
+      "cropWidth": 0.011965811965811967,
+      "cropHeight": 0.0048828125,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.44287109375,
+      "uvY": 0.5654296875,
+      "uvWidth": 0.00341796875,
+      "uvHeight": 0.00244140625
+    },
+    {
+      "names": [
+        "patrol_v27_032",
+        "patrol_v27_032Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_032.svg",
+      "sourceSHA256": "30bd4dadd87908fdaa74ce2dc84938e2f8f29f2367075762dafab818095f18ec",
+      "cropX": 0.27863247863247864,
+      "cropY": 0.5517578125,
+      "cropWidth": 0.011965811965811967,
+      "cropHeight": 0.0048828125,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.4501953125,
+      "uvY": 0.5654296875,
+      "uvWidth": 0.00341796875,
+      "uvHeight": 0.00244140625
+    },
+    {
+      "names": [
+        "patrol_v27_054",
+        "patrol_v27_054Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_054.svg",
+      "sourceSHA256": "be34f51b2f58ac284ccb881abfcd42b9960e51be030e570b058b12dc45fb14dc",
+      "cropX": 0.8273504273504273,
+      "cropY": 0.4580078125,
+      "cropWidth": 0.011965811965811967,
+      "cropHeight": 0.0048828125,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.45751953125,
+      "uvY": 0.5654296875,
+      "uvWidth": 0.00341796875,
+      "uvHeight": 0.00244140625
+    },
+    {
+      "names": [
+        "patrol_v27_058",
+        "patrol_v27_058Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialPatrolV27/patrol_v27_058.svg",
+      "sourceSHA256": "56d731e2dce743d918de5e46549d0fcd2b19043a272ab57a588a212ef13c334f",
+      "cropX": 0.7094017094017094,
+      "cropY": 0.5517578125,
+      "cropWidth": 0.011965811965811967,
+      "cropHeight": 0.0048828125,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialPatrolV27_atlas_000",
+      "uvX": 0.46484375,
+      "uvY": 0.5654296875,
+      "uvWidth": 0.00341796875,
+      "uvHeight": 0.00244140625
+    },
+    {
+      "names": [
+        "teleport_v13_000",
+        "teleport_v13_000Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialTeleportV13/teleport_v13_000.svg",
+      "sourceSHA256": "434d6f8b8b5970ae2a014cd8be7c9431f625491097994421b6047dd1bacbdccf",
+      "cropX": 0.1826171875,
+      "cropY": 0.1826171875,
+      "cropWidth": 0.634765625,
+      "cropHeight": 0.634765625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialTeleportV13_atlas_000",
+      "uvX": 0.001953125,
+      "uvY": 0.6806640625,
+      "uvWidth": 0.3173828125,
+      "uvHeight": 0.3173828125
+    },
+    {
+      "names": [
+        "teleport_v13_007",
+        "teleport_v13_007Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialTeleportV13/teleport_v13_007.svg",
+      "sourceSHA256": "6c3dc68912d72ca78d727734f6f54e3da8ff9b66e7d6d15a830fa97ca70c8b57",
+      "cropX": 0.4599609375,
+      "cropY": 0.7509765625,
+      "cropWidth": 0.0810546875,
+      "cropHeight": 0.1337890625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialTeleportV13_atlas_000",
+      "uvX": 0.3232421875,
+      "uvY": 0.93115234375,
+      "uvWidth": 0.04052734375,
+      "uvHeight": 0.06689453125
+    },
+    {
+      "names": [
+        "teleport_v13_003",
+        "teleport_v13_003Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialTeleportV13/teleport_v13_003.svg",
+      "sourceSHA256": "a8ba804ceabc401708488415a9d121f8707f18b7754143be1993695bb84fac5a",
+      "cropX": 0.4599609375,
+      "cropY": 0.115234375,
+      "cropWidth": 0.0810546875,
+      "cropHeight": 0.130859375,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialTeleportV13_atlas_000",
+      "uvX": 0.36767578125,
+      "uvY": 0.9326171875,
+      "uvWidth": 0.04052734375,
+      "uvHeight": 0.0654296875
+    },
+    {
+      "names": [
+        "teleport_v13_006",
+        "teleport_v13_006Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialTeleportV13/teleport_v13_006.svg",
+      "sourceSHA256": "dc9eaee8f6aa3c6661dac20b93d5f31bd9654462fd1ccbe2a745d526207432da",
+      "cropX": 0.2333984375,
+      "cropY": 0.6650390625,
+      "cropWidth": 0.1005859375,
+      "cropHeight": 0.1015625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialTeleportV13_atlas_000",
+      "uvX": 0.412109375,
+      "uvY": 0.947265625,
+      "uvWidth": 0.05029296875,
+      "uvHeight": 0.05078125
+    },
+    {
+      "names": [
+        "teleport_v13_008",
+        "teleport_v13_008Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialTeleportV13/teleport_v13_008.svg",
+      "sourceSHA256": "1cba0b9f8dd8a71ad60c3e6c568fd2d6e43701764d88bb500541109b1adb6748",
+      "cropX": 0.66796875,
+      "cropY": 0.6650390625,
+      "cropWidth": 0.0986328125,
+      "cropHeight": 0.1015625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialTeleportV13_atlas_000",
+      "uvX": 0.46630859375,
+      "uvY": 0.947265625,
+      "uvWidth": 0.04931640625,
+      "uvHeight": 0.05078125
+    },
+    {
+      "names": [
+        "teleport_v13_004",
+        "teleport_v13_004Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialTeleportV13/teleport_v13_004.svg",
+      "sourceSHA256": "76a47ba050b627dfaf59a9d12570159e5a822e3c6afba34f392ad663dc2e5890",
+      "cropX": 0.2333984375,
+      "cropY": 0.2333984375,
+      "cropWidth": 0.1005859375,
+      "cropHeight": 0.0986328125,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialTeleportV13_atlas_000",
+      "uvX": 0.51953125,
+      "uvY": 0.94873046875,
+      "uvWidth": 0.05029296875,
+      "uvHeight": 0.04931640625
+    },
+    {
+      "names": [
+        "teleport_v13_002",
+        "teleport_v13_002Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialTeleportV13/teleport_v13_002.svg",
+      "sourceSHA256": "7d8e026cc9ebcbc4fc5993ce7767444dbb94e27c6ed515829ed0e2e277484fb6",
+      "cropX": 0.66796875,
+      "cropY": 0.2333984375,
+      "cropWidth": 0.0986328125,
+      "cropHeight": 0.0986328125,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialTeleportV13_atlas_000",
+      "uvX": 0.57373046875,
+      "uvY": 0.94873046875,
+      "uvWidth": 0.04931640625,
+      "uvHeight": 0.04931640625
+    },
+    {
+      "names": [
+        "teleport_v13_005",
+        "teleport_v13_005Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialTeleportV13/teleport_v13_005.svg",
+      "sourceSHA256": "a1bdf8c01330c23d7ebde378d1aa6e4927fbc9c8f28aad6b38f0d4e3e49222d9",
+      "cropX": 0.115234375,
+      "cropY": 0.4580078125,
+      "cropWidth": 0.1328125,
+      "cropHeight": 0.08203125,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialTeleportV13_atlas_000",
+      "uvX": 0.626953125,
+      "uvY": 0.95703125,
+      "uvWidth": 0.06640625,
+      "uvHeight": 0.041015625
+    },
+    {
+      "names": [
+        "teleport_v13_001",
+        "teleport_v13_001Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialTeleportV13/teleport_v13_001.svg",
+      "sourceSHA256": "02e80eed12ba1583953d8d923f87cbd2ff25f3ebe7dd5450705f65b6e5835420",
+      "cropX": 0.75390625,
+      "cropY": 0.4580078125,
+      "cropWidth": 0.130859375,
+      "cropHeight": 0.08203125,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialTeleportV13_atlas_000",
+      "uvX": 0.697265625,
+      "uvY": 0.95703125,
+      "uvWidth": 0.0654296875,
+      "uvHeight": 0.041015625
+    },
+    {
+      "names": [
+        "imperial_water_ice_v06_013",
+        "imperial_water_ice_v06_013Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialWaterIceV06/imperial_water_ice_v06_013.svg",
+      "sourceSHA256": "8e5f888f238d534fe3c40681f145c0fe01c59f99851ddeff08bf1a4dc43fafed",
+      "cropX": 0.4278688524590164,
+      "cropY": 0.154296875,
+      "cropWidth": 0.14426229508196722,
+      "cropHeight": 0.646484375,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialWaterIceV06_atlas_000",
+      "uvX": 0.001953125,
+      "uvY": 0.6748046875,
+      "uvWidth": 0.04296875,
+      "uvHeight": 0.3232421875
+    },
+    {
+      "names": [
+        "imperial_water_ice_v06_002",
+        "imperial_water_ice_v06_002Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialWaterIceV06/imperial_water_ice_v06_002.svg",
+      "sourceSHA256": "2cae6623d7ec5f9feef683e489cb078ff562c38ff11795e0e444f46b07eb050a",
+      "cropX": 0.19672131147540983,
+      "cropY": 0.24609375,
+      "cropWidth": 0.6065573770491803,
+      "cropHeight": 0.5712890625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialWaterIceV06_atlas_000",
+      "uvX": 0.048828125,
+      "uvY": 0.71240234375,
+      "uvWidth": 0.1806640625,
+      "uvHeight": 0.28564453125
+    },
+    {
+      "names": [
+        "imperial_water_ice_v06_005",
+        "imperial_water_ice_v06_005Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialWaterIceV06/imperial_water_ice_v06_005.svg",
+      "sourceSHA256": "6f0fe8fb885128e19666018828fcd812db0741c4b4bfb655a5d28612f6615edf",
+      "cropX": 0.1721311475409836,
+      "cropY": 0.2841796875,
+      "cropWidth": 0.10327868852459017,
+      "cropHeight": 0.47265625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialWaterIceV06_atlas_000",
+      "uvX": 0.2333984375,
+      "uvY": 0.76171875,
+      "uvWidth": 0.03076171875,
+      "uvHeight": 0.236328125
+    },
+    {
+      "names": [
+        "imperial_water_ice_v06_006",
+        "imperial_water_ice_v06_006Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialWaterIceV06/imperial_water_ice_v06_006.svg",
+      "sourceSHA256": "5b5eb9b8a8de531ad479010d23f40f5a0dd0dc5426c5c628da29e58113df26c2",
+      "cropX": 0.7245901639344262,
+      "cropY": 0.2841796875,
+      "cropWidth": 0.10327868852459017,
+      "cropHeight": 0.47265625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialWaterIceV06_atlas_000",
+      "uvX": 0.26806640625,
+      "uvY": 0.76171875,
+      "uvWidth": 0.03076171875,
+      "uvHeight": 0.236328125
+    },
+    {
+      "names": [
+        "imperial_water_ice_v06_007",
+        "imperial_water_ice_v06_007Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialWaterIceV06/imperial_water_ice_v06_007.svg",
+      "sourceSHA256": "37e9c591a8fcc9b7a686aee28a6b77fd475b6b38819276e14fdd00942a995b42",
+      "cropX": 0.21311475409836064,
+      "cropY": 0.302734375,
+      "cropWidth": 0.07540983606557378,
+      "cropHeight": 0.4208984375,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialWaterIceV06_atlas_000",
+      "uvX": 0.302734375,
+      "uvY": 0.78759765625,
+      "uvWidth": 0.0224609375,
+      "uvHeight": 0.21044921875
+    },
+    {
+      "names": [
+        "imperial_water_ice_v06_008",
+        "imperial_water_ice_v06_008Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialWaterIceV06/imperial_water_ice_v06_008.svg",
+      "sourceSHA256": "95f0fb0288b14224344da504ceb1d6d28bcba5bbefe23f12023e64862c94d2a4",
+      "cropX": 0.7114754098360656,
+      "cropY": 0.302734375,
+      "cropWidth": 0.07540983606557378,
+      "cropHeight": 0.4208984375,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialWaterIceV06_atlas_000",
+      "uvX": 0.3291015625,
+      "uvY": 0.78759765625,
+      "uvWidth": 0.0224609375,
+      "uvHeight": 0.21044921875
+    },
+    {
+      "names": [
+        "imperial_water_ice_v06_009",
+        "imperial_water_ice_v06_009Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialWaterIceV06/imperial_water_ice_v06_009.svg",
+      "sourceSHA256": "c091f512845d36f47276070215110bcee2a6b7b6f914adccc53bac86452d85f5",
+      "cropX": 0.24098360655737705,
+      "cropY": 0.517578125,
+      "cropWidth": 0.23770491803278687,
+      "cropHeight": 0.2158203125,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialWaterIceV06_atlas_000",
+      "uvX": 0.35546875,
+      "uvY": 0.89013671875,
+      "uvWidth": 0.07080078125,
+      "uvHeight": 0.10791015625
+    },
+    {
+      "names": [
+        "imperial_water_ice_v06_010",
+        "imperial_water_ice_v06_010Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialWaterIceV06/imperial_water_ice_v06_010.svg",
+      "sourceSHA256": "f7102cac71c04410b3a6254348401666435ac2ad0917a1141663a8d51ec4efac",
+      "cropX": 0.521311475409836,
+      "cropY": 0.517578125,
+      "cropWidth": 0.23770491803278687,
+      "cropHeight": 0.2158203125,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialWaterIceV06_atlas_000",
+      "uvX": 0.43017578125,
+      "uvY": 0.89013671875,
+      "uvWidth": 0.07080078125,
+      "uvHeight": 0.10791015625
+    },
+    {
+      "names": [
+        "imperial_water_ice_v06_011",
+        "imperial_water_ice_v06_011Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialWaterIceV06/imperial_water_ice_v06_011.svg",
+      "sourceSHA256": "adcc4ece1b9764c433fa4b3ae850130f708827769c2b599e06cb9be491e51fbc",
+      "cropX": 0.24098360655737705,
+      "cropY": 0.302734375,
+      "cropWidth": 0.23770491803278687,
+      "cropHeight": 0.2158203125,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialWaterIceV06_atlas_000",
+      "uvX": 0.5048828125,
+      "uvY": 0.89013671875,
+      "uvWidth": 0.07080078125,
+      "uvHeight": 0.10791015625
+    },
+    {
+      "names": [
+        "imperial_water_ice_v06_012",
+        "imperial_water_ice_v06_012Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialWaterIceV06/imperial_water_ice_v06_012.svg",
+      "sourceSHA256": "c248112b86dfb3f81e6b0369c88140862c6c324058124dac2c778cd5c7476e1c",
+      "cropX": 0.521311475409836,
+      "cropY": 0.302734375,
+      "cropWidth": 0.23770491803278687,
+      "cropHeight": 0.2158203125,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialWaterIceV06_atlas_000",
+      "uvX": 0.57958984375,
+      "uvY": 0.89013671875,
+      "uvWidth": 0.07080078125,
+      "uvHeight": 0.10791015625
+    },
+    {
+      "names": [
+        "imperial_water_ice_v06_014",
+        "imperial_water_ice_v06_014Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialWaterIceV06/imperial_water_ice_v06_014.svg",
+      "sourceSHA256": "dc1b773bb84994d7bcdeda9b6370c2e753b08ef6109331fe7e7c41ff0f2730f0",
+      "cropX": 0.36721311475409835,
+      "cropY": 0.755859375,
+      "cropWidth": 0.26557377049180325,
+      "cropHeight": 0.2080078125,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialWaterIceV06_atlas_000",
+      "uvX": 0.654296875,
+      "uvY": 0.89404296875,
+      "uvWidth": 0.0791015625,
+      "uvHeight": 0.10400390625
+    },
+    {
+      "names": [
+        "imperial_water_ice_v06_017",
+        "imperial_water_ice_v06_017Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialWaterIceV06/imperial_water_ice_v06_017.svg",
+      "sourceSHA256": "190aef88911b18ceee59e38402c2e410cf29dbacdea50cd0564f63500ee359a7",
+      "cropX": 0.2901639344262295,
+      "cropY": 0.1171875,
+      "cropWidth": 0.14262295081967213,
+      "cropHeight": 0.150390625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialWaterIceV06_atlas_000",
+      "uvX": 0.7373046875,
+      "uvY": 0.9228515625,
+      "uvWidth": 0.04248046875,
+      "uvHeight": 0.0751953125
+    },
+    {
+      "names": [
+        "imperial_water_ice_v06_020",
+        "imperial_water_ice_v06_020Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialWaterIceV06/imperial_water_ice_v06_020.svg",
+      "sourceSHA256": "36ae07b9f323170ecc0d9b3abe3ef4b07a4e43e2d5d21521895254b792641b1b",
+      "cropX": 0.5672131147540984,
+      "cropY": 0.1171875,
+      "cropWidth": 0.14262295081967213,
+      "cropHeight": 0.150390625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialWaterIceV06_atlas_000",
+      "uvX": 0.78369140625,
+      "uvY": 0.9228515625,
+      "uvWidth": 0.04248046875,
+      "uvHeight": 0.0751953125
+    },
+    {
+      "names": [
+        "imperial_water_ice_v06_019",
+        "imperial_water_ice_v06_019Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialWaterIceV06/imperial_water_ice_v06_019.svg",
+      "sourceSHA256": "1b1eee8e3efaf885b62081d19ee32c9fb188bd11e73739be5493f8941d85b75b",
+      "cropX": 0.3114754098360656,
+      "cropY": 0.1181640625,
+      "cropWidth": 0.09672131147540984,
+      "cropHeight": 0.1337890625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialWaterIceV06_atlas_000",
+      "uvX": 0.830078125,
+      "uvY": 0.93115234375,
+      "uvWidth": 0.02880859375,
+      "uvHeight": 0.06689453125
+    },
+    {
+      "names": [
+        "imperial_water_ice_v06_022",
+        "imperial_water_ice_v06_022Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialWaterIceV06/imperial_water_ice_v06_022.svg",
+      "sourceSHA256": "9be5bd7b727793b7f1ba02e521f306ef68dcd51381e14321e2358ab111fc30f5",
+      "cropX": 0.5918032786885246,
+      "cropY": 0.1181640625,
+      "cropWidth": 0.09672131147540984,
+      "cropHeight": 0.1337890625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialWaterIceV06_atlas_000",
+      "uvX": 0.86279296875,
+      "uvY": 0.93115234375,
+      "uvWidth": 0.02880859375,
+      "uvHeight": 0.06689453125
+    },
+    {
+      "names": [
+        "imperial_water_ice_v06_000",
+        "imperial_water_ice_v06_000Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialWaterIceV06/imperial_water_ice_v06_000.svg",
+      "sourceSHA256": "57884a9093d38882f34ed5da120a109bc5e83aea35c4e64ff029d88d4b258bd8",
+      "cropX": 0.2180327868852459,
+      "cropY": 0.46875,
+      "cropWidth": 0.1377049180327869,
+      "cropHeight": 0.12109375,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialWaterIceV06_atlas_000",
+      "uvX": 0.8955078125,
+      "uvY": 0.9375,
+      "uvWidth": 0.041015625,
+      "uvHeight": 0.060546875
+    },
+    {
+      "names": [
+        "imperial_water_ice_v06_001",
+        "imperial_water_ice_v06_001Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialWaterIceV06/imperial_water_ice_v06_001.svg",
+      "sourceSHA256": "c9247229707e95c9b3e8bb139f363b668452e9a2e84c48d711ddff6b7a26ed34",
+      "cropX": 0.6442622950819672,
+      "cropY": 0.46875,
+      "cropWidth": 0.1377049180327869,
+      "cropHeight": 0.12109375,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialWaterIceV06_atlas_000",
+      "uvX": 0.9404296875,
+      "uvY": 0.9375,
+      "uvWidth": 0.041015625,
+      "uvHeight": 0.060546875
+    },
+    {
+      "names": [
+        "imperial_water_ice_v06_015",
+        "imperial_water_ice_v06_015Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialWaterIceV06/imperial_water_ice_v06_015.svg",
+      "sourceSHA256": "9955bdf74740019d4d80da69bb3a4d9beb7069a9e44f796d697ed164ff51dc4c",
+      "cropX": 0.2278688524590164,
+      "cropY": 0.7275390625,
+      "cropWidth": 0.17540983606557378,
+      "cropHeight": 0.1181640625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialWaterIceV06_atlas_000",
+      "uvX": 0.001953125,
+      "uvY": 0.61181640625,
+      "uvWidth": 0.05224609375,
+      "uvHeight": 0.05908203125
+    },
+    {
+      "names": [
+        "imperial_water_ice_v06_016",
+        "imperial_water_ice_v06_016Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialWaterIceV06/imperial_water_ice_v06_016.svg",
+      "sourceSHA256": "4cafcfe88582ea7946919f324f2fe983c62546079b764f4f52bb94b662c79d71",
+      "cropX": 0.5967213114754099,
+      "cropY": 0.7275390625,
+      "cropWidth": 0.17540983606557378,
+      "cropHeight": 0.1181640625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialWaterIceV06_atlas_000",
+      "uvX": 0.05810546875,
+      "uvY": 0.61181640625,
+      "uvWidth": 0.05224609375,
+      "uvHeight": 0.05908203125
+    },
+    {
+      "names": [
+        "imperial_water_ice_v06_023",
+        "imperial_water_ice_v06_023Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialWaterIceV06/imperial_water_ice_v06_023.svg",
+      "sourceSHA256": "26162860ef8e30fc56653932d2b24fd92349f07f470ab8ad0ec007eb4bb0617c",
+      "cropX": 0.44426229508196724,
+      "cropY": 0.126953125,
+      "cropWidth": 0.11147540983606558,
+      "cropHeight": 0.1142578125,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialWaterIceV06_atlas_000",
+      "uvX": 0.1142578125,
+      "uvY": 0.61376953125,
+      "uvWidth": 0.033203125,
+      "uvHeight": 0.05712890625
+    },
+    {
+      "names": [
+        "imperial_water_ice_v06_003",
+        "imperial_water_ice_v06_003Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialWaterIceV06/imperial_water_ice_v06_003.svg",
+      "sourceSHA256": "9f8ed8209ecefdc868644a6bd37d6bb11e11e2e11ef09f9d321aa867f0f85ab8",
+      "cropX": 0.28688524590163933,
+      "cropY": 0.1923828125,
+      "cropWidth": 0.14918032786885246,
+      "cropHeight": 0.1103515625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialWaterIceV06_atlas_000",
+      "uvX": 0.1513671875,
+      "uvY": 0.61572265625,
+      "uvWidth": 0.04443359375,
+      "uvHeight": 0.05517578125
+    },
+    {
+      "names": [
+        "imperial_water_ice_v06_004",
+        "imperial_water_ice_v06_004Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialWaterIceV06/imperial_water_ice_v06_004.svg",
+      "sourceSHA256": "5560a8bd340f28433933225a10af44196035fd4724caeecbc5d1fc151df4e440",
+      "cropX": 0.5639344262295082,
+      "cropY": 0.1923828125,
+      "cropWidth": 0.14918032786885246,
+      "cropHeight": 0.1103515625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialWaterIceV06_atlas_000",
+      "uvX": 0.19970703125,
+      "uvY": 0.61572265625,
+      "uvWidth": 0.04443359375,
+      "uvHeight": 0.05517578125
+    },
+    {
+      "names": [
+        "imperial_water_ice_v06_018",
+        "imperial_water_ice_v06_018Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialWaterIceV06/imperial_water_ice_v06_018.svg",
+      "sourceSHA256": "65623014e8f8a199eeb85fd9915955262a00508f637a7e45c8f9ec3ce315d148",
+      "cropX": 0.33114754098360655,
+      "cropY": 0.08984375,
+      "cropWidth": 0.05901639344262295,
+      "cropHeight": 0.046875,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialWaterIceV06_atlas_000",
+      "uvX": 0.248046875,
+      "uvY": 0.6474609375,
+      "uvWidth": 0.017578125,
+      "uvHeight": 0.0234375
+    },
+    {
+      "names": [
+        "imperial_water_ice_v06_021",
+        "imperial_water_ice_v06_021Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ImperialWaterIceV06/imperial_water_ice_v06_021.svg",
+      "sourceSHA256": "6bb68fc6729d33e5dc9b42516d6f60615d9bbb3145f73bd43cca848ccba27a60",
+      "cropX": 0.6098360655737705,
+      "cropY": 0.08984375,
+      "cropWidth": 0.05901639344262295,
+      "cropHeight": 0.046875,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ImperialWaterIceV06_atlas_000",
+      "uvX": 0.26953125,
+      "uvY": 0.6474609375,
+      "uvWidth": 0.017578125,
+      "uvHeight": 0.0234375
+    },
+    {
+      "names": [
+        "player_capsule_v45_layer_021_shell",
+        "player_capsule_v45_layer_021_shellSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/PlayerCapsuleV45/player_capsule_v45_layer_021_shell.svg",
+      "sourceSHA256": "a4bcad36d259f678f4a456841c35f30b0724068893357534b612185177f812d6",
+      "cropX": 0.21986970684039087,
+      "cropY": 0.1484375,
+      "cropWidth": 0.5602605863192183,
+      "cropHeight": 0.8134765625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/PlayerCapsuleV45_atlas_000",
+      "uvX": 0.001953125,
+      "uvY": 0.59130859375,
+      "uvWidth": 0.16796875,
+      "uvHeight": 0.40673828125
+    },
+    {
+      "names": [
+        "player_capsule_v45_layer_034_surface_wear",
+        "player_capsule_v45_layer_034_surface_wearSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/PlayerCapsuleV45/player_capsule_v45_layer_034_surface_wear.svg",
+      "sourceSHA256": "d97cd7e604bdd60f8ad60d4fc854a199dde9124ac9853f7f0323a432def5a80a",
+      "cropX": 0.2687296416938111,
+      "cropY": 0.177734375,
+      "cropWidth": 0.44625407166123776,
+      "cropHeight": 0.7490234375,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/PlayerCapsuleV45_atlas_000",
+      "uvX": 0.173828125,
+      "uvY": 0.62353515625,
+      "uvWidth": 0.1337890625,
+      "uvHeight": 0.37451171875
+    },
+    {
+      "names": [
+        "player_capsule_v45_layer_027_painted_finish",
+        "player_capsule_v45_layer_027_painted_finishSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/PlayerCapsuleV45/player_capsule_v45_layer_027_painted_finish.svg",
+      "sourceSHA256": "35a7b63632c78635eb4b562ab7c12f08f02fa8fc07153cf99d5f38f1fa4cb34e",
+      "cropX": 0.34039087947882735,
+      "cropY": 0.3125,
+      "cropWidth": 0.31758957654723124,
+      "cropHeight": 0.6171875,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/PlayerCapsuleV45_atlas_000",
+      "uvX": 0.3115234375,
+      "uvY": 0.689453125,
+      "uvWidth": 0.09521484375,
+      "uvHeight": 0.30859375
+    },
+    {
+      "names": [
+        "player_capsule_v45_layer_024_reaction_ports",
+        "player_capsule_v45_layer_024_reaction_portsSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/PlayerCapsuleV45/player_capsule_v45_layer_024_reaction_ports.svg",
+      "sourceSHA256": "b4f056ce56ec23906543568d55c62e5b8b5f3716f9b059da04085e80911a465c",
+      "cropX": 0.23127035830618892,
+      "cropY": 0.279296875,
+      "cropWidth": 0.5374592833876222,
+      "cropHeight": 0.5107421875,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/PlayerCapsuleV45_atlas_000",
+      "uvX": 0.41064453125,
+      "uvY": 0.74267578125,
+      "uvWidth": 0.1611328125,
+      "uvHeight": 0.25537109375
+    },
+    {
+      "names": [
+        "player_capsule_v45_layer_028_bare_finish",
+        "player_capsule_v45_layer_028_bare_finishSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/PlayerCapsuleV45/player_capsule_v45_layer_028_bare_finish.svg",
+      "sourceSHA256": "8c76520f061cf53cc0172f09e2ae391b631156e0ff2837f2ee3841c982934bfb",
+      "cropX": 0.26547231270358307,
+      "cropY": 0.373046875,
+      "cropWidth": 0.46579804560260585,
+      "cropHeight": 0.46875,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/PlayerCapsuleV45_atlas_000",
+      "uvX": 0.57568359375,
+      "uvY": 0.763671875,
+      "uvWidth": 0.1396484375,
+      "uvHeight": 0.234375
+    },
+    {
+      "names": [
+        "player_capsule_v45_layer_031_hatch",
+        "player_capsule_v45_layer_031_hatchSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/PlayerCapsuleV45/player_capsule_v45_layer_031_hatch.svg",
+      "sourceSHA256": "42dbea8074adce0117c74f5042185fd9c244ba1d982300f3c4d414783df78322",
+      "cropX": 0.33876221498371334,
+      "cropY": 0.41015625,
+      "cropWidth": 0.32247557003257327,
+      "cropHeight": 0.3935546875,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/PlayerCapsuleV45_atlas_000",
+      "uvX": 0.71923828125,
+      "uvY": 0.80126953125,
+      "uvWidth": 0.0966796875,
+      "uvHeight": 0.19677734375
+    },
+    {
+      "names": [
+        "player_capsule_v45_layer_030_side_pods",
+        "player_capsule_v45_layer_030_side_podsSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/PlayerCapsuleV45/player_capsule_v45_layer_030_side_pods.svg",
+      "sourceSHA256": "f96b3d782985ec0f4b35c50d16c5bf2f37f8fd1b27262a779160c3c1497b57a3",
+      "cropX": 0.11237785016286644,
+      "cropY": 0.341796875,
+      "cropWidth": 0.7752442996742671,
+      "cropHeight": 0.2177734375,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/PlayerCapsuleV45_atlas_000",
+      "uvX": 0.001953125,
+      "uvY": 0.478515625,
+      "uvWidth": 0.232421875,
+      "uvHeight": 0.10888671875
+    },
+    {
+      "names": [
+        "player_capsule_v45_layer_032_nose_window",
+        "player_capsule_v45_layer_032_nose_windowSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/PlayerCapsuleV45/player_capsule_v45_layer_032_nose_window.svg",
+      "sourceSHA256": "458431ef96140d5a07b5efec175ef59467b32ca9b0438b51dd1bac96155f99c3",
+      "cropX": 0.38762214983713356,
+      "cropY": 0.7939453125,
+      "cropWidth": 0.22312703583061888,
+      "cropHeight": 0.1845703125,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/PlayerCapsuleV45_atlas_000",
+      "uvX": 0.23828125,
+      "uvY": 0.4951171875,
+      "uvWidth": 0.06689453125,
+      "uvHeight": 0.09228515625
+    },
+    {
+      "names": [
+        "player_capsule_v45_layer_007_pod_mounts_behind",
+        "player_capsule_v45_layer_007_pod_mounts_behindSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/PlayerCapsuleV45/player_capsule_v45_layer_007_pod_mounts_behind.svg",
+      "sourceSHA256": "9bc935adebfaabc0c38e31eabf4b97ff705e5fe7307057079524bae13d55d55e",
+      "cropX": 0.18892508143322476,
+      "cropY": 0.365234375,
+      "cropWidth": 0.6221498371335505,
+      "cropHeight": 0.1787109375,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/PlayerCapsuleV45_atlas_000",
+      "uvX": 0.30908203125,
+      "uvY": 0.498046875,
+      "uvWidth": 0.1865234375,
+      "uvHeight": 0.08935546875
+    },
+    {
+      "names": [
+        "player_capsule_v45_layer_000_engine_body",
+        "player_capsule_v45_layer_000_engine_bodySprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/PlayerCapsuleV45/player_capsule_v45_layer_000_engine_body.svg",
+      "sourceSHA256": "a9b313f9cb99bb743a0919483b902bf3d808d4ae700a16dee9721a9c4f46d0ee",
+      "cropX": 0.30293159609120524,
+      "cropY": 0.041015625,
+      "cropWidth": 0.3941368078175896,
+      "cropHeight": 0.15625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/PlayerCapsuleV45_atlas_000",
+      "uvX": 0.49951171875,
+      "uvY": 0.50927734375,
+      "uvWidth": 0.1181640625,
+      "uvHeight": 0.078125
+    },
+    {
+      "names": [
+        "player_capsule_v45_layer_029_pod_visible_mounts",
+        "player_capsule_v45_layer_029_pod_visible_mountsSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/PlayerCapsuleV45/player_capsule_v45_layer_029_pod_visible_mounts.svg",
+      "sourceSHA256": "b0230d8f20455063007f113a30159dd0a9b5ef5450b6016395183554b914a353",
+      "cropX": 0.21009771986970685,
+      "cropY": 0.3798828125,
+      "cropWidth": 0.5798045602605864,
+      "cropHeight": 0.134765625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/PlayerCapsuleV45_atlas_000",
+      "uvX": 0.62158203125,
+      "uvY": 0.52001953125,
+      "uvWidth": 0.173828125,
+      "uvHeight": 0.0673828125
+    },
+    {
+      "names": [
+        "player_capsule_v45_layer_033_tail_access",
+        "player_capsule_v45_layer_033_tail_accessSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/PlayerCapsuleV45/player_capsule_v45_layer_033_tail_access.svg",
+      "sourceSHA256": "1bd658f53cd8907f1dd80488c76f67aafd6ef90edc610bf953d4b693b3b0bd1f",
+      "cropX": 0.34527687296416937,
+      "cropY": 0.1953125,
+      "cropWidth": 0.26384364820846906,
+      "cropHeight": 0.0966796875,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/PlayerCapsuleV45_atlas_000",
+      "uvX": 0.79931640625,
+      "uvY": 0.5390625,
+      "uvWidth": 0.0791015625,
+      "uvHeight": 0.04833984375
+    },
+    {
+      "names": [
+        "player_capsule_v45_layer_008_aft_carrier",
+        "player_capsule_v45_layer_008_aft_carrierSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/PlayerCapsuleV45/player_capsule_v45_layer_008_aft_carrier.svg",
+      "sourceSHA256": "3f908d94579a92c47098852f03e15ceb478ad478fae9060b19c55158dc631309",
+      "cropX": 0.31433224755700323,
+      "cropY": 0.125,
+      "cropWidth": 0.3713355048859935,
+      "cropHeight": 0.0947265625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/PlayerCapsuleV45_atlas_000",
+      "uvX": 0.88232421875,
+      "uvY": 0.5400390625,
+      "uvWidth": 0.111328125,
+      "uvHeight": 0.04736328125
+    },
+    {
+      "names": [
+        "player_capsule_v45_layer_015_left_radiator",
+        "player_capsule_v45_layer_015_left_radiatorSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/PlayerCapsuleV45/player_capsule_v45_layer_015_left_radiator.svg",
+      "sourceSHA256": "cd9514cea0207e2d39cd3b2679ffb77148e5fac23208eab76459adf4dce0e61f",
+      "cropX": 0.15798045602605862,
+      "cropY": 0.2578125,
+      "cropWidth": 0.10586319218241043,
+      "cropHeight": 0.076171875,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/PlayerCapsuleV45_atlas_000",
+      "uvX": 0.001953125,
+      "uvY": 0.4365234375,
+      "uvWidth": 0.03173828125,
+      "uvHeight": 0.0380859375
+    },
+    {
+      "names": [
+        "player_capsule_v45_layer_016_right_radiator",
+        "player_capsule_v45_layer_016_right_radiatorSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/PlayerCapsuleV45/player_capsule_v45_layer_016_right_radiator.svg",
+      "sourceSHA256": "44a46783dcd396cb772e7a1721a632b437c04b5c3864d2bdd0987129bb74262f",
+      "cropX": 0.7361563517915309,
+      "cropY": 0.2578125,
+      "cropWidth": 0.10586319218241043,
+      "cropHeight": 0.076171875,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/PlayerCapsuleV45_atlas_000",
+      "uvX": 0.03759765625,
+      "uvY": 0.4365234375,
+      "uvWidth": 0.03173828125,
+      "uvHeight": 0.0380859375
+    },
+    {
+      "names": [
+        "player_capsule_v45_layer_019_left_aft_wing",
+        "player_capsule_v45_layer_019_left_aft_wingSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/PlayerCapsuleV45/player_capsule_v45_layer_019_left_aft_wing.svg",
+      "sourceSHA256": "6e4570d671207351545a27f57bef8dc5fbfdfc6dedaeea46849b4700aae76c89",
+      "cropX": 0.07654723127035831,
+      "cropY": 0.1689453125,
+      "cropWidth": 0.21498371335504887,
+      "cropHeight": 0.072265625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/PlayerCapsuleV45_atlas_000",
+      "uvX": 0.0732421875,
+      "uvY": 0.4384765625,
+      "uvWidth": 0.064453125,
+      "uvHeight": 0.0361328125
+    },
+    {
+      "names": [
+        "player_capsule_v45_layer_020_right_aft_wing",
+        "player_capsule_v45_layer_020_right_aft_wingSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/PlayerCapsuleV45/player_capsule_v45_layer_020_right_aft_wing.svg",
+      "sourceSHA256": "7d5b55297ed54c31354322252ada10854def1ce17cfecd59f06cc0ef419fd1df",
+      "cropX": 0.7084690553745928,
+      "cropY": 0.1689453125,
+      "cropWidth": 0.21498371335504887,
+      "cropHeight": 0.072265625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/PlayerCapsuleV45_atlas_000",
+      "uvX": 0.1416015625,
+      "uvY": 0.4384765625,
+      "uvWidth": 0.064453125,
+      "uvHeight": 0.0361328125
+    },
+    {
+      "names": [
+        "player_capsule_v45_layer_017_left_probe",
+        "player_capsule_v45_layer_017_left_probeSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/PlayerCapsuleV45/player_capsule_v45_layer_017_left_probe.svg",
+      "sourceSHA256": "f75f34e2b251d0edff37e94289097b8d9dbfd56d1d221fce80b22b0cb5f7950c",
+      "cropX": 0.40390879478827363,
+      "cropY": 0.8486328125,
+      "cropWidth": 0.06677524429967427,
+      "cropHeight": 0.064453125,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/PlayerCapsuleV45_atlas_000",
+      "uvX": 0.2099609375,
+      "uvY": 0.4423828125,
+      "uvWidth": 0.02001953125,
+      "uvHeight": 0.0322265625
+    },
+    {
+      "names": [
+        "player_capsule_v45_layer_018_right_probe",
+        "player_capsule_v45_layer_018_right_probeSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/PlayerCapsuleV45/player_capsule_v45_layer_018_right_probe.svg",
+      "sourceSHA256": "a30733ef6cae87598b445d6fac91cd2fc736be921196bc970740f53b337c0006",
+      "cropX": 0.5293159609120521,
+      "cropY": 0.8486328125,
+      "cropWidth": 0.06677524429967427,
+      "cropHeight": 0.064453125,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/PlayerCapsuleV45_atlas_000",
+      "uvX": 0.23388671875,
+      "uvY": 0.4423828125,
+      "uvWidth": 0.02001953125,
+      "uvHeight": 0.0322265625
+    },
+    {
+      "names": [
+        "player_capsule_v45_layer_026_grab_handles",
+        "player_capsule_v45_layer_026_grab_handlesSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/PlayerCapsuleV45/player_capsule_v45_layer_026_grab_handles.svg",
+      "sourceSHA256": "4e6239ec6c8ed2424e02277e7af394aa8540704aa5470e422ba1b1547fe79f6d",
+      "cropX": 0.22149837133550487,
+      "cropY": 0.6357421875,
+      "cropWidth": 0.5570032573289903,
+      "cropHeight": 0.060546875,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/PlayerCapsuleV45_atlas_000",
+      "uvX": 0.2578125,
+      "uvY": 0.4443359375,
+      "uvWidth": 0.1669921875,
+      "uvHeight": 0.0302734375
+    },
+    {
+      "names": [
+        "player_capsule_v45_layer_009_left_fin",
+        "player_capsule_v45_layer_009_left_finSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/PlayerCapsuleV45/player_capsule_v45_layer_009_left_fin.svg",
+      "sourceSHA256": "fddf726ca04df24541e0a3b8667955c9d517ef01c18272b294376892515d7d44",
+      "cropX": 0.048859934853420196,
+      "cropY": 0.541015625,
+      "cropWidth": 0.2263843648208469,
+      "cropHeight": 0.060546875,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/PlayerCapsuleV45_atlas_000",
+      "uvX": 0.4287109375,
+      "uvY": 0.4443359375,
+      "uvWidth": 0.06787109375,
+      "uvHeight": 0.0302734375
+    },
+    {
+      "names": [
+        "player_capsule_v45_layer_010_right_fin",
+        "player_capsule_v45_layer_010_right_finSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/PlayerCapsuleV45/player_capsule_v45_layer_010_right_fin.svg",
+      "sourceSHA256": "3a2d53947ca5de5d66de6a39e3c47a493a437633a03380a6c1fd38cf717a369d",
+      "cropX": 0.7247557003257329,
+      "cropY": 0.541015625,
+      "cropWidth": 0.2263843648208469,
+      "cropHeight": 0.060546875,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/PlayerCapsuleV45_atlas_000",
+      "uvX": 0.50048828125,
+      "uvY": 0.4443359375,
+      "uvWidth": 0.06787109375,
+      "uvHeight": 0.0302734375
+    },
+    {
+      "names": [
+        "player_capsule_v45_layer_002_engine_flame_right",
+        "player_capsule_v45_layer_002_engine_flame_rightSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/PlayerCapsuleV45/player_capsule_v45_layer_002_engine_flame_right.svg",
+      "sourceSHA256": "ed1898f6f6b595547c98667666c6b50494c1c42c5e9d8203246d8357c9b90f40",
+      "cropX": 0.6156351791530945,
+      "cropY": 0.015625,
+      "cropWidth": 0.03908794788273615,
+      "cropHeight": 0.0576171875,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/PlayerCapsuleV45_atlas_000",
+      "uvX": 0.572265625,
+      "uvY": 0.44580078125,
+      "uvWidth": 0.01171875,
+      "uvHeight": 0.02880859375
+    },
+    {
+      "names": [
+        "player_capsule_v45_layer_001_engine_flame_left",
+        "player_capsule_v45_layer_001_engine_flame_leftSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/PlayerCapsuleV45/player_capsule_v45_layer_001_engine_flame_left.svg",
+      "sourceSHA256": "52d8d2c357f44444ceef96ad95d6452b2221e77b87e11e99010523bcfc653451",
+      "cropX": 0.34527687296416937,
+      "cropY": 0.015625,
+      "cropWidth": 0.03745928338762215,
+      "cropHeight": 0.0576171875,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/PlayerCapsuleV45_atlas_000",
+      "uvX": 0.587890625,
+      "uvY": 0.44580078125,
+      "uvWidth": 0.01123046875,
+      "uvHeight": 0.02880859375
+    },
+    {
+      "names": [
+        "player_capsule_v45_layer_022_aft_wing_slot_covers",
+        "player_capsule_v45_layer_022_aft_wing_slot_coversSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/PlayerCapsuleV45/player_capsule_v45_layer_022_aft_wing_slot_covers.svg",
+      "sourceSHA256": "83fd8c1502daa8b36aa08ad296ca1595d64d72bf6f54a59cf7108691e18528bb",
+      "cropX": 0.255700325732899,
+      "cropY": 0.1904296875,
+      "cropWidth": 0.48859934853420195,
+      "cropHeight": 0.052734375,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/PlayerCapsuleV45_atlas_000",
+      "uvX": 0.60302734375,
+      "uvY": 0.4482421875,
+      "uvWidth": 0.146484375,
+      "uvHeight": 0.0263671875
+    },
+    {
+      "names": [
+        "player_capsule_v45_layer_003_engine_flame_center",
+        "player_capsule_v45_layer_003_engine_flame_centerSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/PlayerCapsuleV45/player_capsule_v45_layer_003_engine_flame_center.svg",
+      "sourceSHA256": "9880d7f11a04a83e37518da3b99d6450a2a401255b5cac0b59c4d7ef6acf6384",
+      "cropX": 0.4788273615635179,
+      "cropY": 0.0,
+      "cropWidth": 0.04071661237785016,
+      "cropHeight": 0.0517578125,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/PlayerCapsuleV45_atlas_000",
+      "uvX": 0.75341796875,
+      "uvY": 0.44873046875,
+      "uvWidth": 0.01220703125,
+      "uvHeight": 0.02587890625
+    },
+    {
+      "names": [
+        "player_capsule_v45_layer_025_fin_hinge_covers",
+        "player_capsule_v45_layer_025_fin_hinge_coversSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/PlayerCapsuleV45/player_capsule_v45_layer_025_fin_hinge_covers.svg",
+      "sourceSHA256": "2bd20dd205db95298d616931d4bde318f31e41f16eee0d690fa57daab9cf7b1f",
+      "cropX": 0.23127035830618892,
+      "cropY": 0.556640625,
+      "cropWidth": 0.5374592833876222,
+      "cropHeight": 0.0400390625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/PlayerCapsuleV45_atlas_000",
+      "uvX": 0.76953125,
+      "uvY": 0.45458984375,
+      "uvWidth": 0.1611328125,
+      "uvHeight": 0.02001953125
+    },
+    {
+      "names": [
+        "player_capsule_v45_layer_023_radiator_root_covers",
+        "player_capsule_v45_layer_023_radiator_root_coversSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/PlayerCapsuleV45/player_capsule_v45_layer_023_radiator_root_covers.svg",
+      "sourceSHA256": "f30f73d1a94150912ebbbdc4500d04a9d03dca5d272ddd86ec091e45e0dd6277",
+      "cropX": 0.23941368078175895,
+      "cropY": 0.291015625,
+      "cropWidth": 0.5211726384364821,
+      "cropHeight": 0.0283203125,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/PlayerCapsuleV45_atlas_000",
+      "uvX": 0.001953125,
+      "uvY": 0.41845703125,
+      "uvWidth": 0.15625,
+      "uvHeight": 0.01416015625
+    },
+    {
+      "names": [
+        "player_capsule_v45_layer_006_engine_front_lip_center",
+        "player_capsule_v45_layer_006_engine_front_lip_centerSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/PlayerCapsuleV45/player_capsule_v45_layer_006_engine_front_lip_center.svg",
+      "sourceSHA256": "6445c2cbbf4104301cec0edc72fdc5392a5a9dd3c99818995791b07e2a31b2f0",
+      "cropX": 0.4592833876221498,
+      "cropY": 0.0390625,
+      "cropWidth": 0.08143322475570032,
+      "cropHeight": 0.015625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/PlayerCapsuleV45_atlas_000",
+      "uvX": 0.162109375,
+      "uvY": 0.4248046875,
+      "uvWidth": 0.0244140625,
+      "uvHeight": 0.0078125
+    },
+    {
+      "names": [
+        "player_capsule_v45_layer_004_engine_front_lip_left",
+        "player_capsule_v45_layer_004_engine_front_lip_leftSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/PlayerCapsuleV45/player_capsule_v45_layer_004_engine_front_lip_left.svg",
+      "sourceSHA256": "745fa170910ab2e0d83552908a1fe08f166afcdc774dd41bcb6fe912fa4e6bbc",
+      "cropX": 0.3257328990228013,
+      "cropY": 0.0615234375,
+      "cropWidth": 0.07654723127035831,
+      "cropHeight": 0.015625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/PlayerCapsuleV45_atlas_000",
+      "uvX": 0.1904296875,
+      "uvY": 0.4248046875,
+      "uvWidth": 0.02294921875,
+      "uvHeight": 0.0078125
+    },
+    {
+      "names": [
+        "player_capsule_v45_layer_005_engine_front_lip_right",
+        "player_capsule_v45_layer_005_engine_front_lip_rightSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/PlayerCapsuleV45/player_capsule_v45_layer_005_engine_front_lip_right.svg",
+      "sourceSHA256": "a965d3f15111961208def919cc6511a645ae21f3ac0efbb4e91832c5be127e5d",
+      "cropX": 0.5977198697068404,
+      "cropY": 0.0615234375,
+      "cropWidth": 0.07654723127035831,
+      "cropHeight": 0.015625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/PlayerCapsuleV45_atlas_000",
+      "uvX": 0.21728515625,
+      "uvY": 0.4248046875,
+      "uvWidth": 0.02294921875,
+      "uvHeight": 0.0078125
+    },
+    {
+      "names": [
+        "player_capsule_v45_layer_011_jet_left_fore",
+        "player_capsule_v45_layer_011_jet_left_foreSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/PlayerCapsuleV45/player_capsule_v45_layer_011_jet_left_fore.svg",
+      "sourceSHA256": "3525a3afca36e5c0fd094b0f030f3d52200d4826ec3aede4415dfd37e39537f5",
+      "cropX": 0.18566775244299674,
+      "cropY": 0.7763671875,
+      "cropWidth": 0.06026058631921824,
+      "cropHeight": 0.0126953125,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/PlayerCapsuleV45_atlas_000",
+      "uvX": 0.244140625,
+      "uvY": 0.42626953125,
+      "uvWidth": 0.01806640625,
+      "uvHeight": 0.00634765625
+    },
+    {
+      "names": [
+        "player_capsule_v45_layer_012_jet_left_aft",
+        "player_capsule_v45_layer_012_jet_left_aftSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/PlayerCapsuleV45/player_capsule_v45_layer_012_jet_left_aft.svg",
+      "sourceSHA256": "e58c95b1ed6184be77a0ed73ede888886668fba60ef60ca51ea610c76b2338b8",
+      "cropX": 0.18566775244299674,
+      "cropY": 0.28125,
+      "cropWidth": 0.06026058631921824,
+      "cropHeight": 0.0126953125,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/PlayerCapsuleV45_atlas_000",
+      "uvX": 0.26611328125,
+      "uvY": 0.42626953125,
+      "uvWidth": 0.01806640625,
+      "uvHeight": 0.00634765625
+    },
+    {
+      "names": [
+        "player_capsule_v45_layer_013_jet_right_fore",
+        "player_capsule_v45_layer_013_jet_right_foreSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/PlayerCapsuleV45/player_capsule_v45_layer_013_jet_right_fore.svg",
+      "sourceSHA256": "475f5a5d6a57726bc16b1387f6918f2484537659377a873832c9b3f53a96a1e3",
+      "cropX": 0.754071661237785,
+      "cropY": 0.7763671875,
+      "cropWidth": 0.06026058631921824,
+      "cropHeight": 0.0126953125,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/PlayerCapsuleV45_atlas_000",
+      "uvX": 0.2880859375,
+      "uvY": 0.42626953125,
+      "uvWidth": 0.01806640625,
+      "uvHeight": 0.00634765625
+    },
+    {
+      "names": [
+        "player_capsule_v45_layer_014_jet_right_aft",
+        "player_capsule_v45_layer_014_jet_right_aftSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/PlayerCapsuleV45/player_capsule_v45_layer_014_jet_right_aft.svg",
+      "sourceSHA256": "09571939070f37ed49f149288a75e20263b4cf7b9e038592764869ad3be0d873",
+      "cropX": 0.754071661237785,
+      "cropY": 0.28125,
+      "cropWidth": 0.06026058631921824,
+      "cropHeight": 0.0126953125,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/PlayerCapsuleV45_atlas_000",
+      "uvX": 0.31005859375,
+      "uvY": 0.42626953125,
+      "uvWidth": 0.01806640625,
+      "uvHeight": 0.00634765625
+    },
+    {
+      "names": [
+        "scrap_capsule_v33_010_02_main_hull",
+        "scrap_capsule_v33_010_02_main_hullSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ScrapCapsuleV33/scrap_capsule_v33_010_02_main_hull.svg",
+      "sourceSHA256": "94f639463667ad68090cbe5b3f71048505f1f7868750ed636993ade38ed228a1",
+      "cropX": 0.20937042459736457,
+      "cropY": 0.130859375,
+      "cropWidth": 0.5812591508052709,
+      "cropHeight": 0.787109375,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ScrapCapsuleV33_atlas_000",
+      "uvX": 0.001953125,
+      "uvY": 0.6044921875,
+      "uvWidth": 0.19384765625,
+      "uvHeight": 0.3935546875
+    },
+    {
+      "names": [
+        "scrap_capsule_v33_013_global_body_volume27",
+        "scrap_capsule_v33_013_global_body_volume27Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ScrapCapsuleV33/scrap_capsule_v33_013_global_body_volume27.svg",
+      "sourceSHA256": "475f1fc8ba2d6fb6717f9a93aae24043b4d6a824a4d18ad8dd2db4922804cd3e",
+      "cropX": 0.212298682284041,
+      "cropY": 0.1318359375,
+      "cropWidth": 0.575402635431918,
+      "cropHeight": 0.78515625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ScrapCapsuleV33_atlas_000",
+      "uvX": 0.19970703125,
+      "uvY": 0.60546875,
+      "uvWidth": 0.19189453125,
+      "uvHeight": 0.392578125
+    },
+    {
+      "names": [
+        "scrap_capsule_v33_011_03_repaired_coating",
+        "scrap_capsule_v33_011_03_repaired_coatingSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ScrapCapsuleV33/scrap_capsule_v33_011_03_repaired_coating.svg",
+      "sourceSHA256": "e4921be85a5ce05b2eaa91a20780b46dc9970870ef6c3db6afd8ee64973c3e6e",
+      "cropX": 0.23865300146412885,
+      "cropY": 0.142578125,
+      "cropWidth": 0.5226939970717424,
+      "cropHeight": 0.7587890625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ScrapCapsuleV33_atlas_000",
+      "uvX": 0.3955078125,
+      "uvY": 0.61865234375,
+      "uvWidth": 0.17431640625,
+      "uvHeight": 0.37939453125
+    },
+    {
+      "names": [
+        "scrap_capsule_v33_014_shell_edge_reflection20",
+        "scrap_capsule_v33_014_shell_edge_reflection20Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ScrapCapsuleV33/scrap_capsule_v33_014_shell_edge_reflection20.svg",
+      "sourceSHA256": "b81629e797b987643b19674bc8e780283053d4d49ca7e1927a8b83a3cb95b90f",
+      "cropX": 0.21815519765739386,
+      "cropY": 0.1513671875,
+      "cropWidth": 0.5622254758418741,
+      "cropHeight": 0.6708984375,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ScrapCapsuleV33_atlas_000",
+      "uvX": 0.57373046875,
+      "uvY": 0.66259765625,
+      "uvWidth": 0.1875,
+      "uvHeight": 0.33544921875
+    },
+    {
+      "names": [
+        "scrap_capsule_v33_033_15_shell_fasteners",
+        "scrap_capsule_v33_033_15_shell_fastenersSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ScrapCapsuleV33/scrap_capsule_v33_033_15_shell_fasteners.svg",
+      "sourceSHA256": "96e5809764034e16afb3019e38e2efe82152a644979e84f6c5b1f1a3ae8a3e95",
+      "cropX": 0.25036603221083453,
+      "cropY": 0.1708984375,
+      "cropWidth": 0.5051244509516838,
+      "cropHeight": 0.6455078125,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ScrapCapsuleV33_atlas_000",
+      "uvX": 0.76513671875,
+      "uvY": 0.67529296875,
+      "uvWidth": 0.16845703125,
+      "uvHeight": 0.32275390625
+    },
+    {
+      "names": [
+        "scrap_capsule_v33_012_formed_shell_ribs28",
+        "scrap_capsule_v33_012_formed_shell_ribs28Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ScrapCapsuleV33/scrap_capsule_v33_012_formed_shell_ribs28.svg",
+      "sourceSHA256": "10689eb314c15be518a4a37b1ff362c8c46aeb714cf1f0ef0b188da7f9b042db",
+      "cropX": 0.27232796486090777,
+      "cropY": 0.1806640625,
+      "cropWidth": 0.45534407027818447,
+      "cropHeight": 0.626953125,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ScrapCapsuleV33_atlas_000",
+      "uvX": 0.001953125,
+      "uvY": 0.287109375,
+      "uvWidth": 0.15185546875,
+      "uvHeight": 0.3134765625
+    },
+    {
+      "names": [
+        "scrap_capsule_v33_016_04_seams_and_straps",
+        "scrap_capsule_v33_016_04_seams_and_strapsSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ScrapCapsuleV33/scrap_capsule_v33_016_04_seams_and_straps.svg",
+      "sourceSHA256": "0db6d7cbd9cc8282708f161d545dc401907d46db778f11656f6ee8f96169bdd6",
+      "cropX": 0.2240117130307467,
+      "cropY": 0.197265625,
+      "cropWidth": 0.4992679355783309,
+      "cropHeight": 0.5859375,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ScrapCapsuleV33_atlas_000",
+      "uvX": 0.15771484375,
+      "uvY": 0.3076171875,
+      "uvWidth": 0.16650390625,
+      "uvHeight": 0.29296875
+    },
+    {
+      "names": [
+        "scrap_capsule_v33_040_panel_root_collars13",
+        "scrap_capsule_v33_040_panel_root_collars13Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ScrapCapsuleV33/scrap_capsule_v33_040_panel_root_collars13.svg",
+      "sourceSHA256": "c7a2ca9c65bc08abc32be404c3809c699fe6de1a3ce5fc1c7c7c1d465bf520f6",
+      "cropX": 0.2342606149341142,
+      "cropY": 0.205078125,
+      "cropWidth": 0.5314787701317716,
+      "cropHeight": 0.4970703125,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ScrapCapsuleV33_atlas_000",
+      "uvX": 0.328125,
+      "uvY": 0.35205078125,
+      "uvWidth": 0.17724609375,
+      "uvHeight": 0.24853515625
+    },
+    {
+      "names": [
+        "scrap_capsule_v33_022_hatch_complete03",
+        "scrap_capsule_v33_022_hatch_complete03Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ScrapCapsuleV33/scrap_capsule_v33_022_hatch_complete03.svg",
+      "sourceSHA256": "a724b10b95cfd640fe22e942ea9368cb34494cc78dfcc57d41f11f3fa2a999af",
+      "cropX": 0.29428989751098095,
+      "cropY": 0.349609375,
+      "cropWidth": 0.38945827232796487,
+      "cropHeight": 0.333984375,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ScrapCapsuleV33_atlas_000",
+      "uvX": 0.50927734375,
+      "uvY": 0.43359375,
+      "uvWidth": 0.1298828125,
+      "uvHeight": 0.1669921875
+    },
+    {
+      "names": [
+        "scrap_capsule_v33_025_12_service_mounts_and_feeds04",
+        "scrap_capsule_v33_025_12_service_mounts_and_feeds04Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ScrapCapsuleV33/scrap_capsule_v33_025_12_service_mounts_and_feeds04.svg",
+      "sourceSHA256": "42567c60e2919229d7509a163eb80e301f6a7c35466cad846165f8a300042ba4",
+      "cropX": 0.212298682284041,
+      "cropY": 0.279296875,
+      "cropWidth": 0.582723279648609,
+      "cropHeight": 0.208984375,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ScrapCapsuleV33_atlas_000",
+      "uvX": 0.64306640625,
+      "uvY": 0.49609375,
+      "uvWidth": 0.1943359375,
+      "uvHeight": 0.1044921875
+    },
+    {
+      "names": [
+        "scrap_capsule_v33_020_upgrade09_05_left_cable_conduit",
+        "scrap_capsule_v33_020_upgrade09_05_left_cable_conduitSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ScrapCapsuleV33/scrap_capsule_v33_020_upgrade09_05_left_cable_conduit.svg",
+      "sourceSHA256": "50cd4b4bb7bd4c060e272c20b7a50ecd15a43b167083d574ae9799c7044eabdc",
+      "cropX": 0.32503660322108346,
+      "cropY": 0.6015625,
+      "cropWidth": 0.12298682284040996,
+      "cropHeight": 0.1953125,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ScrapCapsuleV33_atlas_000",
+      "uvX": 0.84130859375,
+      "uvY": 0.5029296875,
+      "uvWidth": 0.041015625,
+      "uvHeight": 0.09765625
+    },
+    {
+      "names": [
+        "scrap_capsule_v33_028_12_service_right",
+        "scrap_capsule_v33_028_12_service_rightSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ScrapCapsuleV33/scrap_capsule_v33_028_12_service_right.svg",
+      "sourceSHA256": "d4490dabae4b3c383d6afd55b86c113fb95aa1a49492cca9f4b436c86a42dbc9",
+      "cropX": 0.6954612005856515,
+      "cropY": 0.2529296875,
+      "cropWidth": 0.14202049780380674,
+      "cropHeight": 0.193359375,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ScrapCapsuleV33_atlas_000",
+      "uvX": 0.88623046875,
+      "uvY": 0.50390625,
+      "uvWidth": 0.04736328125,
+      "uvHeight": 0.0966796875
+    },
+    {
+      "names": [
+        "scrap_capsule_v33_026_formed_service_contact30",
+        "scrap_capsule_v33_026_formed_service_contact30Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ScrapCapsuleV33/scrap_capsule_v33_026_formed_service_contact30.svg",
+      "sourceSHA256": "d3d985e5bef9e9f119e1eeb0a60b6d45f4531752ec0d1934a780d81f64defe00",
+      "cropX": 0.212298682284041,
+      "cropY": 0.248046875,
+      "cropWidth": 0.575402635431918,
+      "cropHeight": 0.19140625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ScrapCapsuleV33_atlas_000",
+      "uvX": 0.001953125,
+      "uvY": 0.1875,
+      "uvWidth": 0.19189453125,
+      "uvHeight": 0.095703125
+    },
+    {
+      "names": [
+        "scrap_capsule_v33_027_12_service_left",
+        "scrap_capsule_v33_027_12_service_leftSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ScrapCapsuleV33/scrap_capsule_v33_027_12_service_left.svg",
+      "sourceSHA256": "e116b1ebd60def67c5db8fd30663ff8441efcf53187aa61bf3186ce9c53a598b",
+      "cropX": 0.17715959004392387,
+      "cropY": 0.2607421875,
+      "cropWidth": 0.13469985358711567,
+      "cropHeight": 0.1787109375,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ScrapCapsuleV33_atlas_000",
+      "uvX": 0.19775390625,
+      "uvY": 0.19384765625,
+      "uvWidth": 0.044921875,
+      "uvHeight": 0.08935546875
+    },
+    {
+      "names": [
+        "scrap_capsule_v33_003_engine_1_body",
+        "scrap_capsule_v33_003_engine_1_bodySprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ScrapCapsuleV33/scrap_capsule_v33_003_engine_1_body.svg",
+      "sourceSHA256": "30b6d58039b4a838d2894afc5b307dc4c6ae532049d3ad3a3ffaa1a17ceccc91",
+      "cropX": 0.43484626647144947,
+      "cropY": 0.0439453125,
+      "cropWidth": 0.13030746705710103,
+      "cropHeight": 0.1162109375,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ScrapCapsuleV33_atlas_000",
+      "uvX": 0.24658203125,
+      "uvY": 0.22509765625,
+      "uvWidth": 0.04345703125,
+      "uvHeight": 0.05810546875
+    },
+    {
+      "names": [
+        "scrap_capsule_v33_015_upper_shell_bridge31",
+        "scrap_capsule_v33_015_upper_shell_bridge31Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ScrapCapsuleV33/scrap_capsule_v33_015_upper_shell_bridge31.svg",
+      "sourceSHA256": "7203640dbabdd215d18e43674e1c7c5df652e6320300b3998a6274b7b995be89",
+      "cropX": 0.4128843338213763,
+      "cropY": 0.6767578125,
+      "cropWidth": 0.17423133235724744,
+      "cropHeight": 0.1123046875,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ScrapCapsuleV33_atlas_000",
+      "uvX": 0.2939453125,
+      "uvY": 0.22705078125,
+      "uvWidth": 0.05810546875,
+      "uvHeight": 0.05615234375
+    },
+    {
+      "names": [
+        "scrap_capsule_v33_001_engine_0_body",
+        "scrap_capsule_v33_001_engine_0_bodySprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ScrapCapsuleV33/scrap_capsule_v33_001_engine_0_body.svg",
+      "sourceSHA256": "17ce80014d371fe5d7342d9818e9e6a5bab21f7327a4d05bd7b4592ba1958d7d",
+      "cropX": 0.29282576866764276,
+      "cropY": 0.0859375,
+      "cropWidth": 0.11420204978038068,
+      "cropHeight": 0.099609375,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ScrapCapsuleV33_atlas_000",
+      "uvX": 0.35595703125,
+      "uvY": 0.2333984375,
+      "uvWidth": 0.0380859375,
+      "uvHeight": 0.0498046875
+    },
+    {
+      "names": [
+        "scrap_capsule_v33_005_engine_2_body",
+        "scrap_capsule_v33_005_engine_2_bodySprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ScrapCapsuleV33/scrap_capsule_v33_005_engine_2_body.svg",
+      "sourceSHA256": "dec77c9536467f77aec617902277cd5bd311e84cf23f9fc7bf8438a0eda2a3aa",
+      "cropX": 0.5929721815519766,
+      "cropY": 0.0859375,
+      "cropWidth": 0.11420204978038068,
+      "cropHeight": 0.099609375,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ScrapCapsuleV33_atlas_000",
+      "uvX": 0.39794921875,
+      "uvY": 0.2333984375,
+      "uvWidth": 0.0380859375,
+      "uvHeight": 0.0498046875
+    },
+    {
+      "names": [
+        "scrap_capsule_v33_030_13_aft_service",
+        "scrap_capsule_v33_030_13_aft_serviceSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ScrapCapsuleV33/scrap_capsule_v33_030_13_aft_service.svg",
+      "sourceSHA256": "455356e9cb00d2dd88b2533cfb2959578d8a11bc238c1b3eda23439ac4c39a7d",
+      "cropX": 0.4407027818448023,
+      "cropY": 0.1884765625,
+      "cropWidth": 0.12152269399707175,
+      "cropHeight": 0.0869140625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ScrapCapsuleV33_atlas_000",
+      "uvX": 0.43994140625,
+      "uvY": 0.23974609375,
+      "uvWidth": 0.04052734375,
+      "uvHeight": 0.04345703125
+    },
+    {
+      "names": [
+        "scrap_capsule_v33_029_aft_structural_belt32",
+        "scrap_capsule_v33_029_aft_structural_belt32Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ScrapCapsuleV33/scrap_capsule_v33_029_aft_structural_belt32.svg",
+      "sourceSHA256": "fbc6f751ad20acadac2acdc0a057509ea21cd2258fab34f3d44572ec5e81db2c",
+      "cropX": 0.2869692532942899,
+      "cropY": 0.1318359375,
+      "cropWidth": 0.4260614934114202,
+      "cropHeight": 0.0849609375,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ScrapCapsuleV33_atlas_000",
+      "uvX": 0.484375,
+      "uvY": 0.24072265625,
+      "uvWidth": 0.14208984375,
+      "uvHeight": 0.04248046875
+    },
+    {
+      "names": [
+        "scrap_capsule_v33_002_engine_1_thrust",
+        "scrap_capsule_v33_002_engine_1_thrustSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ScrapCapsuleV33/scrap_capsule_v33_002_engine_1_thrust.svg",
+      "sourceSHA256": "8d89fc07a6284fc91b145ec3f2de6c02256411d849cb7f369e3cba26b5798e97",
+      "cropX": 0.4612005856515373,
+      "cropY": 0.0,
+      "cropWidth": 0.07759882869692533,
+      "cropHeight": 0.068359375,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ScrapCapsuleV33_atlas_000",
+      "uvX": 0.63037109375,
+      "uvY": 0.2490234375,
+      "uvWidth": 0.02587890625,
+      "uvHeight": 0.0341796875
+    },
+    {
+      "names": [
+        "scrap_capsule_v33_037_upgrade09_07_flexible_service_hose",
+        "scrap_capsule_v33_037_upgrade09_07_flexible_service_hoseSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ScrapCapsuleV33/scrap_capsule_v33_037_upgrade09_07_flexible_service_hose.svg",
+      "sourceSHA256": "475227e641f55336250e236a6edab41ea009d438b2cb2df5eb6fcfa42c566c4e",
+      "cropX": 0.677891654465593,
+      "cropY": 0.474609375,
+      "cropWidth": 0.05710102489019034,
+      "cropHeight": 0.0673828125,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ScrapCapsuleV33_atlas_000",
+      "uvX": 0.66015625,
+      "uvY": 0.24951171875,
+      "uvWidth": 0.01904296875,
+      "uvHeight": 0.03369140625
+    },
+    {
+      "names": [
+        "scrap_capsule_v33_017_upgrade09_01_beacon_guard",
+        "scrap_capsule_v33_017_upgrade09_01_beacon_guardSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ScrapCapsuleV33/scrap_capsule_v33_017_upgrade09_01_beacon_guard.svg",
+      "sourceSHA256": "ed2fe7de6510ad0bfacb9fba6453d7bb56a3edaa4f5bf6bb747900aaf4da9b1e",
+      "cropX": 0.4363103953147877,
+      "cropY": 0.8955078125,
+      "cropWidth": 0.1273792093704246,
+      "cropHeight": 0.0634765625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ScrapCapsuleV33_atlas_000",
+      "uvX": 0.68310546875,
+      "uvY": 0.25146484375,
+      "uvWidth": 0.04248046875,
+      "uvHeight": 0.03173828125
+    },
+    {
+      "names": [
+        "scrap_capsule_v33_023_11_carry_left",
+        "scrap_capsule_v33_023_11_carry_leftSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ScrapCapsuleV33/scrap_capsule_v33_023_11_carry_left.svg",
+      "sourceSHA256": "ec3fb9c885f62098ecba7ad2a877bfb78edec32d83ddb1ab46077babc9a339b4",
+      "cropX": 0.2108345534407028,
+      "cropY": 0.5654296875,
+      "cropWidth": 0.05417276720351391,
+      "cropHeight": 0.0625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ScrapCapsuleV33_atlas_000",
+      "uvX": 0.7294921875,
+      "uvY": 0.251953125,
+      "uvWidth": 0.01806640625,
+      "uvHeight": 0.03125
+    },
+    {
+      "names": [
+        "scrap_capsule_v33_024_11_carry_right",
+        "scrap_capsule_v33_024_11_carry_rightSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ScrapCapsuleV33/scrap_capsule_v33_024_11_carry_right.svg",
+      "sourceSHA256": "750d0dee720a3e74c43cc04f0e2a656c1bfa58586b837797251d4bfd1fe26015",
+      "cropX": 0.7335285505124451,
+      "cropY": 0.5654296875,
+      "cropWidth": 0.05417276720351391,
+      "cropHeight": 0.0625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ScrapCapsuleV33_atlas_000",
+      "uvX": 0.75146484375,
+      "uvY": 0.251953125,
+      "uvWidth": 0.01806640625,
+      "uvHeight": 0.03125
+    },
+    {
+      "names": [
+        "scrap_capsule_v33_000_engine_0_thrust",
+        "scrap_capsule_v33_000_engine_0_thrustSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ScrapCapsuleV33/scrap_capsule_v33_000_engine_0_thrust.svg",
+      "sourceSHA256": "7422a81de61c33c1bdf73825b8510710c0a72adb9a7872137c9bc618ec07bcb5",
+      "cropX": 0.3162518301610542,
+      "cropY": 0.0478515625,
+      "cropWidth": 0.06734992679355783,
+      "cropHeight": 0.0595703125,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ScrapCapsuleV33_atlas_000",
+      "uvX": 0.7734375,
+      "uvY": 0.25341796875,
+      "uvWidth": 0.0224609375,
+      "uvHeight": 0.02978515625
+    },
+    {
+      "names": [
+        "scrap_capsule_v33_004_engine_2_thrust",
+        "scrap_capsule_v33_004_engine_2_thrustSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ScrapCapsuleV33/scrap_capsule_v33_004_engine_2_thrust.svg",
+      "sourceSHA256": "8309832af4318dc2cf722fbc4197750e8ba35e1a931d2bef4e86a2d40d2a738d",
+      "cropX": 0.616398243045388,
+      "cropY": 0.0478515625,
+      "cropWidth": 0.06734992679355783,
+      "cropHeight": 0.0595703125,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ScrapCapsuleV33_atlas_000",
+      "uvX": 0.7998046875,
+      "uvY": 0.25341796875,
+      "uvWidth": 0.0224609375,
+      "uvHeight": 0.02978515625
+    },
+    {
+      "names": [
+        "scrap_capsule_v33_008_motion_panel_lower_left",
+        "scrap_capsule_v33_008_motion_panel_lower_leftSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ScrapCapsuleV33/scrap_capsule_v33_008_motion_panel_lower_left.svg",
+      "sourceSHA256": "8bdbdb0eb5081663b034b8744f04c76a30e8985fa03f793f79455ec89c3b7b04",
+      "cropX": 0.20790629575402636,
+      "cropY": 0.1923828125,
+      "cropWidth": 0.1259150805270864,
+      "cropHeight": 0.05859375,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ScrapCapsuleV33_atlas_000",
+      "uvX": 0.826171875,
+      "uvY": 0.25390625,
+      "uvWidth": 0.0419921875,
+      "uvHeight": 0.029296875
+    },
+    {
+      "names": [
+        "scrap_capsule_v33_009_motion_panel_lower_right",
+        "scrap_capsule_v33_009_motion_panel_lower_rightSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ScrapCapsuleV33/scrap_capsule_v33_009_motion_panel_lower_right.svg",
+      "sourceSHA256": "968d4a274872a0b4b86195377bdf5caae1afad1eefcd9cb80834b12d9138fe02",
+      "cropX": 0.6661786237188873,
+      "cropY": 0.1923828125,
+      "cropWidth": 0.1259150805270864,
+      "cropHeight": 0.05859375,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ScrapCapsuleV33_atlas_000",
+      "uvX": 0.8720703125,
+      "uvY": 0.25390625,
+      "uvWidth": 0.0419921875,
+      "uvHeight": 0.029296875
+    },
+    {
+      "names": [
+        "scrap_capsule_v33_021_07_window",
+        "scrap_capsule_v33_021_07_windowSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ScrapCapsuleV33/scrap_capsule_v33_021_07_window.svg",
+      "sourceSHA256": "d0931c0828da04810ead0a7abe5b09954fad830c0b6524ac56e00dfb61af2d68",
+      "cropX": 0.42752562225475843,
+      "cropY": 0.771484375,
+      "cropWidth": 0.14202049780380674,
+      "cropHeight": 0.0576171875,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ScrapCapsuleV33_atlas_000",
+      "uvX": 0.91796875,
+      "uvY": 0.25439453125,
+      "uvWidth": 0.04736328125,
+      "uvHeight": 0.02880859375
+    },
+    {
+      "names": [
+        "scrap_capsule_v33_006_motion_panel_upper_left",
+        "scrap_capsule_v33_006_motion_panel_upper_leftSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ScrapCapsuleV33/scrap_capsule_v33_006_motion_panel_upper_left.svg",
+      "sourceSHA256": "eb30b3ace3bd177bec733a0ee2e351d530c2cf508fe5b82ff9b8b28cbacaa640",
+      "cropX": 0.1815519765739385,
+      "cropY": 0.650390625,
+      "cropWidth": 0.11859443631039532,
+      "cropHeight": 0.0576171875,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ScrapCapsuleV33_atlas_000",
+      "uvX": 0.001953125,
+      "uvY": 0.15478515625,
+      "uvWidth": 0.03955078125,
+      "uvHeight": 0.02880859375
+    },
+    {
+      "names": [
+        "scrap_capsule_v33_007_motion_panel_upper_right",
+        "scrap_capsule_v33_007_motion_panel_upper_rightSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ScrapCapsuleV33/scrap_capsule_v33_007_motion_panel_upper_right.svg",
+      "sourceSHA256": "f7f16e8e5fcc30b7fe6d57c1f996c071e3990d3cee9384079c07008f4bae6b40",
+      "cropX": 0.6998535871156661,
+      "cropY": 0.650390625,
+      "cropWidth": 0.11859443631039532,
+      "cropHeight": 0.0576171875,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ScrapCapsuleV33_atlas_000",
+      "uvX": 0.04541015625,
+      "uvY": 0.15478515625,
+      "uvWidth": 0.03955078125,
+      "uvHeight": 0.02880859375
+    },
+    {
+      "names": [
+        "scrap_capsule_v33_035_upgrade09_04_upper_repair_patch",
+        "scrap_capsule_v33_035_upgrade09_04_upper_repair_patchSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ScrapCapsuleV33/scrap_capsule_v33_035_upgrade09_04_upper_repair_patch.svg",
+      "sourceSHA256": "a295afbcd6cc8cba47a6de5aed0f3741d00ef54dc0119ceb658fae6073b22ea3",
+      "cropX": 0.5812591508052709,
+      "cropY": 0.7783203125,
+      "cropWidth": 0.07613469985358712,
+      "cropHeight": 0.0556640625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ScrapCapsuleV33_atlas_000",
+      "uvX": 0.0888671875,
+      "uvY": 0.15576171875,
+      "uvWidth": 0.025390625,
+      "uvHeight": 0.02783203125
+    },
+    {
+      "names": [
+        "scrap_capsule_v33_018_06_beacon",
+        "scrap_capsule_v33_018_06_beaconSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ScrapCapsuleV33/scrap_capsule_v33_018_06_beacon.svg",
+      "sourceSHA256": "9d9037bd1f6517015a0673638f229ec30d50948c1f974ac58c458b5054a63040",
+      "cropX": 0.4465592972181552,
+      "cropY": 0.89453125,
+      "cropWidth": 0.10688140556368961,
+      "cropHeight": 0.0537109375,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ScrapCapsuleV33_atlas_000",
+      "uvX": 0.1181640625,
+      "uvY": 0.15673828125,
+      "uvWidth": 0.03564453125,
+      "uvHeight": 0.02685546875
+    },
+    {
+      "names": [
+        "scrap_capsule_v33_038_upgrade09_08_lower_service_cover",
+        "scrap_capsule_v33_038_upgrade09_08_lower_service_coverSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ScrapCapsuleV33/scrap_capsule_v33_038_upgrade09_08_lower_service_cover.svg",
+      "sourceSHA256": "5489c46c0388a3d8e3d1aecf9a7b1abc93275f2d30bf87bf24addbdb6ee8d268",
+      "cropX": 0.4465592972181552,
+      "cropY": 0.287109375,
+      "cropWidth": 0.10248901903367497,
+      "cropHeight": 0.0380859375,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ScrapCapsuleV33_atlas_000",
+      "uvX": 0.15771484375,
+      "uvY": 0.16455078125,
+      "uvWidth": 0.0341796875,
+      "uvHeight": 0.01904296875
+    },
+    {
+      "names": [
+        "scrap_capsule_v33_019_upgrade09_03_upper_service_cover",
+        "scrap_capsule_v33_019_upgrade09_03_upper_service_coverSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ScrapCapsuleV33/scrap_capsule_v33_019_upgrade09_03_upper_service_cover.svg",
+      "sourceSHA256": "9099fe56f51cb018715c4435aea66548c85be7cc5a8bfb75886256878707bd1a",
+      "cropX": 0.4538799414348463,
+      "cropY": 0.8388671875,
+      "cropWidth": 0.0849194729136164,
+      "cropHeight": 0.03515625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ScrapCapsuleV33_atlas_000",
+      "uvX": 0.19580078125,
+      "uvY": 0.166015625,
+      "uvWidth": 0.0283203125,
+      "uvHeight": 0.017578125
+    },
+    {
+      "names": [
+        "scrap_capsule_v33_032_14_status_510",
+        "scrap_capsule_v33_032_14_status_510Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ScrapCapsuleV33/scrap_capsule_v33_032_14_status_510.svg",
+      "sourceSHA256": "6d58645c776b76ba2ba4a041735632c25560cc472501eb06310332e56916780d",
+      "cropX": 0.6281112737920937,
+      "cropY": 0.189453125,
+      "cropWidth": 0.027818448023426062,
+      "cropHeight": 0.03515625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ScrapCapsuleV33_atlas_000",
+      "uvX": 0.22802734375,
+      "uvY": 0.166015625,
+      "uvWidth": 0.00927734375,
+      "uvHeight": 0.017578125
+    },
+    {
+      "names": [
+        "scrap_capsule_v33_031_14_status_287",
+        "scrap_capsule_v33_031_14_status_287Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ScrapCapsuleV33/scrap_capsule_v33_031_14_status_287.svg",
+      "sourceSHA256": "140a7749d5576fcccb56ca9ad2dd0ded723ee08c91c49de1aec178c965d6f170",
+      "cropX": 0.34992679355783307,
+      "cropY": 0.189453125,
+      "cropWidth": 0.02635431918008785,
+      "cropHeight": 0.03515625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ScrapCapsuleV33_atlas_000",
+      "uvX": 0.2412109375,
+      "uvY": 0.166015625,
+      "uvWidth": 0.0087890625,
+      "uvHeight": 0.017578125
+    },
+    {
+      "names": [
+        "scrap_capsule_v33_039_upgrade09_09_engine_support_shoes",
+        "scrap_capsule_v33_039_upgrade09_09_engine_support_shoesSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ScrapCapsuleV33/scrap_capsule_v33_039_upgrade09_09_engine_support_shoes.svg",
+      "sourceSHA256": "f0934d2b5f2f277059d1d736e3e8c5be3ed33728ed2f1c46e3bff7dd033a1527",
+      "cropX": 0.30600292825768666,
+      "cropY": 0.119140625,
+      "cropWidth": 0.38799414348462663,
+      "cropHeight": 0.0322265625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ScrapCapsuleV33_atlas_000",
+      "uvX": 0.25390625,
+      "uvY": 0.16748046875,
+      "uvWidth": 0.12939453125,
+      "uvHeight": 0.01611328125
+    },
+    {
+      "names": [
+        "scrap_capsule_v33_036_upgrade09_06_side_service_port",
+        "scrap_capsule_v33_036_upgrade09_06_side_service_portSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ScrapCapsuleV33/scrap_capsule_v33_036_upgrade09_06_side_service_port.svg",
+      "sourceSHA256": "cb55bdf391b731a18c18047e6d476331cf04e94ca3639c3c602e95366a80f112",
+      "cropX": 0.664714494875549,
+      "cropY": 0.5224609375,
+      "cropWidth": 0.048316251830161056,
+      "cropHeight": 0.0322265625,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ScrapCapsuleV33_atlas_000",
+      "uvX": 0.38720703125,
+      "uvY": 0.16748046875,
+      "uvWidth": 0.01611328125,
+      "uvHeight": 0.01611328125
+    },
+    {
+      "names": [
+        "scrap_capsule_v33_034_upgrade09_02_window_hood",
+        "scrap_capsule_v33_034_upgrade09_02_window_hoodSprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/ScrapCapsuleV33/scrap_capsule_v33_034_upgrade09_02_window_hood.svg",
+      "sourceSHA256": "4eb9897ad618132aee47ac3dd24e22f292e1ec402693599d44f2aa44841f4add",
+      "cropX": 0.4289897510980966,
+      "cropY": 0.8154296875,
+      "cropWidth": 0.14055636896046853,
+      "cropHeight": 0.01953125,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/ScrapCapsuleV33_atlas_000",
+      "uvX": 0.4072265625,
+      "uvY": 0.173828125,
+      "uvWidth": 0.046875,
+      "uvHeight": 0.009765625
+    },
+    {
+      "names": [
+        "gate_slums34_section_1",
+        "gate_slums34_section_1Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/TransitGateV10/gate_slums34_section_1.svg",
+      "sourceSHA256": "349c4a24df51da7edd33b9ef50be73620da8be7419975bda5afcfc778816c4c2",
+      "cropX": 0.0,
+      "cropY": 0.3359375,
+      "cropWidth": 1.0,
+      "cropHeight": 0.33984375,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/TransitGateV10_atlas_000",
+      "uvX": 0.001953125,
+      "uvY": 0.828125,
+      "uvWidth": 0.46875,
+      "uvHeight": 0.169921875
+    },
+    {
+      "names": [
+        "gate_slums34_section_3",
+        "gate_slums34_section_3Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/TransitGateV10/gate_slums34_section_3.svg",
+      "sourceSHA256": "7b1d9caae1e351ee13a19b7a900c125279748fa207fb31d21d1808a86160bd3a",
+      "cropX": 0.0,
+      "cropY": 0.3359375,
+      "cropWidth": 1.0,
+      "cropHeight": 0.33984375,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/TransitGateV10_atlas_000",
+      "uvX": 0.474609375,
+      "uvY": 0.828125,
+      "uvWidth": 0.46875,
+      "uvHeight": 0.169921875
+    },
+    {
+      "names": [
+        "gate_standard_section_1",
+        "gate_standard_section_1Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/TransitGateV10/gate_standard_section_1.svg",
+      "sourceSHA256": "cf18c6f04bc6c6c8459b97b676977f8eafe9cf93be6fa74435a407058cfa2ab9",
+      "cropX": 0.0,
+      "cropY": 0.3359375,
+      "cropWidth": 1.0,
+      "cropHeight": 0.33984375,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/TransitGateV10_atlas_000",
+      "uvX": 0.001953125,
+      "uvY": 0.654296875,
+      "uvWidth": 0.46875,
+      "uvHeight": 0.169921875
+    },
+    {
+      "names": [
+        "gate_standard_section_3",
+        "gate_standard_section_3Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/TransitGateV10/gate_standard_section_3.svg",
+      "sourceSHA256": "63ad0a90c93a484cd9d4422e925d9d3790724f59e41a397a414dd83de87cd07c",
+      "cropX": 0.0,
+      "cropY": 0.3359375,
+      "cropWidth": 1.0,
+      "cropHeight": 0.33984375,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/TransitGateV10_atlas_000",
+      "uvX": 0.474609375,
+      "uvY": 0.654296875,
+      "uvWidth": 0.46875,
+      "uvHeight": 0.169921875
+    },
+    {
+      "names": [
+        "gate_slums34_section_2",
+        "gate_slums34_section_2Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/TransitGateV10/gate_slums34_section_2.svg",
+      "sourceSHA256": "fe7624b57e392597ce2e1b21a317fa9f59db641596326ff560285e06f6914ea5",
+      "cropX": 0.0,
+      "cropY": 0.3351648351648352,
+      "cropWidth": 1.0,
+      "cropHeight": 0.34203296703296704,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/TransitGateV10_atlas_000",
+      "uvX": 0.001953125,
+      "uvY": 0.52880859375,
+      "uvWidth": 0.5,
+      "uvHeight": 0.12158203125
+    },
+    {
+      "names": [
+        "gate_standard_section_2",
+        "gate_standard_section_2Sprite"
+      ],
+      "source": "Assets/Resources/DynastyLegacy/TransitGateV10/gate_standard_section_2.svg",
+      "sourceSHA256": "53ce45a15b90ec8a325ff1f4283e936ab493df5035427221408ecc31076c59a5",
+      "cropX": 0.0,
+      "cropY": 0.3351648351648352,
+      "cropWidth": 1.0,
+      "cropHeight": 0.34203296703296704,
+      "empty": false,
+      "texture": "DynastyLegacy/RasterRuntimeV1/TransitGateV10_atlas_000",
+      "uvX": 0.001953125,
+      "uvY": 0.4033203125,
+      "uvWidth": 0.5,
+      "uvHeight": 0.12158203125
+    }
+  ]
+}

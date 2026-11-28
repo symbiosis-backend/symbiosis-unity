@@ -9,8 +9,6 @@ namespace MahjongGame
 {
     public static class RankedLeaderboardService
     {
-        private const string KeySessionToken = "symbiosis_server_session_token";
-
         public static IEnumerator FetchLeaderboard(
             RankedLeaderboardScope scope,
             RankedLeagueId leagueId,
@@ -19,15 +17,13 @@ namespace MahjongGame
             int minRankPoints = scope == RankedLeaderboardScope.League
                 ? RankedBattleService.GetLeague(leagueId).MinRankPoints
                 : 0;
-            string token = PlayerPrefs.GetString(KeySessionToken, string.Empty);
             string path = "/battle/ranked/leaderboard?limit=20&minRankPoints=" + minRankPoints;
-            if (!string.IsNullOrWhiteSpace(token))
-                path += "&token=" + UnityWebRequest.EscapeURL(token);
 
             for (int i = 0; i < BackendEndpoints.BaseUrls.Length; i++)
             {
                 using UnityWebRequest request = UnityWebRequest.Get(BackendEndpoints.BuildUrl(BackendEndpoints.BaseUrls[i], path));
                 BackendEndpoints.ApplyClientVersionHeaders(request);
+                ProfileService.ApplySessionAuthorization(request);
                 yield return request.SendWebRequest();
 
                 if (!BackendEndpoints.RequestFailed(request))

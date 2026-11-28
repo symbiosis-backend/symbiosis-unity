@@ -1,0 +1,559 @@
+fileFormatVersion: 2
+guid: b0e5da5ae0bd69b43b9b0081dc6ae89f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2195181464369688535
+    second: 16_imperial-crown_0
+  - first:
+      213: -9208707601074975421
+    second: 16_imperial-crown_1
+  - first:
+      213: 4660954558739415667
+    second: 16_imperial-crown_2
+  - first:
+      213: -4064616598985780987
+    second: 16_imperial-crown_3
+  - first:
+      213: 392980519117243769
+    second: 16_imperial-crown_4
+  - first:
+      213: -223788229424326638
+    second: 16_imperial-crown_5
+  - first:
+      213: 2535860327871978237
+    second: 16_imperial-crown_6
+  - first:
+      213: 4652033487589163221
+    second: 16_imperial-crown_7
+  - first:
+      213: -5691380197831754149
+    second: 16_imperial-crown_8
+  - first:
+      213: -4589745409973408401
+    second: 16_imperial-crown_9
+  - first:
+      213: -6903213513141174952
+    second: 16_imperial-crown_10
+  - first:
+      213: 7207234948992981578
+    second: 16_imperial-crown_11
+  - first:
+      213: 620191901297986001
+    second: 16_imperial-crown_12
+  - first:
+      213: -7472583131951868404
+    second: 16_imperial-crown_13
+  - first:
+      213: 4545574900669559347
+    second: 16_imperial-crown_14
+  - first:
+      213: 3244411822829786943
+    second: 16_imperial-crown_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: 16_imperial-crown_0
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 355
+        width: 114
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7dfe64949e9d67e10800000000000000
+      internalID: 2195181464369688535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16_imperial-crown_1
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 193
+        width: 104
+        height: 141
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34d8c750a39143080800000000000000
+      internalID: -9208707601074975421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16_imperial-crown_2
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 109
+        width: 110
+        height: 88
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37286e3f9790fa040800000000000000
+      internalID: 4660954558739415667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16_imperial-crown_3
+      rect:
+        serializedVersion: 2
+        x: 124
+        y: 194
+        width: 128
+        height: 154
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 501db4d0db49797c0800000000000000
+      internalID: -4064616598985780987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16_imperial-crown_4
+      rect:
+        serializedVersion: 2
+        x: 133
+        y: 109
+        width: 119
+        height: 91
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 975c1a533b5247500800000000000000
+      internalID: 392980519117243769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16_imperial-crown_5
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 194
+        width: 128
+        height: 154
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 218df308ac1f4ecf0800000000000000
+      internalID: -223788229424326638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16_imperial-crown_6
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 109
+        width: 119
+        height: 91
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfa90da588f213320800000000000000
+      internalID: 2535860327871978237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16_imperial-crown_7
+      rect:
+        serializedVersion: 2
+        x: 358
+        y: 109
+        width: 110
+        height: 88
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d049f63fc75f8040800000000000000
+      internalID: 4652033487589163221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16_imperial-crown_8
+      rect:
+        serializedVersion: 2
+        x: 378
+        y: 193
+        width: 104
+        height: 141
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5ebb824dd72401b0800000000000000
+      internalID: -5691380197831754149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16_imperial-crown_9
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 48
+        width: 53
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6d2e0dfdd2fd40c0800000000000000
+      internalID: -4589745409973408401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16_imperial-crown_10
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 51
+        width: 46
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85d3b8472ebd230a0800000000000000
+      internalID: -6903213513141174952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16_imperial-crown_11
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 48
+        width: 59
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4ad183200e350460800000000000000
+      internalID: 7207234948992981578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16_imperial-crown_12
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 43
+        width: 50
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d9c0719f3d5b9800800000000000000
+      internalID: 620191901297986001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16_imperial-crown_13
+      rect:
+        serializedVersion: 2
+        x: 273
+        y: 48
+        width: 59
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c06de61ab3d0c4890800000000000000
+      internalID: -7472583131951868404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16_imperial-crown_14
+      rect:
+        serializedVersion: 2
+        x: 325
+        y: 51
+        width: 46
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3323756e940251f30800000000000000
+      internalID: 4545574900669559347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: 16_imperial-crown_15
+      rect:
+        serializedVersion: 2
+        x: 365
+        y: 48
+        width: 53
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f37d8dcfc57760d20800000000000000
+      internalID: 3244411822829786943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      16_imperial-crown_0: 2195181464369688535
+      16_imperial-crown_1: -9208707601074975421
+      16_imperial-crown_10: -6903213513141174952
+      16_imperial-crown_11: 7207234948992981578
+      16_imperial-crown_12: 620191901297986001
+      16_imperial-crown_13: -7472583131951868404
+      16_imperial-crown_14: 4545574900669559347
+      16_imperial-crown_15: 3244411822829786943
+      16_imperial-crown_2: 4660954558739415667
+      16_imperial-crown_3: -4064616598985780987
+      16_imperial-crown_4: 392980519117243769
+      16_imperial-crown_5: -223788229424326638
+      16_imperial-crown_6: 2535860327871978237
+      16_imperial-crown_7: 4652033487589163221
+      16_imperial-crown_8: -5691380197831754149
+      16_imperial-crown_9: -4589745409973408401
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

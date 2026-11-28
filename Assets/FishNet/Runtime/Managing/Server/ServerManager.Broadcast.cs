@@ -202,6 +202,13 @@ namespace FishNet.Managing.Server
         /// <param name="channel">Channel to send on.</param>
         public void Broadcast<T>(NetworkConnection connection, T message, bool requireAuthenticated = true, Channel channel = Channel.Reliable) where T : struct, IBroadcast
         {
+            Broadcast(connection, message, requireAuthenticated, channel, forceNewBuffer: false);
+        }
+
+        /// <summary>Sends a broadcast with optional isolation from previously queued messages.</summary>
+        public void Broadcast<T>(NetworkConnection connection, T message, bool requireAuthenticated,
+            Channel channel, bool forceNewBuffer) where T : struct, IBroadcast
+        {
             if (!Started)
             {
                 NetworkManager.LogWarning($"Cannot send broadcast to client because server is not active.");
@@ -217,7 +224,8 @@ namespace FishNet.Managing.Server
             {
                 Broadcasts.WriteBroadcast<T>(writer, message, channel);
                 ArraySegment<byte> segment = writer.GetArraySegment();
-                NetworkManager.TransportManager.SendToClient((byte)channel, segment, connection);
+                NetworkManager.TransportManager.SendToClient((byte)channel, segment, connection,
+                    splitLargeMessages: true, forceNewBuffer: forceNewBuffer);
             }
         }
 

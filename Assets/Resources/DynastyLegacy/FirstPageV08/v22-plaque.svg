@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720"><defs>
+<linearGradient id="st08-panel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4b5557" /><stop offset=".45" stop-color="#23343d" /><stop offset="1" stop-color="#101c24" /></linearGradient>
+    <linearGradient id="st08-pod" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#818379" /><stop offset=".17" stop-color="#39474b" /><stop offset=".8" stop-color="#19272e" /><stop offset="1" stop-color="#0b141a" /></linearGradient>
+    <linearGradient id="st08-amber" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f0c576" /><stop offset=".44" stop-color="#b87937" /><stop offset="1" stop-color="#5d351b" /></linearGradient>
+    <linearGradient id="plaque15-face" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#223137" /><stop offset=".12" stop-color="#15252c" /><stop offset="1" stop-color="#0e1c23" /></linearGradient></defs><g id="phrase-panel"><path id="plaque-body" d="M357.5 299H922.5L930.5 307V369L922.5 377H357.5L349.5 369V307Z" fill="url(#plaque15-face)" stroke="#526462" stroke-width=".8" /><path id="plaque-top" d="M365.5 300H914.5" fill="none" stroke="#9a9a84" stroke-width=".7" opacity=".52" /><path id="plaque-ends" d="M359.5 321v34M920.5 321v34" fill="none" stroke="#a28b65" stroke-width="1.2" opacity=".72" /></g></svg>

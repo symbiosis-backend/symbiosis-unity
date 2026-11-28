@@ -154,9 +154,9 @@ namespace MahjongGame
 
         private void Build()
         {
-            hintIcon = Resources.Load<Sprite>(HintIconResourcePath);
-            shuffleIcon = Resources.Load<Sprite>(ShuffleIconResourcePath);
-            undoIcon = Resources.Load<Sprite>(UndoIconResourcePath);
+            hintIcon = global::DownloadedResources.Load<Sprite>(HintIconResourcePath);
+            shuffleIcon = global::DownloadedResources.Load<Sprite>(ShuffleIconResourcePath);
+            undoIcon = global::DownloadedResources.Load<Sprite>(UndoIconResourcePath);
 
             RectTransform rect = GetComponent<RectTransform>();
             ApplyRootLayout(rect);

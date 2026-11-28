@@ -1,0 +1,915 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9f2d10d830914547afe71c1708f40401, type: 3}
+  m_Name: ProfessionCatalog
+  m_EditorClassIdentifier: 
+  directions:
+  - id: mining
+    nameKey: dlw.professions.direction.mining
+    professionsKey: dlw.professions.professions.mining
+  - id: bio
+    nameKey: dlw.professions.direction.bio
+    professionsKey: dlw.professions.professions.bio
+  - id: industry
+    nameKey: dlw.professions.direction.industry
+    professionsKey: dlw.professions.professions.industry
+  - id: engineering
+    nameKey: dlw.professions.direction.engineering
+    professionsKey: dlw.professions.professions.engineering
+  - id: transport
+    nameKey: dlw.professions.direction.transport
+    professionsKey: dlw.professions.professions.transport
+  - id: military
+    nameKey: dlw.professions.direction.military
+    professionsKey: dlw.professions.professions.military
+  - id: recon
+    nameKey: dlw.professions.direction.recon
+    professionsKey: dlw.professions.professions.recon
+  - id: life
+    nameKey: dlw.professions.direction.life
+    professionsKey: dlw.professions.professions.life
+  - id: economy
+    nameKey: dlw.professions.direction.economy
+    professionsKey: dlw.professions.professions.economy
+  - id: shadow
+    nameKey: dlw.professions.direction.shadow
+    professionsKey: dlw.professions.professions.shadow
+  - id: arcanum
+    nameKey: dlw.professions.direction.arcanum
+    professionsKey: dlw.professions.professions.arcanum
+  - id: temple
+    nameKey: dlw.professions.direction.temple
+    professionsKey: dlw.professions.professions.temple
+  - id: forbidden
+    nameKey: dlw.professions.direction.forbidden
+    professionsKey: dlw.professions.professions.forbidden
+  - id: technomagic
+    nameKey: dlw.professions.direction.technomagic
+    professionsKey: dlw.professions.professions.technomagic
+  - id: oversight
+    nameKey: dlw.professions.direction.oversight
+    professionsKey: dlw.professions.professions.oversight
+  - id: construction
+    nameKey: dlw.professions.direction.construction
+    professionsKey: dlw.professions.professions.construction
+  skills:
+  - id: prospecting
+    number: 1
+    directionId: mining
+    nameKey: dlw.professions.skill.prospecting
+    descriptionKey: dlw.professions.description.prospecting
+    practiceKey: dlw.professions.practice.prospecting
+    specializationsKey: dlw.professions.specializations.prospecting
+    equipmentKey: dlw.professions.equipment.prospecting
+    limitsKey: dlw.professions.limits.prospecting
+    phase: 1
+    relatedIds:
+    - scanning
+    - navigation
+  - id: ore-mining
+    number: 2
+    directionId: mining
+    nameKey: dlw.professions.skill.ore-mining
+    descriptionKey: dlw.professions.description.ore-mining
+    practiceKey: dlw.professions.practice.ore-mining
+    specializationsKey: dlw.professions.specializations.ore-mining
+    equipmentKey: dlw.professions.equipment.ore-mining
+    limitsKey: dlw.professions.limits.ore-mining
+    phase: 1
+    relatedIds:
+    - prospecting
+    - drones
+  - id: cryo-mining
+    number: 3
+    directionId: mining
+    nameKey: dlw.professions.skill.cryo-mining
+    descriptionKey: dlw.professions.description.cryo-mining
+    practiceKey: dlw.professions.practice.cryo-mining
+    specializationsKey: dlw.professions.specializations.cryo-mining
+    equipmentKey: dlw.professions.equipment.cryo-mining
+    limitsKey: dlw.professions.limits.cryo-mining
+    phase: 2
+    relatedIds:
+    - processing
+    - environment
+  - id: agriculture
+    number: 4
+    directionId: bio
+    nameKey: dlw.professions.skill.agriculture
+    descriptionKey: dlw.professions.description.agriculture
+    practiceKey: dlw.professions.practice.agriculture
+    specializationsKey: dlw.professions.specializations.agriculture
+    equipmentKey: dlw.professions.equipment.agriculture
+    limitsKey: dlw.professions.limits.agriculture
+    phase: 2
+    relatedIds:
+    - biotechnology
+    - ecology
+  - id: biotechnology
+    number: 5
+    directionId: bio
+    nameKey: dlw.professions.skill.biotechnology
+    descriptionKey: dlw.professions.description.biotechnology
+    practiceKey: dlw.professions.practice.biotechnology
+    specializationsKey: dlw.professions.specializations.biotechnology
+    equipmentKey: dlw.professions.equipment.biotechnology
+    limitsKey: dlw.professions.limits.biotechnology
+    phase: 2
+    relatedIds:
+    - agriculture
+    - medicine
+  - id: ecology
+    number: 6
+    directionId: bio
+    nameKey: dlw.professions.skill.ecology
+    descriptionKey: dlw.professions.description.ecology
+    practiceKey: dlw.professions.practice.ecology
+    specializationsKey: dlw.professions.specializations.ecology
+    equipmentKey: dlw.professions.equipment.ecology
+    limitsKey: dlw.professions.limits.ecology
+    phase: 2
+    relatedIds:
+    - agriculture
+    - environment
+  - id: processing
+    number: 7
+    directionId: industry
+    nameKey: dlw.professions.skill.processing
+    descriptionKey: dlw.professions.description.processing
+    practiceKey: dlw.professions.practice.processing
+    specializationsKey: dlw.professions.specializations.processing
+    equipmentKey: dlw.professions.equipment.processing
+    limitsKey: dlw.professions.limits.processing
+    phase: 1
+    relatedIds:
+    - ore-mining
+    - materials
+  - id: materials
+    number: 8
+    directionId: industry
+    nameKey: dlw.professions.skill.materials
+    descriptionKey: dlw.professions.description.materials
+    practiceKey: dlw.professions.practice.materials
+    specializationsKey: dlw.professions.specializations.materials
+    equipmentKey: dlw.professions.equipment.materials
+    limitsKey: dlw.professions.limits.materials
+    phase: 1
+    relatedIds:
+    - processing
+    - shipbuilding
+  - id: manufacturing
+    number: 9
+    directionId: industry
+    nameKey: dlw.professions.skill.manufacturing
+    descriptionKey: dlw.professions.description.manufacturing
+    practiceKey: dlw.professions.practice.manufacturing
+    specializationsKey: dlw.professions.specializations.manufacturing
+    equipmentKey: dlw.professions.equipment.manufacturing
+    limitsKey: dlw.professions.limits.manufacturing
+    phase: 2
+    relatedIds:
+    - processing
+    - materials
+    - mechanics
+  - id: mechanics
+    number: 10
+    directionId: engineering
+    nameKey: dlw.professions.skill.mechanics
+    descriptionKey: dlw.professions.description.mechanics
+    practiceKey: dlw.professions.practice.mechanics
+    specializationsKey: dlw.professions.specializations.mechanics
+    equipmentKey: dlw.professions.equipment.mechanics
+    limitsKey: dlw.professions.limits.mechanics
+    phase: 1
+    relatedIds:
+    - diagnostics
+    - materials
+  - id: shipbuilding
+    number: 11
+    directionId: engineering
+    nameKey: dlw.professions.skill.shipbuilding
+    descriptionKey: dlw.professions.description.shipbuilding
+    practiceKey: dlw.professions.practice.shipbuilding
+    specializationsKey: dlw.professions.specializations.shipbuilding
+    equipmentKey: dlw.professions.equipment.shipbuilding
+    limitsKey: dlw.professions.limits.shipbuilding
+    phase: 2
+    relatedIds:
+    - mechanics
+    - materials
+  - id: electronics
+    number: 12
+    directionId: engineering
+    nameKey: dlw.professions.skill.electronics
+    descriptionKey: dlw.professions.description.electronics
+    practiceKey: dlw.professions.practice.electronics
+    specializationsKey: dlw.professions.specializations.electronics
+    equipmentKey: dlw.professions.equipment.electronics
+    limitsKey: dlw.professions.limits.electronics
+    phase: 2
+    relatedIds:
+    - diagnostics
+    - sensor-warfare
+  - id: diagnostics
+    number: 13
+    directionId: engineering
+    nameKey: dlw.professions.skill.diagnostics
+    descriptionKey: dlw.professions.description.diagnostics
+    practiceKey: dlw.professions.practice.diagnostics
+    specializationsKey: dlw.professions.specializations.diagnostics
+    equipmentKey: dlw.professions.equipment.diagnostics
+    limitsKey: dlw.professions.limits.diagnostics
+    phase: 2
+    relatedIds:
+    - mechanics
+    - electronics
+  - id: energy
+    number: 14
+    directionId: engineering
+    nameKey: dlw.professions.skill.energy
+    descriptionKey: dlw.professions.description.energy
+    practiceKey: dlw.professions.practice.energy
+    specializationsKey: dlw.professions.specializations.energy
+    equipmentKey: dlw.professions.equipment.energy
+    limitsKey: dlw.professions.limits.energy
+    phase: 2
+    relatedIds:
+    - electronics
+    - station-maintenance
+  - id: station-maintenance
+    number: 15
+    directionId: engineering
+    nameKey: dlw.professions.skill.station-maintenance
+    descriptionKey: dlw.professions.description.station-maintenance
+    practiceKey: dlw.professions.practice.station-maintenance
+    specializationsKey: dlw.professions.specializations.station-maintenance
+    equipmentKey: dlw.professions.equipment.station-maintenance
+    limitsKey: dlw.professions.limits.station-maintenance
+    phase: 2
+    relatedIds:
+    - energy
+    - environment
+  - id: piloting
+    number: 16
+    directionId: transport
+    nameKey: dlw.professions.skill.piloting
+    descriptionKey: dlw.professions.description.piloting
+    practiceKey: dlw.professions.practice.piloting
+    specializationsKey: dlw.professions.specializations.piloting
+    equipmentKey: dlw.professions.equipment.piloting
+    limitsKey: dlw.professions.limits.piloting
+    phase: 1
+    relatedIds:
+    - navigation
+    - tactics
+  - id: navigation
+    number: 17
+    directionId: transport
+    nameKey: dlw.professions.skill.navigation
+    descriptionKey: dlw.professions.description.navigation
+    practiceKey: dlw.professions.practice.navigation
+    specializationsKey: dlw.professions.specializations.navigation
+    equipmentKey: dlw.professions.equipment.navigation
+    limitsKey: dlw.professions.limits.navigation
+    phase: 1
+    relatedIds:
+    - piloting
+    - scanning
+  - id: logistics
+    number: 18
+    directionId: transport
+    nameKey: dlw.professions.skill.logistics
+    descriptionKey: dlw.professions.description.logistics
+    practiceKey: dlw.professions.practice.logistics
+    specializationsKey: dlw.professions.specializations.logistics
+    equipmentKey: dlw.professions.equipment.logistics
+    limitsKey: dlw.professions.limits.logistics
+    phase: 1
+    relatedIds:
+    - navigation
+    - trade
+  - id: rescue
+    number: 19
+    directionId: transport
+    nameKey: dlw.professions.skill.rescue
+    descriptionKey: dlw.professions.description.rescue
+    practiceKey: dlw.professions.practice.rescue
+    specializationsKey: dlw.professions.specializations.rescue
+    equipmentKey: dlw.professions.equipment.rescue
+    limitsKey: dlw.professions.limits.rescue
+    phase: 3
+    relatedIds:
+    - piloting
+    - mechanics
+  - id: salvage
+    number: 20
+    directionId: transport
+    nameKey: dlw.professions.skill.salvage
+    descriptionKey: dlw.professions.description.salvage
+    practiceKey: dlw.professions.practice.salvage
+    specializationsKey: dlw.professions.specializations.salvage
+    equipmentKey: dlw.professions.equipment.salvage
+    limitsKey: dlw.professions.limits.salvage
+    phase: 3
+    relatedIds:
+    - rescue
+    - mechanics
+    - materials
+  - id: weapons
+    number: 21
+    directionId: military
+    nameKey: dlw.professions.skill.weapons
+    descriptionKey: dlw.professions.description.weapons
+    practiceKey: dlw.professions.practice.weapons
+    specializationsKey: dlw.professions.specializations.weapons
+    equipmentKey: dlw.professions.equipment.weapons
+    limitsKey: dlw.professions.limits.weapons
+    phase: 3
+    relatedIds:
+    - tactics
+    - energy
+  - id: defense
+    number: 22
+    directionId: military
+    nameKey: dlw.professions.skill.defense
+    descriptionKey: dlw.professions.description.defense
+    practiceKey: dlw.professions.practice.defense
+    specializationsKey: dlw.professions.specializations.defense
+    equipmentKey: dlw.professions.equipment.defense
+    limitsKey: dlw.professions.limits.defense
+    phase: 3
+    relatedIds:
+    - energy
+    - tactics
+  - id: tactics
+    number: 23
+    directionId: military
+    nameKey: dlw.professions.skill.tactics
+    descriptionKey: dlw.professions.description.tactics
+    practiceKey: dlw.professions.practice.tactics
+    specializationsKey: dlw.professions.specializations.tactics
+    equipmentKey: dlw.professions.equipment.tactics
+    limitsKey: dlw.professions.limits.tactics
+    phase: 3
+    relatedIds:
+    - weapons
+    - command
+  - id: command
+    number: 24
+    directionId: military
+    nameKey: dlw.professions.skill.command
+    descriptionKey: dlw.professions.description.command
+    practiceKey: dlw.professions.practice.command
+    specializationsKey: dlw.professions.specializations.command
+    equipmentKey: dlw.professions.equipment.command
+    limitsKey: dlw.professions.limits.command
+    phase: 3
+    relatedIds:
+    - tactics
+    - work-organization
+  - id: scanning
+    number: 25
+    directionId: recon
+    nameKey: dlw.professions.skill.scanning
+    descriptionKey: dlw.professions.description.scanning
+    practiceKey: dlw.professions.practice.scanning
+    specializationsKey: dlw.professions.specializations.scanning
+    equipmentKey: dlw.professions.equipment.scanning
+    limitsKey: dlw.professions.limits.scanning
+    phase: 3
+    relatedIds:
+    - prospecting
+    - anomalies
+  - id: stealth
+    number: 26
+    directionId: recon
+    nameKey: dlw.professions.skill.stealth
+    descriptionKey: dlw.professions.description.stealth
+    practiceKey: dlw.professions.practice.stealth
+    specializationsKey: dlw.professions.specializations.stealth
+    equipmentKey: dlw.professions.equipment.stealth
+    limitsKey: dlw.professions.limits.stealth
+    phase: 3
+    relatedIds:
+    - sensor-warfare
+    - smuggling
+  - id: sensor-warfare
+    number: 27
+    directionId: recon
+    nameKey: dlw.professions.skill.sensor-warfare
+    descriptionKey: dlw.professions.description.sensor-warfare
+    practiceKey: dlw.professions.practice.sensor-warfare
+    specializationsKey: dlw.professions.specializations.sensor-warfare
+    equipmentKey: dlw.professions.equipment.sensor-warfare
+    limitsKey: dlw.professions.limits.sensor-warfare
+    phase: 3
+    relatedIds:
+    - electronics
+    - stealth
+  - id: drones
+    number: 28
+    directionId: recon
+    nameKey: dlw.professions.skill.drones
+    descriptionKey: dlw.professions.description.drones
+    practiceKey: dlw.professions.practice.drones
+    specializationsKey: dlw.professions.specializations.drones
+    equipmentKey: dlw.professions.equipment.drones
+    limitsKey: dlw.professions.limits.drones
+    phase: 3
+    relatedIds:
+    - electronics
+    - ore-mining
+  - id: anomalies
+    number: 29
+    directionId: recon
+    nameKey: dlw.professions.skill.anomalies
+    descriptionKey: dlw.professions.description.anomalies
+    practiceKey: dlw.professions.practice.anomalies
+    specializationsKey: dlw.professions.specializations.anomalies
+    equipmentKey: dlw.professions.equipment.anomalies
+    limitsKey: dlw.professions.limits.anomalies
+    phase: 3
+    relatedIds:
+    - scanning
+    - space-path
+  - id: medicine
+    number: 30
+    directionId: life
+    nameKey: dlw.professions.skill.medicine
+    descriptionKey: dlw.professions.description.medicine
+    practiceKey: dlw.professions.practice.medicine
+    specializationsKey: dlw.professions.specializations.medicine
+    equipmentKey: dlw.professions.equipment.medicine
+    limitsKey: dlw.professions.limits.medicine
+    phase: 2
+    relatedIds:
+    - biotechnology
+    - life-path
+  - id: cooking
+    number: 31
+    directionId: life
+    nameKey: dlw.professions.skill.cooking
+    descriptionKey: dlw.professions.description.cooking
+    practiceKey: dlw.professions.practice.cooking
+    specializationsKey: dlw.professions.specializations.cooking
+    equipmentKey: dlw.professions.equipment.cooking
+    limitsKey: dlw.professions.limits.cooking
+    phase: 2
+    relatedIds:
+    - agriculture
+    - trade
+  - id: environment
+    number: 32
+    directionId: life
+    nameKey: dlw.professions.skill.environment
+    descriptionKey: dlw.professions.description.environment
+    practiceKey: dlw.professions.practice.environment
+    specializationsKey: dlw.professions.specializations.environment
+    equipmentKey: dlw.professions.equipment.environment
+    limitsKey: dlw.professions.limits.environment
+    phase: 2
+    relatedIds:
+    - station-maintenance
+    - ecology
+  - id: appraisal
+    number: 33
+    directionId: economy
+    nameKey: dlw.professions.skill.appraisal
+    descriptionKey: dlw.professions.description.appraisal
+    practiceKey: dlw.professions.practice.appraisal
+    specializationsKey: dlw.professions.specializations.appraisal
+    equipmentKey: dlw.professions.equipment.appraisal
+    limitsKey: dlw.professions.limits.appraisal
+    phase: 2
+    relatedIds:
+    - materials
+    - trade
+  - id: trade
+    number: 34
+    directionId: economy
+    nameKey: dlw.professions.skill.trade
+    descriptionKey: dlw.professions.description.trade
+    practiceKey: dlw.professions.practice.trade
+    specializationsKey: dlw.professions.specializations.trade
+    equipmentKey: dlw.professions.equipment.trade
+    limitsKey: dlw.professions.limits.trade
+    phase: 2
+    relatedIds:
+    - appraisal
+    - logistics
+  - id: work-organization
+    number: 35
+    directionId: economy
+    nameKey: dlw.professions.skill.work-organization
+    descriptionKey: dlw.professions.description.work-organization
+    practiceKey: dlw.professions.practice.work-organization
+    specializationsKey: dlw.professions.specializations.work-organization
+    equipmentKey: dlw.professions.equipment.work-organization
+    limitsKey: dlw.professions.limits.work-organization
+    phase: 2
+    relatedIds:
+    - logistics
+    - command
+  - id: negotiation
+    number: 36
+    directionId: economy
+    nameKey: dlw.professions.skill.negotiation
+    descriptionKey: dlw.professions.description.negotiation
+    practiceKey: dlw.professions.practice.negotiation
+    specializationsKey: dlw.professions.specializations.negotiation
+    equipmentKey: dlw.professions.equipment.negotiation
+    limitsKey: dlw.professions.limits.negotiation
+    phase: 2
+    relatedIds:
+    - trade
+    - work-organization
+    - intelligence
+  - id: hacking
+    number: 37
+    directionId: shadow
+    nameKey: dlw.professions.skill.hacking
+    descriptionKey: dlw.professions.description.hacking
+    practiceKey: dlw.professions.practice.hacking
+    specializationsKey: dlw.professions.specializations.hacking
+    equipmentKey: dlw.professions.equipment.hacking
+    limitsKey: dlw.professions.limits.hacking
+    phase: 3
+    relatedIds:
+    - electronics
+    - scanning
+  - id: smuggling
+    number: 38
+    directionId: shadow
+    nameKey: dlw.professions.skill.smuggling
+    descriptionKey: dlw.professions.description.smuggling
+    practiceKey: dlw.professions.practice.smuggling
+    specializationsKey: dlw.professions.specializations.smuggling
+    equipmentKey: dlw.professions.equipment.smuggling
+    limitsKey: dlw.professions.limits.smuggling
+    phase: 3
+    relatedIds:
+    - logistics
+    - stealth
+  - id: forgery
+    number: 39
+    directionId: shadow
+    nameKey: dlw.professions.skill.forgery
+    descriptionKey: dlw.professions.description.forgery
+    practiceKey: dlw.professions.practice.forgery
+    specializationsKey: dlw.professions.specializations.forgery
+    equipmentKey: dlw.professions.equipment.forgery
+    limitsKey: dlw.professions.limits.forgery
+    phase: 3
+    relatedIds:
+    - appraisal
+    - hacking
+    - intelligence
+  - id: intelligence
+    number: 40
+    directionId: shadow
+    nameKey: dlw.professions.skill.intelligence
+    descriptionKey: dlw.professions.description.intelligence
+    practiceKey: dlw.professions.practice.intelligence
+    specializationsKey: dlw.professions.specializations.intelligence
+    equipmentKey: dlw.professions.equipment.intelligence
+    limitsKey: dlw.professions.limits.intelligence
+    phase: 3
+    relatedIds:
+    - negotiation
+    - stealth
+    - investigation
+  - id: covert-guidance
+    number: 41
+    directionId: shadow
+    nameKey: dlw.professions.skill.covert-guidance
+    descriptionKey: dlw.professions.description.covert-guidance
+    practiceKey: dlw.professions.practice.covert-guidance
+    specializationsKey: dlw.professions.specializations.covert-guidance
+    equipmentKey: dlw.professions.equipment.covert-guidance
+    limitsKey: dlw.professions.limits.covert-guidance
+    phase: 3
+    relatedIds:
+    - navigation
+    - stealth
+    - smuggling
+  - id: elements-path
+    number: 42
+    directionId: arcanum
+    nameKey: dlw.professions.skill.elements-path
+    descriptionKey: dlw.professions.description.elements-path
+    practiceKey: dlw.professions.practice.elements-path
+    specializationsKey: dlw.professions.specializations.elements-path
+    equipmentKey: dlw.professions.equipment.elements-path
+    limitsKey: dlw.professions.limits.elements-path
+    phase: 4
+    relatedIds:
+    - imperial-path
+    - energy
+  - id: life-path
+    number: 43
+    directionId: arcanum
+    nameKey: dlw.professions.skill.life-path
+    descriptionKey: dlw.professions.description.life-path
+    practiceKey: dlw.professions.practice.life-path
+    specializationsKey: dlw.professions.specializations.life-path
+    equipmentKey: dlw.professions.equipment.life-path
+    limitsKey: dlw.professions.limits.life-path
+    phase: 4
+    relatedIds:
+    - medicine
+    - biotechnology
+  - id: space-path
+    number: 44
+    directionId: arcanum
+    nameKey: dlw.professions.skill.space-path
+    descriptionKey: dlw.professions.description.space-path
+    practiceKey: dlw.professions.practice.space-path
+    specializationsKey: dlw.professions.specializations.space-path
+    equipmentKey: dlw.professions.equipment.space-path
+    limitsKey: dlw.professions.limits.space-path
+    phase: 4
+    relatedIds:
+    - navigation
+    - anomalies
+  - id: transformation-path
+    number: 45
+    directionId: arcanum
+    nameKey: dlw.professions.skill.transformation-path
+    descriptionKey: dlw.professions.description.transformation-path
+    practiceKey: dlw.professions.practice.transformation-path
+    specializationsKey: dlw.professions.specializations.transformation-path
+    equipmentKey: dlw.professions.equipment.transformation-path
+    limitsKey: dlw.professions.limits.transformation-path
+    phase: 4
+    relatedIds:
+    - materials
+    - imperial-path
+  - id: imperial-path
+    number: 46
+    directionId: arcanum
+    nameKey: dlw.professions.skill.imperial-path
+    descriptionKey: dlw.professions.description.imperial-path
+    practiceKey: dlw.professions.practice.imperial-path
+    specializationsKey: dlw.professions.specializations.imperial-path
+    equipmentKey: dlw.professions.equipment.imperial-path
+    limitsKey: dlw.professions.limits.imperial-path
+    phase: 4
+    relatedIds:
+    - elements-path
+    - space-path
+  - id: purification
+    number: 47
+    directionId: temple
+    nameKey: dlw.professions.skill.purification
+    descriptionKey: dlw.professions.description.purification
+    practiceKey: dlw.professions.practice.purification
+    specializationsKey: dlw.professions.specializations.purification
+    equipmentKey: dlw.professions.equipment.purification
+    limitsKey: dlw.professions.limits.purification
+    phase: 4
+    relatedIds:
+    - medicine
+    - life-path
+    - magic-containment
+  - id: rituals
+    number: 48
+    directionId: temple
+    nameKey: dlw.professions.skill.rituals
+    descriptionKey: dlw.professions.description.rituals
+    practiceKey: dlw.professions.practice.rituals
+    specializationsKey: dlw.professions.specializations.rituals
+    equipmentKey: dlw.professions.equipment.rituals
+    limitsKey: dlw.professions.limits.rituals
+    phase: 4
+    relatedIds:
+    - purification
+    - oaths
+    - life-path
+  - id: oaths
+    number: 49
+    directionId: temple
+    nameKey: dlw.professions.skill.oaths
+    descriptionKey: dlw.professions.description.oaths
+    practiceKey: dlw.professions.practice.oaths
+    specializationsKey: dlw.professions.specializations.oaths
+    equipmentKey: dlw.professions.equipment.oaths
+    limitsKey: dlw.professions.limits.oaths
+    phase: 4
+    relatedIds:
+    - rituals
+    - negotiation
+    - investigation
+  - id: funerary
+    number: 50
+    directionId: temple
+    nameKey: dlw.professions.skill.funerary
+    descriptionKey: dlw.professions.description.funerary
+    practiceKey: dlw.professions.practice.funerary
+    specializationsKey: dlw.professions.specializations.funerary
+    equipmentKey: dlw.professions.equipment.funerary
+    limitsKey: dlw.professions.limits.funerary
+    phase: 4
+    relatedIds:
+    - rituals
+    - purification
+    - investigation
+  - id: necromancy
+    number: 51
+    directionId: forbidden
+    nameKey: dlw.professions.skill.necromancy
+    descriptionKey: dlw.professions.description.necromancy
+    practiceKey: dlw.professions.practice.necromancy
+    specializationsKey: dlw.professions.specializations.necromancy
+    equipmentKey: dlw.professions.equipment.necromancy
+    limitsKey: dlw.professions.limits.necromancy
+    phase: 5
+    relatedIds:
+    - funerary
+    - magic-containment
+  - id: blood-magic
+    number: 52
+    directionId: forbidden
+    nameKey: dlw.professions.skill.blood-magic
+    descriptionKey: dlw.professions.description.blood-magic
+    practiceKey: dlw.professions.practice.blood-magic
+    specializationsKey: dlw.professions.specializations.blood-magic
+    equipmentKey: dlw.professions.equipment.blood-magic
+    limitsKey: dlw.professions.limits.blood-magic
+    phase: 5
+    relatedIds:
+    - medicine
+    - purification
+  - id: curses
+    number: 53
+    directionId: forbidden
+    nameKey: dlw.professions.skill.curses
+    descriptionKey: dlw.professions.description.curses
+    practiceKey: dlw.professions.practice.curses
+    specializationsKey: dlw.professions.specializations.curses
+    equipmentKey: dlw.professions.equipment.curses
+    limitsKey: dlw.professions.limits.curses
+    phase: 5
+    relatedIds:
+    - oaths
+    - purification
+  - id: shadow-magic
+    number: 54
+    directionId: forbidden
+    nameKey: dlw.professions.skill.shadow-magic
+    descriptionKey: dlw.professions.description.shadow-magic
+    practiceKey: dlw.professions.practice.shadow-magic
+    specializationsKey: dlw.professions.specializations.shadow-magic
+    equipmentKey: dlw.professions.equipment.shadow-magic
+    limitsKey: dlw.professions.limits.shadow-magic
+    phase: 5
+    relatedIds:
+    - stealth
+    - covert-guidance
+  - id: chaos-magic
+    number: 55
+    directionId: forbidden
+    nameKey: dlw.professions.skill.chaos-magic
+    descriptionKey: dlw.professions.description.chaos-magic
+    practiceKey: dlw.professions.practice.chaos-magic
+    specializationsKey: dlw.professions.specializations.chaos-magic
+    equipmentKey: dlw.professions.equipment.chaos-magic
+    limitsKey: dlw.professions.limits.chaos-magic
+    phase: 5
+    relatedIds:
+    - anomalies
+    - magic-containment
+  - id: crystal-tech
+    number: 56
+    directionId: technomagic
+    nameKey: dlw.professions.skill.crystal-tech
+    descriptionKey: dlw.professions.description.crystal-tech
+    practiceKey: dlw.professions.practice.crystal-tech
+    specializationsKey: dlw.professions.specializations.crystal-tech
+    equipmentKey: dlw.professions.equipment.crystal-tech
+    limitsKey: dlw.professions.limits.crystal-tech
+    phase: 4
+    relatedIds:
+    - materials
+    - energy
+    - spell-sealing
+  - id: spell-sealing
+    number: 57
+    directionId: technomagic
+    nameKey: dlw.professions.skill.spell-sealing
+    descriptionKey: dlw.professions.description.spell-sealing
+    practiceKey: dlw.professions.practice.spell-sealing
+    specializationsKey: dlw.professions.specializations.spell-sealing
+    equipmentKey: dlw.professions.equipment.spell-sealing
+    limitsKey: dlw.professions.limits.spell-sealing
+    phase: 4
+    relatedIds:
+    - crystal-tech
+    - transformation-path
+    - rituals
+  - id: techno-engineering
+    number: 58
+    directionId: technomagic
+    nameKey: dlw.professions.skill.techno-engineering
+    descriptionKey: dlw.professions.description.techno-engineering
+    practiceKey: dlw.professions.practice.techno-engineering
+    specializationsKey: dlw.professions.specializations.techno-engineering
+    equipmentKey: dlw.professions.equipment.techno-engineering
+    limitsKey: dlw.professions.limits.techno-engineering
+    phase: 4
+    relatedIds:
+    - electronics
+    - energy
+    - space-path
+  - id: investigation
+    number: 59
+    directionId: oversight
+    nameKey: dlw.professions.skill.investigation
+    descriptionKey: dlw.professions.description.investigation
+    practiceKey: dlw.professions.practice.investigation
+    specializationsKey: dlw.professions.specializations.investigation
+    equipmentKey: dlw.professions.equipment.investigation
+    limitsKey: dlw.professions.limits.investigation
+    phase: 4
+    relatedIds:
+    - appraisal
+    - scanning
+    - intelligence
+  - id: magic-containment
+    number: 60
+    directionId: oversight
+    nameKey: dlw.professions.skill.magic-containment
+    descriptionKey: dlw.professions.description.magic-containment
+    practiceKey: dlw.professions.practice.magic-containment
+    specializationsKey: dlw.professions.specializations.magic-containment
+    equipmentKey: dlw.professions.equipment.magic-containment
+    limitsKey: dlw.professions.limits.magic-containment
+    phase: 4
+    relatedIds:
+    - purification
+    - techno-engineering
+    - defense
+  - id: construction-design
+    number: 61
+    directionId: construction
+    nameKey: dlw.professions.skill.construction-design
+    descriptionKey: dlw.professions.description.construction-design
+    practiceKey: dlw.professions.practice.construction-design
+    specializationsKey: dlw.professions.specializations.construction-design
+    equipmentKey: dlw.professions.equipment.construction-design
+    limitsKey: dlw.professions.limits.construction-design
+    phase: 6
+    relatedIds:
+    - station-maintenance
+    - materials
+    - energy
+  - id: orbital-assembly
+    number: 62
+    directionId: construction
+    nameKey: dlw.professions.skill.orbital-assembly
+    descriptionKey: dlw.professions.description.orbital-assembly
+    practiceKey: dlw.professions.practice.orbital-assembly
+    specializationsKey: dlw.professions.specializations.orbital-assembly
+    equipmentKey: dlw.professions.equipment.orbital-assembly
+    limitsKey: dlw.professions.limits.orbital-assembly
+    phase: 6
+    relatedIds:
+    - construction-design
+    - mechanics
+    - drones
+  - id: construction-supply
+    number: 63
+    directionId: construction
+    nameKey: dlw.professions.skill.construction-supply
+    descriptionKey: dlw.professions.description.construction-supply
+    practiceKey: dlw.professions.practice.construction-supply
+    specializationsKey: dlw.professions.specializations.construction-supply
+    equipmentKey: dlw.professions.equipment.construction-supply
+    limitsKey: dlw.professions.limits.construction-supply
+    phase: 6
+    relatedIds:
+    - construction-design
+    - logistics
+    - work-organization
+  - id: commissioning
+    number: 64
+    directionId: construction
+    nameKey: dlw.professions.skill.commissioning
+    descriptionKey: dlw.professions.description.commissioning
+    practiceKey: dlw.professions.practice.commissioning
+    specializationsKey: dlw.professions.specializations.commissioning
+    equipmentKey: dlw.professions.equipment.commissioning
+    limitsKey: dlw.professions.limits.commissioning
+    phase: 6
+    relatedIds:
+    - orbital-assembly
+    - diagnostics
+    - environment

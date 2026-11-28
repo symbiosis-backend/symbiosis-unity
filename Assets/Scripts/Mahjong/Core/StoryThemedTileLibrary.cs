@@ -26,7 +26,7 @@ namespace MahjongGame
             for (int i = 1; i <= definition.TileCount; i++)
             {
                 string id = $"{definition.TilePrefix}_{i:00}";
-                Texture2D texture = Resources.Load<Texture2D>(resourceRoot + id);
+                Texture2D texture = global::DownloadedResources.Load<Texture2D>(resourceRoot + id);
                 if (texture == null)
                 {
                     Debug.LogWarning($"[StoryThemedTileLibrary] Missing tile texture: {resourceRoot}{id}");

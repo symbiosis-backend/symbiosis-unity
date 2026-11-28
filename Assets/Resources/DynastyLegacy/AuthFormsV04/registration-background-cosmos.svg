@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="720" viewBox="0 0 1500 720"><defs>
+<linearGradient id="panel" x2="0" y2="1"><stop stop-color="#24383f" /><stop offset="1" stop-color="#0d1c25" /></linearGradient>
+<linearGradient id="bevel" x2=".4" y2="1"><stop stop-color="#71807a" /><stop offset=".25" stop-color="#354b51" /><stop offset="1" stop-color="#142831" /></linearGradient>
+<linearGradient id="key" x2="0" y2="1"><stop stop-color="#e2c58a" /><stop offset=".13" stop-color="#bd9d60" /><stop offset="1" stop-color="#826032" /></linearGradient>
+<linearGradient id="secondary" x2="0" y2="1"><stop stop-color="#344a50" /><stop offset="1" stop-color="#172c35" /></linearGradient>
+<g id="screw"><circle r="4.5" fill="#0b1b23" stroke="#708079" stroke-width="1.2" /><path d="M-2 2L2-2" stroke="#adab8a" stroke-width="1.2" /></g>
+</defs><g id="baseline-shell-for-native-form" transform="translate(307.25 104.35714285714289) scale(0.8020833333333334 0.8517857142857143)"><g id="login-console">
+<path d="M48 22H1044L1070 48V672L1046 696H48L24 672V46Z" fill="#07131b" stroke="#324a52" stroke-width="2" />
+<path d="M49 24H1043L1067 48V670L1044 692H49L28 670V48Z" fill="url(#bevel)" stroke="#889285" />
+<path d="M58 36H1034L1054 56V658L1034 678H58L41 660V54Z" fill="#07151e" />
+<path d="M62 43H1030L1047 60V654L1030 671H62L49 656V58Z" fill="url(#panel)" stroke="#50636a" />
+
+<path d="M62 43H1030L1047 60V152H49V58Z" fill="#293e45" />
+<path d="M50 151H1046" stroke="#0b1a22" stroke-width="3" /><path d="M76 153H1020" stroke="#65766e" />
+<path d="M82 67H126L137 78V122L126 133H82L71 122V78Z" fill="#10232d" stroke="#667b7b" stroke-width="2" />
+<path d="M103 82H120V118H103M84 100H109M101 91L110 100L101 109" fill="none" stroke="#d3b77c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M956 88H1009M970 97H1009M986 106H1009" stroke="#8c9b8c" opacity=".7" stroke-width="2" />
+
+<path d="M49 582H1047V654L1030 671H62L49 656Z" fill="#0a1a23" />
+<path d="M76 583H1020" stroke="#4c6468" />
+<use href="#screw" x="62" y="58" /><use href="#screw" x="1030" y="58" /><use href="#screw" x="62" y="655" /><use href="#screw" x="1030" y="655" />
+<path d="M35 163V225M35 493V555M1061 163V225M1061 493V555" stroke="#9b9475" stroke-width="2" opacity=".5" />
+</g></g></svg>

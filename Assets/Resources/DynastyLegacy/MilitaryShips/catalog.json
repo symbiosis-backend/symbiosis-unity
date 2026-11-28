@@ -1,0 +1,295 @@
+{
+  "version": "2026-09-10",
+  "hulls": [
+    {
+      "id": "ark",
+      "name": "КОВЧЕГ",
+      "role": "Мобильная база династии",
+      "builtIn": 10,
+      "small": 8,
+      "medium": 10,
+      "large": 8,
+      "mediumWeapons": 4,
+      "heavyWeapons": 2,
+      "defenseMounts": 8,
+      "special": "2 внешних стыковочных узла",
+      "minimumCrew": 10,
+      "workingCrew": 20,
+      "expeditionCrew": 30,
+      "berths": 40,
+      "skills": [
+        {
+          "id": "piloting",
+          "name": "Пилотирование",
+          "level": 95
+        },
+        {
+          "id": "navigation",
+          "name": "Навигация",
+          "level": 85
+        },
+        {
+          "id": "mechanics",
+          "name": "Механика",
+          "level": 85
+        },
+        {
+          "id": "energy",
+          "name": "Энергетика",
+          "level": 85
+        },
+        {
+          "id": "weapons",
+          "name": "Оружейные системы",
+          "level": 65
+        },
+        {
+          "id": "defense",
+          "name": "Защитные системы",
+          "level": 80
+        }
+      ],
+      "power": 650,
+      "basePower": 210,
+      "shieldPower": 110,
+      "weaponPower": 80,
+      "utilityPower": 150,
+      "reservePower": 100,
+      "description": "Крупнейший корпус для длительных экспедиций: ангары, мастерские, склады и жилые отсеки. Обеспечивает работу мобильной базы и поддержку флота.",
+      "crew": "Пилот, навигатор, 2 инженера энергетики, 2 механика, оператор защиты, командир, медик и специалист снабжения.",
+      "features": "Рабочий состав обслуживает мобильную базу. Пассажиры, десант и дополнительные производственные смены учитываются отдельно."
+    },
+    {
+      "id": "titan",
+      "name": "ТИТАН",
+      "role": "Сверхтяжёлая боевая платформа",
+      "builtIn": 8,
+      "small": 6,
+      "medium": 6,
+      "large": 4,
+      "mediumWeapons": 0,
+      "heavyWeapons": 4,
+      "defenseMounts": 8,
+      "special": "1 сверхтяжёлое крепление",
+      "minimumCrew": 8,
+      "workingCrew": 16,
+      "expeditionCrew": 24,
+      "berths": 24,
+      "skills": [
+        {
+          "id": "piloting",
+          "name": "Пилотирование",
+          "level": 90
+        },
+        {
+          "id": "navigation",
+          "name": "Навигация",
+          "level": 80
+        },
+        {
+          "id": "mechanics",
+          "name": "Механика",
+          "level": 80
+        },
+        {
+          "id": "energy",
+          "name": "Энергетика",
+          "level": 85
+        },
+        {
+          "id": "weapons",
+          "name": "Оружейные системы",
+          "level": 90
+        },
+        {
+          "id": "defense",
+          "name": "Защитные системы",
+          "level": 80
+        }
+      ],
+      "power": 500,
+      "basePower": 140,
+      "shieldPower": 100,
+      "weaponPower": 170,
+      "utilityPower": 30,
+      "reservePower": 60,
+      "description": "Вершина тяжёлой боевой специализации. Мощное энергетическое ядро поддерживает сверхтяжёлое вооружение, сильные щиты и командные системы.",
+      "crew": "Пилот, навигатор, 2 инженера энергетики, 2 механика, оператор защиты и командир.",
+      "features": "Высокие требования к энергетике и оружейным системам. Специальное вооружение требует выделения мощности."
+    },
+    {
+      "id": "dreadnought",
+      "name": "ДРЕДНОУТ",
+      "role": "Бронированный штурмовой корабль",
+      "builtIn": 6,
+      "small": 4,
+      "medium": 5,
+      "large": 3,
+      "mediumWeapons": 2,
+      "heavyWeapons": 4,
+      "defenseMounts": 6,
+      "special": "1 осадное крепление",
+      "minimumCrew": 6,
+      "workingCrew": 12,
+      "expeditionCrew": 18,
+      "berths": 18,
+      "skills": [
+        {
+          "id": "piloting",
+          "name": "Пилотирование",
+          "level": 85
+        },
+        {
+          "id": "navigation",
+          "name": "Навигация",
+          "level": 70
+        },
+        {
+          "id": "mechanics",
+          "name": "Механика",
+          "level": 70
+        },
+        {
+          "id": "energy",
+          "name": "Энергетика",
+          "level": 75
+        },
+        {
+          "id": "weapons",
+          "name": "Оружейные системы",
+          "level": 75
+        },
+        {
+          "id": "defense",
+          "name": "Защитные системы",
+          "level": 70
+        }
+      ],
+      "power": 300,
+      "basePower": 85,
+      "shieldPower": 60,
+      "weaponPower": 105,
+      "utilityPower": 15,
+      "reservePower": 35,
+      "description": "Штурм укреплений и крупных кораблей. Усиленная броня, тяжёлые батареи и отдельное крепление для осадного вооружения.",
+      "crew": "Пилот, навигатор, инженер энергетики, 2 механика и оператор защиты.",
+      "features": "Минимальный состав обеспечивает перелёт и базовые системы; для полноценного боя нужны отдельные специалисты."
+    },
+    {
+      "id": "battleship",
+      "name": "ЛИНКОР",
+      "role": "Тяжёлый корабль флота",
+      "builtIn": 5,
+      "small": 4,
+      "medium": 4,
+      "large": 1,
+      "mediumWeapons": 4,
+      "heavyWeapons": 2,
+      "defenseMounts": 4,
+      "special": "Нет",
+      "minimumCrew": 4,
+      "workingCrew": 8,
+      "expeditionCrew": 12,
+      "berths": 12,
+      "skills": [
+        {
+          "id": "piloting",
+          "name": "Пилотирование",
+          "level": 75
+        },
+        {
+          "id": "navigation",
+          "name": "Навигация",
+          "level": 60
+        },
+        {
+          "id": "mechanics",
+          "name": "Механика",
+          "level": 60
+        },
+        {
+          "id": "energy",
+          "name": "Энергетика",
+          "level": 60
+        },
+        {
+          "id": "weapons",
+          "name": "Оружейные системы",
+          "level": 65
+        },
+        {
+          "id": "defense",
+          "name": "Защитные системы",
+          "level": 60
+        }
+      ],
+      "power": 180,
+      "basePower": 60,
+      "shieldPower": 35,
+      "weaponPower": 55,
+      "utilityPower": 10,
+      "reservePower": 20,
+      "description": "Основной тяжёлый боевой корабль. Сочетает среднее и тяжёлое вооружение с защитой и вспомогательными системами.",
+      "crew": "Пилот, навигатор, инженер энергетики и механик.",
+      "features": "Сбалансированная боевая платформа. Свободные отсеки позволяют усилить автономность, защиту или поддержку."
+    },
+    {
+      "id": "cruiser",
+      "name": "КРЕЙСЕР",
+      "role": "Средний многоцелевой военный корабль",
+      "builtIn": 4,
+      "small": 4,
+      "medium": 2,
+      "large": 0,
+      "mediumWeapons": 2,
+      "heavyWeapons": 0,
+      "defenseMounts": 2,
+      "special": "Нет",
+      "minimumCrew": 3,
+      "workingCrew": 4,
+      "expeditionCrew": 6,
+      "berths": 6,
+      "skills": [
+        {
+          "id": "piloting",
+          "name": "Пилотирование",
+          "level": 65
+        },
+        {
+          "id": "navigation",
+          "name": "Навигация",
+          "level": 50
+        },
+        {
+          "id": "mechanics",
+          "name": "Механика",
+          "level": 50
+        },
+        {
+          "id": "energy",
+          "name": "Энергетика",
+          "level": 50
+        },
+        {
+          "id": "weapons",
+          "name": "Оружейные системы",
+          "level": 50
+        },
+        {
+          "id": "defense",
+          "name": "Защитные системы",
+          "level": 45
+        }
+      ],
+      "power": 100,
+      "basePower": 40,
+      "shieldPower": 20,
+      "weaponPower": 24,
+      "utilityPower": 6,
+      "reservePower": 10,
+      "description": "Серьёзное военное судно и первый класс этой линейки. Подходит для сопровождения, разведки, поддержки и самостоятельных боевых задач.",
+      "crew": "Пилот-навигатор, инженер и специалист корабельных систем.",
+      "features": "Для боя добавляется отдельный оператор оружия. Для автономного рейса — сменный пилот и медик. Аварийный перегон: 2 персонажа, ограниченные возможности; не штатный вылет."
+    }
+  ]
+}

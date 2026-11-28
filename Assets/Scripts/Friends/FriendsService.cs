@@ -13,7 +13,6 @@ namespace MahjongGame
         public static FriendsService I { get; private set; }
 
         private const string BaseUrl = "https://dlsymbiosis.com";
-        private const string KeySessionToken = "symbiosis_server_session_token";
 
         private readonly List<FriendUser> friends = new List<FriendUser>();
         private readonly List<IncomingFriendRequest> incomingRequests = new List<IncomingFriendRequest>();
@@ -60,8 +59,9 @@ namespace MahjongGame
                     yield break;
                 }
 
-                string url = BaseUrl + "/friends/list?token=" + UnityWebRequest.EscapeURL(token);
+                string url = BaseUrl + "/friends/list";
                 using UnityWebRequest request = UnityWebRequest.Get(url);
+                ProfileService.ApplySessionAuthorization(request, token);
                 request.timeout = 10;
 
                 yield return request.SendWebRequest();
@@ -130,9 +130,9 @@ namespace MahjongGame
                     yield break;
                 }
 
-                string url = BaseUrl + "/friends/search?token=" + UnityWebRequest.EscapeURL(token) +
-                             "&nickname=" + UnityWebRequest.EscapeURL(cleanNickname);
+                string url = BaseUrl + "/friends/search?nickname=" + UnityWebRequest.EscapeURL(cleanNickname);
                 using UnityWebRequest request = UnityWebRequest.Get(url);
+                ProfileService.ApplySessionAuthorization(request, token);
                 request.timeout = 10;
 
                 yield return request.SendWebRequest();
@@ -344,11 +344,7 @@ namespace MahjongGame
 
         private static string GetSessionToken()
         {
-            string token = ProfileService.I != null ? ProfileService.I.CurrentSessionToken : string.Empty;
-            if (!string.IsNullOrWhiteSpace(token))
-                return token;
-
-            return PlayerPrefs.GetString(ClientProfileScope.AppendToKey(KeySessionToken), string.Empty);
+            return ProfileService.GetCurrentSessionToken();
         }
 
         private static bool RequestFailed(UnityWebRequest request)

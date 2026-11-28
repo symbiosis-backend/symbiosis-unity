@@ -1,0 +1,559 @@
+fileFormatVersion: 2
+guid: 5ece651f1d75db54ea6e9b5614043076
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7917415717363212984
+    second: caption_en_fallback_0
+  - first:
+      213: -7708847406957882704
+    second: caption_en_fallback_1
+  - first:
+      213: 7464964666923452650
+    second: caption_en_fallback_2
+  - first:
+      213: -5246069400104801442
+    second: caption_en_fallback_3
+  - first:
+      213: -4675569423074193260
+    second: caption_en_fallback_4
+  - first:
+      213: -8167007009139679523
+    second: caption_en_fallback_5
+  - first:
+      213: 5919423715306149859
+    second: caption_en_fallback_6
+  - first:
+      213: 3855322063462123250
+    second: caption_en_fallback_7
+  - first:
+      213: 9010637549332812679
+    second: caption_en_fallback_8
+  - first:
+      213: 5768946670975230251
+    second: caption_en_fallback_9
+  - first:
+      213: -3097450766934892091
+    second: caption_en_fallback_10
+  - first:
+      213: 3497632091707784760
+    second: caption_en_fallback_11
+  - first:
+      213: -4443601413923934372
+    second: caption_en_fallback_12
+  - first:
+      213: 9047634332563355337
+    second: caption_en_fallback_13
+  - first:
+      213: 448288082849543818
+    second: caption_en_fallback_14
+  - first:
+      213: 7228920347807479523
+    second: caption_en_fallback_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: caption_en_fallback_0
+      rect:
+        serializedVersion: 2
+        x: 606
+        y: 235
+        width: 19
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84d98737a50bf1290800000000000000
+      internalID: -7917415717363212984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: caption_en_fallback_1
+      rect:
+        serializedVersion: 2
+        x: 628
+        y: 235
+        width: 18
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b29598602ca40590800000000000000
+      internalID: -7708847406957882704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: caption_en_fallback_2
+      rect:
+        serializedVersion: 2
+        x: 649
+        y: 235
+        width: 19
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae880d040d1e89760800000000000000
+      internalID: 7464964666923452650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: caption_en_fallback_3
+      rect:
+        serializedVersion: 2
+        x: 671
+        y: 236
+        width: 19
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5be4bbeca73237b0800000000000000
+      internalID: -5246069400104801442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: caption_en_fallback_4
+      rect:
+        serializedVersion: 2
+        x: 693
+        y: 235
+        width: 19
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4901cf6c16a0d1fb0800000000000000
+      internalID: -4675569423074193260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: caption_en_fallback_5
+      rect:
+        serializedVersion: 2
+        x: 715
+        y: 235
+        width: 19
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dde9a165566f8ae80800000000000000
+      internalID: -8167007009139679523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: caption_en_fallback_6
+      rect:
+        serializedVersion: 2
+        x: 747
+        y: 236
+        width: 20
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e798d1b184062250800000000000000
+      internalID: 5919423715306149859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: caption_en_fallback_7
+      rect:
+        serializedVersion: 2
+        x: 769
+        y: 235
+        width: 20
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f6c2678dfad08530800000000000000
+      internalID: 3855322063462123250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: caption_en_fallback_8
+      rect:
+        serializedVersion: 2
+        x: 791
+        y: 235
+        width: 19
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78357c75c173c0d70800000000000000
+      internalID: 9010637549332812679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: caption_en_fallback_9
+      rect:
+        serializedVersion: 2
+        x: 815
+        y: 235
+        width: 14
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b21a6ab9e6a6f0050800000000000000
+      internalID: 5768946670975230251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: caption_en_fallback_10
+      rect:
+        serializedVersion: 2
+        x: 834
+        y: 235
+        width: 20
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c1a59f30f4a305d0800000000000000
+      internalID: -3097450766934892091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: caption_en_fallback_11
+      rect:
+        serializedVersion: 2
+        x: 856
+        y: 236
+        width: 20
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83ebf3d2bd51a8030800000000000000
+      internalID: 3497632091707784760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: caption_en_fallback_12
+      rect:
+        serializedVersion: 2
+        x: 878
+        y: 235
+        width: 18
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5fe3a7ae082552c0800000000000000
+      internalID: -4443601413923934372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: caption_en_fallback_13
+      rect:
+        serializedVersion: 2
+        x: 911
+        y: 235
+        width: 19
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c631123d77af8d70800000000000000
+      internalID: 9047634332563355337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: caption_en_fallback_14
+      rect:
+        serializedVersion: 2
+        x: 945
+        y: 235
+        width: 18
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a86b94fd2a3a83600800000000000000
+      internalID: 448288082849543818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: caption_en_fallback_15
+      rect:
+        serializedVersion: 2
+        x: 965
+        y: 236
+        width: 19
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e678a081c8425460800000000000000
+      internalID: 7228920347807479523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      caption_en_fallback_0: -7917415717363212984
+      caption_en_fallback_1: -7708847406957882704
+      caption_en_fallback_10: -3097450766934892091
+      caption_en_fallback_11: 3497632091707784760
+      caption_en_fallback_12: -4443601413923934372
+      caption_en_fallback_13: 9047634332563355337
+      caption_en_fallback_14: 448288082849543818
+      caption_en_fallback_15: 7228920347807479523
+      caption_en_fallback_2: 7464964666923452650
+      caption_en_fallback_3: -5246069400104801442
+      caption_en_fallback_4: -4675569423074193260
+      caption_en_fallback_5: -8167007009139679523
+      caption_en_fallback_6: 5919423715306149859
+      caption_en_fallback_7: 3855322063462123250
+      caption_en_fallback_8: 9010637549332812679
+      caption_en_fallback_9: 5768946670975230251
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

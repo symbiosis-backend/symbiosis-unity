@@ -397,7 +397,7 @@ namespace MahjongGame
             if (tileLandClip != null && tileMatchClip != null)
                 return;
 
-            AudioClip defaultClip = Resources.Load<AudioClip>(DefaultTileSoundResourcePath);
+            AudioClip defaultClip = global::DownloadedResources.Load<AudioClip>(DefaultTileSoundResourcePath);
             if (defaultClip == null)
                 return;
 

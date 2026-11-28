@@ -7,7 +7,7 @@ namespace MahjongGame
     {
         private static readonly string[] ChatSceneNames =
         {
-            "Main"
+            "DynastyLegacy"
         };
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]

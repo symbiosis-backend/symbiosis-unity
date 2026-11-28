@@ -2,7 +2,8 @@
     "name": "Symbiosis.CorrosionCollapse.Editor",
     "rootNamespace": "Dynasty.Legacy.CorrosionCollapse.Editor",
     "references": [
-        "Symbiosis.CorrosionCollapse.Runtime"
+        "Symbiosis.CorrosionCollapse.Runtime",
+        "UnityEngine.UI"
     ],
     "includePlatforms": [
         "Editor"
@@ -12,9 +13,7 @@
     "overrideReferences": false,
     "precompiledReferences": [],
     "autoReferenced": true,
-    "defineConstraints": [
-        "CORROSION_COLLAPSE_ENABLED"
-    ],
+    "defineConstraints": [],
     "versionDefines": [],
     "noEngineReferences": false
 }

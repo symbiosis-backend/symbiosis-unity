@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720"><defs>
+<radialGradient id="space"><stop stop-color="#263139" /><stop offset=".55" stop-color="#101c25" /><stop offset="1" stop-color="#060d13" /></radialGradient>
+<linearGradient id="st08-panel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4b5557" /><stop offset=".45" stop-color="#23343d" /><stop offset="1" stop-color="#101c24" /></linearGradient>
+    <linearGradient id="st08-pod" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#818379" /><stop offset=".17" stop-color="#39474b" /><stop offset=".8" stop-color="#19272e" /><stop offset="1" stop-color="#0b141a" /></linearGradient>
+    <linearGradient id="st08-amber" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f0c576" /><stop offset=".44" stop-color="#b87937" /><stop offset="1" stop-color="#5d351b" /></linearGradient>
+    </defs><rect x="0" y="0" width="1280" height="720" rx="0" fill="url(#space)" stroke="none" /></svg>

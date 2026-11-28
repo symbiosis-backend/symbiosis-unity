@@ -1,0 +1,30 @@
+{
+  "version": 47,
+  "layerCount": 15,
+  "viewport": [
+    1536,
+    1024
+  ],
+  "prefix": "warm_circuit_v47_layer_",
+  "splitStrategy": "one complete source-root paint group per layer",
+  "definitionsRepeatedPerLayer": true,
+  "paintOrder": "source root child order; no paint group was flattened or split",
+  "embeddedRasterImages": false,
+  "sourceGroupIds": [
+    "primary-frame",
+    "chamber-mounts22",
+    "radiator-root-stays16",
+    "radiator-1",
+    "radiator-2",
+    "thermal-manifolds",
+    "auxiliary-pods",
+    "process-lines",
+    "sealed-chamber-1",
+    "sealed-chamber-2",
+    "generator-1",
+    "generator-2",
+    "service-bridge",
+    "cargo-receiving-dock",
+    "dock-transfer-couplings"
+  ]
+}

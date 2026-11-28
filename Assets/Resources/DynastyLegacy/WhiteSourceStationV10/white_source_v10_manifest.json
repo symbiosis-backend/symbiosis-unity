@@ -1,0 +1,69 @@
+{
+  "artVersion": 10,
+  "width": 1600,
+  "height": 1100,
+  "runtimeId": "ImperialWaterIceStation",
+  "sector": 31,
+  "layers": [
+    {
+      "file": "white_source_v10_000.svg",
+      "paintStart": 0,
+      "paintEnd": 69,
+      "primitiveCount": 69
+    },
+    {
+      "file": "white_source_v10_001.svg",
+      "paintStart": 69,
+      "paintEnd": 105,
+      "primitiveCount": 36
+    },
+    {
+      "file": "white_source_v10_002.svg",
+      "paintStart": 105,
+      "paintEnd": 135,
+      "primitiveCount": 30
+    },
+    {
+      "file": "white_source_v10_003.svg",
+      "paintStart": 135,
+      "paintEnd": 165,
+      "primitiveCount": 30
+    },
+    {
+      "file": "white_source_v10_004.svg",
+      "paintStart": 165,
+      "paintEnd": 377,
+      "primitiveCount": 212
+    },
+    {
+      "file": "white_source_v10_005.svg",
+      "paintStart": 377,
+      "paintEnd": 677,
+      "primitiveCount": 300
+    },
+    {
+      "file": "white_source_v10_006.svg",
+      "paintStart": 677,
+      "paintEnd": 977,
+      "primitiveCount": 300
+    },
+    {
+      "file": "white_source_v10_007.svg",
+      "paintStart": 977,
+      "paintEnd": 1277,
+      "primitiveCount": 300
+    },
+    {
+      "file": "white_source_v10_008.svg",
+      "paintStart": 1277,
+      "paintEnd": 1577,
+      "primitiveCount": 300
+    },
+    {
+      "file": "white_source_v10_009.svg",
+      "paintStart": 1577,
+      "paintEnd": 1603,
+      "primitiveCount": 26
+    }
+  ]
+}

@@ -132,7 +132,7 @@ namespace MahjongGame.EditorTools
             serialized.FindProperty("languageSelectionPanel").objectReferenceValue = null;
             serialized.FindProperty("profileSetupPanel").objectReferenceValue = profilePanel;
             serialized.FindProperty("fadeGroup").objectReferenceValue = fadeGroup;
-            serialized.FindProperty("lobbySceneName").stringValue = "Main";
+            serialized.FindProperty("lobbySceneName").stringValue = "DynastyLegacy";
             serialized.FindProperty("startDelay").floatValue = 0.1f;
             serialized.FindProperty("fadeDuration").floatValue = 0.18f;
             serialized.FindProperty("inputSettleFramesBeforeSceneLoad").intValue = 2;

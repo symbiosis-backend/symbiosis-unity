@@ -13,13 +13,12 @@ public static class IosCiBuild
     private const string VersionFilePath = "ProjectSettings/SymbiosisVersion.json";
     private const string DefaultBundleIdentifier = "com.ozkullar.dlsymbiosis";
     private const string DefaultAppleTeamId = "32VM68DZD8";
-    private const string DefaultAppStoreVersion = "1.0.25";
     private const string AppIconPath = "Assets/Scripts/Mahjong/Sprites/DLSicon.png";
 
     public static void PrepareIosSettings()
     {
         AppVersion version = ReadVersionFile();
-        string versionName = ReadEnv("BUILD_VERSION_NAME", DefaultAppStoreVersion);
+        string versionName = ReadEnv("BUILD_VERSION_NAME", version.versionName);
         int buildNumber = GetBuildNumber(version);
 
         ConfigurePlayerSettings(versionName, buildNumber);
@@ -38,10 +37,11 @@ public static class IosCiBuild
     public static void BuildXcodeProject()
     {
         AppVersion version = ReadVersionFile();
-        string versionName = ReadEnv("BUILD_VERSION_NAME", DefaultAppStoreVersion);
+        string versionName = ReadEnv("BUILD_VERSION_NAME", version.versionName);
         int buildNumber = GetBuildNumber(version);
         string outputPath = ResolveProjectRelativePath(ReadEnv("BUILD_OUTPUT_PATH", DefaultXcodeOutputPath));
 
+        FullGameContentBuild.PrepareIosPlayerExport();
         Directory.CreateDirectory(outputPath);
 
         PrepareIosSettings();
@@ -92,18 +92,42 @@ public static class IosCiBuild
                   " backend=IL2CPP target=iPhone");
     }
 
+    // Configure this exact no-argument method as the iOS UBA Pre-Export Method.
+    // It produces only the separately downloadable iOS packs before UBA exports the
+    // bootstrap player; the subsequent post-build artifact collection is external.
+    public static void PrepareThinIosBuildAutomationExport()
+    {
+#if !UNITY_CLOUD_BUILD
+        throw new InvalidOperationException(
+            "PrepareThinIosBuildAutomationExport is only valid in Unity Build Automation.");
+#else
+        if (!Application.isBatchMode)
+            throw new InvalidOperationException(
+                "Thin iOS Build Automation export must run in Unity batch mode.");
+        if (EditorUserBuildSettings.activeBuildTarget != BuildTarget.iOS)
+            throw new InvalidOperationException(
+                "Thin iOS Build Automation export requires the active iOS build target.");
+
+        FullGameContentBuild.BuildIos();
+        FullGameContentBuild.PrepareIosPlayerExport();
+        PrepareIosSettings();
+#endif
+    }
+
     private static void ConfigurePlayerSettings(string versionName, int buildNumber)
     {
-        PlayerSettings.productName = "Symbiosis";
+        PlayerSettings.productName = "Dynasty: Legacy – Symbiosis";
         PlayerSettings.bundleVersion = versionName;
         PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.iOS, ReadEnv("IOS_BUNDLE_ID", DefaultBundleIdentifier));
-        PlayerSettings.iOS.applicationDisplayName = ReadEnv("IOS_DISPLAY_NAME", "Symbiosis");
+        PlayerSettings.iOS.applicationDisplayName = ReadEnv("IOS_DISPLAY_NAME", "Dynasty: Legacy – Symbiosis");
         PlayerSettings.iOS.buildNumber = Math.Max(1, buildNumber).ToString();
         PlayerSettings.iOS.sdkVersion = iOSSdkVersion.DeviceSDK;
         PlayerSettings.iOS.targetDevice = iOSTargetDevice.iPhoneOnly;
         PlayerSettings.iOS.targetOSVersionString = ReadEnv("IOS_MIN_TARGET", "15.0");
         PlayerSettings.SetScriptingBackend(NamedBuildTarget.iOS, ScriptingImplementation.IL2CPP);
-        PlayerSettings.SetManagedStrippingLevel(NamedBuildTarget.iOS, ManagedStrippingLevel.Low);
+        // Keep the same policy as FullGameContentBuild.ConfigurePlayerStripping:
+        // downloaded scene/component types rely on its generated preserve-all linker.
+        PlayerSettings.SetManagedStrippingLevel(NamedBuildTarget.iOS, ManagedStrippingLevel.Minimal);
 
         PlayerSettings.defaultInterfaceOrientation = UIOrientation.AutoRotation;
         PlayerSettings.allowedAutorotateToPortrait = false;
@@ -137,12 +161,28 @@ public static class IosCiBuild
         if (icon == null)
             throw new FileNotFoundException("Missing iOS app icon asset.", AppIconPath);
 
-        if (icon.width != icon.height || icon.width < 1024)
+        if (icon.width != 1024 || icon.height != 1024)
         {
             throw new InvalidOperationException(
-                "The iOS app icon must be square and at least 1024x1024. Current size: " +
+                "The iOS app icon must be opaque 1024x1024. Current size: " +
                 icon.width + "x" + icon.height + ".");
         }
+
+        byte[] source = File.ReadAllBytes(AppIconPath);
+        var validationCopy = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+        try
+        {
+            if (!ImageConversion.LoadImage(validationCopy, source, false) ||
+                validationCopy.width != 1024 || validationCopy.height != 1024 ||
+                validationCopy.GetPixels32().Any(pixel => pixel.a != byte.MaxValue))
+                throw new InvalidOperationException("The iOS app icon must be an opaque 1024x1024 PNG: " + AppIconPath);
+        }
+        finally
+        {
+            UnityEngine.Object.DestroyImmediate(validationCopy);
+        }
+
+        PlayerSettings.SetIconsForTargetGroup(BuildTargetGroup.iOS, new[] { icon });
     }
 
     private static int GetBuildNumber(AppVersion version)

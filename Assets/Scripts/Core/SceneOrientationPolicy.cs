@@ -7,6 +7,8 @@ namespace MahjongGame
     {
         private const string EntrySceneName = "Entry";
         private const string MainSceneName = "Main";
+        private const string DynastyLegacySceneName = "DynastyLegacy";
+        private const string DynastyLegacyWorldSceneName = "DynastyLegacyWorld";
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void Install()
@@ -23,10 +25,6 @@ namespace MahjongGame
 
         private static void ApplyForScene(Scene scene)
         {
-#if UNITY_IOS
-            ApplyLandscapeOnly();
-            return;
-#endif
             if (IsLandscapeOnlyScene(scene.name))
             {
                 ApplyLandscapeOnly();
@@ -64,15 +62,25 @@ namespace MahjongGame
 
         private static bool IsLandscapeOnlyScene(string sceneName)
         {
-            return string.Equals(sceneName, EntrySceneName, System.StringComparison.Ordinal)
+            return sceneName.StartsWith("DLW_", System.StringComparison.Ordinal)
+                || string.Equals(sceneName, "ContentBootstrap", System.StringComparison.Ordinal)
+                || sceneName.StartsWith("DynastyLegacy", System.StringComparison.Ordinal)
+                || string.Equals(sceneName, EntrySceneName, System.StringComparison.Ordinal)
                 || string.Equals(sceneName, MainSceneName, System.StringComparison.Ordinal)
+                || string.Equals(sceneName, DynastyLegacySceneName, System.StringComparison.Ordinal)
+                || string.Equals(sceneName, DynastyLegacyWorldSceneName, System.StringComparison.Ordinal)
+                || string.Equals(sceneName, "LobbyMahjong", System.StringComparison.Ordinal)
+                || string.Equals(sceneName, "LobbyMahjongBattle", System.StringComparison.Ordinal)
+                || string.Equals(sceneName, "GameMahjong", System.StringComparison.Ordinal)
+                || string.Equals(sceneName, "GameMahjongBattle", System.StringComparison.Ordinal)
+                || string.Equals(sceneName, "CorrosionCollapse", System.StringComparison.Ordinal)
+                || string.Equals(sceneName, "SymbiGrid", System.StringComparison.Ordinal)
                 || string.Equals(sceneName, "SymbiozFlagship", System.StringComparison.Ordinal);
         }
 
         private static bool IsPortraitOnlyScene(string sceneName)
         {
-            return string.Equals(sceneName, "Orbiosis", System.StringComparison.Ordinal)
-                || string.Equals(sceneName, "SymbiGrid", System.StringComparison.Ordinal);
+            return string.Equals(sceneName, "Orbiosis", System.StringComparison.Ordinal);
         }
     }
 }

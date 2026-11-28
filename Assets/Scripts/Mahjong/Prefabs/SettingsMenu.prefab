@@ -345,7 +345,7 @@ MonoBehaviour:
     EnglishLanguageSprite: {fileID: -3491290003237752611, guid: ca9c375de2d077d4e8251c6767b578b4, type: 3}
     TurkishLanguageSprite: {fileID: 7292626163499866783, guid: b78fd1da2b8301a4c8e58b7d86171eab, type: 3}
     LanguageButtonColor: {r: 1, g: 1, b: 1, a: 1}
-  - SceneName: Main
+  - SceneName: DynastyLegacy
     ApplyOpenButtonRect: 1
     OpenButtonAnchorMin: {x: 1, y: 1}
     OpenButtonAnchorMax: {x: 1, y: 1}

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="19" height="15" viewBox="0 0 19 15"><defs>
+<linearGradient id="bg" x2="0" y2="1">
+<stop stop-color="#15252b" />
+<stop offset="1" stop-color="#071218" />
+</linearGradient>
+<linearGradient id="panel" x2="0" y2="1">
+<stop stop-color="#293b3d" />
+<stop offset="1" stop-color="#112028" />
+</linearGradient>
+<linearGradient id="gold" x2="0" y2="1">
+<stop stop-color="#f2d99d" />
+<stop offset="1" stop-color="#a77b43" />
+</linearGradient>
+<radialGradient id="space-depth" cx="72%" cy="16%" r="95%"><stop offset="0" stop-color="#1a2338" /><stop offset=".58" stop-color="#0a111e" /><stop offset="1" stop-color="#03070d" /></radialGradient><radialGradient id="space-haze" cx="0%" cy="70%" r="95%"><stop offset="0" stop-color="#3b2d49" /><stop offset=".6" stop-color="#13172a" /><stop offset="1" stop-color="#060b14" /></radialGradient></defs>
+<g transform="translate(0 0)"><path d="M0 9l6 6 13-15" stroke="#e7cf99" stroke-width="3.2" fill="none" /></g></svg>

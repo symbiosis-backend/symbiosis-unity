@@ -1,0 +1,181 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="1024" viewBox="0 0 1536 1024">
+  <defs>
+    <linearGradient id="metal" x1=".15" y1="0" x2=".7" y2="1">
+      <stop stop-color="#a88d6d" />
+      <stop offset=".34" stop-color="#766557" />
+      <stop offset=".7" stop-color="#473f3b" />
+      <stop offset="1" stop-color="#202729" />
+    </linearGradient>
+    <linearGradient id="paint" x2=".4" y2="1">
+      <stop stop-color="#766557" />
+      <stop offset=".5" stop-color="#473f3b" />
+      <stop offset="1" stop-color="#303638" />
+    </linearGradient>
+    <linearGradient id="tube" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#473f3b" />
+      <stop offset=".24" stop-color="#a88d6d" />
+      <stop offset=".48" stop-color="#766557" />
+      <stop offset="1" stop-color="#202729" />
+    </linearGradient>
+    <radialGradient id="dome" cx=".32" cy=".25" r=".85">
+      <stop stop-color="#766557" />
+      <stop offset=".4" stop-color="#473f3b" />
+      <stop offset=".75" stop-color="#293338" />
+      <stop offset="1" stop-color="#202729" />
+    </radialGradient>
+    <linearGradient id="amber" x2="0" y2="1">
+      <stop stop-color="#ffe4a1" />
+      <stop offset=".22" stop-color="#f6a42c" />
+      <stop offset=".6" stop-color="#a75c11" />
+      <stop offset="1" stop-color="#342515" />
+    </linearGradient>
+    <linearGradient id="verticalCouplingNeck" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#293338" />
+      <stop offset=".45" stop-color="#66574b" />
+      <stop offset=".73" stop-color="#897562" />
+      <stop offset="1" stop-color="#473f3b" />
+    </linearGradient>
+    <linearGradient id="neck345" gradientUnits="userSpaceOnUse" x1="0" y1="-57" x2="0" y2="52">
+      <stop stop-color="#473f3b" />
+      <stop offset=".24" stop-color="#a88d6d" />
+      <stop offset=".48" stop-color="#766557" />
+      <stop offset="1" stop-color="#202729" />
+    </linearGradient>
+    <linearGradient id="neck707" gradientUnits="userSpaceOnUse" x1="0" y1="-57" x2="0" y2="52">
+      <stop stop-color="#473f3b" />
+      <stop offset=".24" stop-color="#a88d6d" />
+      <stop offset=".48" stop-color="#766557" />
+      <stop offset="1" stop-color="#202729" />
+    </linearGradient>
+    <linearGradient id="ringField" gradientUnits="userSpaceOnUse" x1="420" y1="260" x2="865" y2="720">
+      <stop stop-color="#a88d6d" />
+      <stop offset=".38" stop-color="#766557" />
+      <stop offset=".72" stop-color="#473f3b" />
+      <stop offset="1" stop-color="#293338" />
+    </linearGradient>
+    <radialGradient id="centralCover" cx=".32" cy=".25" r=".85">
+      <stop stop-color="#625e56" />
+      <stop offset=".4" stop-color="#393b3b" />
+      <stop offset=".75" stop-color="#293338" />
+      <stop offset="1" stop-color="#202729" />
+    </radialGradient>
+    <filter id="coverSoftFields" x="-.2" y="-.2" width="1.4" height="1.4">
+      <feGaussianBlur stdDeviation="5" />
+    </filter>
+    <clipPath id="coverFieldClip">
+      <circle cx="650" cy="470" r="183" />
+    </clipPath>
+    <linearGradient id="coverRecess" x1="0" y1="0" x2=".3" y2="1">
+      <stop stop-color="#131a1c" />
+      <stop offset=".55" stop-color="#192124" />
+      <stop offset="1" stop-color="#252d2e" />
+    </linearGradient>
+    <linearGradient id="upperLeftShell" gradientUnits="userSpaceOnUse" x1="-10" y1="-48" x2="10" y2="40">
+      <stop stop-color="#473f3b" />
+      <stop offset=".21" stop-color="#a88d6d" />
+      <stop offset=".43" stop-color="#766557" />
+      <stop offset=".7" stop-color="#514740" />
+      <stop offset="1" stop-color="#293338" />
+    </linearGradient>
+    <linearGradient id="leftMatte145" x1=".1" y1="0" x2=".7" y2="1">
+      <stop stop-color="#82715e" />
+      <stop offset=".55" stop-color="#62574c" />
+      <stop offset="1" stop-color="#393a3b" />
+    </linearGradient>
+    <linearGradient id="leftMatte180" x1=".1" y1="0" x2=".7" y2="1">
+      <stop stop-color="#756b60" />
+      <stop offset=".55" stop-color="#514b46" />
+      <stop offset="1" stop-color="#303638" />
+    </linearGradient>
+    <linearGradient id="leftVerticalTank" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#473f3b" />
+      <stop offset=".24" stop-color="#a88d6d" />
+      <stop offset=".5" stop-color="#766557" />
+      <stop offset="1" stop-color="#202729" />
+    </linearGradient>
+    <linearGradient id="leftReceiverField" gradientUnits="userSpaceOnUse" x1="0" y1="-31.5" x2="0" y2="31.5">
+      <stop stop-color="#473f3b" />
+      <stop offset=".24" stop-color="#897562" />
+      <stop offset=".48" stop-color="#766557" />
+      <stop offset="1" stop-color="#293338" />
+    </linearGradient>
+    <linearGradient id="softVessel155" gradientUnits="userSpaceOnUse" x1="0" y1="-27.5" x2="0" y2="27.5">
+      <stop stop-color="#473f3b" />
+      <stop offset=".23" stop-color="#96816a" />
+      <stop offset=".43" stop-color="#766557" />
+      <stop offset=".7" stop-color="#473f3b" />
+      <stop offset="1" stop-color="#202729" />
+    </linearGradient>
+    <linearGradient id="softVessel147" gradientUnits="userSpaceOnUse" x1="0" y1="-28.5" x2="0" y2="28.5">
+      <stop stop-color="#473f3b" />
+      <stop offset=".23" stop-color="#96816a" />
+      <stop offset=".43" stop-color="#766557" />
+      <stop offset=".7" stop-color="#473f3b" />
+      <stop offset="1" stop-color="#202729" />
+    </linearGradient>
+    <linearGradient id="lowerTankPaint" gradientUnits="userSpaceOnUse" x1="0" y1="-35.5" x2="0" y2="35.5">
+      <stop stop-color="#413b37" />
+      <stop offset=".24" stop-color="#897562" />
+      <stop offset=".48" stop-color="#6c5b4d" />
+      <stop offset="1" stop-color="#293338" />
+    </linearGradient>
+    <linearGradient id="softVessel141" gradientUnits="userSpaceOnUse" x1="0" y1="-32.5" x2="0" y2="32.5">
+      <stop stop-color="#473f3b" />
+      <stop offset=".23" stop-color="#96816a" />
+      <stop offset=".43" stop-color="#766557" />
+      <stop offset=".7" stop-color="#473f3b" />
+      <stop offset="1" stop-color="#202729" />
+    </linearGradient>
+    <radialGradient id="dishBowl" cx=".42" cy=".36" r=".72">
+      <stop stop-color="#303638" />
+      <stop offset=".48" stop-color="#514740" />
+      <stop offset=".85" stop-color="#766557" />
+      <stop offset="1" stop-color="#473f3b" />
+    </radialGradient>
+    <linearGradient id="statusStrip" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#a8c7bd" />
+      <stop offset=".23" stop-color="#5df9e6" />
+      <stop offset=".8" stop-color="#5df9e6" />
+      <stop offset="1" stop-color="#54b8aa" />
+    </linearGradient>
+  </defs>
+  <path d="M628,116 H677 L684,123 V226 L678,231 H627 L621,226 V123 Z" fill="url(#paint)" stroke="#202729" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M624,125 L630,120 H675 L680,124" fill="none" stroke="#897562" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M682,125 L682,224" fill="none" stroke="#293338" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" />
+  <circle cx="630" cy="128" r="2.8" fill="#293338" stroke="#202729" stroke-width="0.5" />
+  <circle cx="630" cy="128" r="1.3" fill="#897562" stroke="#202729" stroke-width="0.8" />
+  <circle cx="630" cy="223" r="2.8" fill="#293338" stroke="#202729" stroke-width="0.5" />
+  <circle cx="630" cy="223" r="1.3" fill="#897562" stroke="#202729" stroke-width="0.8" />
+  <circle cx="675" cy="128" r="2.8" fill="#293338" stroke="#202729" stroke-width="0.5" />
+  <circle cx="675" cy="128" r="1.3" fill="#897562" stroke="#202729" stroke-width="0.8" />
+  <circle cx="675" cy="223" r="2.8" fill="#293338" stroke="#202729" stroke-width="0.5" />
+  <circle cx="675" cy="223" r="1.3" fill="#897562" stroke="#202729" stroke-width="0.8" />
+  <rect x="637" y="150" width="27" height="66" rx="2" fill="#766557" stroke="#202729" stroke-width="2" />
+  <rect x="639" y="152" width="23" height="62" rx="1" fill="#202729" stroke="#202729" stroke-width="2" />
+  <rect x="642" y="155" width="17" height="56" rx="1" fill="#293338" stroke="#202729" stroke-width="2" />
+  <path d="M641,155 L641,210" fill="none" stroke="#473f3b" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+  <rect x="647" y="160" width="4" height="43" rx="1" fill="url(#statusStrip)" stroke="#202729" stroke-width="2" />
+  <path d="M932,359 H966 V365 L962,368 H936 L932,365 Z" fill="#202729" stroke="#202729" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M936,310 H962 L966,314 V359 L962,363 H936 L932,359 V314 Z" fill="url(#paint)" stroke="#202729" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M936,313 L960,313" fill="none" stroke="#897562" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" />
+  <circle cx="938" cy="317" r="1" fill="#897562" stroke="#202729" stroke-width="0.8" />
+  <circle cx="938" cy="356" r="1" fill="#897562" stroke="#202729" stroke-width="0.8" />
+  <circle cx="960" cy="317" r="1" fill="#897562" stroke="#202729" stroke-width="0.8" />
+  <circle cx="960" cy="356" r="1" fill="#897562" stroke="#202729" stroke-width="0.8" />
+  <rect x="943" y="320" width="12" height="34" rx="1" fill="#202729" stroke="#202729" stroke-width="2" />
+  <rect x="945" y="321" width="8" height="32" rx="1" fill="#293338" stroke="#202729" stroke-width="2" />
+  <rect x="947" y="322" width="3" height="29" rx="1" fill="url(#statusStrip)" stroke="#202729" stroke-width="2" />
+  <path d="M879,696 H913 V702 L909,705 H883 L879,702 Z" fill="#202729" stroke="#202729" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M883,647 H909 L913,651 V696 L909,700 H883 L879,696 V651 Z" fill="url(#paint)" stroke="#202729" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M883,650 L907,650" fill="none" stroke="#897562" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round" />
+  <circle cx="885" cy="654" r="1" fill="#897562" stroke="#202729" stroke-width="0.8" />
+  <circle cx="885" cy="693" r="1" fill="#897562" stroke="#202729" stroke-width="0.8" />
+  <circle cx="907" cy="654" r="1" fill="#897562" stroke="#202729" stroke-width="0.8" />
+  <circle cx="907" cy="693" r="1" fill="#897562" stroke="#202729" stroke-width="0.8" />
+  <rect x="890" y="657" width="12" height="34" rx="1" fill="#202729" stroke="#202729" stroke-width="2" />
+  <rect x="892" y="658" width="8" height="32" rx="1" fill="#293338" stroke="#202729" stroke-width="2" />
+  <rect x="894" y="659" width="3" height="29" rx="1" fill="url(#statusStrip)" stroke="#202729" stroke-width="2" />
+  <path d="M332,303 l18,-2 -7,5 -9,1 Z" fill="#794b34" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M817,689 l14,2 -5,3 -11,-1 Z" fill="#794b34" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" />
+</svg>

@@ -225,7 +225,7 @@ namespace MahjongGame
                 return;
 
             if (cachedHudFont == null)
-                cachedHudFont = Resources.Load<TMP_FontAsset>("Fonts/Trade SDF");
+                cachedHudFont = global::DownloadedResources.Load<TMP_FontAsset>("Fonts/Trade SDF");
 
             if (cachedHudFont == null)
                 cachedHudFont = MainLobbyButtonStyle.Font;

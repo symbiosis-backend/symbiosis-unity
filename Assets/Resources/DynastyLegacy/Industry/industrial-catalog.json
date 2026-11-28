@@ -1,0 +1,59 @@
+{
+  "version": "2026-09-14-p0",
+  "resources": [
+    {"id":"hull-steel-alloy","title":"Корпусной стальной сплав","kind":"material","sourceFamily":"железо-полиметаллические руды","presentation":"material","atomicNumber":0},
+    {"id":"aluminium-titanium-alloy","title":"Алюминиево-титановый сплав","kind":"material","sourceFamily":"силикаты и оксиды","presentation":"material","atomicNumber":0},
+    {"id":"nickel-chromium-alloy","title":"Никель-хромовый жаропрочный сплав","kind":"material","sourceFamily":"железо-полиметаллические руды","presentation":"material","atomicNumber":0},
+    {"id":"tungsten-protection-composite","title":"Вольфрамовый защитный композит","kind":"material","sourceFamily":"тяжёлые и тугоплавкие руды","presentation":"material","atomicNumber":0},
+    {"id":"copper-power-bus","title":"Медная силовая шина","kind":"material","sourceFamily":"железо-полиметаллические руды","presentation":"material","atomicNumber":0},
+    {"id":"silicon-electronic-wafer","title":"Кремниевая электронная пластина","kind":"material","sourceFamily":"силикаты и оксиды","presentation":"material","atomicNumber":0},
+    {"id":"rare-earth-magnet-block","title":"Редкоземельный магнитный блок","kind":"material","sourceFamily":"редкоземельное сырьё","presentation":"material","atomicNumber":0},
+    {"id":"pressure-glass-ceramic","title":"Стеклокерамика гермоотсеков","kind":"material","sourceFamily":"силикаты и оксиды","presentation":"material","atomicNumber":0},
+    {"id":"carbon-structural-composite","title":"Углеродный конструкционный композит","kind":"material","sourceFamily":"углеродно-фосфатное сырьё","presentation":"material","atomicNumber":0},
+    {"id":"electrochemical-energy-assembly","title":"Электрохимическая энергосборка","kind":"material","sourceFamily":"электрохимическое сырьё","presentation":"material","atomicNumber":0},
+    {"id":"coolant","title":"Теплоноситель и хладагент","kind":"material","sourceFamily":"лёд и летучие вещества","presentation":"material","atomicNumber":0},
+    {"id":"life-support-cartridge","title":"Жизнеобеспечивающая расходная кассета","kind":"material","sourceFamily":"лёд, биологическое и углеродное сырьё","presentation":"material","atomicNumber":0}
+  ],
+  "components": [
+    {"id":"frame-sections","title":"Секции силового корпуса","stage":"каркас","description":"Несущий набор корпуса.","materialIds":["hull-steel-alloy","aluminium-titanium-alloy","carbon-structural-composite"]},
+    {"id":"armor-kit","title":"Комплект брони и противометеорной защиты","stage":"каркас","description":"Наружная защита и противометеорные слои.","materialIds":["tungsten-protection-composite","hull-steel-alloy"]},
+    {"id":"pressure-hull","title":"Герметичные переборки и остекление","stage":"герметизация","description":"Переборки, окна и гермоконтуры.","materialIds":["pressure-glass-ceramic","aluminium-titanium-alloy"]},
+    {"id":"power-grid","title":"Силовая сеть и распределители","stage":"системы","description":"Шины и распределение мощности.","materialIds":["copper-power-bus","silicon-electronic-wafer"]},
+    {"id":"reactor","title":"Реакторный блок","stage":"системы","description":"Энергетическое ядро корабля.","materialIds":["nickel-chromium-alloy","tungsten-protection-composite","copper-power-bus"]},
+    {"id":"main-engines","title":"Два маршевых двигательных блока","stage":"системы","description":"Основная тяга и привод.","materialIds":["nickel-chromium-alloy","rare-earth-magnet-block","coolant"]},
+    {"id":"maneuvering","title":"Маневровые двигатели","stage":"системы","description":"Ориентация и манёвры.","materialIds":["aluminium-titanium-alloy","rare-earth-magnet-block","coolant"]},
+    {"id":"energy-storage","title":"Накопители энергии","stage":"системы","description":"Буферная энергосистема.","materialIds":["electrochemical-energy-assembly","copper-power-bus"]},
+    {"id":"navigation-core","title":"Навигационно-вычислительное ядро","stage":"системы","description":"Навигация, контроль и вычисления.","materialIds":["silicon-electronic-wafer","copper-power-bus"]},
+    {"id":"sensors","title":"Сенсорный комплекс","stage":"системы","description":"Датчики и обработка сигналов.","materialIds":["silicon-electronic-wafer","rare-earth-magnet-block","pressure-glass-ceramic"]},
+    {"id":"life-support","title":"Жизнеобеспечение","stage":"герметизация","description":"Воздух, вода и условия экипажа.","materialIds":["life-support-cartridge","coolant","pressure-glass-ceramic"]},
+    {"id":"bridge","title":"Мостик управления","stage":"герметизация","description":"Командный и пилотский пост.","materialIds":["silicon-electronic-wafer","pressure-glass-ceramic","copper-power-bus"]},
+    {"id":"docking-cargo","title":"Стыковочные и грузовые узлы","stage":"герметизация","description":"Интерфейсы дока и грузового контура.","materialIds":["hull-steel-alloy","aluminium-titanium-alloy","pressure-glass-ceramic"]},
+    {"id":"repair-kit","title":"Базовый ремонтный комплект","stage":"испытания","description":"Первичный комплект обслуживания после приёмки.","materialIds":["hull-steel-alloy","copper-power-bus","life-support-cartridge"]}
+  ],
+  "blueprints": [
+    {"id":"military-cruiser","hullId":"cruiser","title":"Крейсер","version":"cruiser-bom-p0","assemblySite":"imperial-military-shipyard-sector-4","status":"presentation-only","stages":["каркас","системы","герметизация","испытания"],"componentIds":["frame-sections","armor-kit","pressure-hull","power-grid","reactor","main-engines","maneuvering","energy-storage","navigation-core","sensors","life-support","bridge","docking-cargo","repair-kit"]}
+  ],
+  "buildProfiles": [
+    {"hullId":"ark","title":"Ковчег","status":"locked-apex-megaproject","technologyTier":"T6","technologyGates":[
+      {"id":"mega-scale-hull-architecture","title":"Мегамасштабная архитектура корпуса"},
+      {"id":"superheavy-orbital-assembly","title":"Сверхтяжёлая орбитальная сборка"},
+      {"id":"high-density-energy-core","title":"Высокоплотное энергетическое ядро"},
+      {"id":"capital-propulsion","title":"Капитальная двигательная установка"},
+      {"id":"closed-loop-life-support","title":"Замкнутое жизнеобеспечение"},
+      {"id":"deep-space-navigation-autonomy","title":"Дальняя навигация и автономное управление"},
+      {"id":"capital-defense-shield-distribution","title":"Капитальная защита и распределение щитов"},
+      {"id":"expeditionary-autonomous-manufacturing-repair","title":"Автономное производство и ремонт в экспедиции"}
+    ],"productionProfessionRequirements":[
+      {"skillId":"shipbuilding","title":"Кораблестроение","minimumLevel":100.00},
+      {"skillId":"energy","title":"Энергетика","minimumLevel":98.00},
+      {"skillId":"materials","title":"Материаловедение","minimumLevel":97.00},
+      {"skillId":"manufacturing","title":"Производство","minimumLevel":97.00},
+      {"skillId":"mechanics","title":"Механика","minimumLevel":96.00},
+      {"skillId":"electronics","title":"Электроника","minimumLevel":96.00},
+      {"skillId":"orbital-assembly","title":"Орбитальная сборка","minimumLevel":95.00},
+      {"skillId":"processing","title":"Переработка","minimumLevel":94.00},
+      {"skillId":"station-maintenance","title":"Обслуживание станций","minimumLevel":92.00},
+      {"skillId":"work-organization","title":"Организация работ","minimumLevel":90.00}
+    ]}
+  ]
+}

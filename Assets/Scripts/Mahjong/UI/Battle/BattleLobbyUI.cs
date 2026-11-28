@@ -313,7 +313,7 @@ public sealed class BattleLobbyUI : MonoBehaviour
 	private string battleGameSceneName = "GameMahjongBattle";
 
 	[SerializeField]
-	private string mainLobbySceneName = "Main";
+	private string mainLobbySceneName = "DynastyLegacy";
 
 	[SerializeField]
 	private string friendLobbySceneName = "";
@@ -1102,6 +1102,7 @@ public sealed class BattleLobbyUI : MonoBehaviour
 		RefreshBattleTileInventoryUi();
 		RefreshEnergyUi();
 		RebuildBattleShopForLanguage();
+		RefreshSelectedBattleCharacterViews();
 	}
 
 	private void HandleActiveSceneChanged(Scene previous, Scene current)
@@ -1194,13 +1195,14 @@ public sealed class BattleLobbyUI : MonoBehaviour
 
 	public void OnClickReturnToLobby()
 	{
-		if (string.IsNullOrWhiteSpace(mainLobbySceneName))
+		string returnScene = Cosmic.DLWGameVenueTransition.ResolveReturnScene(mainLobbySceneName);
+		if (string.IsNullOrWhiteSpace(returnScene))
 		{
 			Log("mainLobbySceneName is empty.");
 		}
 		else
 		{
-			LoadScene(mainLobbySceneName);
+			LoadScene(returnScene);
 		}
 	}
 
@@ -2387,7 +2389,13 @@ public sealed class BattleLobbyUI : MonoBehaviour
 			RectTransform rectTransform = button.transform as RectTransform;
 			if (!(rectTransform == null))
 			{
-				if (topTabsRoot != null && rectTransform.parent != topTabsRoot)
+				// BtnOpenSettings belongs to the DontDestroyOnLoad settings canvas.
+				// Reparenting it under this scene's top-tabs root makes Unity destroy
+				// the persistent button when Battle Lobby is unloaded.
+				bool belongsToBattleLobbyScene =
+					topTabsRoot != null &&
+					button.gameObject.scene == topTabsRoot.gameObject.scene;
+				if (belongsToBattleLobbyScene && rectTransform.parent != topTabsRoot)
 				{
 					rectTransform.SetParent(topTabsRoot, worldPositionStays: false);
 				}
@@ -3058,17 +3066,17 @@ public sealed class BattleLobbyUI : MonoBehaviour
 		{
 			return null;
 		}
-		Sprite sprite = Resources.Load<Sprite>(resourcePath);
+		Sprite sprite = global::DownloadedResources.Load<Sprite>(resourcePath);
 		if (sprite != null)
 		{
 			return sprite;
 		}
-		Sprite[] array = Resources.LoadAll<Sprite>(resourcePath);
+		Sprite[] array = global::DownloadedResources.LoadAll<Sprite>(resourcePath);
 		if (array != null && array.Length != 0)
 		{
 			return array[0];
 		}
-		Texture2D texture2D = Resources.Load<Texture2D>(resourcePath);
+		Texture2D texture2D = global::DownloadedResources.Load<Texture2D>(resourcePath);
 		if (texture2D == null)
 		{
 			return null;
@@ -3083,7 +3091,7 @@ public sealed class BattleLobbyUI : MonoBehaviour
 			return cachedBattleLobbyStatsWindowSprite;
 		}
 		const string statsWindowPath = "Mahjong/Sprites/BattleLobbyUI/BattleWindow";
-		Texture2D texture2D = Resources.Load<Texture2D>(statsWindowPath);
+		Texture2D texture2D = global::DownloadedResources.Load<Texture2D>(statsWindowPath);
 		if (texture2D == null)
 		{
 			cachedBattleLobbyStatsWindowSprite = LoadResourceSprite(statsWindowPath);
@@ -3364,7 +3372,7 @@ public sealed class BattleLobbyUI : MonoBehaviour
 		if (cachedBattleShopDividerSprite == null)
 		{
 			const string resourcePath = "Mahjong/Sprites/BattleLobbyUI/Divider";
-			Texture2D texture = Resources.Load<Texture2D>(resourcePath);
+			Texture2D texture = global::DownloadedResources.Load<Texture2D>(resourcePath);
 			cachedBattleShopDividerSprite = texture != null
 				? Sprite.Create(texture, new Rect(0f, 0f, texture.width, texture.height), new Vector2(0.5f, 0.5f), 100f, 0u, SpriteMeshType.FullRect)
 				: LoadResourceSprite(resourcePath);
@@ -3426,7 +3434,7 @@ public sealed class BattleLobbyUI : MonoBehaviour
 			BindTopBarTooltip(battleLobbyGoldIcon, BuildTopBarTooltipText(0), new Vector2(-180f, BattleLobbyCurrencyRowY));
 			BindTopBarTooltip(battleLobbyAmetistIcon, BuildTopBarTooltipText(1), new Vector2(-20f, BattleLobbyCurrencyRowY));
 			BindTopBarTooltip(battleLobbyOzTileIcon, BuildTopBarTooltipText(2), new Vector2(140f, BattleLobbyCurrencyRowY));
-			BindTopBarTooltip(battleLobbyRankIcon, BuildTopBarTooltipText(4), new Vector2(-155f, 282f));
+			BindTopBarTooltip(battleLobbyRankIcon, BuildTopBarTooltipText(4), new Vector2(-176f, 282f));
 			BindTopBarTooltip(battleLobbyEnergyIcon, BuildTopBarTooltipText(9), new Vector2(0f, -342f));
 		}
 	}
@@ -3599,20 +3607,7 @@ public sealed class BattleLobbyUI : MonoBehaviour
 
 	private string ResolveBattleLobbyCharacterClassName(BattleCharacterDatabase.BattleCharacterData character)
 	{
-		if (character == null)
-		{
-			return string.Empty;
-		}
-		return character.AnimalType switch
-		{
-			BattleCharacterDatabase.CharacterAnimalType.Tiger => BattleLobbyText("Авангард", "Vanguard", "Oncu", "Vorhut"),
-			BattleCharacterDatabase.CharacterAnimalType.Fox => BattleLobbyText("Разведчик", "Scout", "Izci", "Spaher"),
-			BattleCharacterDatabase.CharacterAnimalType.Wolf => BattleLobbyText("Дуэлянт", "Duelist", "Duellocu", "Duellant"),
-			BattleCharacterDatabase.CharacterAnimalType.Bear => BattleLobbyText("Страж", "Sentinel", "Nobetci", "Wachter"),
-			BattleCharacterDatabase.CharacterAnimalType.Dragon => BattleLobbyText("Арканист", "Arcanist", "Arkanist", "Arkanist"),
-			BattleCharacterDatabase.CharacterAnimalType.Dog => BattleLobbyText("Следопыт", "Tracker", "Iz Surucu", "Faehrtenleser"),
-			_ => character.AnimalType.ToString(),
-		};
+		return BattleCharacterDatabase.GetLocalizedClassName(character);
 	}
 
 	private string BuildBattleLobbyCharacterStatsLine(BattleCharacterDatabase.BattleCharacterData character)
@@ -3725,8 +3720,8 @@ public sealed class BattleLobbyUI : MonoBehaviour
 			rectTransform.anchorMin = new Vector2(0.5f, 0.5f);
 			rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
 			rectTransform.pivot = new Vector2(0.5f, 0.5f);
-			rectTransform.anchoredPosition = new Vector2(-118f, 282f) * scale;
-			rectTransform.sizeDelta = new Vector2(62f, 62f) * scale;
+			rectTransform.anchoredPosition = new Vector2(-176f, 282f) * scale;
+			rectTransform.sizeDelta = new Vector2(58f, 58f) * scale;
 			rectTransform.localScale = Vector3.one;
 		}
 		battleLobbyRankIcon.transform.SetAsFirstSibling();
@@ -3872,7 +3867,7 @@ public sealed class BattleLobbyUI : MonoBehaviour
 			new Vector2(-64f, 96f),
 			new Vector2(0f, -118f)
 		};
-		float[] array3 = new float[12] { 110f, 110f, 110f, 350f, 430f, 150f, 300f, 430f, 388f, 180f, 270f, 500f };
+		float[] array3 = new float[12] { 110f, 110f, 110f, 320f, 430f, 150f, 300f, 430f, 388f, 180f, 270f, 500f };
 		float[] array4 = new float[12] { 42f, 42f, 42f, 60f, 48f, 42f, 42f, 36f, 42f, 62f, 42f, 154f };
 		TextAlignmentOptions[] array5 = new TextAlignmentOptions[12]
 		{
@@ -4144,10 +4139,10 @@ public sealed class BattleLobbyUI : MonoBehaviour
 		{
 			return cachedBattleLobbyProButtonSprite;
 		}
-		Sprite sprite = Resources.Load<Sprite>("Mahjong/Sprites/BattleLobbyUI/BattleLobbyButtonsV2");
+		Sprite sprite = global::DownloadedResources.Load<Sprite>("Mahjong/Sprites/BattleLobbyUI/BattleLobbyButtonsV2");
 		if (sprite == null)
 		{
-			Sprite[] array = Resources.LoadAll<Sprite>("Mahjong/Sprites/BattleLobbyUI/BattleLobbyButtonsV2");
+			Sprite[] array = global::DownloadedResources.LoadAll<Sprite>("Mahjong/Sprites/BattleLobbyUI/BattleLobbyButtonsV2");
 			if (array != null && array.Length != 0)
 			{
 				sprite = array[0];
@@ -4157,7 +4152,7 @@ public sealed class BattleLobbyUI : MonoBehaviour
 		{
 			return null;
 		}
-		Texture2D texture2D = Resources.Load<Texture2D>("Mahjong/Sprites/BattleLobbyUI/BattleLobbyButtonsV2");
+		Texture2D texture2D = global::DownloadedResources.Load<Texture2D>("Mahjong/Sprites/BattleLobbyUI/BattleLobbyButtonsV2");
 		if (texture2D != null)
 		{
 			cachedBattleLobbyProButtonSprite = Sprite.Create(texture2D, new Rect(0f, 0f, texture2D.width, texture2D.height), new Vector2(0.5f, 0.5f), 100f, 0u, SpriteMeshType.FullRect, BattleLobbyProButtonBorder);
@@ -5307,7 +5302,7 @@ public sealed class BattleLobbyUI : MonoBehaviour
 		if (cachedBattleShopDividerSprite == null)
 		{
 			const string resourcePath = "Mahjong/Sprites/BattleLobbyUI/Divider";
-			Texture2D texture = Resources.Load<Texture2D>(resourcePath);
+			Texture2D texture = global::DownloadedResources.Load<Texture2D>(resourcePath);
 			cachedBattleShopDividerSprite = texture != null
 				? Sprite.Create(texture, new Rect(0f, 0f, texture.width, texture.height), new Vector2(0.5f, 0.5f), 100f, 0u, SpriteMeshType.FullRect)
 				: LoadResourceSprite(resourcePath);
@@ -8301,12 +8296,12 @@ public sealed class BattleLobbyUI : MonoBehaviour
 		{
 			return cachedWeeklyRewardPanelWindowSprite;
 		}
-		cachedWeeklyRewardPanelWindowSprite = Resources.Load<Sprite>("Mahjong/Sprites/Rewards/RewardWindowWeekly");
+		cachedWeeklyRewardPanelWindowSprite = global::DownloadedResources.Load<Sprite>("Mahjong/Sprites/Rewards/RewardWindowWeekly");
 		if (cachedWeeklyRewardPanelWindowSprite != null)
 		{
 			return cachedWeeklyRewardPanelWindowSprite;
 		}
-		Texture2D texture2D = Resources.Load<Texture2D>("Mahjong/Sprites/Rewards/RewardWindowWeekly");
+		Texture2D texture2D = global::DownloadedResources.Load<Texture2D>("Mahjong/Sprites/Rewards/RewardWindowWeekly");
 		if (texture2D != null)
 		{
 			Rect rect = new Rect(0f, 0f, texture2D.width, texture2D.height);
@@ -8326,12 +8321,12 @@ public sealed class BattleLobbyUI : MonoBehaviour
 		{
 			return cachedWeeklyRewardWindowSprite;
 		}
-		cachedWeeklyRewardWindowSprite = Resources.Load<Sprite>("Mahjong/Sprites/Rewards/WeeklyWindow");
+		cachedWeeklyRewardWindowSprite = global::DownloadedResources.Load<Sprite>("Mahjong/Sprites/Rewards/WeeklyWindow");
 		if (cachedWeeklyRewardWindowSprite != null)
 		{
 			return cachedWeeklyRewardWindowSprite;
 		}
-		Texture2D texture2D = Resources.Load<Texture2D>("Mahjong/Sprites/Rewards/WeeklyWindow");
+		Texture2D texture2D = global::DownloadedResources.Load<Texture2D>("Mahjong/Sprites/Rewards/WeeklyWindow");
 		if (texture2D != null)
 		{
 			Rect rect = new Rect(0f, 0f, texture2D.width, texture2D.height);
@@ -8474,7 +8469,7 @@ public sealed class BattleLobbyUI : MonoBehaviour
 
 	private static Sprite[] LoadWeeklyRewardSprites()
 	{
-		Texture2D texture2D = Resources.Load<Texture2D>("Mahjong/Sprites/Rewards/Rewards");
+		Texture2D texture2D = global::DownloadedResources.Load<Texture2D>("Mahjong/Sprites/Rewards/Rewards");
 		if (texture2D == null)
 		{
 			return new Sprite[0];

@@ -27,7 +27,7 @@ namespace MahjongGame
         [SerializeField] private Button germanLanguageButton;
 
         [Header("Scene Names")]
-        [SerializeField] private string lobbySceneName = "Main";
+        [SerializeField] private string lobbySceneName = "DynastyLegacy";
         [SerializeField] private string lobbyDoorSpriteResourcePath = "Mahjong/Sprites/Doors/AirlockDoorLeaf_Cohesive";
 
         [Header("Transition")]
@@ -53,10 +53,8 @@ namespace MahjongGame
         private void Awake()
         {
             LogRuntime("ProfileBootstrap Awake begin");
-            EnsureLanguagePanel();
             SetLanguageSelectionVisible(false);
             SetProfileSetupVisible(false);
-            LogRuntime("ProfileBootstrap language panel ensured");
             BindLanguageButtons();
             LogRuntime("ProfileBootstrap Awake done");
         }
@@ -85,6 +83,9 @@ namespace MahjongGame
             SetProfileSetupVisible(false);
             SetFade(0f);
 
+            if (Content.FullGameContentService.Enabled)
+                yield return Content.FullGameContentService.WaitForReadiness();
+
             yield return PlayEntryIntroIfNeeded();
             ReleaseEntryIntroResources();
             LogRuntime("Entry intro finished");
@@ -107,15 +108,8 @@ namespace MahjongGame
 
             SetLoadingVisible(false);
 
-            if (ShouldShowLanguageSelection())
-            {
-                LogRuntime("Showing language selection");
-                SetLanguageSelectionVisible(true);
-                SetProfileSetupVisible(false);
-                yield break;
-            }
-
-            LogRuntime("Language already selected, continuing");
+            // ProfileSetupUI owns the authored first-run language page and its
+            // saved selection flag; do not introduce a second language dialog.
             ContinueAfterLanguageSelection();
         }
 
@@ -160,7 +154,7 @@ namespace MahjongGame
                 yield break;
             }
 
-            if (!ProfileService.I.CanAutoLoadProfile)
+            if (ProfileService.I.RequiresInteractiveLogin || !ProfileService.I.CanAutoLoadProfile)
             {
                 LogRuntime("No remembered profile; showing registration/login setup");
                 SetLoadingVisible(false);
@@ -171,8 +165,23 @@ namespace MahjongGame
 
             GameLanguage language = AppSettings.I != null ? AppSettings.I.Language : GameLanguage.Turkish;
             yield return ProfileService.I.LoadOrCreateServerProfile(language);
+            if (ProfileService.I.LastServerProfileLoadTemporarilyUnavailable &&
+                !string.IsNullOrWhiteSpace(ProfileService.GetCurrentSessionToken()))
+            {
+                yield return new WaitForSecondsRealtime(1f);
+                yield return ProfileService.I.LoadOrCreateServerProfile(language);
+            }
 
             SetLoadingVisible(false);
+
+            if (requireServerProfile && !ProfileService.I.LastServerProfileLoadSucceeded)
+            {
+                Debug.LogWarning("[ProfileBootstrap] Cached profile is not a fresh server authentication; " +
+                    "showing registration/login setup. " + ProfileService.I.LastServerError);
+                SetProfileSetupVisible(true);
+                resolvingServerProfile = false;
+                yield break;
+            }
 
             if (ProfileService.I.Current == null && ProfileService.I.HasProfile() && !requireServerProfile)
             {
@@ -244,6 +253,7 @@ namespace MahjongGame
             loadingNextScene = true;
 
             LogRuntime("LoadLobbyRoutine begin. Target=" + lobbySceneName);
+            yield return MahjongGame.Content.RemoteContentService.WaitForPilotReadiness();
             ClearEditorSelection();
             ReleaseInputFocus();
             SetLanguageSelectionVisible(false);
@@ -286,28 +296,26 @@ namespace MahjongGame
                 Debug.LogError("[ProfileBootstrap] Scene not found in build settings: " + lobbySceneName);
                 SetLoadingVisible(false);
                 loadingNextScene = false;
+                if (DLWPostLoginTransition.HasCover)
+                {
+                    DLWPostLoginTransition.Abort();
+                    SetProfileSetupVisible(true);
+                }
                 yield break;
             }
 
-            if (string.Equals(lobbySceneName, "Main", StringComparison.Ordinal) &&
-                EntryMainTransitionFx.TryPlay(lobbySceneName, lobbyDoorSpriteResourcePath))
+            if (!DLWPostLoginTransition.HasCover && MainSceneResponsiveLayout.IsMainHubScene(lobbySceneName) &&
+                EntryMainTransitionFx.TryPlayBlackFade(lobbySceneName))
             {
-                LogRuntime("Loading lobby through EntryMainTransitionFx. Target=" + lobbySceneName);
+                LogRuntime("Loading lobby through black fade. Target=" + lobbySceneName);
                 yield break;
             }
 
-            DoorFx doorFx = DoorFx.EnsureRuntime();
-            if (doorFx != null && doorFx.isActiveAndEnabled && doorFx.IsReady())
-            {
-                LogRuntime("Loading lobby through DoorFx. Target=" + lobbySceneName);
-                doorFx.LoadScene(lobbySceneName, lobbyDoorSpriteResourcePath);
-                yield break;
-            }
-
+            // Entry-to-menu transitions no longer construct or fall back to airlock doors.
             AsyncOperation operation = null;
             try
             {
-                LogRuntime("DoorFx unavailable; loading lobby directly. Target=" + lobbySceneName);
+                LogRuntime("Loading lobby directly without doors. Target=" + lobbySceneName);
                 operation = SceneManager.LoadSceneAsync(lobbySceneName, LoadSceneMode.Single);
             }
             catch (Exception ex)
@@ -321,6 +329,11 @@ namespace MahjongGame
                 LogRuntime("LoadSceneAsync returned null for scene " + lobbySceneName);
                 SetLoadingVisible(false);
                 loadingNextScene = false;
+                if (DLWPostLoginTransition.HasCover)
+                {
+                    DLWPostLoginTransition.Abort();
+                    SetProfileSetupVisible(true);
+                }
                 yield break;
             }
 
@@ -356,11 +369,6 @@ namespace MahjongGame
         {
             if (entryIntro != null)
                 entryIntro.ReleaseHeavyReferences();
-        }
-
-        private bool ShouldShowLanguageSelection()
-        {
-            return AppSettings.I == null || !AppSettings.I.HasLanguagePreference;
         }
 
         private IEnumerator EnsureProfileServiceReady()
@@ -474,7 +482,7 @@ namespace MahjongGame
 
             russianLanguageButton = CreateLanguageButton(window.transform, "RU", "RU  Русский");
             englishLanguageButton = CreateLanguageButton(window.transform, "EN", "EN  English");
-            turkishLanguageButton = CreateLanguageButton(window.transform, "TR", "TR  Turkce");
+            turkishLanguageButton = CreateLanguageButton(window.transform, "TR", "TR  Türkçe");
             germanLanguageButton = CreateLanguageButton(window.transform, "DE", "DE  Deutsch");
 
             languageSelectionPanel = overlay;
@@ -557,6 +565,9 @@ namespace MahjongGame
         {
             if (string.IsNullOrWhiteSpace(sceneName))
                 return false;
+
+            if (Content.FullGameContentService.Enabled && Content.FullGameContentService.IsReady)
+                return Application.CanStreamedLevelBeLoaded(sceneName);
 
             if (SceneUtility.GetBuildIndexByScenePath(sceneName) >= 0)
                 return true;

@@ -175,10 +175,10 @@ namespace MahjongGame
             if (cachedReadableFont != null)
                 return cachedReadableFont;
 
-            Font sourceFont = Resources.Load<Font>(ReadableFontResourcePath);
+            Font sourceFont = global::DownloadedResources.Load<Font>(ReadableFontResourcePath);
             if (sourceFont == null)
             {
-                cachedReadableFont = Resources.Load<TMP_FontAsset>(ReadableFontResourcePath);
+                cachedReadableFont = global::DownloadedResources.Load<TMP_FontAsset>(ReadableFontResourcePath);
                 if (cachedReadableFont != null)
                     cachedReadableFont.atlasPopulationMode = AtlasPopulationMode.Dynamic;
 

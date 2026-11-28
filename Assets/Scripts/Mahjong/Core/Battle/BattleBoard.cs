@@ -933,7 +933,7 @@ namespace MahjongGame
         private void EnsureRevealAudio()
         {
             if (tileRevealClip == null)
-                tileRevealClip = Resources.Load<AudioClip>(DefaultRevealSoundResourcePath);
+                tileRevealClip = global::DownloadedResources.Load<AudioClip>(DefaultRevealSoundResourcePath);
 
             if (tileRevealClip == null)
                 return;

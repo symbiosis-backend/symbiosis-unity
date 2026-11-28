@@ -9,7 +9,7 @@ namespace MahjongGame
 
         private static readonly string[] VisibleSceneNames =
         {
-            "Main",
+            "DynastyLegacy",
             "LobbyMahjong",
             "LobbyMahjongBattle"
         };

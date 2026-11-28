@@ -7,7 +7,7 @@ namespace MahjongGame
     {
         private static readonly string[] AllianceSceneNames =
         {
-            "Main",
+            "DynastyLegacy",
             "Alliance"
         };
 

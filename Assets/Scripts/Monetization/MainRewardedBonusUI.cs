@@ -9,8 +9,6 @@ namespace MahjongGame.Monetization
 {
     public static class MainRewardedBonusBootstrap
     {
-        private const string MainSceneName = "Main";
-
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void Initialize()
         {
@@ -31,7 +29,7 @@ namespace MahjongGame.Monetization
 
         private static void EnsureForScene(Scene scene)
         {
-            if (!scene.IsValid() || !scene.isLoaded || scene != SceneManager.GetActiveScene() || scene.name != MainSceneName)
+            if (!scene.IsValid() || !scene.isLoaded || scene != SceneManager.GetActiveScene() || !MainSceneResponsiveLayout.IsMainHubScene(scene.name))
                 return;
 
             Canvas canvas = FindMainCanvas(scene);
@@ -165,7 +163,7 @@ namespace MahjongGame.Monetization
             AppSettings.OnLanguageChanged -= OnLanguageChanged;
             StopRefreshing();
             bool wasOpen = overlay != null && overlay.activeSelf;
-            CloseInternal(wasOpen && SceneManager.GetActiveScene().name == "Main");
+            CloseInternal(wasOpen && MainSceneResponsiveLayout.IsMainHubScene(SceneManager.GetActiveScene().name));
         }
 
         private void OnDestroy()
@@ -246,10 +244,15 @@ namespace MahjongGame.Monetization
 
         private void BuildUi()
         {
-            openButton = CreateButton(transform, "ButtonOpenMainRewardedBonus", GameLocalization.Text("main.reward_bonus.menu"), 32f);
-            openButton.onClick.AddListener(Open);
-            MainLobbyButtonStyle.Apply(openButton);
-            openButtonLabel = openButton.GetComponentInChildren<TextMeshProUGUI>(true);
+            // In the cosmic main this window is launched by the Support satellite.
+            // Do not recreate the legacy bottom launcher underneath the new shell.
+            if (!string.Equals(SceneManager.GetActiveScene().name, "DynastyLegacy", StringComparison.Ordinal))
+            {
+                openButton = CreateButton(transform, "ButtonOpenMainRewardedBonus", GameLocalization.Text("main.reward_bonus.menu"), 32f);
+                openButton.onClick.AddListener(Open);
+                MainLobbyButtonStyle.Apply(openButton);
+                openButtonLabel = openButton.GetComponentInChildren<TextMeshProUGUI>(true);
+            }
 
             overlay = new GameObject("MainRewardedBonusOverlay", typeof(RectTransform), typeof(Canvas), typeof(GraphicRaycaster));
             overlay.transform.SetParent(transform, false);
@@ -372,6 +375,11 @@ namespace MahjongGame.Monetization
                 SetRect(watchButton.transform as RectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(-160f, 30f), new Vector2(900f, 96f));
                 SetRect(notNowButton.transform as RectTransform, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(490f, 40f), new Vector2(360f, 76f));
             }
+        }
+
+        public void OpenFromCosmic()
+        {
+            Open();
         }
 
         private void Open()
@@ -553,7 +561,7 @@ namespace MahjongGame.Monetization
             GameObject portraitObject = new GameObject("Portrait", typeof(RectTransform), typeof(CanvasRenderer), typeof(RawImage), typeof(AspectRatioFitter));
             portraitObject.transform.SetParent(portraitHolder, false);
             RawImage portrait = portraitObject.GetComponent<RawImage>();
-            Texture2D portraitTexture = Resources.Load<Texture2D>(texturePath);
+            Texture2D portraitTexture = global::DownloadedResources.Load<Texture2D>(texturePath);
             portrait.texture = portraitTexture;
             portrait.uvRect = uvRect;
             portrait.color = Color.white;
@@ -652,11 +660,11 @@ namespace MahjongGame.Monetization
             if (cachedProfileAvatarFrameSprite != null)
                 return cachedProfileAvatarFrameSprite;
 
-            cachedProfileAvatarFrameSprite = Resources.Load<Sprite>(ProfileAvatarFrameResourcePath);
+            cachedProfileAvatarFrameSprite = global::DownloadedResources.Load<Sprite>(ProfileAvatarFrameResourcePath);
             if (cachedProfileAvatarFrameSprite != null)
                 return cachedProfileAvatarFrameSprite;
 
-            Sprite[] sprites = Resources.LoadAll<Sprite>(ProfileAvatarFrameResourcePath);
+            Sprite[] sprites = global::DownloadedResources.LoadAll<Sprite>(ProfileAvatarFrameResourcePath);
             if (sprites != null && sprites.Length > 0)
                 cachedProfileAvatarFrameSprite = sprites[0];
 

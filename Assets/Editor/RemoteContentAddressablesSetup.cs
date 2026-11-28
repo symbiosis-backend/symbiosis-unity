@@ -11,8 +11,8 @@ using UnityEngine;
 public static class RemoteContentAddressablesSetup
 {
     private const string RemoteGroupName = "RemoteContent";
-    private const string RemoteBuildPath = "ServerData/[BuildTarget]";
-    private const string RemoteLoadPath = "https://dlsymbiosis.com/downloads/addressables/[BuildTarget]";
+    private const string RemoteBuildPath = "ServerData/content/home-interiors-v1/[BuildTarget]";
+    private const string RemoteLoadPath = "https://dlsymbiosis.com/downloads/content/home-interiors-v1/[BuildTarget]";
 
     [MenuItem("Symbiosis/Addressables/Configure Remote Content")]
     public static void ConfigureRemoteContent()
@@ -39,7 +39,7 @@ public static class RemoteContentAddressablesSetup
         if (!string.IsNullOrEmpty(result.Error))
             throw new InvalidOperationException("Addressables build failed: " + result.Error);
 
-        Debug.Log("[RemoteContentAddressablesSetup] Addressables build completed. Upload ServerData/Android to /opt/symbiosis/backend/downloads/addressables/Android.");
+        Debug.Log("[RemoteContentAddressablesSetup] Content built under ServerData/content/home-interiors-v1 for the selected platform. Use the Home Download builder to generate the manifest's stable catalog name.");
     }
 
     [MenuItem("Symbiosis/Addressables/Mark Selected As Remote Content")]
@@ -107,7 +107,8 @@ public static class RemoteContentAddressablesSetup
     private static void ConfigureRemoteCatalog(AddressableAssetSettings settings)
     {
         settings.BuildRemoteCatalog = true;
-        settings.DisableCatalogUpdateOnStartup = false;
+        // The versioned startup manifest owns checks, progress, offline cache and retry.
+        settings.DisableCatalogUpdateOnStartup = true;
         settings.RemoteCatalogBuildPath.SetVariableByName(settings, AddressableAssetSettings.kRemoteBuildPath);
         settings.RemoteCatalogLoadPath.SetVariableByName(settings, AddressableAssetSettings.kRemoteLoadPath);
     }

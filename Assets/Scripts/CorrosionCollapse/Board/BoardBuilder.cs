@@ -14,10 +14,12 @@ namespace Dynasty.Legacy.CorrosionCollapse.Board
 
         [SerializeField] private Transform boardRoot;
         [SerializeField] private ObjectPoolManager poolManager;
-        [SerializeField] private bool showBackgroundGrid;
+        [SerializeField] private bool showBackgroundGrid = false;
 
         private readonly Dictionary<int, BoardNodeView> nodeViews = new Dictionary<int, BoardNodeView>();
         private readonly Dictionary<Vector2Int, BoardNode> mainNodesByGrid = new Dictionary<Vector2Int, BoardNode>();
+        private Material mainRoadMaterial;
+        private Material shortcutRoadMaterial;
 
         public BoardGraph Graph { get; private set; }
 
@@ -38,6 +40,7 @@ namespace Dynasty.Legacy.CorrosionCollapse.Board
             poolManager = pool;
             Graph = BuildGraph();
             BuildGridViews();
+            BuildRoadBed();
             BuildRouteViews();
         }
 
@@ -72,6 +75,7 @@ namespace Dynasty.Legacy.CorrosionCollapse.Board
             graph.SetStart(mainPath[0]);
             graph.SetFinish(mainPath[^1]);
             Graph = graph;
+            BuildRoadBed();
             BuildRouteViews();
         }
 
@@ -84,6 +88,8 @@ namespace Dynasty.Legacy.CorrosionCollapse.Board
                 GameObject child = routeRoot.GetChild(i).gameObject;
                 poolManager.Release(child);
             }
+
+            ClearRoadBed();
         }
 
         public Vector3 GridToWorldPosition(Vector2Int cell, float y)
@@ -375,6 +381,154 @@ namespace Dynasty.Legacy.CorrosionCollapse.Board
             }
         }
 
+        private void BuildRoadBed()
+        {
+            Transform roadRoot = EnsureChild(boardRoot, "RoadBed");
+            roadRoot.SetAsFirstSibling();
+
+            var mainVertices = new List<Vector3>(Graph.Nodes.Count * 4);
+            var mainTriangles = new List<int>(Graph.Nodes.Count * 6);
+            var shortcutVertices = new List<Vector3>(32);
+            var shortcutTriangles = new List<int>(48);
+
+            foreach (BoardNode node in Graph.Nodes)
+            {
+                foreach (BoardNode next in node.nextNodes)
+                {
+                    bool shortcut = node.isShortcut || next.isShortcut;
+                    AppendRoadQuad(
+                        node.position,
+                        next.position,
+                        shortcut ? 0.5f : 0.66f,
+                        shortcut ? shortcutVertices : mainVertices,
+                        shortcut ? shortcutTriangles : mainTriangles);
+                }
+            }
+
+            mainRoadMaterial ??= CreateRoadMaterial(new Color(0.34f, 0.29f, 0.24f, 1f));
+            shortcutRoadMaterial ??= CreateRoadMaterial(new Color(0.34f, 0.2f, 0.38f, 1f));
+            ApplyRoadMesh(roadRoot, "MainRoad", mainVertices, mainTriangles, mainRoadMaterial);
+            ApplyRoadMesh(roadRoot, "ShortcutRoad", shortcutVertices, shortcutTriangles, shortcutRoadMaterial);
+        }
+
+        private void ClearRoadBed()
+        {
+            Transform roadRoot = boardRoot != null ? boardRoot.Find("RoadBed") : null;
+            if (roadRoot == null)
+            {
+                return;
+            }
+
+            for (int i = 0; i < roadRoot.childCount; i++)
+            {
+                MeshFilter filter = roadRoot.GetChild(i).GetComponent<MeshFilter>();
+                if (filter != null && filter.sharedMesh != null)
+                {
+                    Destroy(filter.sharedMesh);
+                    filter.sharedMesh = null;
+                }
+            }
+        }
+
+        private static void AppendRoadQuad(Vector3 from, Vector3 to, float width, List<Vector3> vertices, List<int> triangles)
+        {
+            from.y = 0.025f;
+            to.y = 0.025f;
+            Vector3 direction = to - from;
+            direction.y = 0f;
+            if (direction.sqrMagnitude < 0.0001f)
+            {
+                return;
+            }
+
+            direction.Normalize();
+            Vector3 side = new Vector3(-direction.z, 0f, direction.x) * (width * 0.5f);
+            Vector3 cap = direction * (width * 0.5f);
+            int first = vertices.Count;
+            vertices.Add(from - cap - side);
+            vertices.Add(from - cap + side);
+            vertices.Add(to + cap + side);
+            vertices.Add(to + cap - side);
+            triangles.Add(first);
+            triangles.Add(first + 1);
+            triangles.Add(first + 2);
+            triangles.Add(first);
+            triangles.Add(first + 2);
+            triangles.Add(first + 3);
+        }
+
+        private static void ApplyRoadMesh(
+            Transform roadRoot,
+            string name,
+            IReadOnlyList<Vector3> vertices,
+            IReadOnlyList<int> triangles,
+            Material material)
+        {
+            Transform existing = roadRoot.Find(name);
+            GameObject roadObject = existing != null
+                ? existing.gameObject
+                : new GameObject(name, typeof(MeshFilter), typeof(MeshRenderer));
+            roadObject.transform.SetParent(roadRoot, false);
+
+            MeshFilter filter = roadObject.GetComponent<MeshFilter>();
+            if (filter.sharedMesh != null)
+            {
+                Destroy(filter.sharedMesh);
+            }
+
+            var mesh = new Mesh { name = $"{name}Mesh" };
+            var meshVertices = new Vector3[vertices.Count];
+            var meshTriangles = new int[triangles.Count];
+            for (int i = 0; i < vertices.Count; i++)
+            {
+                meshVertices[i] = vertices[i];
+            }
+
+            for (int i = 0; i < triangles.Count; i++)
+            {
+                meshTriangles[i] = triangles[i];
+            }
+
+            mesh.vertices = meshVertices;
+            mesh.triangles = meshTriangles;
+            mesh.RecalculateNormals();
+            mesh.RecalculateBounds();
+            filter.sharedMesh = mesh;
+            roadObject.GetComponent<MeshRenderer>().sharedMaterial = material;
+            roadObject.SetActive(vertices.Count > 0);
+        }
+
+        private static Material CreateRoadMaterial(Color color)
+        {
+            Shader shader = Shader.Find("Universal Render Pipeline/Unlit") ?? Shader.Find("Sprites/Default") ?? Shader.Find("Standard");
+            var material = new Material(shader) { color = color };
+            if (material.HasProperty("_BaseColor"))
+            {
+                material.SetColor("_BaseColor", color);
+            }
+
+            if (material.HasProperty("_Color"))
+            {
+                material.SetColor("_Color", color);
+            }
+
+            return material;
+        }
+
+        private void OnDestroy()
+        {
+            ClearRoadBed();
+            if (mainRoadMaterial != null)
+            {
+                Destroy(mainRoadMaterial);
+            }
+
+            if (shortcutRoadMaterial != null)
+            {
+                Destroy(shortcutRoadMaterial);
+            }
+        }
+
         private static void AddLine(ICollection<Vector2Int> cells, Vector2Int from, Vector2Int to)
         {
             Vector2Int cursor = from;
@@ -461,7 +615,9 @@ namespace Dynasty.Legacy.CorrosionCollapse.Board
 
         private static int GetRouteLineId(Vector2Int cell)
         {
-            return Mathf.Clamp(cell.y / 6, 0, 7);
+            // The bull crosses the arena horizontally. A lane therefore maps to
+            // one exact board row instead of a broad band of several rows.
+            return cell.y;
         }
 
         private void OnDrawGizmos()

@@ -511,10 +511,10 @@ namespace MahjongGame
         {
             if (duelWindowSprite == null)
             {
-                Texture2D texture = Resources.Load<Texture2D>(DuelWindowSpritePath);
+                Texture2D texture = global::DownloadedResources.Load<Texture2D>(DuelWindowSpritePath);
                 duelWindowSprite = texture != null
                     ? Sprite.Create(texture, new Rect(0f, 0f, texture.width, texture.height), new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect)
-                    : Resources.Load<Sprite>(DuelWindowSpritePath);
+                    : global::DownloadedResources.Load<Sprite>(DuelWindowSpritePath);
             }
 
             return duelWindowSprite;
@@ -524,10 +524,10 @@ namespace MahjongGame
         {
             if (duelButtonSprite == null)
             {
-                Texture2D texture = Resources.Load<Texture2D>(DuelButtonSpritePath);
+                Texture2D texture = global::DownloadedResources.Load<Texture2D>(DuelButtonSpritePath);
                 duelButtonSprite = texture != null
                     ? Sprite.Create(texture, new Rect(0f, 0f, texture.width, texture.height), new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect)
-                    : Resources.Load<Sprite>(DuelButtonSpritePath);
+                    : global::DownloadedResources.Load<Sprite>(DuelButtonSpritePath);
             }
 
             return duelButtonSprite;

@@ -695,6 +695,12 @@ namespace MahjongGame
             }
         }
 
+        public void OpenFromCosmic()
+        {
+            if (panelRoot != null && !panelRoot.activeSelf)
+                TogglePanel();
+        }
+
         private void TogglePanel()
         {
             if (panelRoot == null)
@@ -1333,21 +1339,21 @@ namespace MahjongGame
         private static Sprite LoadFriendsPanelFrameSprite()
         {
             if (friendsPanelFrameSprite == null)
-                friendsPanelFrameSprite = Resources.Load<Sprite>(FriendsPanelFrameResourcePath);
+                friendsPanelFrameSprite = global::DownloadedResources.Load<Sprite>(FriendsPanelFrameResourcePath);
             return friendsPanelFrameSprite;
         }
 
         private static Sprite LoadFriendsButtonSprite()
         {
             if (friendsButtonSprite == null)
-                friendsButtonSprite = Resources.Load<Sprite>(FriendsButtonResourcePath);
+                friendsButtonSprite = global::DownloadedResources.Load<Sprite>(FriendsButtonResourcePath);
             return friendsButtonSprite;
         }
 
         private static Sprite LoadFriendsInputSprite()
         {
             if (friendsInputSprite == null)
-                friendsInputSprite = Resources.Load<Sprite>(FriendsInputResourcePath);
+                friendsInputSprite = global::DownloadedResources.Load<Sprite>(FriendsInputResourcePath);
             return friendsInputSprite;
         }
 

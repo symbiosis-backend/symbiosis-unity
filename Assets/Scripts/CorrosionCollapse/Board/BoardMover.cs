@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using Dynasty.Legacy.CorrosionCollapse.Networking;
 using Dynasty.Legacy.CorrosionCollapse.Players;
+using Dynasty.Legacy.CorrosionCollapse.Core;
 using UnityEngine;
 
 namespace Dynasty.Legacy.CorrosionCollapse.Board
@@ -10,11 +11,12 @@ namespace Dynasty.Legacy.CorrosionCollapse.Board
     public sealed class BoardMover
     {
         private readonly IServerAuthority serverAuthority;
-        private readonly System.Random random = new System.Random();
+        private readonly IRandomSource random;
 
-        public BoardMover(IServerAuthority serverAuthority)
+        public BoardMover(IServerAuthority serverAuthority, IRandomSource randomSource)
         {
             this.serverAuthority = serverAuthority;
+            random = randomSource;
         }
 
         public IEnumerator MoveBySteps(PlayerState player, PlayerView view, int steps, Func<PlayerState, BoardNode, BoardNode> branchSelector)
@@ -60,6 +62,7 @@ namespace Dynasty.Legacy.CorrosionCollapse.Board
                 }
 
                 player.currentNode = previous;
+                player.score = previous.progressIndex;
                 serverAuthority.BroadcastPlayerNode(player.playerId, previous.id);
                 yield return view.MoveToNode(previous);
             }
@@ -82,6 +85,7 @@ namespace Dynasty.Legacy.CorrosionCollapse.Board
                 }
 
                 player.currentNode = previous;
+                player.score = previous.progressIndex;
                 serverAuthority.BroadcastPlayerNode(player.playerId, previous.id);
                 yield return view.MoveToNode(previous);
             }
@@ -119,7 +123,7 @@ namespace Dynasty.Legacy.CorrosionCollapse.Board
                 return selected;
             }
 
-            return activeNext[random.Next(activeNext.Count)];
+            return activeNext[random.Range(0, activeNext.Count)];
         }
 
         private static BoardNode SelectPrevious(BoardNode current)

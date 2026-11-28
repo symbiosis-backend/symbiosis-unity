@@ -723,11 +723,11 @@ namespace MahjongGame
             if (cachedOzTileIcon != null)
                 return cachedOzTileIcon;
 
-            cachedOzTileIcon = Resources.Load<Sprite>(OzTileIconResourcePath);
+            cachedOzTileIcon = global::DownloadedResources.Load<Sprite>(OzTileIconResourcePath);
             if (cachedOzTileIcon != null)
                 return cachedOzTileIcon;
 
-            Texture2D texture = Resources.Load<Texture2D>(OzTileIconResourcePath);
+            Texture2D texture = global::DownloadedResources.Load<Texture2D>(OzTileIconResourcePath);
             if (texture != null)
             {
                 cachedOzTileIcon = Sprite.Create(
@@ -827,15 +827,15 @@ namespace MahjongGame
 
         private static Sprite LoadBattleLobbySprite(string resourcePath)
         {
-            Texture2D texture = Resources.Load<Texture2D>(resourcePath);
+            Texture2D texture = global::DownloadedResources.Load<Texture2D>(resourcePath);
             if (texture != null)
                 return Sprite.Create(texture, new Rect(0f, 0f, texture.width, texture.height), new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect);
 
-            Sprite sprite = Resources.Load<Sprite>(resourcePath);
+            Sprite sprite = global::DownloadedResources.Load<Sprite>(resourcePath);
             if (sprite != null)
                 return sprite;
 
-            Sprite[] sprites = Resources.LoadAll<Sprite>(resourcePath);
+            Sprite[] sprites = global::DownloadedResources.LoadAll<Sprite>(resourcePath);
             return sprites != null && sprites.Length > 0 ? sprites[0] : null;
         }
 

@@ -18,7 +18,6 @@ namespace MahjongGame
         private const string DenemeEpicStoneGiftId = "official-deneme-epic-stone-2026-05-19";
         private const string DenemeSecondEpicStoneGiftId = "official-deneme-epic-stone-repeat-2026-05-19";
         private const string DenemeGiftEmail = "deneme@deneme.com";
-        private const string KeySessionToken = "symbiosis_server_session_token";
         private const string PlaceholderRareStoneGiftId = "rare_stone_gift";
         private const string PlaceholderEpicStoneGiftId = "epic_stone_gift";
         private const string KeyClientGrantPrefix = "symbiosis_mailbox_client_grant_";
@@ -757,7 +756,8 @@ namespace MahjongGame
         private IEnumerator RefreshFromServerRoutine(string token)
         {
             refreshingFromServer = true;
-            using UnityWebRequest request = UnityWebRequest.Get(BuildUrl("/mailbox?token=" + UnityWebRequest.EscapeURL(token)));
+            using UnityWebRequest request = UnityWebRequest.Get(BuildUrl("/mailbox"));
+            ProfileService.ApplySessionAuthorization(request, token);
             request.timeout = 10;
             yield return request.SendWebRequest();
             refreshingFromServer = false;
@@ -1220,7 +1220,7 @@ namespace MahjongGame
 
         private static string GetSessionToken()
         {
-            return PlayerPrefs.GetString(KeySessionToken, string.Empty);
+            return ProfileService.GetCurrentSessionToken();
         }
 
         private static bool RequestFailed(UnityWebRequest request)

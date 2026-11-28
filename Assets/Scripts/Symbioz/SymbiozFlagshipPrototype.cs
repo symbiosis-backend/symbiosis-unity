@@ -27,6 +27,9 @@ namespace Dynasty.Legacy.Symbioz
         private const float IsoCameraPitch = 60f;
         private const float IsoCameraYaw = 45f;
         private const float IsoCameraDistance = 48f;
+        private const float ConstructionFloorHeight = 1.2f;
+        private const float StairUpperTransitionProgress = 0.82f;
+        private const float StairLowerTransitionProgress = 0.18f;
         private const float KeyboardZoomStep = 6f;
         private const float CameraMoveSmoothTime = 0.09f;
         private const float CameraZoomSmoothTime = 0.08f;
@@ -84,11 +87,23 @@ namespace Dynasty.Legacy.Symbioz
         private const float PawnSpriteWidth = 1.65f;
         private const float PawnSpriteHeight = 3.05f;
         private const float PawnSpriteHorizontalCrop = 0f;
-        private const float PawnSpriteBottomCrop = 0f;
+        private const float PawnSpriteBottomCrop = 0.055f;
         private const float PawnSpriteTopCrop = 0f;
         private const int PawnWalkColumns = 4;
         private const int PawnWalkRows = 8;
+        private const int PawnIdleFrameIndex = 1;
         private const float PawnWalkFrameSeconds = 0.115f;
+        private const float PawnWalkDistancePerFrame = 0.5f;
+        private const float AutoMoveArrivalDistance = 0.07f;
+        private const float AutoMoveSlowRadius = 0.72f;
+        private const float AutoMoveWaypointDistance = 0.18f;
+        private const float AutoMoveStuckRepathSeconds = 0.45f;
+        private const int AutoMoveMaxVisitedCells = 3500;
+        private const int AutoMovePathLookAheadCells = 10;
+        private const float PawnMotionDeadZone = 0.0015f;
+        private const float PawnMotionGraceSeconds = 0.09f;
+        private const string PawnWalkAtlasResourcePath = "SymbiozTiles/architect-v2-walk-atlas";
+        private const string PawnIdleAtlasResourcePath = "SymbiozTiles/architect-v2-idle-atlas";
         private const float DoorPromptCooldownSeconds = 0.7f;
         private const float CellDoubleClickSeconds = 0.42f;
         private const float TouchHoldInspectSeconds = 0.58f;
@@ -115,10 +130,15 @@ namespace Dynasty.Legacy.Symbioz
         private Transform objectsRoot;
         private Transform doorsRoot;
         private Transform playersRoot;
+        private Transform buildPlacementGuideRoot;
+        private MeshFilter buildAllowedGuideMesh;
+        private MeshFilter buildBlockedGuideMesh;
+        private MeshFilter buildSelectedGuideMesh;
         private Transform pawnVisualRoot;
         private GameObject pawn;
         private MeshFilter pawnSpriteMeshFilter;
         private MeshRenderer pawnSpriteRenderer;
+        private readonly Mesh[,,] pawnAnimationMeshes = new Mesh[PawnWalkRows, PawnWalkColumns, 2];
         private GameObject moveTargetMarker;
         private GameObject selectedObjectFrame;
         private LineRenderer[] selectedObjectFrameLines;
@@ -133,6 +153,7 @@ namespace Dynasty.Legacy.Symbioz
         private bool pawnLastFacingFlipX;
         private int pawnAnimationFrame;
         private float pawnAnimationTimer;
+        private float pawnAnimationTravelDistanceThisFrame;
         private GameObject cursor;
         private GameObject centerDoor;
         private TextMeshProUGUI statsText;
@@ -171,6 +192,7 @@ namespace Dynasty.Legacy.Symbioz
         private Material groundTileMaterial;
         private Material pawnSpriteMaterial;
         private Material pawnIdleMaterial;
+        private Material pawnFallbackMaterial;
         private Light worldSunLight;
         private float nextSunUpdateTime;
         private string worldTimeLabel = "00:00";
@@ -187,7 +209,9 @@ namespace Dynasty.Legacy.Symbioz
         private float activeTreeChopFinishTime;
         private SymbiozFishNetWorldBridge fishNetWorldBridge;
         private readonly Dictionary<LocationId, Dictionary<Vector2Int, PlacedObject>> placedObjectsByLocation = new Dictionary<LocationId, Dictionary<Vector2Int, PlacedObject>>();
+        private readonly Dictionary<LocationId, Dictionary<Vector2Int, PlacedObject>> upperPlacedObjectsByLocation = new Dictionary<LocationId, Dictionary<Vector2Int, PlacedObject>>();
         private readonly List<GameObject> buildPaletteItems = new List<GameObject>(16);
+        private readonly List<RaycastResult> uiRaycastResults = new List<RaycastResult>(16);
         private readonly Dictionary<string, RemotePawn> remotePawns = new Dictionary<string, RemotePawn>();
         private Dictionary<Vector2Int, PlacedObject> placedObjects;
         private LocationId currentLocation = LocationId.FirstSoil;
@@ -196,6 +220,15 @@ namespace Dynasty.Legacy.Symbioz
         private Vector2Int selectedCell;
         private Vector2Int selectedObjectAnchorCell;
         private Vector2 pawnMoveInput;
+        private Vector2 pawnStableFacingDirection = Vector2.down;
+        private readonly List<Vector2Int> autoMovePath = new List<Vector2Int>(64);
+        private Vector3 autoMoveDestinationWorld;
+        private int autoMovePathIndex;
+        private int autoMoveRepathAttempts;
+        private float autoMoveStuckSeconds;
+        private float lastPawnActualMotionTime = -10f;
+        private Vector3 lastPawnMotionSample;
+        private bool hasPawnMotionSample;
         private BuildTool selectedTool = BuildTool.Wall;
         private BuildCategory activeBuildCategory = BuildCategory.Houses;
         private bool hasMoveTarget;
@@ -232,12 +265,16 @@ namespace Dynasty.Legacy.Symbioz
         private Vector2Int pendingBuildCell;
         private PlacedObject editingNoteObject;
         private ObjectKind pendingBuildKind;
+        private int pendingBuildRotationQuarterTurns;
         private GameObject pendingBuildPreview;
         private BuildTool lastPressedTool = BuildTool.Wall;
         private float lastToolPressTime = -10f;
+        private float nextBuildGuideRefreshTime;
         private Vector3 panStartWorld;
         private Vector3 cameraStart;
         private Vector3 cameraTargetPosition;
+        private float cameraFloorFocusHeight;
+        private int activeConstructionFloor;
         private Vector3 cameraMoveVelocity;
         private Vector3 lastPresencePosition;
         private float cameraTargetZoom;
@@ -250,6 +287,8 @@ namespace Dynasty.Legacy.Symbioz
         private float mousePressStartTime;
         private float lastPinchDistance;
         private bool hasPrimaryTouchStart;
+        private bool primaryTouchStartedOverUi;
+        private bool mousePressStartedOverUi;
         private bool isPinching;
         private bool twoFingerMoveIssued;
         private Vector2Int lastClickedCell;
@@ -288,28 +327,40 @@ namespace Dynasty.Legacy.Symbioz
             SmallHouse,
             StoneTower,
             StoneKeep,
-            Castle
+            Castle,
+            Foundation,
+            Floor,
+            Door,
+            Passage,
+            Stairs,
+            BuildingWall
         }
 
         private enum ObjectKind
         {
-            Wall,
-            Road,
-            Sign,
-            Repair,
-            BuildPlot,
-            SleepingBag,
-            Tent,
-            BerryBush,
-            CommunityStorage,
-            SlumTradeCenter,
-            StoneQuarry,
-            Sawmill,
-            Tree,
-            SmallHouse,
-            StoneTower,
-            StoneKeep,
-            Castle
+            Wall = 0,
+            Road = 1,
+            Sign = 2,
+            Repair = 3,
+            BuildPlot = 4,
+            SleepingBag = 5,
+            Tent = 6,
+            BerryBush = 7,
+            CommunityStorage = 8,
+            SlumTradeCenter = 9,
+            StoneQuarry = 10,
+            Sawmill = 11,
+            Tree = 12,
+            SmallHouse = 13,
+            StoneTower = 14,
+            StoneKeep = 15,
+            Castle = 16,
+            Foundation = 17,
+            Floor = 18,
+            Door = 19,
+            Passage = 20,
+            Stairs = 21,
+            BuildingWall = 22
         }
 
         private enum BuildCategory
@@ -326,6 +377,32 @@ namespace Dynasty.Legacy.Symbioz
             public GameObject Root;
             public TextMeshPro Label;
             public string Note;
+        }
+
+        private readonly struct AutoPathOpenEntry
+        {
+            public readonly Vector2Int Cell;
+            public readonly float Score;
+            public readonly int Serial;
+
+            public AutoPathOpenEntry(Vector2Int cell, float score, int serial)
+            {
+                Cell = cell;
+                Score = score;
+                Serial = serial;
+            }
+        }
+
+        private sealed class AutoPathOpenComparer : IComparer<AutoPathOpenEntry>
+        {
+            public int Compare(AutoPathOpenEntry left, AutoPathOpenEntry right)
+            {
+                int scoreComparison = left.Score.CompareTo(right.Score);
+                if (scoreComparison != 0)
+                    return scoreComparison;
+
+                return left.Serial.CompareTo(right.Serial);
+            }
         }
 
         private sealed class RemotePawn
@@ -401,7 +478,7 @@ namespace Dynasty.Legacy.Symbioz
         [Serializable]
         private sealed class WorldSaveData
         {
-            public int version = 1;
+            public int version = 2;
             public string currentLocation;
             public List<LocationSaveData> locations = new List<LocationSaveData>();
         }
@@ -416,6 +493,7 @@ namespace Dynasty.Legacy.Symbioz
         [Serializable]
         private sealed class ObjectSaveData
         {
+            public int floor;
             public int x;
             public int y;
             public string kind;
@@ -516,6 +594,9 @@ namespace Dynasty.Legacy.Symbioz
             }
 
             LoadPersistentWorld();
+            SymbiozNetworkPawn.SetMovementConstraint(ResolveNetworkPawnMovement);
+            SymbiozNetworkPawn.SetLocalNavigationInput(Vector2.zero);
+            SymbiozNetworkPawn.SetLocalWorldLocation((int)currentLocation);
             EnsureLocationDefaults(currentLocation);
             EnsureSceneObjects();
             BuildBareWorld();
@@ -539,10 +620,24 @@ namespace Dynasty.Legacy.Symbioz
             SymbiozRuntimeLog.Write("LIFECYCLE", "Prototype ready. save=" + GetPersistentWorldPath());
         }
 
+        private void OnDestroy()
+        {
+            SymbiozNetworkPawn.SetLocalNavigationInput(Vector2.zero);
+            SymbiozNetworkPawn.ClearMovementConstraint(ResolveNetworkPawnMovement);
+            DestroyPawnAnimationMeshes();
+            if (pawnFallbackMaterial != null)
+                Destroy(pawnFallbackMaterial);
+        }
+
         private void Update()
         {
             HandleInput();
+            bool hasOwnedNetworkPawn = GetOwnedNetworkPawnTransform() != null;
+            if (hasOwnedNetworkPawn)
+                UpdateActiveConstructionFloor();
             MovePawn();
+            if (!hasOwnedNetworkPawn)
+                UpdateActiveConstructionFloor();
             UpdateEstateInteriorVisibility();
             UpdateResourceWork();
             UpdatePawnBillboards();
@@ -550,6 +645,7 @@ namespace Dynasty.Legacy.Symbioz
             FollowPawn();
             UpdateCameraSmoothing();
             UpdateSelectedCellCursorPulse();
+            UpdateBuildPlacementGuide();
             UpdateCellContextPanelsPosition();
             UpdateWorldTimeAndLighting();
             if (!useFishNetRealtime)
@@ -629,12 +725,13 @@ namespace Dynasty.Legacy.Symbioz
 
         private void BuildBareWorld()
         {
-            placedObjects = placedObjectsByLocation[currentLocation];
+            BindActiveFloorObjects();
             worldRoot = ResetChild("BareSoilWorld_275x275");
             gridRoot = ResetChild("CoordinateGrid");
             objectsRoot = ResetChild("ArchitectObjects");
             doorsRoot = ResetChild("LocationDoors");
             playersRoot = ResetChild("OnlineArchitects");
+            CreateBuildPlacementGuide();
 
             GameObject soil = GameObject.CreatePrimitive(PrimitiveType.Cube);
             soil.name = "OneTypeSoilPlane";
@@ -746,12 +843,32 @@ namespace Dynasty.Legacy.Symbioz
         private void InitializeLocations()
         {
             placedObjectsByLocation.Clear();
-            placedObjectsByLocation[LocationId.FirstSoil] = new Dictionary<Vector2Int, PlacedObject>();
-            placedObjectsByLocation[LocationId.ReturnYard] = new Dictionary<Vector2Int, PlacedObject>();
-            placedObjectsByLocation[LocationId.CityGate] = new Dictionary<Vector2Int, PlacedObject>();
-            placedObjectsByLocation[LocationId.CityCenter] = new Dictionary<Vector2Int, PlacedObject>();
+            upperPlacedObjectsByLocation.Clear();
+            foreach (LocationId location in Enum.GetValues(typeof(LocationId)))
+            {
+                placedObjectsByLocation[location] = new Dictionary<Vector2Int, PlacedObject>();
+                upperPlacedObjectsByLocation[location] = new Dictionary<Vector2Int, PlacedObject>();
+            }
             currentLocation = LocationId.FirstSoil;
-            placedObjects = placedObjectsByLocation[currentLocation];
+            BindActiveFloorObjects();
+        }
+
+        private Dictionary<Vector2Int, PlacedObject> GetFloorObjects(LocationId location, int floor)
+        {
+            Dictionary<LocationId, Dictionary<Vector2Int, PlacedObject>> floors =
+                Mathf.Clamp(floor, 0, 1) == 0 ? placedObjectsByLocation : upperPlacedObjectsByLocation;
+            if (!floors.TryGetValue(location, out Dictionary<Vector2Int, PlacedObject> objects))
+            {
+                objects = new Dictionary<Vector2Int, PlacedObject>();
+                floors[location] = objects;
+            }
+
+            return objects;
+        }
+
+        private void BindActiveFloorObjects()
+        {
+            placedObjects = GetFloorObjects(currentLocation, activeConstructionFloor);
         }
 
         private void EnsureFishNetWorldBridge()
@@ -778,8 +895,8 @@ namespace Dynasty.Legacy.Symbioz
             for (int i = 0; i < resourceTreeMaterials.Length; i++)
                 resourceTreeMaterials[i] = CreateTransparentMaterial($"SymbiozTiles/resource-tree-{i}");
             portalMaterial = CreateTransparentMaterial("SymbiozTiles/portal-technomagic-v1");
-            pawnSpriteMaterial = CreateTransparentMaterial("SymbiozTiles/architect-iso-template-v2");
-            pawnIdleMaterial = CreateTransparentMaterial("SymbiozTiles/architect-iso-idle-v1");
+            pawnSpriteMaterial = CreateTransparentMaterial(PawnWalkAtlasResourcePath);
+            pawnIdleMaterial = CreateTransparentMaterial(PawnIdleAtlasResourcePath);
             if (roadTileMaterial != null)
                 roadTileMaterial.renderQueue = (int)UnityEngine.Rendering.RenderQueue.AlphaTest - 25;
             if (wallTileMaterial != null)
@@ -809,7 +926,7 @@ namespace Dynasty.Legacy.Symbioz
 
         private static Material CreateAtlasMaterial(string resourcePath)
         {
-            Texture2D texture = Resources.Load<Texture2D>(resourcePath);
+            Texture2D texture = global::DownloadedResources.Load<Texture2D>(resourcePath);
             if (texture == null)
                 return null;
 
@@ -823,7 +940,7 @@ namespace Dynasty.Legacy.Symbioz
 
         private static Material CreateTransparentMaterial(string resourcePath)
         {
-            Texture2D texture = Resources.Load<Texture2D>(resourcePath);
+            Texture2D texture = global::DownloadedResources.Load<Texture2D>(resourcePath);
             if (texture == null)
                 return null;
 
@@ -847,7 +964,7 @@ namespace Dynasty.Legacy.Symbioz
 
         private static Material CreateTiledMaterial(string resourcePath)
         {
-            Texture2D texture = Resources.Load<Texture2D>(resourcePath);
+            Texture2D texture = global::DownloadedResources.Load<Texture2D>(resourcePath);
             if (texture == null)
                 return null;
 
@@ -919,6 +1036,7 @@ namespace Dynasty.Legacy.Symbioz
             cameraTargetPosition = ClampCamera(CameraPositionForFocus(pawn.transform.position));
             cameraMoveVelocity = Vector3.zero;
 
+            CreatePawnShadow(pawn.transform, "ArchitectGroundShadow");
             pawnVisualRoot = new GameObject("ArchitectVisual_2CellsTall").transform;
             pawnVisualRoot.SetParent(pawn.transform, false);
             CreatePawnSprite(pawnVisualRoot, "ArchitectSprite", 0, false);
@@ -971,22 +1089,31 @@ namespace Dynasty.Legacy.Symbioz
             GameObject shadow = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
             shadow.name = name;
             shadow.transform.SetParent(parent, false);
-            shadow.transform.localPosition = new Vector3(0f, 0.012f, 0.02f);
-            shadow.transform.localScale = new Vector3(0.34f, 0.004f, 0.18f);
-            SetRendererColor(shadow, new Color(0.1f, 0.12f, 0.09f, 1f));
+            shadow.transform.localPosition = new Vector3(0f, -PawnGroundYOffset + 0.012f, 0.02f);
+            shadow.transform.localScale = new Vector3(0.38f, 0.004f, 0.22f);
+            SetRendererColor(shadow, new Color(0.035f, 0.045f, 0.04f, 0.72f));
+            Collider shadowCollider = shadow.GetComponent<Collider>();
+            if (shadowCollider != null)
+                Destroy(shadowCollider);
+            MeshRenderer shadowRenderer = shadow.GetComponent<MeshRenderer>();
+            if (shadowRenderer != null)
+            {
+                shadowRenderer.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+                shadowRenderer.receiveShadows = false;
+            }
         }
 
         private GameObject CreatePawnSprite(Transform parent, string name, int viewIndex, bool flipX)
         {
             GameObject sprite = new GameObject(name, typeof(MeshFilter), typeof(MeshRenderer));
             sprite.transform.SetParent(parent, false);
-            sprite.transform.localPosition = new Vector3(0f, 0.08f, 0f);
+            sprite.transform.localPosition = new Vector3(0f, -PawnGroundYOffset + 0.015f, 0f);
 
-            Mesh mesh = CreatePawnQuadMesh(name + "_Mesh", ResolvePawnUv(viewIndex, 0, flipX));
+            Mesh mesh = GetOrCreatePawnAnimationMesh(viewIndex, PawnIdleFrameIndex, flipX);
             pawnSpriteMeshFilter = sprite.GetComponent<MeshFilter>();
             pawnSpriteMeshFilter.sharedMesh = mesh;
             pawnViewIndex = viewIndex;
-            pawnViewFrame = 0;
+            pawnViewFrame = PawnIdleFrameIndex;
             pawnViewFlipX = flipX;
             pawnViewUsesIdleMaterial = true;
             pawnLastFacingView = viewIndex;
@@ -1021,10 +1148,16 @@ namespace Dynasty.Legacy.Symbioz
                 pawnLastFacingView = nextView;
                 pawnLastFacingFlipX = nextFlip;
 
-                pawnAnimationTimer += Time.deltaTime;
-                if (pawnAnimationTimer >= PawnWalkFrameSeconds)
+                if (pawnViewUsesIdleMaterial)
                 {
-                    pawnAnimationTimer -= PawnWalkFrameSeconds;
+                    pawnAnimationFrame = 1;
+                    pawnAnimationTimer = 0f;
+                }
+
+                pawnAnimationTimer += pawnAnimationTravelDistanceThisFrame;
+                while (pawnAnimationTimer >= PawnWalkDistancePerFrame)
+                {
+                    pawnAnimationTimer -= PawnWalkDistancePerFrame;
                     pawnAnimationFrame = (pawnAnimationFrame + 1) % PawnWalkColumns;
                 }
 
@@ -1033,7 +1166,8 @@ namespace Dynasty.Legacy.Symbioz
             else
             {
                 nextView = ResolveIdleViewForFacing(pawnLastFacingView);
-                nextFlip = false;
+                nextFlip = pawnLastFacingFlipX;
+                nextFrame = PawnIdleFrameIndex;
                 pawnAnimationFrame = 0;
                 pawnAnimationTimer = 0f;
             }
@@ -1047,7 +1181,7 @@ namespace Dynasty.Legacy.Symbioz
             pawnViewFrame = nextFrame;
             pawnViewFlipX = nextFlip;
             pawnViewUsesIdleMaterial = nextUsesIdleMaterial;
-            pawnSpriteMeshFilter.sharedMesh = CreatePawnQuadMesh("ArchitectSprite_Mesh_" + nextView + "_" + nextFrame + "_" + nextFlip, ResolvePawnUv(nextView, nextFrame, nextFlip));
+            pawnSpriteMeshFilter.sharedMesh = GetOrCreatePawnAnimationMesh(nextView, nextFrame, nextFlip);
         }
 
         private void ApplyPawnAnimationMaterial(bool idle)
@@ -1072,6 +1206,12 @@ namespace Dynasty.Legacy.Symbioz
         private static void ResolveScreenFacingView(Vector2 worldDirection, out int view, out bool flipX)
         {
             flipX = false;
+            if (worldDirection.sqrMagnitude <= 0.0001f)
+            {
+                view = 0;
+                return;
+            }
+
             Vector3 cameraRight = IsoCameraRotation() * Vector3.right;
             cameraRight.y = 0f;
             cameraRight.Normalize();
@@ -1079,41 +1219,25 @@ namespace Dynasty.Legacy.Symbioz
             cameraUp.y = 0f;
             cameraUp.Normalize();
 
-            Vector3 direction = new Vector3(worldDirection.x, 0f, worldDirection.y);
-            if (direction.sqrMagnitude <= 0.0001f)
-            {
-                view = 0;
-                return;
-            }
-
-            direction.Normalize();
+            Vector3 direction = new Vector3(worldDirection.x, 0f, worldDirection.y).normalized;
             float screenX = Vector3.Dot(direction, cameraRight);
             float screenY = Vector3.Dot(direction, cameraUp);
-            float angle = Mathf.Atan2(screenX, -screenY) * Mathf.Rad2Deg;
-            if (angle < 0f)
-                angle += 360f;
-            int screenSector = Mathf.RoundToInt(angle / 45f) % PawnWalkRows;
-            view = screenSector switch
-            {
-                0 => 0,
-                1 => 7,
-                2 => 6,
-                3 => 5,
-                4 => 4,
-                5 => 3,
-                6 => 2,
-                7 => 1,
-                _ => 0
-            };
+            if (Mathf.Abs(screenX) >= Mathf.Abs(screenY))
+                view = screenX >= 0f ? 2 : 6;
+            else
+                view = screenY >= 0f ? 4 : 0;
         }
 
-        private static Material CreateFallbackPawnMaterial()
+        private Material CreateFallbackPawnMaterial()
         {
-            Material material = new Material(Shader.Find("Universal Render Pipeline/Unlit") ?? Shader.Find("Unlit/Texture") ?? Shader.Find("Standard"));
-            material.color = new Color(0.24f, 0.5f, 0.82f, 1f);
-            if (material.HasProperty("_Cull"))
-                material.SetInt("_Cull", 0);
-            return material;
+            if (pawnFallbackMaterial != null)
+                return pawnFallbackMaterial;
+
+            pawnFallbackMaterial = new Material(Shader.Find("Universal Render Pipeline/Unlit") ?? Shader.Find("Unlit/Texture") ?? Shader.Find("Standard"));
+            pawnFallbackMaterial.color = new Color(0.24f, 0.5f, 0.82f, 1f);
+            if (pawnFallbackMaterial.HasProperty("_Cull"))
+                pawnFallbackMaterial.SetInt("_Cull", 0);
+            return pawnFallbackMaterial;
         }
 
         private void CreateCenterDoor()
@@ -1183,7 +1307,7 @@ namespace Dynasty.Legacy.Symbioz
             RectTransform root = canvas.GetComponent<RectTransform>();
 
             RectTransform topBar = CreatePanel(root, "HUD_TopBar", Anchor.TopStretch, new Vector2(24f, -22f), new Vector2(-24f, 112f), new Color(0.05f, 0.065f, 0.055f, 0.9f));
-            TextMeshProUGUI title = CreateText(topBar, "Title", "Dynasty: Legacy - Symbioz", 36, FontStyles.Bold, TextAlignmentOptions.Left);
+            TextMeshProUGUI title = CreateText(topBar, "Title", "Dynasty: Legacy — Symbioz", 36, FontStyles.Bold, TextAlignmentOptions.Left);
             title.rectTransform.anchorMin = new Vector2(0f, 0f);
             title.rectTransform.anchorMax = new Vector2(0.45f, 1f);
             title.rectTransform.offsetMin = new Vector2(170f, 6f);
@@ -1195,7 +1319,7 @@ namespace Dynasty.Legacy.Symbioz
             statsText.rectTransform.offsetMin = new Vector2(12f, 6f);
             statsText.rectTransform.offsetMax = new Vector2(-24f, -6f);
 
-            Button mainButton = CreateHudButton(topBar, "Btn_ReturnMain", "MAIN", new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(88f, 0f), new Vector2(128f, 58f), 22f, ReturnToMain);
+            Button mainButton = CreateHudButton(topBar, "Btn_ReturnMain", "ГЛАВНАЯ", new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(88f, 0f), new Vector2(128f, 58f), 19f, ReturnToMain);
             mainButton.transform.SetAsLastSibling();
 
             RectTransform side = CreatePanel(root, "HUD_PawnPanel", Anchor.RightMiddle, new Vector2(-24f, 0f), new Vector2(390f, 392f), new Color(0.05f, 0.065f, 0.055f, 0.9f));
@@ -1295,7 +1419,7 @@ namespace Dynasty.Legacy.Symbioz
             notePanel = CreatePanel(root, "HUD_NoteDialog", Anchor.Center, Vector2.zero, new Vector2(620f, 260f), new Color(0.045f, 0.052f, 0.047f, 0.96f));
             notePanel.gameObject.SetActive(false);
 
-            TextMeshProUGUI title = CreateText(notePanel, "Title", "Sign", 30, FontStyles.Bold, TextAlignmentOptions.Center);
+            TextMeshProUGUI title = CreateText(notePanel, "Title", "Табличка", 30, FontStyles.Bold, TextAlignmentOptions.Center);
             title.rectTransform.anchorMin = new Vector2(0f, 1f);
             title.rectTransform.anchorMax = new Vector2(1f, 1f);
             title.rectTransform.pivot = new Vector2(0.5f, 1f);
@@ -1319,7 +1443,7 @@ namespace Dynasty.Legacy.Symbioz
             text.rectTransform.offsetMin = new Vector2(18f, 8f);
             text.rectTransform.offsetMax = new Vector2(-18f, -8f);
 
-            TextMeshProUGUI placeholder = CreateText(inputRect, "Placeholder", "Note or command: wall, road, repair, plot, delete", 22, FontStyles.Italic, TextAlignmentOptions.Left);
+            TextMeshProUGUI placeholder = CreateText(inputRect, "Placeholder", "Команда: фундамент, пол, стена, дверь, проход, лестница, удалить", 20, FontStyles.Italic, TextAlignmentOptions.Left);
             placeholder.color = new Color(0.33f, 0.27f, 0.16f, 0.72f);
             placeholder.rectTransform.anchorMin = Vector2.zero;
             placeholder.rectTransform.anchorMax = Vector2.one;
@@ -1342,7 +1466,7 @@ namespace Dynasty.Legacy.Symbioz
             transitionPanel = CreatePanel(root, "HUD_TransitionConfirm", Anchor.Center, Vector2.zero, new Vector2(700f, 260f), new Color(0.035f, 0.045f, 0.04f, 0.97f));
             transitionPanel.gameObject.SetActive(false);
 
-            TextMeshProUGUI title = CreateText(transitionPanel, "Title", "Cluster transfer", 30, FontStyles.Bold, TextAlignmentOptions.Center);
+            TextMeshProUGUI title = CreateText(transitionPanel, "Title", "Переход между районами", 30, FontStyles.Bold, TextAlignmentOptions.Center);
             title.rectTransform.anchorMin = new Vector2(0f, 1f);
             title.rectTransform.anchorMax = new Vector2(1f, 1f);
             title.rectTransform.pivot = new Vector2(0.5f, 1f);
@@ -1355,19 +1479,19 @@ namespace Dynasty.Legacy.Symbioz
             transitionPromptText.rectTransform.offsetMin = new Vector2(48f, 88f);
             transitionPromptText.rectTransform.offsetMax = new Vector2(-48f, -72f);
 
-            CreateHudButton(transitionPanel, "Yes", "Yes", new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(-92f, 44f), new Vector2(150f, 58f), 22f, ConfirmTransition);
-            CreateHudButton(transitionPanel, "No", "No", new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(92f, 44f), new Vector2(150f, 58f), 22f, CancelTransitionPrompt);
+            CreateHudButton(transitionPanel, "Yes", "ДА", new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(-92f, 44f), new Vector2(150f, 58f), 22f, ConfirmTransition);
+            CreateHudButton(transitionPanel, "No", "НЕТ", new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(92f, 44f), new Vector2(150f, 58f), 22f, CancelTransitionPrompt);
         }
 
         private void BuildConstructionPanel(RectTransform root)
         {
-            Button buildButton = CreateHudButton(root, "HUD_BuildTab", "Build", new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-108f, -88f), new Vector2(172f, 58f), 22f, ToggleBuildPalette);
+            Button buildButton = CreateHudButton(root, "HUD_BuildTab", "СТРОЙКА", new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-108f, -88f), new Vector2(172f, 58f), 20f, ToggleBuildPalette);
             buildButton.transform.SetAsLastSibling();
 
             buildPalettePanel = CreatePanel(root, "HUD_BuildPalette", Anchor.TopRight, new Vector2(-24f, -154f), new Vector2(620f, 430f), new Color(0.035f, 0.045f, 0.04f, 0.96f));
             buildPalettePanel.gameObject.SetActive(false);
 
-            TextMeshProUGUI title = CreateText(buildPalettePanel, "Title", "Build craft", 28, FontStyles.Bold, TextAlignmentOptions.Left);
+            TextMeshProUGUI title = CreateText(buildPalettePanel, "Title", "Строительство", 28, FontStyles.Bold, TextAlignmentOptions.Left);
             title.rectTransform.anchorMin = new Vector2(0f, 1f);
             title.rectTransform.anchorMax = new Vector2(1f, 1f);
             title.rectTransform.pivot = new Vector2(0.5f, 1f);
@@ -1376,12 +1500,12 @@ namespace Dynasty.Legacy.Symbioz
             title.rectTransform.offsetMin = new Vector2(20f, title.rectTransform.offsetMin.y);
             title.rectTransform.offsetMax = new Vector2(-20f, title.rectTransform.offsetMax.y);
 
-            CreateBuildCategoryButton("Houses", BuildCategory.Houses, -60f);
-            CreateBuildCategoryButton("Roads", BuildCategory.Roads, -112f);
-            CreateBuildCategoryButton("Utility", BuildCategory.Utility, -164f);
-            CreateBuildCategoryButton("Resources", BuildCategory.Resources, -216f);
+            CreateBuildCategoryButton("Конструкции", BuildCategory.Houses, -60f);
+            CreateBuildCategoryButton("Дороги", BuildCategory.Roads, -112f);
+            CreateBuildCategoryButton("Объекты", BuildCategory.Utility, -164f);
+            CreateBuildCategoryButton("Ресурсы", BuildCategory.Resources, -216f);
 
-            buildSelectionText = CreateText(buildPalettePanel, "BuildSelection", "Choose a piece, then click land to place.", 18, FontStyles.Bold, TextAlignmentOptions.Left);
+            buildSelectionText = CreateText(buildPalettePanel, "BuildSelection", "Выберите объект, затем нажмите на землю.", 18, FontStyles.Bold, TextAlignmentOptions.Left);
             buildSelectionText.rectTransform.anchorMin = new Vector2(0f, 0f);
             buildSelectionText.rectTransform.anchorMax = new Vector2(1f, 0f);
             buildSelectionText.rectTransform.pivot = new Vector2(0.5f, 0f);
@@ -1395,6 +1519,7 @@ namespace Dynasty.Legacy.Symbioz
             buildConfirmPanel.gameObject.SetActive(false);
             CreateHudButton(buildConfirmPanel, "Confirm", "OK", new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(-70f, 0f), new Vector2(110f, 52f), 22f, ConfirmPendingBuild);
             CreateHudButton(buildConfirmPanel, "Cancel", "X", new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(-198f, 0f), new Vector2(92f, 52f), 22f, CancelPendingBuild);
+            CreateHudButton(buildConfirmPanel, "Rotate", "↻", new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(-306f, 0f), new Vector2(86f, 52f), 26f, RotatePendingBuild);
         }
 
         private void CreateBuildCategoryButton(string label, BuildCategory category, float y)
@@ -1421,31 +1546,32 @@ namespace Dynasty.Legacy.Symbioz
             switch (activeBuildCategory)
             {
                 case BuildCategory.Houses:
-                    AddBuildPaletteItem("House", ObjectKind.SmallHouse, new Vector2(70f, -82f), new Color(0.44f, 0.5f, 0.38f, 1f), "7x7");
-                    AddBuildPaletteItem("Tower", ObjectKind.StoneTower, new Vector2(220f, -82f), new Color(0.42f, 0.43f, 0.44f, 1f), "9x9");
-                    AddBuildPaletteItem("Keep", ObjectKind.StoneKeep, new Vector2(70f, -204f), new Color(0.32f, 0.34f, 0.36f, 1f), "14x14");
-                    AddBuildPaletteItem("Castle", ObjectKind.Castle, new Vector2(220f, -204f), new Color(0.36f, 0.37f, 0.4f, 1f), "19x19");
+                    AddBuildPaletteItem("Фундамент", ObjectKind.Foundation, new Vector2(-80f, 55f), new Color(0.43f, 0.42f, 0.38f, 1f), "1x1");
+                    AddBuildPaletteItem("Пол", ObjectKind.Floor, new Vector2(70f, 55f), new Color(0.54f, 0.35f, 0.18f, 1f), "1x1");
+                    AddBuildPaletteItem("Стена", ObjectKind.BuildingWall, new Vector2(220f, 55f), new Color(0.72f, 0.63f, 0.48f, 1f), "край");
+                    AddBuildPaletteItem("Дверь", ObjectKind.Door, new Vector2(-80f, -55f), new Color(0.4f, 0.24f, 0.12f, 1f), "край");
+                    AddBuildPaletteItem("Проход", ObjectKind.Passage, new Vector2(70f, -55f), new Color(0.64f, 0.48f, 0.28f, 1f), "край");
+                    AddBuildPaletteItem("Лестница", ObjectKind.Stairs, new Vector2(220f, -55f), new Color(0.48f, 0.34f, 0.2f, 1f), "1x1");
                     break;
                 case BuildCategory.Roads:
-                    AddBuildPaletteItem("Road", ObjectKind.Road, new Vector2(70f, -82f), new Color(0.48f, 0.42f, 0.29f, 1f), "1x1");
-                    AddBuildPaletteItem("Wall", ObjectKind.Wall, new Vector2(220f, -82f), new Color(0.52f, 0.2f, 0.14f, 1f), "1x1");
-                    AddBuildPaletteItem("Repair", ObjectKind.Repair, new Vector2(70f, -204f), new Color(0.58f, 0.38f, 0.2f, 1f), "1x1");
-                    AddBuildPaletteItem("Plot", ObjectKind.BuildPlot, new Vector2(220f, -204f), new Color(0.89f, 0.78f, 0.38f, 1f), "1x1");
+                    AddBuildPaletteItem("Дорога", ObjectKind.Road, new Vector2(70f, 55f), new Color(0.48f, 0.42f, 0.29f, 1f), "1x1");
+                    AddBuildPaletteItem("Ремонт", ObjectKind.Repair, new Vector2(70f, -55f), new Color(0.58f, 0.38f, 0.2f, 1f), "1x1");
+                    AddBuildPaletteItem(GameLocalization.Text("symbioz.build.plot"), ObjectKind.BuildPlot, new Vector2(220f, 55f), new Color(0.89f, 0.78f, 0.38f, 1f), "1x1");
                     break;
                 case BuildCategory.Utility:
-                    AddBuildPaletteItem("Sign", ObjectKind.Sign, new Vector2(70f, -82f), new Color(0.82f, 0.67f, 0.42f, 1f), "1x1");
-                    AddBuildPaletteItem("Sleep", ObjectKind.SleepingBag, new Vector2(220f, -82f), new Color(0.34f, 0.42f, 0.22f, 1f), "1x2");
-                    AddBuildPaletteItem("Storage", ObjectKind.CommunityStorage, new Vector2(70f, -204f), new Color(0.25f, 0.47f, 0.24f, 1f), "6x4");
-                    AddBuildPaletteItem("Trade", ObjectKind.SlumTradeCenter, new Vector2(220f, -204f), new Color(0.72f, 0.56f, 0.34f, 1f), "6x4");
+                    AddBuildPaletteItem("Табличка", ObjectKind.Sign, new Vector2(70f, 55f), new Color(0.82f, 0.67f, 0.42f, 1f), "1x1");
+                    AddBuildPaletteItem("Спальник", ObjectKind.SleepingBag, new Vector2(220f, 55f), new Color(0.34f, 0.42f, 0.22f, 1f), "1x2");
+                    AddBuildPaletteItem("Склад", ObjectKind.CommunityStorage, new Vector2(70f, -55f), new Color(0.25f, 0.47f, 0.24f, 1f), "6x4");
+                    AddBuildPaletteItem("Торговля", ObjectKind.SlumTradeCenter, new Vector2(220f, -55f), new Color(0.72f, 0.56f, 0.34f, 1f), "6x4");
                     break;
                 case BuildCategory.Resources:
-                    AddBuildPaletteItem("Quarry", ObjectKind.StoneQuarry, new Vector2(70f, -82f), new Color(0.44f, 0.44f, 0.4f, 1f), "7x7");
-                    AddBuildPaletteItem("Sawmill", ObjectKind.Sawmill, new Vector2(220f, -82f), new Color(0.48f, 0.31f, 0.14f, 1f), "7x7");
+                    AddBuildPaletteItem("Каменоломня", ObjectKind.StoneQuarry, new Vector2(70f, 55f), new Color(0.44f, 0.44f, 0.4f, 1f), "7x7");
+                    AddBuildPaletteItem("Лесопилка", ObjectKind.Sawmill, new Vector2(220f, 55f), new Color(0.48f, 0.31f, 0.14f, 1f), "7x7");
                     break;
             }
 
             if (buildSelectionText != null && !hasPendingBuildKind)
-                buildSelectionText.text = $"{activeBuildCategory}: choose craft, then click land.";
+                buildSelectionText.text = $"{GetBuildCategoryDisplayName(activeBuildCategory)}: выберите объект и место.";
         }
 
         private void AddBuildPaletteItem(string label, ObjectKind kind, Vector2 position, Color swatchColor, string sizeLabel)
@@ -1460,55 +1586,49 @@ namespace Dynasty.Legacy.Symbioz
             cellActionPanel = CreatePanel(root, "HUD_CellActionMenu", Anchor.Center, Vector2.zero, new Vector2(230f, 250f), new Color(0.028f, 0.038f, 0.034f, 0.96f));
             cellActionPanel.gameObject.SetActive(false);
 
-            TextMeshProUGUI title = CreateText(cellActionPanel, "Title", "Action", 22, FontStyles.Bold, TextAlignmentOptions.Center);
+            TextMeshProUGUI title = CreateText(cellActionPanel, "Title", "Действие", 22, FontStyles.Bold, TextAlignmentOptions.Center);
             title.rectTransform.anchorMin = new Vector2(0f, 1f);
             title.rectTransform.anchorMax = new Vector2(1f, 1f);
             title.rectTransform.pivot = new Vector2(0.5f, 1f);
             title.rectTransform.anchoredPosition = new Vector2(0f, -10f);
             title.rectTransform.sizeDelta = new Vector2(-24f, 34f);
 
-            CreateHudButton(cellActionPanel, "ActionBuild", "Construct", new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -62f), new Vector2(184f, 42f), 18f, ShowBuildCarouselNearSelectedCell);
-            CreateHudButton(cellActionPanel, "ActionMove", "Go here", new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -112f), new Vector2(184f, 42f), 18f, MoveToSelectedCellFromMenu);
-            CreateHudButton(cellActionPanel, "ActionTent", "Deploy tent", new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -162f), new Vector2(184f, 42f), 17f, () => SelectContextBuildItem(ObjectKind.SleepingBag));
-            CreateHudButton(cellActionPanel, "ActionStatus", "Status", new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -212f), new Vector2(184f, 42f), 18f, OpenSelectedStatusFromMenu);
+            CreateHudButton(cellActionPanel, "ActionBuild", "Строить", new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -62f), new Vector2(184f, 42f), 18f, ShowBuildCarouselNearSelectedCell);
+            CreateHudButton(cellActionPanel, "ActionMove", "Идти сюда", new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -112f), new Vector2(184f, 42f), 18f, MoveToSelectedCellFromMenu);
+            CreateHudButton(cellActionPanel, "ActionTent", "Поставить палатку", new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -162f), new Vector2(184f, 42f), 15f, () => SelectContextBuildItem(ObjectKind.SleepingBag));
+            CreateHudButton(cellActionPanel, "ActionStatus", "Статус", new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -212f), new Vector2(184f, 42f), 18f, OpenSelectedStatusFromMenu);
 
-            cellBuildCarouselPanel = CreatePanel(root, "HUD_CellBuildCarousel", Anchor.Center, Vector2.zero, new Vector2(210f, 670f), new Color(0.028f, 0.038f, 0.034f, 0.97f));
+            cellBuildCarouselPanel = CreatePanel(root, "HUD_CellBuildCarousel", Anchor.Center, Vector2.zero, new Vector2(210f, 410f), new Color(0.028f, 0.038f, 0.034f, 0.97f));
             cellBuildCarouselPanel.gameObject.SetActive(false);
 
-            TextMeshProUGUI buildTitle = CreateText(cellBuildCarouselPanel, "Title", "Construct", 22, FontStyles.Bold, TextAlignmentOptions.Center);
+            TextMeshProUGUI buildTitle = CreateText(cellBuildCarouselPanel, "Title", "Строительство", 22, FontStyles.Bold, TextAlignmentOptions.Center);
             buildTitle.rectTransform.anchorMin = new Vector2(0f, 1f);
             buildTitle.rectTransform.anchorMax = new Vector2(1f, 1f);
             buildTitle.rectTransform.pivot = new Vector2(0.5f, 1f);
             buildTitle.rectTransform.anchoredPosition = new Vector2(0f, -10f);
             buildTitle.rectTransform.sizeDelta = new Vector2(-24f, 34f);
 
-            CreateContextBuildButton("Road", ObjectKind.Road, -60f);
-            CreateContextBuildButton("Wall", ObjectKind.Wall, -108f);
-            CreateContextBuildButton("Sign", ObjectKind.Sign, -156f);
-            CreateContextBuildButton("Repair", ObjectKind.Repair, -204f);
-            CreateContextBuildButton("Plot", ObjectKind.BuildPlot, -252f);
-            CreateContextBuildButton("Sleep", ObjectKind.SleepingBag, -300f);
-            CreateContextBuildButton("Storage", ObjectKind.CommunityStorage, -348f);
-            CreateContextBuildButton("Trade", ObjectKind.SlumTradeCenter, -396f);
-            CreateContextBuildButton("House", ObjectKind.SmallHouse, -444f);
-            CreateContextBuildButton("Tower", ObjectKind.StoneTower, -492f);
-            CreateContextBuildButton("Keep", ObjectKind.StoneKeep, -540f);
-            CreateContextBuildButton("Castle", ObjectKind.Castle, -588f);
-            CreateHudButton(cellBuildCarouselPanel, "BuildClose", "X", new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -636f), new Vector2(160f, 38f), 18f, HideCellContextMenus);
+            CreateContextBuildButton("Фундамент", ObjectKind.Foundation, -60f);
+            CreateContextBuildButton("Пол", ObjectKind.Floor, -108f);
+            CreateContextBuildButton("Стена", ObjectKind.BuildingWall, -156f);
+            CreateContextBuildButton("Дверь", ObjectKind.Door, -204f);
+            CreateContextBuildButton("Проход", ObjectKind.Passage, -252f);
+            CreateContextBuildButton("Лестница", ObjectKind.Stairs, -300f);
+            CreateHudButton(cellBuildCarouselPanel, "BuildClose", "X", new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -356f), new Vector2(160f, 38f), 18f, HideCellContextMenus);
 
             objectInteractionPanel = CreatePanel(root, "HUD_ObjectInteractionMenu", Anchor.Center, Vector2.zero, new Vector2(246f, 252f), new Color(0.028f, 0.038f, 0.034f, 0.97f));
             objectInteractionPanel.gameObject.SetActive(false);
-            TextMeshProUGUI objectTitle = CreateText(objectInteractionPanel, "Title", "Object", 22, FontStyles.Bold, TextAlignmentOptions.Center);
+            TextMeshProUGUI objectTitle = CreateText(objectInteractionPanel, "Title", "Объект", 22, FontStyles.Bold, TextAlignmentOptions.Center);
             objectTitle.rectTransform.anchorMin = new Vector2(0f, 1f);
             objectTitle.rectTransform.anchorMax = new Vector2(1f, 1f);
             objectTitle.rectTransform.pivot = new Vector2(0.5f, 1f);
             objectTitle.rectTransform.anchoredPosition = new Vector2(0f, -10f);
             objectTitle.rectTransform.sizeDelta = new Vector2(-24f, 34f);
-            Button objectUseButton = CreateHudButton(objectInteractionPanel, "ObjectUse", "Use", new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -62f), new Vector2(190f, 42f), 18f, UseSelectedObjectFromMenu);
+            Button objectUseButton = CreateHudButton(objectInteractionPanel, "ObjectUse", "Использовать", new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -62f), new Vector2(190f, 42f), 18f, UseSelectedObjectFromMenu);
             objectUseButtonText = objectUseButton != null ? objectUseButton.GetComponentInChildren<TextMeshProUGUI>() : null;
-            CreateHudButton(objectInteractionPanel, "ObjectProfile", "Profile", new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -112f), new Vector2(190f, 42f), 18f, ShowObjectProfileCardForSelectedCell);
-            CreateHudButton(objectInteractionPanel, "ObjectDelete", "Delete", new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -162f), new Vector2(190f, 42f), 18f, DeleteSelectedObjectFromMenu);
-            CreateHudButton(objectInteractionPanel, "ObjectClose", "Close", new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -212f), new Vector2(190f, 42f), 18f, HideCellContextMenus);
+            CreateHudButton(objectInteractionPanel, "ObjectProfile", "Сведения", new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -112f), new Vector2(190f, 42f), 18f, ShowObjectProfileCardForSelectedCell);
+            CreateHudButton(objectInteractionPanel, "ObjectDelete", "Удалить", new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -162f), new Vector2(190f, 42f), 18f, DeleteSelectedObjectFromMenu);
+            CreateHudButton(objectInteractionPanel, "ObjectClose", "Закрыть", new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -212f), new Vector2(190f, 42f), 18f, HideCellContextMenus);
 
             objectProfilePanel = CreatePanel(root, "HUD_ObjectProfileCard", Anchor.Center, Vector2.zero, new Vector2(350f, 228f), new Color(0.025f, 0.034f, 0.031f, 0.97f));
             objectProfilePanel.gameObject.SetActive(false);
@@ -1526,7 +1646,7 @@ namespace Dynasty.Legacy.Symbioz
 
         private void BuildMateriaPanel(RectTransform root)
         {
-            Button materiaButton = CreateHudButton(root, "HUD_MateriaGenerate", "Materia", new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(438f, 84f), new Vector2(160f, 54f), 21f, GenerateMateriaForCurrentLocation);
+            Button materiaButton = CreateHudButton(root, "HUD_MateriaGenerate", "Материя", new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(438f, 84f), new Vector2(160f, 54f), 21f, GenerateMateriaForCurrentLocation);
             materiaButton.transform.SetAsLastSibling();
 
             materiaPanel = CreatePanel(root, "HUD_MateriaPanel", Anchor.BottomLeft, new Vector2(24f, 148f), new Vector2(430f, 150f), new Color(0.045f, 0.055f, 0.05f, 0.93f));
@@ -1536,9 +1656,9 @@ namespace Dynasty.Legacy.Symbioz
             materiaText.rectTransform.offsetMin = new Vector2(16f, 58f);
             materiaText.rectTransform.offsetMax = new Vector2(-16f, -10f);
 
-            CreateHudButton(materiaPanel, "Eat", "Eat", new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(78f, 28f), new Vector2(110f, 48f), 20f, EatSelectedBerryBush);
-            CreateHudButton(materiaPanel, "Gather", "Gather", new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(206f, 28f), new Vector2(126f, 48f), 20f, GatherSelectedBerryBush);
-            CreateHudButton(materiaPanel, "Spawn", "Generate", new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(350f, 28f), new Vector2(132f, 48f), 18f, GenerateMateriaForCurrentLocation);
+            CreateHudButton(materiaPanel, "Eat", "Съесть", new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(78f, 28f), new Vector2(110f, 48f), 20f, EatSelectedBerryBush);
+            CreateHudButton(materiaPanel, "Gather", "Собрать", new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(206f, 28f), new Vector2(126f, 48f), 20f, GatherSelectedBerryBush);
+            CreateHudButton(materiaPanel, "Spawn", "Создать", new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(350f, 28f), new Vector2(132f, 48f), 18f, GenerateMateriaForCurrentLocation);
         }
 
         private void BuildPlayerStatusPanel(RectTransform root)
@@ -1546,7 +1666,7 @@ namespace Dynasty.Legacy.Symbioz
             playerStatusPanel = CreatePanel(root, "HUD_PlayerSleeperStatus", Anchor.Center, Vector2.zero, new Vector2(1420f, 820f), new Color(0.025f, 0.032f, 0.03f, 0.985f));
             playerStatusPanel.gameObject.SetActive(false);
 
-            TextMeshProUGUI title = CreateText(playerStatusPanel, "Title", "Player status", 36, FontStyles.Bold, TextAlignmentOptions.Left);
+            TextMeshProUGUI title = CreateText(playerStatusPanel, "Title", "Статус игрока", 36, FontStyles.Bold, TextAlignmentOptions.Left);
             title.rectTransform.anchorMin = new Vector2(0f, 1f);
             title.rectTransform.anchorMax = new Vector2(1f, 1f);
             title.rectTransform.pivot = new Vector2(0.5f, 1f);
@@ -1572,6 +1692,18 @@ namespace Dynasty.Legacy.Symbioz
                 buttonImage.color = new Color(0.09f, 0.13f, 0.105f, 0.98f);
 
             RectTransform rect = button.transform as RectTransform;
+            TextMeshProUGUI labelText = button.GetComponentInChildren<TextMeshProUGUI>();
+            if (labelText != null)
+            {
+                labelText.fontSize = 14f;
+                labelText.alignment = TextAlignmentOptions.Center;
+                labelText.rectTransform.anchorMin = new Vector2(0f, 0f);
+                labelText.rectTransform.anchorMax = new Vector2(0.72f, 0f);
+                labelText.rectTransform.pivot = new Vector2(0.5f, 0f);
+                labelText.rectTransform.anchoredPosition = new Vector2(0f, 6f);
+                labelText.rectTransform.sizeDelta = new Vector2(-4f, 24f);
+            }
+
             GameObject swatch = new GameObject("Preview", typeof(RectTransform), typeof(Image));
             RectTransform swatchRect = swatch.GetComponent<RectTransform>();
             swatchRect.SetParent(rect, false);
@@ -1579,15 +1711,16 @@ namespace Dynasty.Legacy.Symbioz
             swatchRect.anchorMax = new Vector2(0.5f, 1f);
             swatchRect.pivot = new Vector2(0.5f, 1f);
             swatchRect.anchoredPosition = new Vector2(0f, -8f);
-            swatchRect.sizeDelta = GetBuildSwatchSize(kind);
+            Vector2 swatchSize = GetBuildSwatchSize(kind);
+            swatchRect.sizeDelta = new Vector2(swatchSize.x, Mathf.Min(50f, swatchSize.y));
             swatch.GetComponent<Image>().color = swatchColor;
 
             TextMeshProUGUI size = CreateText(rect, "Size", sizeLabel, 13, FontStyles.Bold, TextAlignmentOptions.Right);
-            size.rectTransform.anchorMin = new Vector2(0f, 0f);
+            size.rectTransform.anchorMin = new Vector2(0.72f, 0f);
             size.rectTransform.anchorMax = new Vector2(1f, 0f);
             size.rectTransform.pivot = new Vector2(0.5f, 0f);
-            size.rectTransform.anchoredPosition = new Vector2(0f, 8f);
-            size.rectTransform.sizeDelta = new Vector2(-14f, 22f);
+            size.rectTransform.anchoredPosition = new Vector2(0f, 6f);
+            size.rectTransform.sizeDelta = new Vector2(-8f, 20f);
             return button;
         }
 
@@ -1604,6 +1737,12 @@ namespace Dynasty.Legacy.Symbioz
                 ObjectKind.StoneTower => new Vector2(66f, 66f),
                 ObjectKind.StoneKeep => new Vector2(78f, 78f),
                 ObjectKind.Castle => new Vector2(86f, 86f),
+                ObjectKind.Foundation => new Vector2(42f, 24f),
+                ObjectKind.Floor => new Vector2(42f, 24f),
+                ObjectKind.Door => new Vector2(24f, 28f),
+                ObjectKind.Passage => new Vector2(24f, 28f),
+                ObjectKind.Stairs => new Vector2(28f, 30f),
+                ObjectKind.BuildingWall => new Vector2(44f, 12f),
                 _ => new Vector2(42f, 34f)
             };
         }
@@ -1697,6 +1836,7 @@ namespace Dynasty.Legacy.Symbioz
             if (isConfirmingTransition)
             {
                 pawnMoveInput = Vector2.zero;
+                ClearMoveTargetMarker();
                 HandleTransitionPromptInput();
                 return;
             }
@@ -1704,6 +1844,7 @@ namespace Dynasty.Legacy.Symbioz
             if (isEditingNote)
             {
                 pawnMoveInput = Vector2.zero;
+                ClearMoveTargetMarker();
                 HandleNoteInput();
                 return;
             }
@@ -1719,7 +1860,7 @@ namespace Dynasty.Legacy.Symbioz
 
             Vector2 mousePosition = mouse.position.ReadValue();
 
-            if (mouse.rightButton.wasPressedThisFrame)
+            if (mouse.rightButton.wasPressedThisFrame && !IsScreenPositionOverUi(mousePosition))
             {
                 SelectCellFromScreen(mousePosition);
                 OpenCellActionMenu();
@@ -1738,16 +1879,19 @@ namespace Dynasty.Legacy.Symbioz
             {
                 mousePressStartPosition = mousePosition;
                 mousePressStartTime = Time.unscaledTime;
+                mousePressStartedOverUi = IsScreenPositionOverUi(mousePosition);
             }
 
             if (mouse.leftButton.wasReleasedThisFrame)
             {
                 if ((mousePosition - mousePressStartPosition).sqrMagnitude <= PointerHoldMoveTolerancePixels * PointerHoldMoveTolerancePixels
                     && !hasPendingBuildKind
-                    && (EventSystem.current == null || !EventSystem.current.IsPointerOverGameObject()))
+                    && !mousePressStartedOverUi
+                    && !IsScreenPositionOverUi(mousePosition))
                 {
                     ActivatePrimaryCellClick(mousePressStartPosition);
                 }
+                mousePressStartedOverUi = false;
             }
 
             float wheelZoom = ResolveMouseWheelZoom(mouse);
@@ -1810,12 +1954,21 @@ namespace Dynasty.Legacy.Symbioz
                 touchPressStartPosition = position;
                 touchPressStartTime = Time.unscaledTime;
                 touchHoldInspectTriggered = false;
+                primaryTouchStartedOverUi = IsScreenPositionOverUi(position);
+                if (primaryTouchStartedOverUi)
+                {
+                    isPanning = false;
+                    return true;
+                }
                 BeginPan(position);
                 return true;
             }
 
             if (primary.press.isPressed)
             {
+                if (primaryTouchStartedOverUi)
+                    return true;
+
                 if (!touchHoldInspectTriggered
                     && Time.unscaledTime - touchPressStartTime >= TouchHoldInspectSeconds
                     && (position - touchPressStartPosition).sqrMagnitude < 36f)
@@ -1833,10 +1986,15 @@ namespace Dynasty.Legacy.Symbioz
 
             if (primary.press.wasReleasedThisFrame)
             {
-                if (!touchHoldInspectTriggered && hasPrimaryTouchStart && (position - lastPrimaryTouchPosition).sqrMagnitude < 16f)
+                if (!primaryTouchStartedOverUi
+                    && !touchHoldInspectTriggered
+                    && hasPrimaryTouchStart
+                    && (position - lastPrimaryTouchPosition).sqrMagnitude < 16f
+                    && !IsScreenPositionOverUi(position))
                     ActivatePrimaryCellClick(position);
 
                 hasPrimaryTouchStart = false;
+                primaryTouchStartedOverUi = false;
                 isPanning = false;
                 isPinching = false;
                 return true;
@@ -1863,6 +2021,11 @@ namespace Dynasty.Legacy.Symbioz
 
             Vector2 firstPosition = first.position.ReadValue();
             Vector2 secondPosition = second.position.ReadValue();
+            if (IsScreenPositionOverUi(firstPosition) || IsScreenPositionOverUi(secondPosition))
+            {
+                twoFingerMoveIssued = false;
+                return true;
+            }
             if (Vector2.Distance(firstPosition, secondPosition) > TwoFingerMoveMaxDistancePixels)
             {
                 twoFingerMoveIssued = false;
@@ -1883,7 +2046,8 @@ namespace Dynasty.Legacy.Symbioz
             twoFingerMoveIssued = true;
             isPinching = false;
             isPanning = false;
-            SetMoveTarget(firstCell);
+            Vector2 moveScreenPoint = (firstPosition + secondPosition) * 0.5f;
+            SetMoveTarget(ScreenToGround(moveScreenPoint));
             return true;
         }
 
@@ -1899,6 +2063,8 @@ namespace Dynasty.Legacy.Symbioz
 
             Vector2 firstPosition = first.position.ReadValue();
             Vector2 secondPosition = second.position.ReadValue();
+            if (IsScreenPositionOverUi(firstPosition) || IsScreenPositionOverUi(secondPosition))
+                return true;
             float distance = Vector2.Distance(firstPosition, secondPosition);
             Vector2 pivot = (firstPosition + secondPosition) * 0.5f;
 
@@ -1947,53 +2113,35 @@ namespace Dynasty.Legacy.Symbioz
             if (WasPressed(keyboard.uKey))
                 DeleteObject(hasSelectedObject ? selectedObjectAnchorCell : selectedCell);
 
+            if (WasPressed(keyboard.escapeKey))
+                CancelPendingBuild();
+
+            if (WasPressed(keyboard.rKey))
+                RotatePendingBuild();
+
             if (WasPressed(keyboard.equalsKey) || WasPressed(keyboard.numpadPlusKey))
                 ZoomCamera(KeyboardZoomStep, worldCamera != null ? worldCamera.pixelRect.center : Vector2.zero);
 
             if (WasPressed(keyboard.minusKey) || WasPressed(keyboard.numpadMinusKey))
                 ZoomCamera(-KeyboardZoomStep, worldCamera != null ? worldCamera.pixelRect.center : Vector2.zero);
 
-            bool tentShortcut = IsPressed(keyboard.tKey);
-            if (tentShortcut)
-            {
-                if (WasPressed(keyboard.digit1Key) || WasPressed(keyboard.numpad1Key))
-                    PlaceObject(selectedCell, ObjectKind.CommunityStorage);
+            if (WasPressed(keyboard.digit1Key) || WasPressed(keyboard.numpad1Key))
+                SelectBuildItem(ObjectKind.Foundation);
 
-                if (WasPressed(keyboard.digit2Key) || WasPressed(keyboard.numpad2Key))
-                    PlaceObject(selectedCell, ObjectKind.SlumTradeCenter);
+            if (WasPressed(keyboard.digit2Key) || WasPressed(keyboard.numpad2Key))
+                SelectBuildItem(ObjectKind.Floor);
 
-                if (WasPressed(keyboard.digit3Key) || WasPressed(keyboard.numpad3Key))
-                    PlaceObject(selectedCell, ObjectKind.SmallHouse);
+            if (WasPressed(keyboard.digit3Key) || WasPressed(keyboard.numpad3Key))
+                SelectBuildItem(ObjectKind.BuildingWall);
 
-                if (WasPressed(keyboard.digit4Key) || WasPressed(keyboard.numpad4Key))
-                    PlaceObject(selectedCell, ObjectKind.StoneTower);
+            if (WasPressed(keyboard.digit4Key) || WasPressed(keyboard.numpad4Key))
+                SelectBuildItem(ObjectKind.Door);
 
-                if (WasPressed(keyboard.digit5Key) || WasPressed(keyboard.numpad5Key))
-                    PlaceObject(selectedCell, ObjectKind.StoneKeep);
+            if (WasPressed(keyboard.digit5Key) || WasPressed(keyboard.numpad5Key))
+                SelectBuildItem(ObjectKind.Passage);
 
-                if (WasPressed(keyboard.digit6Key) || WasPressed(keyboard.numpad6Key))
-                    PlaceObject(selectedCell, ObjectKind.Castle);
-            }
-            else
-            {
-                if (WasPressed(keyboard.digit1Key) || WasPressed(keyboard.numpad1Key))
-                    HandleToolPress(BuildTool.Wall, ObjectKind.Wall);
-
-                if (WasPressed(keyboard.digit2Key) || WasPressed(keyboard.numpad2Key))
-                    HandleToolPress(BuildTool.Road, ObjectKind.Road);
-
-                if (WasPressed(keyboard.digit3Key) || WasPressed(keyboard.numpad3Key))
-                    HandleToolPress(BuildTool.Sign, ObjectKind.Sign);
-
-                if (WasPressed(keyboard.digit4Key) || WasPressed(keyboard.numpad4Key))
-                    HandleToolPress(BuildTool.Repair, ObjectKind.Repair);
-
-                if (WasPressed(keyboard.digit5Key) || WasPressed(keyboard.numpad5Key))
-                    HandleToolPress(BuildTool.BuildPlot, ObjectKind.BuildPlot);
-
-                if (WasPressed(keyboard.digit6Key) || WasPressed(keyboard.numpad6Key))
-                    HandleToolPress(BuildTool.SleepingBag, ObjectKind.SleepingBag);
-            }
+            if (WasPressed(keyboard.digit6Key) || WasPressed(keyboard.numpad6Key))
+                SelectBuildItem(ObjectKind.Stairs);
 
             if (IsPressed(keyboard.wKey) || IsPressed(keyboard.upArrowKey))
                 pawnMoveInput.y += 1f;
@@ -2006,6 +2154,18 @@ namespace Dynasty.Legacy.Symbioz
 
             if (pawnMoveInput.sqrMagnitude > 1f)
                 pawnMoveInput.Normalize();
+
+            if (pawnMoveInput.sqrMagnitude > 0.001f)
+            {
+                Vector3 cameraRight = IsoCameraRotation() * Vector3.right;
+                Vector3 cameraUp = IsoCameraRotation() * Vector3.up;
+                cameraRight.y = 0f;
+                cameraUp.y = 0f;
+                cameraRight.Normalize();
+                cameraUp.Normalize();
+                Vector3 worldDirection = cameraRight * pawnMoveInput.x + cameraUp * pawnMoveInput.y;
+                pawnMoveInput = new Vector2(worldDirection.x, worldDirection.z).normalized;
+            }
         }
 
         private void HandleNoteInput()
@@ -2046,9 +2206,26 @@ namespace Dynasty.Legacy.Symbioz
                 ConfirmTransition();
         }
 
+        private bool IsScreenPositionOverUi(Vector2 screenPosition)
+        {
+            EventSystem eventSystem = EventSystem.current;
+            if (eventSystem == null)
+                return false;
+
+            uiRaycastResults.Clear();
+            var pointer = new PointerEventData(eventSystem)
+            {
+                position = screenPosition
+            };
+            eventSystem.RaycastAll(pointer, uiRaycastResults);
+            bool hitUi = uiRaycastResults.Count > 0;
+            uiRaycastResults.Clear();
+            return hitUi;
+        }
+
         private void BeginPan(Vector2 screenPosition)
         {
-            if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
+            if (IsScreenPositionOverUi(screenPosition))
                 return;
 
             isPanning = true;
@@ -2069,7 +2246,7 @@ namespace Dynasty.Legacy.Symbioz
 
         private void SelectCellFromScreen(Vector2 screenPosition)
         {
-            if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
+            if (IsScreenPositionOverUi(screenPosition))
                 return;
 
             Vector2Int cell = WorldToCell(ScreenToGround(screenPosition));
@@ -2179,9 +2356,10 @@ namespace Dynasty.Legacy.Symbioz
 
         private void ActivatePrimaryCellClick(Vector2 screenPosition)
         {
-            if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
+            if (IsScreenPositionOverUi(screenPosition))
                 return;
 
+            Vector3 clickedWorldPoint = ScreenToGround(screenPosition);
             SelectCellFromScreen(screenPosition);
             if (hasPendingBuildKind)
                 return;
@@ -2192,7 +2370,7 @@ namespace Dynasty.Legacy.Symbioz
                 return;
             }
 
-            SetMoveTarget(selectedCell);
+            SetMoveTarget(clickedWorldPoint);
             HideCellContextMenus();
         }
 
@@ -2229,22 +2407,22 @@ namespace Dynasty.Legacy.Symbioz
 
             if (objectUseButtonText != null)
             {
-                string label = "Use";
+                string label = "Использовать";
                 if (hasSelectedObject
                     && placedObjects != null
                     && placedObjects.TryGetValue(selectedObjectAnchorCell, out PlacedObject placed))
                 {
                     label = placed.Kind switch
                     {
-                        ObjectKind.Tree => "Chop tree",
-                        ObjectKind.BerryBush => "Gather",
-                        ObjectKind.StoneQuarry => "Mine stone",
-                        ObjectKind.Sawmill => "Gather wood",
-                        ObjectKind.SmallHouse => IsActiveEstateInterior(selectedObjectAnchorCell, placed.Kind) ? "Exit" : "Enter",
-                        ObjectKind.StoneTower => IsActiveEstateInterior(selectedObjectAnchorCell, placed.Kind) ? "Exit" : "Enter",
-                        ObjectKind.StoneKeep => IsActiveEstateInterior(selectedObjectAnchorCell, placed.Kind) ? "Exit" : "Enter",
-                        ObjectKind.Castle => IsActiveEstateInterior(selectedObjectAnchorCell, placed.Kind) ? "Exit" : "Enter",
-                        _ => "Use"
+                        ObjectKind.Tree => "Рубить дерево",
+                        ObjectKind.BerryBush => "Собрать",
+                        ObjectKind.StoneQuarry => "Добывать камень",
+                        ObjectKind.Sawmill => "Собирать древесину",
+                        ObjectKind.SmallHouse => IsActiveEstateInterior(selectedObjectAnchorCell, placed.Kind) ? "Выйти" : "Войти",
+                        ObjectKind.StoneTower => IsActiveEstateInterior(selectedObjectAnchorCell, placed.Kind) ? "Выйти" : "Войти",
+                        ObjectKind.StoneKeep => IsActiveEstateInterior(selectedObjectAnchorCell, placed.Kind) ? "Выйти" : "Войти",
+                        ObjectKind.Castle => IsActiveEstateInterior(selectedObjectAnchorCell, placed.Kind) ? "Выйти" : "Войти",
+                        _ => "Использовать"
                     };
                 }
 
@@ -2298,7 +2476,8 @@ namespace Dynasty.Legacy.Symbioz
                 return;
 
             RectTransform canvasRect = canvas.GetComponent<RectTransform>();
-            Vector3 screenPoint = worldCamera.WorldToScreenPoint(CellToWorld(selectedCell) + new Vector3(0f, 0.12f, 0f));
+            Vector3 screenPoint = worldCamera.WorldToScreenPoint(
+                CellToWorld(selectedCell) + new Vector3(0f, activeConstructionFloor * ConstructionFloorHeight + 0.12f, 0f));
             if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(canvasRect, screenPoint, null, out Vector2 localPoint))
                 return;
 
@@ -2342,25 +2521,28 @@ namespace Dynasty.Legacy.Symbioz
                 return BuildObjectProfileText(placed.Kind, false, selectedObjectAnchorCell);
 
             if (IsPortalReservedCell(selectedCell))
-                return $"Portal cell\nCell: {selectedCell.x:000}:{selectedCell.y:000}\nSize: 3x3 gate zone\nRole: cluster transfer trigger.\nStatus: reserved; building disabled.";
+                return $"Клетка портала\nКлетка: {selectedCell.x:000}:{selectedCell.y:000}\nРазмер: зона ворот 3x3\nНазначение: переход между районами.\nСтатус: зарезервировано; строительство запрещено.";
 
-            return $"Empty land\nCell: {selectedCell.x:000}:{selectedCell.y:000}\nTerrain: living soil\nRole: free construction plot.\nStatus: ready for building or movement.";
+            return $"Свободная земля\nКлетка: {selectedCell.x:000}:{selectedCell.y:000}\nПоверхность: живая почва\nНазначение: свободный участок.\nСтатус: доступно для строительства или перемещения.";
         }
 
         private string BuildObjectProfileText(ObjectKind kind, bool blueprint, Vector2Int cell)
         {
-            string state = blueprint ? "Blueprint preview" : "Placed object";
+            string state = blueprint ? "Предпросмотр чертежа" : "Размещённый объект";
             return $"{GetObjectDisplayName(kind)}\n" +
-                   $"Cell: {cell.x:000}:{cell.y:000}\n" +
-                   $"State: {state}\n" +
-                   $"Size: {GetObjectFootprintLabel(kind)}\n" +
-                   $"Deed: {GetObjectCostLabel(kind)}\n" +
-                   $"Role: {GetObjectRoleDescription(kind)}\n" +
-                   $"Use: {GetObjectUseDescription(kind)}";
+                   $"Клетка: {cell.x:000}:{cell.y:000}\n" +
+                   $"Состояние: {state}\n" +
+                   $"Размер: {GetObjectFootprintLabel(kind)}\n" +
+                   $"Стоимость: {GetObjectCostLabel(kind)}\n" +
+                   $"Назначение: {GetObjectRoleDescription(kind)}\n" +
+                   $"Использование: {GetObjectUseDescription(kind)}";
         }
 
         private static string GetObjectFootprintLabel(ObjectKind kind)
         {
+            if (IsEdgeConstructionKind(kind))
+                return "край клетки";
+
             Vector2Int size = GetObjectFootprintCells(kind);
             return $"{size.x}x{size.y}";
         }
@@ -2369,51 +2551,63 @@ namespace Dynasty.Legacy.Symbioz
         {
             return kind switch
             {
-                ObjectKind.Wall => "solid barrier; blocks pathing and shapes rooms.",
-                ObjectKind.Road => "travel surface; increases movement speed.",
-                ObjectKind.Sign => "note marker; stores text or blueprint commands.",
-                ObjectKind.Repair => "wooden work patch for repairs and temporary fixes.",
-                ObjectKind.BuildPlot => "reserved square for future construction plans.",
-                ObjectKind.SleepingBag => "personal rest marker; two nearby bags form a tent.",
-                ObjectKind.Tent => "small shared camp created from paired sleeping bags.",
-                ObjectKind.BerryBush => "Materia resource node with edible berries.",
-                ObjectKind.Tree => "Materia wood node; chop for logs.",
-                ObjectKind.CommunityStorage => "early shared depot for settlement materials.",
-                ObjectKind.SlumTradeCenter => "trade platform for local exchange and services.",
-                ObjectKind.StoneQuarry => "stone resource worksite; blocks movement through its working zone.",
-                ObjectKind.Sawmill => "wood resource worksite; blocks movement through its working zone.",
-                ObjectKind.SmallHouse => "claimed family house with walls, roof, front door, and walkable interior.",
-                ObjectKind.StoneTower => "vertical estate tower with a gate and protected interior floor.",
-                ObjectKind.StoneKeep => "fortified keep; large visible land claim with an enterable courtyard.",
-                ObjectKind.Castle => "largest estate claim; status fortress with gate, halls, and courtyard space.",
-                _ => "world object."
+                ObjectKind.Wall => "старая уличная кирпичная ограда; перекрывает целую клетку.",
+                ObjectKind.Road => "дорожное покрытие; ускоряет передвижение.",
+                ObjectKind.Sign => "табличка для текста и команд чертежа.",
+                ObjectKind.Repair => "деревянный настил для ремонта и временных заплат.",
+                ObjectKind.BuildPlot => "зарезервированная клетка для будущего строительства.",
+                ObjectKind.SleepingBag => "место отдыха; два соседних спальника образуют палатку.",
+                ObjectKind.Tent => "небольшой общий лагерь из двух спальников.",
+                ObjectKind.BerryBush => "ресурс Материи со съедобными ягодами.",
+                ObjectKind.Tree => "источник древесины Материи; рубите для получения брёвен.",
+                ObjectKind.CommunityStorage => "общий склад материалов поселения.",
+                ObjectKind.SlumTradeCenter => "площадка для местной торговли и услуг.",
+                ObjectKind.StoneQuarry => "место добычи камня; рабочая зона перекрывает путь.",
+                ObjectKind.Sawmill => "место добычи древесины; рабочая зона перекрывает путь.",
+                ObjectKind.SmallHouse => "семейный дом со стенами, крышей, дверью и доступным интерьером.",
+                ObjectKind.StoneTower => "каменная башня с воротами и защищённым внутренним этажом.",
+                ObjectKind.StoneKeep => "укреплённая крепость с доступным внутренним двором.",
+                ObjectKind.Castle => "крупнейшее владение: замок с воротами, залами и двором.",
+                ObjectKind.Foundation => "каменное основание будущего помещения.",
+                ObjectKind.Floor => "проходимое деревянное покрытие внутренней клетки.",
+                ObjectKind.Door => "проходимый дверной сегмент, заменяющий стену.",
+                ObjectKind.Passage => "открытый проём между соседними стенами.",
+                ObjectKind.Stairs => "проходимый модуль подготовки перехода на следующий этаж.",
+                ObjectKind.BuildingWall => "внутренняя стена здания на выбранном краю клетки.",
+                _ => "объект мира."
             };
         }
 
         private static string GetObjectCostLabel(ObjectKind kind)
         {
             return TryGetBuildDeedCost(kind, out int stoneCost, out int woodCost)
-                ? $"{stoneCost} stone, {woodCost} wood"
-                : "none";
+                ? $"{stoneCost} камня, {woodCost} древесины"
+                : "нет";
         }
 
         private static string GetObjectUseDescription(ObjectKind kind)
         {
             return kind switch
             {
-                ObjectKind.BerryBush => "eat or gather when close enough.",
-                ObjectKind.Tree => "chop for one minute to collect 3 logs.",
-                ObjectKind.Sign => "double click or long press to inspect/edit.",
-                ObjectKind.SleepingBag => "double click or long press to open player status.",
-                ObjectKind.CommunityStorage => "future shared inventory anchor.",
-                ObjectKind.SlumTradeCenter => "future market and barter anchor.",
-                ObjectKind.StoneQuarry => "approach and use to mine stone every 10 seconds.",
-                ObjectKind.Sawmill => "approach and use to gather wood every 10 seconds.",
-                ObjectKind.SmallHouse => "press Enter/Use at the front door to step inside.",
-                ObjectKind.StoneTower => "press Enter/Use to move through the gate into the tower estate.",
-                ObjectKind.StoneKeep => "press Enter/Use to enter the keep courtyard.",
-                ObjectKind.Castle => "press Enter/Use to enter the castle courtyard.",
-                _ => "place with OK, cancel with X."
+                ObjectKind.BerryBush => "подойдите ближе, чтобы съесть или собрать ягоды.",
+                ObjectKind.Tree => "рубите одну минуту, чтобы получить 3 бревна.",
+                ObjectKind.Sign => "двойное или долгое нажатие открывает просмотр и редактирование.",
+                ObjectKind.SleepingBag => "двойное или долгое нажатие открывает статус игрока.",
+                ObjectKind.CommunityStorage => "точка общего инвентаря поселения.",
+                ObjectKind.SlumTradeCenter => "точка рынка и обмена.",
+                ObjectKind.StoneQuarry => "подойдите и добывайте камень каждые 10 секунд.",
+                ObjectKind.Sawmill => "подойдите и собирайте древесину каждые 10 секунд.",
+                ObjectKind.SmallHouse => "нажмите «Войти» у входной двери.",
+                ObjectKind.StoneTower => "нажмите «Войти», чтобы пройти через ворота башни.",
+                ObjectKind.StoneKeep => "нажмите «Войти», чтобы попасть во двор крепости.",
+                ObjectKind.Castle => "нажмите «Войти», чтобы попасть во двор замка.",
+                ObjectKind.Foundation => "поставьте фундамент по форме будущего здания; следующий элемент заменит его в этой клетке.",
+                ObjectKind.Floor => "заполняйте внутреннюю часть контура стен.",
+                ObjectKind.Door => "поставьте вместо стены: персонаж сможет пройти через клетку.",
+                ObjectKind.Passage => "оставляет клетку открытой для движения.",
+                ObjectKind.Stairs => "первый визуальный модуль; переключение этажей будет добавлено следующим этапом.",
+                ObjectKind.BuildingWall => "ставится на край фундамента; кнопка ↻ или R выбирает сторону.",
+                _ => "подтвердите кнопкой OK или отмените кнопкой X."
             };
         }
 
@@ -2701,11 +2895,12 @@ namespace Dynasty.Legacy.Symbioz
             pendingBuildKind = kind;
             hasPendingBuildKind = true;
             hasPendingBuildPlacement = false;
+            pendingBuildRotationQuarterTurns = 0;
             ClearPendingBuildPreview();
             selectedTool = KindToBuildTool(kind);
 
             if (buildSelectionText != null)
-                buildSelectionText.text = $"{GetObjectDisplayName(kind)} selected. Click a cell.";
+                buildSelectionText.text = $"Выбрано: {GetObjectDisplayName(kind)}. Зелёная клетка — можно, красная — нельзя.";
 
             if (buildConfirmPanel != null)
                 buildConfirmPanel.gameObject.SetActive(false);
@@ -2731,7 +2926,53 @@ namespace Dynasty.Legacy.Symbioz
                 ObjectKind.StoneTower => BuildTool.StoneTower,
                 ObjectKind.StoneKeep => BuildTool.StoneKeep,
                 ObjectKind.Castle => BuildTool.Castle,
+                ObjectKind.Foundation => BuildTool.Foundation,
+                ObjectKind.Floor => BuildTool.Floor,
+                ObjectKind.Door => BuildTool.Door,
+                ObjectKind.Passage => BuildTool.Passage,
+                ObjectKind.Stairs => BuildTool.Stairs,
+                ObjectKind.BuildingWall => BuildTool.BuildingWall,
                 _ => BuildTool.Wall
+            };
+        }
+
+        private static string GetBuildToolDisplayName(BuildTool tool)
+        {
+            return tool switch
+            {
+                BuildTool.Wall => "Стена",
+                BuildTool.Road => "Дорога",
+                BuildTool.Sign => "Табличка",
+                BuildTool.Repair => "Ремонт",
+                BuildTool.BuildPlot => GameLocalization.Text("symbioz.build.plot"),
+                BuildTool.SleepingBag => "Спальник",
+                BuildTool.CommunityStorage => "Общий склад",
+                BuildTool.SlumTradeCenter => "Торговый центр",
+                BuildTool.StoneQuarry => "Каменоломня",
+                BuildTool.Sawmill => "Лесопилка",
+                BuildTool.SmallHouse => "Малый дом",
+                BuildTool.StoneTower => "Каменная башня",
+                BuildTool.StoneKeep => "Каменная крепость",
+                BuildTool.Castle => "Замок",
+                BuildTool.Foundation => "Фундамент",
+                BuildTool.Floor => "Пол",
+                BuildTool.Door => "Дверь",
+                BuildTool.Passage => "Проход",
+                BuildTool.Stairs => "Лестница",
+                BuildTool.BuildingWall => "Стена здания",
+                _ => "Неизвестно"
+            };
+        }
+
+        private static string GetBuildCategoryDisplayName(BuildCategory category)
+        {
+            return category switch
+            {
+                BuildCategory.Houses => "Конструкции",
+                BuildCategory.Roads => "Дороги",
+                BuildCategory.Utility => "Объекты",
+                BuildCategory.Resources => "Ресурсы",
+                _ => "Строительство"
             };
         }
 
@@ -2739,24 +2980,30 @@ namespace Dynasty.Legacy.Symbioz
         {
             return kind switch
             {
-                ObjectKind.Wall => "Wall",
-                ObjectKind.Road => "Road",
-                ObjectKind.Sign => "Sign",
-                ObjectKind.Repair => "Repair planks",
-                ObjectKind.BuildPlot => "Build plot",
-                ObjectKind.SleepingBag => "Sleeping bag",
-                ObjectKind.Tent => "Small tent",
-                ObjectKind.BerryBush => "Berry bush",
-                ObjectKind.Tree => "Tree",
-                ObjectKind.CommunityStorage => "Community storage",
-                ObjectKind.SlumTradeCenter => "Slum trade center",
-                ObjectKind.StoneQuarry => "Stone quarry",
-                ObjectKind.Sawmill => "Sawmill",
-                ObjectKind.SmallHouse => "Small house deed",
-                ObjectKind.StoneTower => "Stone tower deed",
-                ObjectKind.StoneKeep => "Stone keep deed",
-                ObjectKind.Castle => "Castle deed",
-                _ => kind.ToString()
+                ObjectKind.Wall => "Стена",
+                ObjectKind.Road => "Дорога",
+                ObjectKind.Sign => "Табличка",
+                ObjectKind.Repair => "Ремонтный настил",
+                ObjectKind.BuildPlot => "Строительный участок",
+                ObjectKind.SleepingBag => "Спальник",
+                ObjectKind.Tent => "Малая палатка",
+                ObjectKind.BerryBush => "Ягодный куст",
+                ObjectKind.Tree => "Дерево",
+                ObjectKind.CommunityStorage => "Общий склад",
+                ObjectKind.SlumTradeCenter => "Торговый центр трущоб",
+                ObjectKind.StoneQuarry => "Каменоломня",
+                ObjectKind.Sawmill => "Лесопилка",
+                ObjectKind.SmallHouse => "Чертёж малого дома",
+                ObjectKind.StoneTower => "Чертёж каменной башни",
+                ObjectKind.StoneKeep => "Чертёж каменной крепости",
+                ObjectKind.Castle => "Чертёж замка",
+                ObjectKind.Foundation => "Фундамент",
+                ObjectKind.Floor => "Деревянный пол",
+                ObjectKind.Door => "Дверь",
+                ObjectKind.Passage => "Открытый проход",
+                ObjectKind.Stairs => "Лестница вверх",
+                ObjectKind.BuildingWall => "Стена здания",
+                _ => "Неизвестный объект"
             };
         }
 
@@ -2766,17 +3013,32 @@ namespace Dynasty.Legacy.Symbioz
                 return;
 
             cell = ClampCell(cell);
-            if (cell == pawnCell || IsPortalReservedCell(cell))
+            if (!CanPlacePendingBuildAt(cell, out string blockedReason))
+            {
+                ClearPendingBuildPreview();
+                hasPendingBuildPlacement = false;
+                if (buildConfirmPanel != null)
+                    buildConfirmPanel.gameObject.SetActive(false);
+                if (buildSelectionText != null)
+                    buildSelectionText.text = blockedReason;
                 return;
+            }
 
             ClearPendingBuildPreview();
             pendingBuildCell = cell;
-            pendingBuildPreview = pendingBuildKind == ObjectKind.Sign ? CreateSign(cell).Root : CreateBlockObject(cell, pendingBuildKind).Root;
+            string previewNote = BuildPendingConstructionNote(pendingBuildKind);
+            pendingBuildPreview = pendingBuildKind == ObjectKind.Sign
+                ? CreateSign(cell).Root
+                : IsEdgeConstructionKind(pendingBuildKind)
+                    ? CreateBuildingEdgePreview(cell, pendingBuildKind, pendingBuildRotationQuarterTurns)
+                    : CreateBlockObject(cell, pendingBuildKind, previewNote).Root;
+            if (IsEdgeConstructionKind(pendingBuildKind))
+                ApplyActiveFloorHeight(pendingBuildPreview);
             TintPreviewObject(pendingBuildPreview);
             hasPendingBuildPlacement = true;
 
             if (buildSelectionText != null)
-                buildSelectionText.text = $"{GetObjectDisplayName(pendingBuildKind)} at {cell.x:000}:{cell.y:000}";
+                buildSelectionText.text = $"{GetObjectDisplayName(pendingBuildKind)} в клетке {cell.x:000}:{cell.y:000}";
 
             if (buildConfirmPanel != null)
                 buildConfirmPanel.gameObject.SetActive(true);
@@ -2802,20 +3064,52 @@ namespace Dynasty.Legacy.Symbioz
             }
         }
 
+        private void RotatePendingBuild()
+        {
+            if (!hasPendingBuildKind || !IsRotatableConstructionKind(pendingBuildKind))
+                return;
+
+            pendingBuildRotationQuarterTurns = (pendingBuildRotationQuarterTurns + 1) % 4;
+            if (hasPendingBuildPlacement)
+                PreviewPendingBuild(pendingBuildCell);
+
+            if (buildSelectionText != null)
+                buildSelectionText.text = $"{GetObjectDisplayName(pendingBuildKind)}: {GetConstructionDirectionName(pendingBuildRotationQuarterTurns)} ({pendingBuildRotationQuarterTurns * 90}°). Нажмите на клетку.";
+        }
+
+        private static string GetConstructionDirectionName(int rotationQuarterTurns)
+        {
+            return (Mathf.Abs(rotationQuarterTurns) % 4) switch
+            {
+                0 => "север",
+                1 => "восток",
+                2 => "юг",
+                _ => "запад"
+            };
+        }
+
         private void ConfirmPendingBuild()
         {
             if (!hasPendingBuildKind || !hasPendingBuildPlacement)
                 return;
+            if (!CanPlacePendingBuildAt(pendingBuildCell, out string blockedReason))
+            {
+                ClearPendingBuildPreview();
+                hasPendingBuildPlacement = false;
+                if (buildSelectionText != null)
+                    buildSelectionText.text = blockedReason;
+                return;
+            }
 
             ObjectKind kind = pendingBuildKind;
             Vector2Int cell = pendingBuildCell;
             ClearPendingBuildPreview();
-            hasPendingBuildKind = false;
+            hasPendingBuildKind = true;
             hasPendingBuildPlacement = false;
             if (buildConfirmPanel != null)
                 buildConfirmPanel.gameObject.SetActive(false);
             if (buildSelectionText != null)
-                buildSelectionText.text = "Select an item, then click a cell.";
+                buildSelectionText.text = $"{GetObjectDisplayName(kind)} выбран. Нажимайте на клетки; X завершает.";
             HideObjectProfileCard();
 
             PlaceObject(cell, kind);
@@ -2826,11 +3120,143 @@ namespace Dynasty.Legacy.Symbioz
             ClearPendingBuildPreview();
             hasPendingBuildKind = false;
             hasPendingBuildPlacement = false;
+            pendingBuildRotationQuarterTurns = 0;
             if (buildConfirmPanel != null)
                 buildConfirmPanel.gameObject.SetActive(false);
             if (buildSelectionText != null)
-                buildSelectionText.text = "Select an item, then click a cell.";
+                buildSelectionText.text = "Выберите объект, затем нажмите на клетку.";
             HideObjectProfileCard();
+        }
+
+        private static bool IsRotatableConstructionKind(ObjectKind kind)
+        {
+            return kind == ObjectKind.BuildingWall
+                || kind == ObjectKind.Door
+                || kind == ObjectKind.Passage
+                || kind == ObjectKind.Stairs;
+        }
+
+        private static bool IsEdgeConstructionKind(ObjectKind kind)
+        {
+            return kind == ObjectKind.BuildingWall
+                || kind == ObjectKind.Door
+                || kind == ObjectKind.Passage;
+        }
+
+        private static bool IsConstructionBaseKind(ObjectKind kind)
+        {
+            return kind == ObjectKind.Foundation
+                || kind == ObjectKind.Floor
+                || kind == ObjectKind.Stairs;
+        }
+
+        private string BuildPendingConstructionNote(ObjectKind kind)
+        {
+            return IsRotatableConstructionKind(kind)
+                ? $"rotation={pendingBuildRotationQuarterTurns}"
+                : string.Empty;
+        }
+
+        private static int ParseConstructionRotation(string note)
+        {
+            Dictionary<string, string> values = ParseNoteKeyValues(note ?? string.Empty);
+            return Mathf.Abs(ParseNoteInt(values, "rotation", 0)) % 4;
+        }
+
+        private static int ParseConstructionRotationNoAlloc(string note)
+        {
+            if (string.IsNullOrEmpty(note))
+                return 0;
+            if (note.IndexOf("rotation=1", StringComparison.OrdinalIgnoreCase) >= 0)
+                return 1;
+            if (note.IndexOf("rotation=2", StringComparison.OrdinalIgnoreCase) >= 0)
+                return 2;
+            return note.IndexOf("rotation=3", StringComparison.OrdinalIgnoreCase) >= 0 ? 3 : 0;
+        }
+
+        private static string SetConstructionEdge(string note, int edge, ObjectKind edgeKind)
+        {
+            Dictionary<string, string> values = ParseNoteKeyValues(note ?? string.Empty);
+            values[$"edge{Mathf.Abs(edge) % 4}"] = edgeKind switch
+            {
+                ObjectKind.BuildingWall => "wall",
+                ObjectKind.Door => "door",
+                ObjectKind.Passage => "passage",
+                _ => string.Empty
+            };
+            return SerializeConstructionNote(values);
+        }
+
+        private static string MergeConstructionBaseNote(string note, ObjectKind kind, int rotationQuarterTurns)
+        {
+            Dictionary<string, string> values = ParseNoteKeyValues(note ?? string.Empty);
+            if (kind == ObjectKind.Stairs)
+            {
+                values["rotation"] = (Mathf.Abs(rotationQuarterTurns) % 4).ToString();
+                int upperEdge = Mathf.Abs(rotationQuarterTurns) % 4;
+                int lowerEdge = (upperEdge + 2) % 4;
+                OpenStairEdgeIfBlocked(values, upperEdge);
+                OpenStairEdgeIfBlocked(values, lowerEdge);
+            }
+            else
+                values.Remove("rotation");
+
+            return SerializeConstructionNote(values);
+        }
+
+        private static void OpenStairEdgeIfBlocked(Dictionary<string, string> values, int edge)
+        {
+            string key = $"edge{Mathf.Abs(edge) % 4}";
+            if (values.TryGetValue(key, out string token)
+                && string.Equals(token, "wall", StringComparison.OrdinalIgnoreCase))
+            {
+                values[key] = "passage";
+            }
+        }
+
+        private static string GetConstructionEdgeToken(string note, int edge)
+        {
+            Dictionary<string, string> values = ParseNoteKeyValues(note ?? string.Empty);
+            return values.TryGetValue($"edge{Mathf.Abs(edge) % 4}", out string value)
+                ? value.ToLowerInvariant()
+                : string.Empty;
+        }
+
+        private static bool HasConstructionWallAtEdge(string note, int edge)
+        {
+            if (string.IsNullOrEmpty(note))
+                return false;
+
+            string marker = (Mathf.Abs(edge) % 4) switch
+            {
+                0 => "edge0=wall",
+                1 => "edge1=wall",
+                2 => "edge2=wall",
+                _ => "edge3=wall"
+            };
+            return note.IndexOf(marker, StringComparison.OrdinalIgnoreCase) >= 0;
+        }
+
+        private static string SerializeConstructionNote(Dictionary<string, string> values)
+        {
+            var parts = new List<string>(5);
+            if (values.TryGetValue("rotation", out string rotation)
+                && int.TryParse(rotation, out int parsedRotation))
+            {
+                parts.Add($"rotation={Mathf.Abs(parsedRotation) % 4}");
+            }
+
+            for (int edge = 0; edge < 4; edge++)
+            {
+                if (!values.TryGetValue($"edge{edge}", out string token))
+                    continue;
+
+                token = (token ?? string.Empty).ToLowerInvariant();
+                if (token == "wall" || token == "door" || token == "passage")
+                    parts.Add($"edge{edge}={token}");
+            }
+
+            return string.Join(";", parts);
         }
 
         private void ClearPendingBuildPreview()
@@ -2839,6 +3265,149 @@ namespace Dynasty.Legacy.Symbioz
                 Destroy(pendingBuildPreview);
 
             pendingBuildPreview = null;
+        }
+
+        private bool CanPlacePendingBuildAt(Vector2Int cell, out string blockedReason)
+        {
+            if (cell == pawnCell || IsPortalReservedCell(cell))
+            {
+                blockedReason = "Эта клетка сейчас недоступна.";
+                return false;
+            }
+
+            if (activeConstructionFloor > 0
+                && !IsModularConstructionKind(pendingBuildKind)
+                && !IsEdgeConstructionKind(pendingBuildKind))
+            {
+                blockedReason = "На втором этаже доступны пол, стены, двери и проходы.";
+                return false;
+            }
+
+            if (activeConstructionFloor > 0
+                && (pendingBuildKind == ObjectKind.Stairs || pendingBuildKind == ObjectKind.Foundation))
+            {
+                blockedReason = pendingBuildKind == ObjectKind.Stairs
+                    ? "В этой версии поддерживаются только два этажа."
+                    : "На втором этаже используйте элемент «Пол».";
+                return false;
+            }
+
+            if (IsEdgeConstructionKind(pendingBuildKind))
+            {
+                if (placedObjects != null
+                    && placedObjects.TryGetValue(cell, out PlacedObject constructionBase)
+                    && IsConstructionBaseKind(constructionBase.Kind))
+                {
+                    blockedReason = string.Empty;
+                    return true;
+                }
+
+                blockedReason = "Сначала поставьте пол в этой клетке.";
+                return false;
+            }
+
+            if (CanPlaceObjectFootprint(cell, pendingBuildKind, out string reason))
+            {
+                blockedReason = string.Empty;
+                return true;
+            }
+
+            blockedReason = reason.StartsWith("upper support required", StringComparison.Ordinal)
+                ? "Под клеткой нет пола или фундамента первого этажа."
+                : reason.StartsWith("foundation required", StringComparison.Ordinal)
+                    ? "Сначала поставьте фундамент или пол в этой клетке."
+                    : "Эта клетка занята или недоступна.";
+            return false;
+        }
+
+        private void CreateBuildPlacementGuide()
+        {
+            var root = new GameObject("BuildPlacementGuide");
+            root.transform.SetParent(worldRoot, false);
+            buildPlacementGuideRoot = root.transform;
+            buildAllowedGuideMesh = CreateBuildGuideLayer("AllowedCells", new Color(0.2f, 1f, 0.35f, 0.95f));
+            buildBlockedGuideMesh = CreateBuildGuideLayer("BlockedCells", new Color(1f, 0.22f, 0.18f, 0.85f));
+            buildSelectedGuideMesh = CreateBuildGuideLayer("SelectedCell", new Color(1f, 0.82f, 0.12f, 1f));
+            root.SetActive(false);
+        }
+
+        private MeshFilter CreateBuildGuideLayer(string name, Color color)
+        {
+            var layer = new GameObject(name, typeof(MeshFilter), typeof(MeshRenderer));
+            layer.transform.SetParent(buildPlacementGuideRoot, false);
+            MeshFilter filter = layer.GetComponent<MeshFilter>();
+            filter.sharedMesh = new Mesh { name = $"Symbioz{name}Mesh" };
+            Material material = new Material(Shader.Find("Universal Render Pipeline/Unlit") ?? Shader.Find("Unlit/Color") ?? Shader.Find("Standard"));
+            material.color = color;
+            layer.GetComponent<MeshRenderer>().sharedMaterial = material;
+            return filter;
+        }
+
+        private void UpdateBuildPlacementGuide()
+        {
+            if (buildPlacementGuideRoot == null)
+                return;
+
+            bool visible = hasPendingBuildKind;
+            buildPlacementGuideRoot.gameObject.SetActive(visible);
+            if (!visible || Time.unscaledTime < nextBuildGuideRefreshTime)
+                return;
+
+            nextBuildGuideRefreshTime = Time.unscaledTime + 0.12f;
+            Vector2Int center = hasPendingBuildPlacement ? pendingBuildCell : selectedCell;
+            var allowed = new List<Vector2Int>(169);
+            var blocked = new List<Vector2Int>(169);
+            const int radius = 6;
+            for (int x = -radius; x <= radius; x++)
+            {
+                for (int y = -radius; y <= radius; y++)
+                {
+                    Vector2Int cell = center + new Vector2Int(x, y);
+                    if (cell.x < 0 || cell.x >= GridSize || cell.y < 0 || cell.y >= GridSize)
+                        continue;
+
+                    if (CanPlacePendingBuildAt(cell, out _))
+                        allowed.Add(cell);
+                    else
+                        blocked.Add(cell);
+                }
+            }
+
+            UpdateBuildGuideMesh(buildAllowedGuideMesh, allowed, 0.14f);
+            UpdateBuildGuideMesh(buildBlockedGuideMesh, blocked, 0.142f);
+            UpdateBuildGuideMesh(buildSelectedGuideMesh, new List<Vector2Int>(1) { center }, 0.155f, 0.43f);
+        }
+
+        private void UpdateBuildGuideMesh(MeshFilter filter, List<Vector2Int> cells, float heightOffset, float halfSize = 0.46f)
+        {
+            if (filter == null || filter.sharedMesh == null)
+                return;
+
+            var vertices = new List<Vector3>(cells.Count * 8);
+            var indices = new List<int>(cells.Count * 8);
+            float floorHeight = activeConstructionFloor * ConstructionFloorHeight + heightOffset;
+            for (int i = 0; i < cells.Count; i++)
+            {
+                Vector3 center = CellToWorld(cells[i]);
+                center.y = floorHeight;
+                Vector3 a = center + new Vector3(-halfSize, 0f, -halfSize);
+                Vector3 b = center + new Vector3(halfSize, 0f, -halfSize);
+                Vector3 c = center + new Vector3(halfSize, 0f, halfSize);
+                Vector3 d = center + new Vector3(-halfSize, 0f, halfSize);
+                int start = vertices.Count;
+                vertices.Add(a); vertices.Add(b);
+                vertices.Add(b); vertices.Add(c);
+                vertices.Add(c); vertices.Add(d);
+                vertices.Add(d); vertices.Add(a);
+                for (int index = 0; index < 8; index++)
+                    indices.Add(start + index);
+            }
+
+            Mesh mesh = filter.sharedMesh;
+            mesh.Clear();
+            mesh.SetVertices(vertices);
+            mesh.SetIndices(indices, MeshTopology.Lines, 0);
+            mesh.RecalculateBounds();
         }
 
         private void HandleToolPress(BuildTool tool, ObjectKind kind)
@@ -2856,21 +3425,48 @@ namespace Dynasty.Legacy.Symbioz
         private void PlaceObject(Vector2Int cell, ObjectKind kind)
         {
             cell = ClampCell(cell);
+            if (IsEdgeConstructionKind(kind))
+            {
+                PlaceEdgeConstruction(cell, kind);
+                return;
+            }
+
             if (!CanPlaceObjectFootprint(cell, kind, out string blockedReason))
             {
                 SymbiozRuntimeLog.Write("BUILD", $"Place blocked kind={kind} cell={cell.x}:{cell.y} reason={blockedReason}");
+                if (buildSelectionText != null)
+                {
+                    buildSelectionText.text = blockedReason.StartsWith("foundation required", StringComparison.Ordinal)
+                        ? "Сначала поставьте фундамент в этой клетке."
+                        : blockedReason.StartsWith("upper support required", StringComparison.Ordinal)
+                            ? "Под клеткой нет несущего пола первого этажа."
+                            : blockedReason.StartsWith("unsupported upper floor object", StringComparison.Ordinal)
+                                ? "На втором этаже используйте пол, стены, двери и проходы."
+                                : "Здесь нельзя разместить выбранный элемент.";
+                }
                 return;
             }
 
             SymbiozRuntimeLog.Write("BUILD", $"Place request kind={kind} cell={cell.x}:{cell.y} location={currentLocation}");
+            string placementNote = BuildPendingConstructionNote(kind);
+            if (placedObjects != null
+                && placedObjects.TryGetValue(cell, out PlacedObject constructionBase)
+                && IsConstructionBaseKind(constructionBase.Kind)
+                && IsConstructionBaseKind(kind))
+            {
+                placementNote = MergeConstructionBaseNote(constructionBase.Note, kind, pendingBuildRotationQuarterTurns);
+            }
+
             bool submittedToServer = false;
             if (kind != ObjectKind.Sign && IsServerAuthoritativeWorldMode())
             {
                 submittedToServer = fishNetWorldBridge != null
-                    && fishNetWorldBridge.SubmitBuildCommand((int)currentLocation, cell.x, cell.y, (int)kind, string.Empty);
+                    && fishNetWorldBridge.SubmitBuildCommand((int)currentLocation, activeConstructionFloor, cell.x, cell.y, (int)kind, placementNote);
                 if (!submittedToServer)
                 {
                     SymbiozRuntimeLog.Write("BUILD", $"Place rejected because FishNet server is not connected kind={kind} cell={cell.x}:{cell.y}");
+                    if (buildSelectionText != null && activeConstructionFloor > 0)
+                        buildSelectionText.text = "Dedicated-сервер ещё не поддерживает строительство второго этажа.";
                     return;
                 }
             }
@@ -2890,8 +3486,10 @@ namespace Dynasty.Legacy.Symbioz
                     CancelNoteDialog();
             }
 
-            PlacedObject placed = kind == ObjectKind.Sign ? CreateSign(cell) : CreateBlockObject(cell, kind);
+            PlacedObject placed = kind == ObjectKind.Sign ? CreateSign(cell) : CreateBlockObject(cell, kind, placementNote);
             placedObjects[cell] = placed;
+            if (kind == ObjectKind.Stairs)
+                OpenSharedStairEndpointWalls(cell, pendingBuildRotationQuarterTurns);
 
             if (kind == ObjectKind.Sign)
             {
@@ -2901,7 +3499,7 @@ namespace Dynasty.Legacy.Symbioz
             else
             {
                 if (!submittedToServer)
-                    fishNetWorldBridge?.SubmitBuildCommand((int)currentLocation, cell.x, cell.y, (int)kind, placed.Note ?? string.Empty);
+                    fishNetWorldBridge?.SubmitBuildCommand((int)currentLocation, activeConstructionFloor, cell.x, cell.y, (int)kind, placed.Note ?? string.Empty);
                 if (kind == ObjectKind.SleepingBag)
                     TryMergeSleepingBags(cell, true);
                 SavePersistentWorld();
@@ -2910,9 +3508,160 @@ namespace Dynasty.Legacy.Symbioz
             RefreshBuildTilesAround(cell);
         }
 
+        private void OpenSharedStairEndpointWalls(Vector2Int stairCell, int rotationQuarterTurns)
+        {
+            int upperEdge = Mathf.Abs(rotationQuarterTurns) % 4;
+            int[] endpoints = { upperEdge, (upperEdge + 2) % 4 };
+            for (int i = 0; i < endpoints.Length; i++)
+            {
+                int stairEdge = endpoints[i];
+                Vector2Int neighborCell = stairEdge switch
+                {
+                    0 => stairCell + Vector2Int.up,
+                    1 => stairCell + Vector2Int.right,
+                    2 => stairCell + Vector2Int.down,
+                    _ => stairCell + Vector2Int.left
+                };
+                int neighborEdge = (stairEdge + 2) % 4;
+                if (placedObjects == null
+                    || !placedObjects.TryGetValue(neighborCell, out PlacedObject neighbor)
+                    || neighbor == null
+                    || !IsConstructionBaseKind(neighbor.Kind)
+                    || GetConstructionEdgeToken(neighbor.Note, neighborEdge) != "wall")
+                {
+                    continue;
+                }
+
+                string updatedNote = SetConstructionEdge(neighbor.Note, neighborEdge, ObjectKind.Passage);
+                bool submittedToServer = IsServerAuthoritativeWorldMode()
+                    && fishNetWorldBridge != null
+                    && fishNetWorldBridge.SubmitBuildCommand(
+                        (int)currentLocation,
+                        activeConstructionFloor,
+                        neighborCell.x,
+                        neighborCell.y,
+                        (int)neighbor.Kind,
+                        updatedNote);
+
+                if (neighbor.Root != null)
+                    Destroy(neighbor.Root);
+                placedObjects[neighborCell] = CreateBlockObject(neighborCell, neighbor.Kind, updatedNote);
+
+                if (!submittedToServer)
+                {
+                    fishNetWorldBridge?.SubmitBuildCommand(
+                        (int)currentLocation,
+                        activeConstructionFloor,
+                        neighborCell.x,
+                        neighborCell.y,
+                        (int)neighbor.Kind,
+                        updatedNote);
+                }
+            }
+        }
+
+        private void PlaceEdgeConstruction(Vector2Int cell, ObjectKind edgeKind)
+        {
+            if (cell == pawnCell || IsPortalReservedCell(cell))
+            {
+                if (buildSelectionText != null)
+                    buildSelectionText.text = "На этой клетке сейчас нельзя строить.";
+                return;
+            }
+
+            if (placedObjects == null
+                || !placedObjects.TryGetValue(cell, out PlacedObject existing)
+                || !IsConstructionBaseKind(existing.Kind))
+            {
+                if (buildSelectionText != null)
+                    buildSelectionText.text = "Сначала поставьте фундамент или пол в этой клетке.";
+                return;
+            }
+
+            int selectedEdge = Mathf.Abs(pendingBuildRotationQuarterTurns) % 4;
+            ResolveConstructionEdgeOwner(cell, selectedEdge, out Vector2Int ownerCell, out int ownerEdge);
+            if (ownerCell != cell
+                && (!placedObjects.TryGetValue(ownerCell, out existing)
+                    || existing == null
+                    || !IsConstructionBaseKind(existing.Kind)))
+            {
+                return;
+            }
+
+            string updatedNote = SetConstructionEdge(existing.Note, ownerEdge, edgeKind);
+            bool submittedToServer = false;
+            if (IsServerAuthoritativeWorldMode())
+            {
+                submittedToServer = fishNetWorldBridge != null
+                    && fishNetWorldBridge.SubmitBuildCommand((int)currentLocation, activeConstructionFloor, ownerCell.x, ownerCell.y, (int)existing.Kind, updatedNote);
+                if (!submittedToServer)
+                {
+                    SymbiozRuntimeLog.Write("BUILD", $"Edge rejected because FishNet server is not connected kind={edgeKind} cell={ownerCell.x}:{ownerCell.y}");
+                    if (buildSelectionText != null && activeConstructionFloor > 0)
+                        buildSelectionText.text = "Dedicated-сервер ещё не поддерживает строительство второго этажа.";
+                    return;
+                }
+            }
+
+            if (existing.Root != null)
+                Destroy(existing.Root);
+
+            PlacedObject rebuilt = CreateBlockObject(ownerCell, existing.Kind, updatedNote);
+            placedObjects[ownerCell] = rebuilt;
+
+            if (!submittedToServer)
+                fishNetWorldBridge?.SubmitBuildCommand((int)currentLocation, activeConstructionFloor, ownerCell.x, ownerCell.y, (int)existing.Kind, updatedNote);
+
+            SavePersistentWorld();
+            SelectCell(cell);
+            SymbiozRuntimeLog.Write("BUILD", $"Edge placed kind={edgeKind} edge={ownerEdge} cell={ownerCell.x}:{ownerCell.y}");
+        }
+
+        private void ResolveConstructionEdgeOwner(Vector2Int cell, int edge, out Vector2Int ownerCell, out int ownerEdge)
+        {
+            ownerCell = cell;
+            ownerEdge = Mathf.Abs(edge) % 4;
+            if (placedObjects != null
+                && placedObjects.TryGetValue(cell, out PlacedObject current)
+                && current != null
+                && !string.IsNullOrEmpty(GetConstructionEdgeToken(current.Note, ownerEdge)))
+            {
+                return;
+            }
+
+            Vector2Int neighborCell = ownerEdge switch
+            {
+                0 => cell + Vector2Int.up,
+                1 => cell + Vector2Int.right,
+                2 => cell + Vector2Int.down,
+                _ => cell + Vector2Int.left
+            };
+            int neighborEdge = (ownerEdge + 2) % 4;
+
+            if (placedObjects == null
+                || !placedObjects.TryGetValue(neighborCell, out PlacedObject neighbor)
+                || neighbor == null
+                || !IsConstructionBaseKind(neighbor.Kind)
+                || string.IsNullOrEmpty(GetConstructionEdgeToken(neighbor.Note, neighborEdge)))
+            {
+                return;
+            }
+
+            ownerCell = neighborCell;
+            ownerEdge = neighborEdge;
+        }
+
         private void DeleteObject(Vector2Int cell)
         {
             cell = ClampCell(cell);
+            if (activeConstructionFloor == 0
+                && GetFloorObjects(currentLocation, 1).ContainsKey(cell))
+            {
+                if (buildSelectionText != null)
+                    buildSelectionText.text = "Сначала разберите конструкцию второго этажа.";
+                return;
+            }
+
             if (!placedObjects.TryGetValue(cell, out PlacedObject oldObject))
             {
                 if (!TryResolveObjectAtCell(cell, out Vector2Int anchorCell, out oldObject))
@@ -2926,10 +3675,12 @@ namespace Dynasty.Legacy.Symbioz
             if (IsServerAuthoritativeWorldMode())
             {
                 submittedToServer = fishNetWorldBridge != null
-                    && fishNetWorldBridge.SubmitDeleteCommand((int)currentLocation, cell.x, cell.y);
+                    && fishNetWorldBridge.SubmitDeleteCommand((int)currentLocation, activeConstructionFloor, cell.x, cell.y);
                 if (!submittedToServer)
                 {
                     SymbiozRuntimeLog.Write("BUILD", $"Delete rejected because FishNet server is not connected cell={cell.x}:{cell.y}");
+                    if (buildSelectionText != null && activeConstructionFloor > 0)
+                        buildSelectionText.text = "Dedicated-сервер ещё не поддерживает изменения второго этажа.";
                     return;
                 }
             }
@@ -2949,12 +3700,19 @@ namespace Dynasty.Legacy.Symbioz
 
             RefreshBuildTilesAround(cell);
             if (!submittedToServer)
-                fishNetWorldBridge?.SubmitDeleteCommand((int)currentLocation, cell.x, cell.y);
+                fishNetWorldBridge?.SubmitDeleteCommand((int)currentLocation, activeConstructionFloor, cell.x, cell.y);
             SavePersistentWorld();
         }
 
         private bool CanPlaceObjectFootprint(Vector2Int anchorCell, ObjectKind kind, out string blockedReason)
         {
+            if (activeConstructionFloor > 0
+                && (!IsModularConstructionKind(kind) || kind == ObjectKind.Stairs || kind == ObjectKind.Foundation))
+            {
+                blockedReason = "unsupported upper floor object";
+                return false;
+            }
+
             Vector2Int size = GetObjectFootprintCells(kind);
             for (int x = 0; x < size.x; x++)
             {
@@ -2981,12 +3739,25 @@ namespace Dynasty.Legacy.Symbioz
                 }
             }
 
+            bool hasObjectAtAnchor = false;
             if (placedObjects != null)
             {
                 foreach (KeyValuePair<Vector2Int, PlacedObject> pair in placedObjects)
                 {
-                    if (pair.Value == null || pair.Key == anchorCell)
+                    if (pair.Value == null)
                         continue;
+
+                    if (pair.Key == anchorCell)
+                    {
+                        hasObjectAtAnchor = true;
+                        if (!CanReplaceObjectKind(pair.Value.Kind, kind))
+                        {
+                            blockedReason = $"cannot replace {pair.Value.Kind} with {kind} at {pair.Key.x}:{pair.Key.y}";
+                            return false;
+                        }
+
+                        continue;
+                    }
 
                     if (ObjectFootprintsOverlap(anchorCell, kind, pair.Key, pair.Value.Kind))
                     {
@@ -2996,10 +3767,47 @@ namespace Dynasty.Legacy.Symbioz
                 }
             }
 
+            if (IsModularConstructionKind(kind)
+                && !hasObjectAtAnchor
+                && (kind != ObjectKind.Foundation || activeConstructionFloor > 0))
+            {
+                if (activeConstructionFloor == 0 || !HasLowerFloorSupport(anchorCell, size))
+                {
+                    blockedReason = activeConstructionFloor > 0
+                        ? $"upper support required at {anchorCell.x}:{anchorCell.y}"
+                        : $"foundation required at {anchorCell.x}:{anchorCell.y}";
+                    return false;
+                }
+            }
+
             if (IsEstateKind(kind) && !CanReserveEstateClearance(anchorCell, kind, out blockedReason))
                 return false;
 
             blockedReason = string.Empty;
+            return true;
+        }
+
+        private bool HasLowerFloorSupport(Vector2Int anchorCell, Vector2Int size)
+        {
+            if (activeConstructionFloor <= 0)
+                return true;
+
+            Dictionary<Vector2Int, PlacedObject> lowerFloor = GetFloorObjects(currentLocation, activeConstructionFloor - 1);
+            for (int x = 0; x < size.x; x++)
+            {
+                for (int y = 0; y < size.y; y++)
+                {
+                    Vector2Int supportCell = anchorCell + new Vector2Int(x, y);
+                    if (!lowerFloor.TryGetValue(supportCell, out PlacedObject support)
+                        || support == null
+                        || !IsConstructionBaseKind(support.Kind)
+                        || support.Kind == ObjectKind.Stairs)
+                    {
+                        return false;
+                    }
+                }
+            }
+
             return true;
         }
 
@@ -3067,7 +3875,7 @@ namespace Dynasty.Legacy.Symbioz
             if (carriedStone < stoneCost || carriedWood < woodCost)
             {
                 if (buildSelectionText != null)
-                    buildSelectionText.text = $"Need {stoneCost} stone and {woodCost} wood. Bag: {carriedStone} stone, {carriedWood} wood.";
+                    buildSelectionText.text = $"Нужно: {stoneCost} камня и {woodCost} древесины. В рюкзаке: {carriedStone} камня, {carriedWood} древесины.";
                 return false;
             }
 
@@ -3606,9 +4414,11 @@ namespace Dynasty.Legacy.Symbioz
             SymbiozRuntimeLog.Write("MATERIA", $"Tree chopped. logs={wood} carriedWood={carriedWood} cell={cell.x}:{cell.y}");
         }
 
-        internal void ApplyServerWorldDelta(int locationValue, int x, int y, int kindValue, string note, bool removed)
+        internal void ApplyServerWorldDelta(int locationValue, int floor, int x, int y, int kindValue, string note, bool removed)
         {
             if (!Enum.IsDefined(typeof(LocationId), locationValue))
+                return;
+            if (floor < 0 || floor > 1)
                 return;
 
             if (!Enum.IsDefined(typeof(ObjectKind), kindValue) && !removed)
@@ -3619,8 +4429,8 @@ namespace Dynasty.Legacy.Symbioz
             if (IsPortalReservedCell(cell, location))
                 return;
 
-            Dictionary<Vector2Int, PlacedObject> locationObjects = placedObjectsByLocation[location];
-            bool isCurrentLocation = location == currentLocation;
+            Dictionary<Vector2Int, PlacedObject> locationObjects = GetFloorObjects(location, floor);
+            bool isCurrentLocation = location == currentLocation && floor == activeConstructionFloor;
 
             if (locationObjects.TryGetValue(cell, out PlacedObject oldObject))
             {
@@ -3642,7 +4452,7 @@ namespace Dynasty.Legacy.Symbioz
                             ? CreateBerryBushObject(cell, ParseBerryBushBerries(note))
                             : kind == ObjectKind.Tree
                                 ? CreateTreeObject(cell, ParseTreeVariant(note), ParseTreeWood(note))
-                                : CreateBlockObject(cell, kind);
+                                : CreateBlockObject(cell, kind, note);
                     placed.Note = note ?? string.Empty;
                     UpdateSignLabel(placed);
                     UpdateSleepingBagStatusLabel(placed);
@@ -3667,14 +4477,28 @@ namespace Dynasty.Legacy.Symbioz
             SavePersistentWorld();
         }
 
+        internal void ApplyServerWorldDelta(int locationValue, int x, int y, int kindValue, string note, bool removed)
+        {
+            ApplyServerWorldDelta(locationValue, 0, x, y, kindValue, note, removed);
+        }
+
         internal void ClearLocationFromServer(int locationValue)
         {
             if (!Enum.IsDefined(typeof(LocationId), locationValue))
                 return;
 
+            for (int floor = 0; floor <= 1; floor++)
+                ClearFloorFromServer(locationValue, floor);
+        }
+
+        internal void ClearFloorFromServer(int locationValue, int floor)
+        {
+            if (!Enum.IsDefined(typeof(LocationId), locationValue) || floor < 0 || floor > 1)
+                return;
+
             LocationId location = (LocationId)locationValue;
-            Dictionary<Vector2Int, PlacedObject> locationObjects = placedObjectsByLocation[location];
-            if (location == currentLocation)
+            Dictionary<Vector2Int, PlacedObject> locationObjects = GetFloorObjects(location, floor);
+            if (location == currentLocation && floor == activeConstructionFloor)
             {
                 foreach (PlacedObject placed in locationObjects.Values)
                 {
@@ -3684,6 +4508,7 @@ namespace Dynasty.Legacy.Symbioz
             }
 
             locationObjects.Clear();
+            BindActiveFloorObjects();
         }
 
         internal void EnsureLocationDefaultsFromServer(int locationValue)
@@ -3704,8 +4529,9 @@ namespace Dynasty.Legacy.Symbioz
             SelectCell(selectedCell);
         }
 
-        private PlacedObject CreateBlockObject(Vector2Int cell, ObjectKind kind)
+        private PlacedObject CreateBlockObject(Vector2Int cell, ObjectKind kind, string note = null)
         {
+            int rotationQuarterTurns = ParseConstructionRotation(note);
             GameObject obj = kind switch
             {
                 ObjectKind.Wall => CreateBrickWall(cell),
@@ -3723,8 +4549,15 @@ namespace Dynasty.Legacy.Symbioz
                 ObjectKind.StoneTower => CreateEstateBuilding(cell, ObjectKind.StoneTower),
                 ObjectKind.StoneKeep => CreateEstateBuilding(cell, ObjectKind.StoneKeep),
                 ObjectKind.Castle => CreateEstateBuilding(cell, ObjectKind.Castle),
+                ObjectKind.Foundation => CreateFoundationModule(cell, note),
+                ObjectKind.Floor => CreateFloorModule(cell, note),
+                ObjectKind.Door => CreateBuildingEdgePreview(cell, ObjectKind.Door, rotationQuarterTurns),
+                ObjectKind.Passage => CreateBuildingEdgePreview(cell, ObjectKind.Passage, rotationQuarterTurns),
+                ObjectKind.Stairs => CreateStairsModule(cell, rotationQuarterTurns, note),
+                ObjectKind.BuildingWall => CreateBuildingEdgePreview(cell, ObjectKind.BuildingWall, rotationQuarterTurns),
                 _ => CreateRoadTile(cell)
             };
+            ApplyActiveFloorHeight(obj);
 
             return new PlacedObject
             {
@@ -3734,8 +4567,18 @@ namespace Dynasty.Legacy.Symbioz
                     ? FormatBerryBushNote(BerryBushMaxBerries)
                     : kind == ObjectKind.Tree
                         ? FormatTreeNote(0, TreeWoodYield)
-                        : string.Empty
+                        : note ?? string.Empty
             };
+        }
+
+        private void ApplyActiveFloorHeight(GameObject root)
+        {
+            if (root == null || activeConstructionFloor <= 0)
+                return;
+
+            Vector3 position = root.transform.position;
+            position.y += activeConstructionFloor * ConstructionFloorHeight;
+            root.transform.position = position;
         }
 
         private PlacedObject CreateBerryBushObject(Vector2Int cell, int berries)
@@ -4083,6 +4926,41 @@ namespace Dynasty.Legacy.Symbioz
             return mesh;
         }
 
+        private Mesh GetOrCreatePawnAnimationMesh(int viewIndex, int frameIndex, bool flipX)
+        {
+            viewIndex = Mathf.Clamp(viewIndex, 0, PawnWalkRows - 1);
+            frameIndex = Mathf.Clamp(frameIndex, 0, PawnWalkColumns - 1);
+            int flipIndex = flipX ? 1 : 0;
+            Mesh mesh = pawnAnimationMeshes[viewIndex, frameIndex, flipIndex];
+            if (mesh != null)
+                return mesh;
+
+            mesh = CreatePawnQuadMesh(
+                $"ArchitectSprite_Mesh_{viewIndex}_{frameIndex}_{flipX}",
+                ResolvePawnUv(viewIndex, frameIndex, flipX));
+            pawnAnimationMeshes[viewIndex, frameIndex, flipIndex] = mesh;
+            return mesh;
+        }
+
+        private void DestroyPawnAnimationMeshes()
+        {
+            for (int view = 0; view < PawnWalkRows; view++)
+            {
+                for (int frame = 0; frame < PawnWalkColumns; frame++)
+                {
+                    for (int flip = 0; flip < 2; flip++)
+                    {
+                        Mesh mesh = pawnAnimationMeshes[view, frame, flip];
+                        if (mesh == null)
+                            continue;
+
+                        Destroy(mesh);
+                        pawnAnimationMeshes[view, frame, flip] = null;
+                    }
+                }
+            }
+        }
+
         private static Mesh CreateVerticalQuadMesh(string name, float width, float height, Vector2[] uv)
         {
             float halfX = width * 0.5f;
@@ -4400,6 +5278,165 @@ namespace Dynasty.Legacy.Symbioz
             SetRendererColor(rail, new Color(0.89f, 0.78f, 0.38f, 1f));
         }
 
+        private GameObject CreateFoundationModule(Vector2Int cell, string note)
+        {
+            var root = new GameObject($"Foundation_{cell.x:000}_{cell.y:000}");
+            root.transform.SetParent(objectsRoot, false);
+            root.transform.position = CellToWorld(cell);
+
+            CreateConstructionCube(root.transform, "StoneBase", new Vector3(0f, 0.075f, 0f), new Vector3(0.96f, 0.15f, 0.96f), new Color(0.39f, 0.39f, 0.36f, 1f));
+            CreateConstructionCube(root.transform, "FoundationInset", new Vector3(0f, 0.16f, 0f), new Vector3(0.8f, 0.035f, 0.8f), new Color(0.58f, 0.56f, 0.49f, 1f));
+            CreateConstructionCube(root.transform, "JointNorth", new Vector3(0f, 0.185f, 0.3f), new Vector3(0.78f, 0.018f, 0.035f), new Color(0.25f, 0.25f, 0.23f, 1f));
+            CreateConstructionCube(root.transform, "JointSouth", new Vector3(0f, 0.185f, -0.3f), new Vector3(0.78f, 0.018f, 0.035f), new Color(0.25f, 0.25f, 0.23f, 1f));
+            CreateConstructionEdges(root.transform, note);
+            return root;
+        }
+
+        private GameObject CreateFloorModule(Vector2Int cell, string note)
+        {
+            var root = new GameObject($"Floor_{cell.x:000}_{cell.y:000}");
+            root.transform.SetParent(objectsRoot, false);
+            root.transform.position = CellToWorld(cell);
+
+            CreateConstructionCube(root.transform, "FloorBase", new Vector3(0f, 0.045f, 0f), new Vector3(0.96f, 0.075f, 0.96f), new Color(0.22f, 0.15f, 0.09f, 1f));
+            Color[] colors =
+            {
+                new Color(0.56f, 0.36f, 0.18f, 1f),
+                new Color(0.64f, 0.42f, 0.22f, 1f),
+                new Color(0.49f, 0.3f, 0.14f, 1f),
+                new Color(0.59f, 0.38f, 0.19f, 1f)
+            };
+            for (int i = 0; i < 4; i++)
+            {
+                float x = -0.36f + i * 0.24f;
+                CreateConstructionCube(root.transform, $"FloorBoard_{i}", new Vector3(x, 0.095f, 0f), new Vector3(0.215f, 0.035f, 0.9f), colors[i]);
+            }
+
+            CreateConstructionEdges(root.transform, note);
+            return root;
+        }
+
+        private GameObject CreateBuildingEdgePreview(Vector2Int cell, ObjectKind edgeKind, int edge)
+        {
+            var root = new GameObject($"{edgeKind}_{cell.x:000}_{cell.y:000}_Edge{Mathf.Abs(edge) % 4}");
+            root.transform.SetParent(objectsRoot, false);
+            root.transform.position = CellToWorld(cell);
+            CreateConstructionEdge(root.transform, edgeKind, edge);
+            return root;
+        }
+
+        private void CreateConstructionEdges(Transform parent, string note, int stairRotationQuarterTurns = -1)
+        {
+            for (int edge = 0; edge < 4; edge++)
+            {
+                string token = GetConstructionEdgeToken(note, edge);
+                if (stairRotationQuarterTurns >= 0
+                    && token == "wall"
+                    && IsStairEndpointEdge(stairRotationQuarterTurns, edge))
+                {
+                    token = "passage";
+                }
+
+                ObjectKind edgeKind = token switch
+                {
+                    "wall" => ObjectKind.BuildingWall,
+                    "door" => ObjectKind.Door,
+                    "passage" => ObjectKind.Passage,
+                    _ => default
+                };
+                if (IsEdgeConstructionKind(edgeKind))
+                    CreateConstructionEdge(parent, edgeKind, edge);
+            }
+        }
+
+        private void CreateConstructionEdge(Transform parent, ObjectKind edgeKind, int edge)
+        {
+            edge = Mathf.Abs(edge) % 4;
+            var edgeRoot = new GameObject($"{edgeKind}_Edge{edge}").transform;
+            edgeRoot.SetParent(parent, false);
+            edgeRoot.localPosition = edge switch
+            {
+                0 => new Vector3(0f, 0f, 0.5f),
+                1 => new Vector3(0.5f, 0f, 0f),
+                2 => new Vector3(0f, 0f, -0.5f),
+                _ => new Vector3(-0.5f, 0f, 0f)
+            };
+            edgeRoot.localRotation = Quaternion.Euler(0f, edge * 90f, 0f);
+
+            Color plaster = new Color(0.62f, 0.57f, 0.47f, 1f);
+            Color timber = new Color(0.25f, 0.17f, 0.1f, 1f);
+            if (edgeKind == ObjectKind.BuildingWall)
+            {
+                CreateConstructionCube(edgeRoot, "PlasterBody", new Vector3(0f, 0.68f, 0f), new Vector3(1.02f, 1.12f, 0.14f), plaster);
+                CreateConstructionCube(edgeRoot, "LowerRail", new Vector3(0f, 0.16f, 0f), new Vector3(1.06f, 0.16f, 0.18f), timber);
+                CreateConstructionCube(edgeRoot, "TopRail", new Vector3(0f, 1.25f, 0f), new Vector3(1.06f, 0.1f, 0.18f), timber);
+                CreateConstructionCube(edgeRoot, "PostLeft", new Vector3(-0.47f, 0.68f, 0f), new Vector3(0.12f, 1.18f, 0.18f), timber);
+                CreateConstructionCube(edgeRoot, "PostRight", new Vector3(0.47f, 0.68f, 0f), new Vector3(0.12f, 1.18f, 0.18f), timber);
+                return;
+            }
+
+            if (edgeKind == ObjectKind.Door)
+            {
+                CreateConstructionCube(edgeRoot, "DoorPostLeft", new Vector3(-0.4f, 0.65f, 0f), new Vector3(0.14f, 1.06f, 0.16f), timber);
+                CreateConstructionCube(edgeRoot, "DoorPostRight", new Vector3(0.4f, 0.65f, 0f), new Vector3(0.14f, 1.06f, 0.16f), timber);
+                CreateConstructionCube(edgeRoot, "DoorLintel", new Vector3(0f, 1.2f, 0f), new Vector3(0.94f, 0.16f, 0.18f), timber);
+                CreateConstructionCube(edgeRoot, "Threshold", new Vector3(0f, 0.12f, 0f), new Vector3(0.7f, 0.05f, 0.22f), new Color(0.58f, 0.47f, 0.29f, 1f));
+                GameObject leaf = CreateConstructionCube(edgeRoot, "OpenDoorLeaf", new Vector3(-0.18f, 0.58f, -0.24f), new Vector3(0.62f, 0.92f, 0.09f), new Color(0.43f, 0.26f, 0.12f, 1f));
+                leaf.transform.localRotation = Quaternion.Euler(0f, 38f, 0f);
+                return;
+            }
+
+            CreateConstructionCube(edgeRoot, "PassageStubLeft", new Vector3(-0.45f, 0.68f, 0f), new Vector3(0.18f, 1.12f, 0.14f), plaster);
+            CreateConstructionCube(edgeRoot, "PassageStubRight", new Vector3(0.45f, 0.68f, 0f), new Vector3(0.18f, 1.12f, 0.14f), plaster);
+            CreateConstructionCube(edgeRoot, "PassageThreshold", new Vector3(0f, 0.08f, 0f), new Vector3(0.74f, 0.05f, 0.2f), timber);
+        }
+
+        private GameObject CreateStairsModule(Vector2Int cell, int rotationQuarterTurns, string note)
+        {
+            var root = new GameObject($"Stairs_{cell.x:000}_{cell.y:000}");
+            root.transform.SetParent(objectsRoot, false);
+            root.transform.position = CellToWorld(cell);
+            var stairGeometry = new GameObject("RotatedStairGeometry").transform;
+            stairGeometry.SetParent(root.transform, false);
+            stairGeometry.localRotation = Quaternion.Euler(0f, (Mathf.Abs(rotationQuarterTurns) % 4) * 90f, 0f);
+
+            CreateConstructionCube(stairGeometry, "StairBase", new Vector3(0f, 0.035f, 0f), new Vector3(0.9f, 0.06f, 0.96f), new Color(0.24f, 0.16f, 0.09f, 1f));
+            for (int i = 0; i < 5; i++)
+            {
+                float z = -0.38f + i * 0.19f;
+                float height = 0.18f + i * 0.26f;
+                CreateConstructionCube(
+                    stairGeometry,
+                    $"Step_{i}",
+                    new Vector3(0f, height * 0.5f + 0.055f, z),
+                    new Vector3(0.82f, height, 0.2f),
+                    i % 2 == 0 ? new Color(0.52f, 0.34f, 0.17f, 1f) : new Color(0.61f, 0.41f, 0.21f, 1f));
+            }
+
+            CreateConstructionCube(stairGeometry, "RailLeft", new Vector3(-0.43f, 0.7f, 0f), new Vector3(0.055f, 1.25f, 0.9f), new Color(0.36f, 0.22f, 0.11f, 1f));
+            CreateConstructionCube(stairGeometry, "RailRight", new Vector3(0.43f, 0.7f, 0f), new Vector3(0.055f, 1.25f, 0.9f), new Color(0.36f, 0.22f, 0.11f, 1f));
+            CreateConstructionEdges(root.transform, note, rotationQuarterTurns);
+            return root;
+        }
+
+        private static bool IsStairEndpointEdge(int rotationQuarterTurns, int edge)
+        {
+            int upperEdge = Mathf.Abs(rotationQuarterTurns) % 4;
+            int normalizedEdge = Mathf.Abs(edge) % 4;
+            return normalizedEdge == upperEdge || normalizedEdge == (upperEdge + 2) % 4;
+        }
+
+        private static GameObject CreateConstructionCube(Transform parent, string name, Vector3 localPosition, Vector3 localScale, Color color)
+        {
+            GameObject piece = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            piece.name = name;
+            piece.transform.SetParent(parent, false);
+            piece.transform.localPosition = localPosition;
+            piece.transform.localScale = localScale;
+            SetRendererColor(piece, color);
+            return piece;
+        }
+
         private GameObject CreateSleepingBag(Vector2Int cell)
         {
             return CreateShelterTile(
@@ -4432,7 +5469,7 @@ namespace Dynasty.Legacy.Symbioz
                 placed.Label.rectTransform.sizeDelta = new Vector2(1.8f, 0.5f);
             }
 
-            placed.Label.text = string.IsNullOrWhiteSpace(profile.Nick) ? "Offline player" : profile.Nick;
+            placed.Label.text = string.IsNullOrWhiteSpace(profile.Nick) ? "Игрок не в сети" : profile.Nick;
         }
 
         private GameObject CreateTent(Vector2Int cell)
@@ -4926,7 +5963,12 @@ namespace Dynasty.Legacy.Symbioz
         {
             return placedObjects != null
                 && placedObjects.TryGetValue(cell, out PlacedObject placed)
-                && placed.Kind == ObjectKind.Wall;
+                && IsStructuralWallKind(placed.Kind);
+        }
+
+        private static bool IsStructuralWallKind(ObjectKind kind)
+        {
+            return kind == ObjectKind.Wall;
         }
 
         private void RefreshBuildTilesAround(Vector2Int cell)
@@ -4965,7 +6007,7 @@ namespace Dynasty.Legacy.Symbioz
             if (placed.Root != null)
                 Destroy(placed.Root);
 
-            placed.Root = CreateBrickWall(cell);
+            placed.Root = CreateBlockObject(cell, placed.Kind, placed.Note).Root;
         }
 
         private void RefreshAllConnectedBuildTiles()
@@ -4976,7 +6018,7 @@ namespace Dynasty.Legacy.Symbioz
             {
                 if (pair.Value != null && pair.Value.Kind == ObjectKind.Road)
                     roadCells.Add(pair.Key);
-                if (pair.Value != null && pair.Value.Kind == ObjectKind.Wall)
+                if (pair.Value != null && IsStructuralWallKind(pair.Value.Kind))
                     wallCells.Add(pair.Key);
             }
 
@@ -5108,81 +6150,87 @@ namespace Dynasty.Legacy.Symbioz
                 return false;
 
             string command = note.Trim().ToLowerInvariant();
-            if (ContainsAny(command, "delete", "remove", "clear", "erase", "destroy"))
+            if (ContainsAny(command, "delete", "remove", "clear", "erase", "destroy", "удалить", "снести", "очистить"))
             {
                 deleteObject = true;
                 return true;
             }
 
-            if (ContainsAny(command, "road", "path", "street", "track", "doroga"))
+            if (ContainsAny(command, "road", "path", "street", "track", "doroga", "дорога", "путь", "улица"))
             {
                 kind = ObjectKind.Road;
                 return true;
             }
 
-            if (ContainsAny(command, "wall", "brick", "stone wall", "stena"))
+            if (EqualsAny(command, "foundation", "base", "fundament", "фундамент", "основание"))
+            {
+                kind = ObjectKind.Foundation;
+                return true;
+            }
+
+            if (EqualsAny(command, "floor", "wood floor", "pol", "пол", "настил"))
+            {
+                kind = ObjectKind.Floor;
+                return true;
+            }
+
+            if (EqualsAny(command, "door", "doorway", "dver", "дверь", "дверной проём"))
+            {
+                kind = ObjectKind.Door;
+                return true;
+            }
+
+            if (EqualsAny(command, "passage", "opening", "prohod", "проход", "открытый проём"))
+            {
+                kind = ObjectKind.Passage;
+                return true;
+            }
+
+            if (EqualsAny(command, "stairs", "stair", "ladder", "lestnica", "лестница", "ступени"))
+            {
+                kind = ObjectKind.Stairs;
+                return true;
+            }
+
+            if (ContainsAny(command, "wall", "brick", "stone wall", "stena", "стена", "кирпич", "каменная стена"))
             {
                 kind = ObjectKind.Wall;
                 return true;
             }
 
-            if (ContainsAny(command, "repair", "plank", "planks", "wood", "board", "boards", "barrier", "barricade"))
+            if (ContainsAny(command, "repair", "plank", "planks", "wood", "board", "boards", "barrier", "barricade", "ремонт", "доски", "баррикада"))
             {
                 kind = ObjectKind.Repair;
                 return true;
             }
 
-            if (ContainsAny(command, "plot", "foundation", "reserve", "claim", "build plot", "construction"))
+            if (ContainsAny(command, "plot", "reserve", "claim", "build plot", "construction", "участок", "стройка"))
             {
                 kind = ObjectKind.BuildPlot;
                 return true;
             }
 
-            if (ContainsAny(command, "t1", "storage", "storehouse", "resource", "hranilishe", "community storage"))
+            if (ContainsAny(command, "t1", "storage", "storehouse", "resource", "hranilishe", "community storage", "склад", "хранилище", "общий склад"))
             {
                 kind = ObjectKind.CommunityStorage;
                 return true;
             }
 
-            if (ContainsAny(command, "t2", "trade", "market", "slum trade", "trusheb", "truscheb"))
+            if (ContainsAny(command, "t2", "trade", "market", "slum trade", "trusheb", "truscheb", "торговля", "рынок", "торговый центр"))
             {
                 kind = ObjectKind.SlumTradeCenter;
                 return true;
             }
 
-            if (ContainsAny(command, "quarry", "mine", "stone quarry", "stone worksite", "kamen", "rudnik"))
+            if (ContainsAny(command, "quarry", "mine", "stone quarry", "stone worksite", "kamen", "rudnik", "каменоломня", "шахта", "рудник"))
             {
                 kind = ObjectKind.StoneQuarry;
                 return true;
             }
 
-            if (ContainsAny(command, "sawmill", "lumber", "lumberyard", "wood worksite", "lesopilka"))
+            if (ContainsAny(command, "sawmill", "lumber", "lumberyard", "wood worksite", "lesopilka", "лесопилка", "древесина"))
             {
                 kind = ObjectKind.Sawmill;
-                return true;
-            }
-
-            if (ContainsAny(command, "house", "home", "dom", "small house"))
-            {
-                kind = ObjectKind.SmallHouse;
-                return true;
-            }
-
-            if (ContainsAny(command, "tower", "bashnya", "stone tower"))
-            {
-                kind = ObjectKind.StoneTower;
-                return true;
-            }
-
-            if (ContainsAny(command, "keep", "fort", "krepost", "stone keep"))
-            {
-                kind = ObjectKind.StoneKeep;
-                return true;
-            }
-
-            if (ContainsAny(command, "castle", "zamok", "fortress"))
-            {
-                kind = ObjectKind.Castle;
                 return true;
             }
 
@@ -5194,6 +6242,17 @@ namespace Dynasty.Legacy.Symbioz
             for (int i = 0; i < needles.Length; i++)
             {
                 if (value.Contains(needles[i], StringComparison.Ordinal))
+                    return true;
+            }
+
+            return false;
+        }
+
+        private static bool EqualsAny(string value, params string[] candidates)
+        {
+            for (int i = 0; i < candidates.Length; i++)
+            {
+                if (string.Equals(value, candidates[i], StringComparison.Ordinal))
                     return true;
             }
 
@@ -5267,8 +6326,8 @@ namespace Dynasty.Legacy.Symbioz
             {
                 pawnMoveInput = Vector2.zero;
                 hasMoveTarget = false;
-                hasAutoMoveTarget = false;
                 ClearMoveTargetMarker();
+                SymbiozNetworkPawn.SetLocalNavigationInput(Vector2.zero);
                 if (pawnVisualRoot != null && pawnVisualRoot.gameObject.activeSelf)
                     pawnVisualRoot.gameObject.SetActive(false);
                 return;
@@ -5280,97 +6339,35 @@ namespace Dynasty.Legacy.Symbioz
                 if (pawnVisualRoot != null && !pawnVisualRoot.gameObject.activeSelf)
                     pawnVisualRoot.gameObject.SetActive(true);
 
-                Vector3 previous = pawn.transform.position;
                 pawn.transform.position = networkPawn.position;
                 pawnCell = WorldToCell(pawn.transform.position);
-                Vector3 delta = pawn.transform.position - previous;
-                Vector2 facingDirection = new Vector2(delta.x, delta.z);
-
-                if (hasAutoMoveTarget)
-                {
-                    Vector3 targetWorld = CellToWorld(targetCell) + new Vector3(0f, PawnGroundYOffset, 0f);
-                    Vector3 toTarget = targetWorld - pawn.transform.position;
-                    toTarget.y = 0f;
-                    if (toTarget.magnitude <= 0.14f)
-                    {
-                        hasAutoMoveTarget = false;
-                        hasMoveTarget = false;
-                        SymbiozNetworkPawn.SetLocalNavigationInput(Vector2.zero);
-                        ClearMoveTargetMarker();
-                    }
-                    else
-                    {
-                        Vector2 navInput = new Vector2(toTarget.x, toTarget.z).normalized;
-                        SymbiozNetworkPawn.SetLocalNavigationInput(navInput);
-                        facingDirection = navInput;
-                        hasMoveTarget = true;
-                    }
-                }
-                else
-                {
-                    SymbiozNetworkPawn.SetLocalNavigationInput(Vector2.zero);
+                Vector2 movementCommand = ResolvePawnMovementCommand(pawn.transform.position);
+                SymbiozNetworkPawn.SetLocalNavigationInput(movementCommand);
+                Vector3 actualDelta = SamplePawnMotion(pawn.transform.position);
+                UpdateAutoMoveProgress(actualDelta, movementCommand);
+                UpdatePawnFacingFromMotion(actualDelta, movementCommand);
+                hasMoveTarget = movementCommand.sqrMagnitude > 0.001f;
+                if (!hasAutoMoveTarget)
                     targetCell = pawnCell;
-                    hasMoveTarget = false;
-                    ClearMoveTargetMarker();
-                }
-
-                UpdatePawnFacing(facingDirection, facingDirection.sqrMagnitude > 0.00001f);
                 return;
             }
 
             if (pawnVisualRoot != null && !pawnVisualRoot.gameObject.activeSelf)
                 pawnVisualRoot.gameObject.SetActive(true);
 
-            if (pawnMoveInput.sqrMagnitude > 0.001f)
+            Vector2 offlineMovementCommand = ResolvePawnMovementCommand(pawn.transform.position);
+            if (offlineMovementCommand.sqrMagnitude > 0.001f)
             {
-                ClearMoveTargetMarker();
-                UpdatePawnFacing(pawnMoveInput, true);
-                float speedCellsPerSecond = ResolvePawnSpeedCellsPerSecond(pawnMoveInput);
-                Vector3 delta = new Vector3(pawnMoveInput.x, 0f, pawnMoveInput.y) * (speedCellsPerSecond * CellSize * Time.deltaTime);
+                float speedCellsPerSecond = ResolvePawnSpeedCellsPerSecond(offlineMovementCommand);
+                Vector3 delta = new Vector3(offlineMovementCommand.x, 0f, offlineMovementCommand.y)
+                    * (speedCellsPerSecond * CellSize * Time.deltaTime);
                 MovePawnWithCollision(delta);
-                hasMoveTarget = true;
-            }
-            else if (hasAutoMoveTarget)
-            {
-                Vector3 targetWorld = CellToWorld(targetCell) + new Vector3(0f, PawnGroundYOffset, 0f);
-                Vector3 toTarget = targetWorld - pawn.transform.position;
-                toTarget.y = 0f;
-                float distance = toTarget.magnitude;
-                if (distance <= 0.08f)
-                {
-                    pawn.transform.position = ClampPawnPosition(targetWorld);
-                    pawnCell = WorldToCell(pawn.transform.position);
-                    hasAutoMoveTarget = false;
-                    hasMoveTarget = false;
-                    ClearMoveTargetMarker();
-                    UpdatePawnFacing(Vector2.zero, false);
-                }
-                else
-                {
-                    Vector3 direction = toTarget / Mathf.Max(0.001f, distance);
-                    UpdatePawnFacing(new Vector2(direction.x, direction.z), true);
-                    float speedCellsPerSecond = ResolvePawnSpeedCellsPerSecond(new Vector2(direction.x, direction.z));
-                    Vector3 before = pawn.transform.position;
-                    Vector3 delta = direction * Mathf.Min(distance, speedCellsPerSecond * CellSize * Time.deltaTime);
-                    MovePawnWithCollision(delta);
-                    if ((pawn.transform.position - before).sqrMagnitude < 0.00001f)
-                    {
-                        hasAutoMoveTarget = false;
-                        hasMoveTarget = false;
-                        ClearMoveTargetMarker();
-                    }
-                    else
-                    {
-                        hasMoveTarget = true;
-                    }
-                }
-            }
-            else
-            {
-                UpdatePawnFacing(Vector2.zero, false);
-                hasMoveTarget = false;
             }
 
+            Vector3 offlineActualDelta = SamplePawnMotion(pawn.transform.position);
+            UpdateAutoMoveProgress(offlineActualDelta, offlineMovementCommand);
+            UpdatePawnFacingFromMotion(offlineActualDelta, offlineMovementCommand);
+            hasMoveTarget = offlineMovementCommand.sqrMagnitude > 0.001f;
             pawnCell = WorldToCell(pawn.transform.position);
             if (!hasAutoMoveTarget)
                 targetCell = pawnCell;
@@ -5382,31 +6379,321 @@ namespace Dynasty.Legacy.Symbioz
                 HandleCenterDoorReached();
         }
 
-        private void MovePawnWithCollision(Vector3 delta)
+        private Vector2 ResolvePawnMovementCommand(Vector3 currentPosition)
         {
-            Vector3 current = pawn.transform.position;
-            Vector3 desired = ClampPawnPosition(current + delta);
-            if (!IsPawnPositionBlocked(desired))
+            if (pawnMoveInput.sqrMagnitude > 0.001f)
             {
-                pawn.transform.position = desired;
-                RefreshPawnRenderOrder();
+                if (hasAutoMoveTarget)
+                    ClearMoveTargetMarker();
+
+                return pawnMoveInput.sqrMagnitude > 1f ? pawnMoveInput.normalized : pawnMoveInput;
+            }
+
+            if (!hasAutoMoveTarget || autoMovePath.Count == 0)
+                return Vector2.zero;
+
+            while (autoMovePathIndex < autoMovePath.Count)
+            {
+                bool isLastWaypoint = autoMovePathIndex == autoMovePath.Count - 1;
+                Vector3 waypointWorld = isLastWaypoint
+                    ? autoMoveDestinationWorld
+                    : CellToWorld(autoMovePath[autoMovePathIndex]);
+                Vector3 toWaypoint = waypointWorld - currentPosition;
+                toWaypoint.y = 0f;
+                float arrivalDistance = isLastWaypoint ? AutoMoveArrivalDistance : AutoMoveWaypointDistance;
+                if (toWaypoint.magnitude > arrivalDistance)
+                    break;
+
+                autoMovePathIndex++;
+            }
+
+            if (autoMovePathIndex >= autoMovePath.Count)
+            {
+                CompleteAutoMove();
+                return Vector2.zero;
+            }
+
+            Vector3 targetWorld = autoMovePathIndex == autoMovePath.Count - 1
+                ? autoMoveDestinationWorld
+                : CellToWorld(autoMovePath[autoMovePathIndex]);
+            Vector3 offset = targetWorld - currentPosition;
+            offset.y = 0f;
+            float distance = offset.magnitude;
+            if (distance <= 0.0001f)
+                return Vector2.zero;
+
+            float intensity = autoMovePathIndex == autoMovePath.Count - 1
+                ? Mathf.Clamp01(distance / AutoMoveSlowRadius)
+                : 1f;
+            return new Vector2(offset.x, offset.z) * (intensity / distance);
+        }
+
+        private Vector3 SamplePawnMotion(Vector3 currentPosition)
+        {
+            Vector3 delta = hasPawnMotionSample ? currentPosition - lastPawnMotionSample : Vector3.zero;
+            delta.y = 0f;
+            lastPawnMotionSample = currentPosition;
+            hasPawnMotionSample = true;
+            return delta;
+        }
+
+        private void UpdatePawnFacingFromMotion(Vector3 actualDelta, Vector2 movementCommand)
+        {
+            Vector2 actualDirection = new Vector2(actualDelta.x, actualDelta.z);
+            float actualDistance = actualDirection.magnitude;
+            pawnAnimationTravelDistanceThisFrame = 0f;
+            bool hasActualMotion = actualDistance >= PawnMotionDeadZone;
+            if (hasActualMotion)
+            {
+                actualDirection.Normalize();
+                bool followsCommand = movementCommand.sqrMagnitude <= 0.001f
+                    || Vector2.Dot(actualDirection, movementCommand.normalized) >= -0.05f;
+                if (followsCommand)
+                {
+                    if (pawnStableFacingDirection.sqrMagnitude > 0.001f
+                        && Vector2.Dot(pawnStableFacingDirection, actualDirection) > -0.25f)
+                    {
+                        float facingBlend = 1f - Mathf.Exp(-18f * Time.deltaTime);
+                        pawnStableFacingDirection = Vector2.Lerp(
+                            pawnStableFacingDirection,
+                            actualDirection,
+                            facingBlend).normalized;
+                    }
+                    else
+                    {
+                        pawnStableFacingDirection = actualDirection;
+                    }
+
+                    if (actualDistance <= CellSize * 0.5f)
+                        pawnAnimationTravelDistanceThisFrame = actualDistance;
+                    lastPawnActualMotionTime = Time.unscaledTime;
+                }
+            }
+
+            bool visuallyMoving = Time.unscaledTime - lastPawnActualMotionTime <= PawnMotionGraceSeconds;
+            UpdatePawnFacing(pawnStableFacingDirection, visuallyMoving);
+        }
+
+        private void UpdateAutoMoveProgress(Vector3 actualDelta, Vector2 movementCommand)
+        {
+            if (!hasAutoMoveTarget || movementCommand.sqrMagnitude <= 0.001f)
+            {
+                autoMoveStuckSeconds = 0f;
                 return;
             }
+
+            if (actualDelta.sqrMagnitude >= PawnMotionDeadZone * PawnMotionDeadZone)
+            {
+                autoMoveStuckSeconds = 0f;
+                return;
+            }
+
+            autoMoveStuckSeconds += Time.deltaTime;
+            if (autoMoveStuckSeconds < AutoMoveStuckRepathSeconds)
+                return;
+
+            autoMoveStuckSeconds = 0f;
+            if (autoMoveRepathAttempts < 1
+                && TryBuildAutoMoveRoute(pawn.transform.position, autoMoveDestinationWorld))
+            {
+                autoMoveRepathAttempts++;
+                SymbiozRuntimeLog.Write("MOVE", $"Route rebuilt cell={targetCell.x:000}:{targetCell.y:000}");
+                return;
+            }
+
+            SymbiozRuntimeLog.Write("MOVE", $"Route stopped: path blocked cell={targetCell.x:000}:{targetCell.y:000}");
+            ClearMoveTargetMarker();
+        }
+
+        private void CompleteAutoMove()
+        {
+            hasMoveTarget = false;
+            ClearMoveTargetMarker();
+        }
+
+        private void MovePawnWithCollision(Vector3 delta)
+        {
+            pawn.transform.position = ResolvePawnMovement(pawn.transform.position, pawn.transform.position + delta);
+            RefreshPawnRenderOrder();
+        }
+
+        private Vector3 ResolveNetworkPawnMovement(Vector3 current, Vector3 desired)
+        {
+            return ResolvePawnMovement(current, desired);
+        }
+
+        private Vector3 ResolvePawnMovement(Vector3 current, Vector3 desired)
+        {
+            Vector3 delta = desired - current;
+            delta.y = 0f;
+            float maxStepDistance = Mathf.Max(0.04f, CellSize * 0.08f);
+            int stepCount = Mathf.Clamp(Mathf.CeilToInt(delta.magnitude / maxStepDistance), 1, 128);
+            Vector3 step = delta / stepCount;
+            Vector3 resolved = current;
+            for (int i = 0; i < stepCount; i++)
+            {
+                Vector3 next = ResolvePawnCollisionStep(resolved, step);
+                if ((next - resolved).sqrMagnitude < 0.0000001f)
+                    break;
+
+                resolved = next;
+            }
+
+            resolved.y = ResolveWalkSurfaceHeight(resolved);
+            return resolved;
+        }
+
+        private Vector3 ResolvePawnCollisionStep(Vector3 current, Vector3 delta)
+        {
+            Vector3 desired = ClampPawnPosition(current + delta);
+            if (!IsPawnPositionBlocked(desired))
+                return desired;
 
             Vector3 xOnly = ClampPawnPosition(current + new Vector3(delta.x, 0f, 0f));
             if (Mathf.Abs(delta.x) > 0.0001f && !IsPawnPositionBlocked(xOnly))
-            {
-                pawn.transform.position = xOnly;
-                RefreshPawnRenderOrder();
-                return;
-            }
+                return xOnly;
 
             Vector3 zOnly = ClampPawnPosition(current + new Vector3(0f, 0f, delta.z));
             if (Mathf.Abs(delta.z) > 0.0001f && !IsPawnPositionBlocked(zOnly))
+                return zOnly;
+
+            return current;
+        }
+
+        private float ResolveWalkSurfaceHeight(Vector3 worldPosition)
+        {
+            Vector2Int cell = WorldToCell(worldPosition);
+            if (!TryGetStairAtCell(cell, out PlacedObject placed))
             {
-                pawn.transform.position = zOnly;
-                RefreshPawnRenderOrder();
+                return PawnGroundYOffset + activeConstructionFloor * ConstructionFloorHeight;
             }
+
+            int rotationQuarterTurns = ParseConstructionRotation(placed.Note);
+            Vector3 offset = worldPosition - CellToWorld(cell);
+            Vector3 stairLocal = Quaternion.Euler(0f, -rotationQuarterTurns * 90f, 0f) * offset;
+            float progress = Mathf.InverseLerp(-0.5f, 0.5f, stairLocal.z);
+            return PawnGroundYOffset + progress * ConstructionFloorHeight;
+        }
+
+        private bool TryGetStairAtCell(Vector2Int cell, out PlacedObject stairs)
+        {
+            if (placedObjects != null
+                && placedObjects.TryGetValue(cell, out stairs)
+                && stairs != null
+                && stairs.Kind == ObjectKind.Stairs)
+            {
+                return true;
+            }
+
+            if (activeConstructionFloor > 0)
+            {
+                Dictionary<Vector2Int, PlacedObject> lowerFloor = GetFloorObjects(currentLocation, activeConstructionFloor - 1);
+                if (lowerFloor.TryGetValue(cell, out stairs)
+                    && stairs != null
+                    && stairs.Kind == ObjectKind.Stairs)
+                {
+                    return true;
+                }
+            }
+
+            stairs = null;
+            return false;
+        }
+
+        private void UpdateActiveConstructionFloor()
+        {
+            if (pawn == null || placedObjects == null)
+                return;
+
+            if (GetOwnedNetworkPawnTransform() != null)
+            {
+                int authoritativeFloor = Mathf.Clamp(SymbiozNetworkPawn.LocalOwnedFloor, 0, 1);
+                if (authoritativeFloor != activeConstructionFloor)
+                    SetActiveConstructionFloor(authoritativeFloor);
+                return;
+            }
+
+            Vector3 pawnPosition = pawn.transform.position;
+            Vector2Int cell = WorldToCell(pawnPosition);
+            if (!TryGetStairAtCell(cell, out PlacedObject placed))
+            {
+                return;
+            }
+
+            int rotationQuarterTurns = ParseConstructionRotationNoAlloc(placed.Note);
+            Vector3 offset = pawnPosition - CellToWorld(cell);
+            Vector3 stairLocal = Quaternion.Euler(0f, -rotationQuarterTurns * 90f, 0f) * offset;
+            float progress = Mathf.InverseLerp(-0.5f, 0.5f, stairLocal.z);
+            if (activeConstructionFloor == 0 && progress >= StairUpperTransitionProgress)
+                SetActiveConstructionFloor(1);
+            else if (activeConstructionFloor == 1 && progress <= StairLowerTransitionProgress)
+                SetActiveConstructionFloor(0);
+        }
+
+        private void SetActiveConstructionFloor(int floor)
+        {
+            floor = Mathf.Clamp(floor, 0, 1);
+            if (activeConstructionFloor == floor)
+                return;
+
+            activeConstructionFloor = floor;
+            cameraFloorFocusHeight = activeConstructionFloor * ConstructionFloorHeight;
+            cameraWasManuallyMoved = false;
+            cameraMoveVelocity = Vector3.zero;
+            ClearPendingBuildPreview();
+            BindActiveFloorObjects();
+            if (objectsRoot != null)
+            {
+                DestroyChildren(objectsRoot);
+                RebuildPlacedObjectsForCurrentLocation();
+            }
+
+            if (hasAutoMoveTarget)
+            {
+                autoMoveDestinationWorld.y = ResolveWalkSurfaceHeight(autoMoveDestinationWorld);
+                if (TryBuildAutoMoveRoute(pawn.transform.position, autoMoveDestinationWorld))
+                {
+                    autoMoveRepathAttempts = 0;
+                    autoMoveStuckSeconds = 0f;
+                    CreateOrMoveTargetMarker(autoMoveDestinationWorld);
+                    SymbiozRuntimeLog.Write("MOVE", $"Route rebuilt for floor={activeConstructionFloor + 1}");
+                }
+                else
+                {
+                    SymbiozRuntimeLog.Write("MOVE", $"Route cancelled on floor={activeConstructionFloor + 1}");
+                    ClearMoveTargetMarker();
+                }
+            }
+
+            if (cursor != null)
+            {
+                Vector3 cursorPosition = CellToWorld(selectedCell);
+                cursorPosition.y = cameraFloorFocusHeight + 0.035f;
+                cursor.transform.position = cursorPosition;
+            }
+
+            if (selectedObjectFrame != null)
+            {
+                Vector3 framePosition = selectedObjectFrame.transform.position;
+                framePosition.y = cameraFloorFocusHeight + 0.052f;
+                selectedObjectFrame.transform.position = framePosition;
+            }
+
+            SelectCell(selectedCell);
+            if (hasPendingBuildKind)
+                PreviewPendingBuild(selectedCell);
+            nextBuildGuideRefreshTime = 0f;
+
+            if (pawn != null)
+            {
+                Vector3 focus = pawn.transform.position;
+                focus.y = cameraFloorFocusHeight;
+                cameraTargetPosition = ClampCamera(CameraPositionForFocus(focus));
+            }
+
+            if (buildSelectionText != null && !hasPendingBuildKind)
+                buildSelectionText.text = activeConstructionFloor == 1 ? "Второй этаж" : "Первый этаж";
+            SymbiozRuntimeLog.Write("BUILD", $"Active construction floor changed floor={activeConstructionFloor + 1}");
         }
 
         private void RefreshPawnRenderOrder()
@@ -5562,10 +6849,88 @@ namespace Dynasty.Legacy.Symbioz
             if (isInsideEstateInterior && !IsEstateWalkableCell(activeEstateInteriorAnchor, activeEstateInteriorKind, cell))
                 return true;
 
+            if (activeConstructionFloor > 0)
+            {
+                bool hasUpperSurface = placedObjects != null
+                    && placedObjects.TryGetValue(cell, out PlacedObject upper)
+                    && upper != null
+                    && IsConstructionBaseKind(upper.Kind);
+                if (!hasUpperSurface && !TryGetStairAtCell(cell, out _))
+                    return true;
+            }
+
+            if (IsConstructionEdgeProbeBlocked(worldPosition, cell))
+                return true;
+
             return TryResolveObjectAtCell(cell, out Vector2Int anchorCell, out PlacedObject placed)
                 && placed != null
                 && IsBlockingObjectKind(placed.Kind)
                 && !IsEstateWalkableCell(anchorCell, placed.Kind, cell);
+        }
+
+        private bool IsConstructionEdgeProbeBlocked(Vector3 worldPosition, Vector2Int centerCell)
+        {
+            if (placedObjects == null)
+                return false;
+
+            const float halfEdgeLength = 0.52f;
+            const float halfWallThickness = 0.1f;
+            for (int x = -1; x <= 1; x++)
+            {
+                for (int y = -1; y <= 1; y++)
+                {
+                    Vector2Int candidate = centerCell + new Vector2Int(x, y);
+                    if (!placedObjects.TryGetValue(candidate, out PlacedObject placed)
+                        || placed == null
+                        || !IsConstructionBaseKind(placed.Kind))
+                    {
+                        continue;
+                    }
+
+                    Vector3 local = worldPosition - CellToWorld(candidate);
+                    int stairRotation = placed.Kind == ObjectKind.Stairs
+                        ? ParseConstructionRotationNoAlloc(placed.Note)
+                        : -1;
+                    for (int edge = 0; edge < 4; edge++)
+                    {
+                        bool stairSideRail = stairRotation >= 0 && !IsStairEndpointEdge(stairRotation, edge);
+                        if (!stairSideRail
+                            && (!HasConstructionWallAtEdge(placed.Note, edge)
+                            || stairRotation >= 0 && IsStairEndpointEdge(stairRotation, edge)
+                            || IsWallOpenedByAdjacentStairs(candidate, edge)))
+                            continue;
+
+                        bool blocked = edge switch
+                        {
+                            0 => Mathf.Abs(local.z - 0.5f) <= halfWallThickness && Mathf.Abs(local.x) <= halfEdgeLength,
+                            1 => Mathf.Abs(local.x - 0.5f) <= halfWallThickness && Mathf.Abs(local.z) <= halfEdgeLength,
+                            2 => Mathf.Abs(local.z + 0.5f) <= halfWallThickness && Mathf.Abs(local.x) <= halfEdgeLength,
+                            _ => Mathf.Abs(local.x + 0.5f) <= halfWallThickness && Mathf.Abs(local.z) <= halfEdgeLength
+                        };
+                        if (blocked)
+                            return true;
+                    }
+                }
+            }
+
+            return false;
+        }
+
+        private bool IsWallOpenedByAdjacentStairs(Vector2Int wallCell, int wallEdge)
+        {
+            Vector2Int neighborCell = wallEdge switch
+            {
+                0 => wallCell + Vector2Int.up,
+                1 => wallCell + Vector2Int.right,
+                2 => wallCell + Vector2Int.down,
+                _ => wallCell + Vector2Int.left
+            };
+            int neighborEdge = (wallEdge + 2) % 4;
+            return placedObjects != null
+                && placedObjects.TryGetValue(neighborCell, out PlacedObject neighbor)
+                && neighbor != null
+                && neighbor.Kind == ObjectKind.Stairs
+                && IsStairEndpointEdge(ParseConstructionRotationNoAlloc(neighbor.Note), neighborEdge);
         }
 
         private static bool IsBlockingObjectKind(ObjectKind kind)
@@ -5582,27 +6947,235 @@ namespace Dynasty.Legacy.Symbioz
 
         private void SetMoveTarget(Vector2Int cell)
         {
-            cell = ClampCell(cell);
-            if (IsPawnPositionBlocked(CellToWorld(cell) + new Vector3(0f, PawnGroundYOffset, 0f)))
+            SetMoveTarget(CellToWorld(ClampCell(cell)));
+        }
+
+        private void SetMoveTarget(Vector3 worldPoint)
+        {
+            ClearMoveTargetMarker();
+            Vector3 destination = ClampPawnPosition(worldPoint);
+            destination.y = ResolveWalkSurfaceHeight(destination);
+            Vector2Int cell = WorldToCell(destination);
+            if (IsPawnPositionBlocked(destination))
             {
                 SymbiozRuntimeLog.Write("MOVE", $"Target blocked by object cell={cell.x:000}:{cell.y:000}");
                 return;
             }
 
+            Vector3 currentPawnPosition = pawn != null ? pawn.transform.position : CellToWorld(pawnCell);
+            if (!TryBuildAutoMoveRoute(currentPawnPosition, destination))
+            {
+                SymbiozRuntimeLog.Write("MOVE", $"No route cell={cell.x:000}:{cell.y:000}");
+                return;
+            }
+
             targetCell = cell;
+            autoMoveDestinationWorld = destination;
             hasAutoMoveTarget = true;
             hasMoveTarget = true;
+            autoMoveRepathAttempts = 0;
+            autoMoveStuckSeconds = 0f;
             SelectCell(cell);
-            CreateOrMoveTargetMarker(cell);
-            SymbiozRuntimeLog.Write("MOVE", $"Two-finger move target cell={cell.x:000}:{cell.y:000}");
+            CreateOrMoveTargetMarker(destination);
+            SymbiozRuntimeLog.Write(
+                "MOVE",
+                $"Route target point={destination.x:0.00}:{destination.z:0.00} cell={cell.x:000}:{cell.y:000} waypoints={autoMovePath.Count}");
+        }
+
+        private bool TryBuildAutoMoveRoute(Vector3 currentPosition, Vector3 destination)
+        {
+            if (CanAutoTraverseWorldLine(currentPosition, destination))
+            {
+                autoMovePath.Clear();
+                autoMovePath.Add(WorldToCell(destination));
+                autoMovePathIndex = 0;
+                return true;
+            }
+
+            return TryBuildAutoMovePath(WorldToCell(currentPosition), WorldToCell(destination));
+        }
+
+        private bool TryBuildAutoMovePath(Vector2Int start, Vector2Int goal)
+        {
+            start = ClampCell(start);
+            goal = ClampCell(goal);
+            var open = new SortedSet<AutoPathOpenEntry>(new AutoPathOpenComparer());
+            var closed = new HashSet<Vector2Int>();
+            var cameFrom = new Dictionary<Vector2Int, Vector2Int>();
+            var costs = new Dictionary<Vector2Int, float>();
+            int serial = 0;
+            costs[start] = 0f;
+            open.Add(new AutoPathOpenEntry(start, EstimateAutoPathCost(start, goal) * 1.0001f, serial++));
+
+            Vector2Int[] directions =
+            {
+                Vector2Int.up,
+                Vector2Int.right,
+                Vector2Int.down,
+                Vector2Int.left,
+                new Vector2Int(1, 1),
+                new Vector2Int(1, -1),
+                new Vector2Int(-1, -1),
+                new Vector2Int(-1, 1)
+            };
+
+            int visited = 0;
+            while (open.Count > 0 && visited < AutoMoveMaxVisitedCells)
+            {
+                AutoPathOpenEntry currentEntry = open.Min;
+                open.Remove(currentEntry);
+                Vector2Int current = currentEntry.Cell;
+                if (!closed.Add(current))
+                    continue;
+
+                visited++;
+                if (current == goal)
+                {
+                    List<Vector2Int> rawPath = ReconstructAutoMovePath(cameFrom, start, goal);
+                    List<Vector2Int> smoothedPath = SmoothAutoMovePath(start, rawPath);
+                    autoMovePath.Clear();
+                    autoMovePath.AddRange(smoothedPath);
+                    autoMovePathIndex = 0;
+                    return autoMovePath.Count > 0;
+                }
+
+                float currentCost = costs[current];
+                for (int i = 0; i < directions.Length; i++)
+                {
+                    Vector2Int direction = directions[i];
+                    Vector2Int next = current + direction;
+                    if (!IsCellInsideWorld(next) || closed.Contains(next))
+                        continue;
+
+                    bool diagonal = direction.x != 0 && direction.y != 0;
+                    if (diagonal
+                        && (!CanAutoTraverseCell(current, current + new Vector2Int(direction.x, 0))
+                            || !CanAutoTraverseCell(current, current + new Vector2Int(0, direction.y))))
+                    {
+                        continue;
+                    }
+
+                    if (!CanAutoTraverseCell(current, next))
+                        continue;
+
+                    float nextCost = currentCost + (diagonal ? 1.41421356f : 1f);
+                    if (costs.TryGetValue(next, out float knownCost) && nextCost >= knownCost)
+                        continue;
+
+                    costs[next] = nextCost;
+                    cameFrom[next] = current;
+                    float score = nextCost + EstimateAutoPathCost(next, goal) * 1.0001f;
+                    open.Add(new AutoPathOpenEntry(next, score, serial++));
+                }
+            }
+
+            return false;
+        }
+
+        private static List<Vector2Int> ReconstructAutoMovePath(
+            Dictionary<Vector2Int, Vector2Int> cameFrom,
+            Vector2Int start,
+            Vector2Int goal)
+        {
+            var reversed = new List<Vector2Int>(64);
+            Vector2Int current = goal;
+            reversed.Add(current);
+            while (current != start && cameFrom.TryGetValue(current, out Vector2Int previous))
+            {
+                current = previous;
+                if (current != start)
+                    reversed.Add(current);
+            }
+
+            reversed.Reverse();
+            return reversed;
+        }
+
+        private List<Vector2Int> SmoothAutoMovePath(Vector2Int start, List<Vector2Int> rawPath)
+        {
+            if (rawPath.Count <= 1)
+                return rawPath;
+
+            var result = new List<Vector2Int>(rawPath.Count);
+            Vector2Int anchor = start;
+            int index = 0;
+            while (index < rawPath.Count)
+            {
+                int furthest = Mathf.Min(rawPath.Count - 1, index + AutoMovePathLookAheadCells);
+                while (furthest > index && !CanAutoTraverseSegment(anchor, rawPath[furthest]))
+                    furthest--;
+
+                Vector2Int waypoint = rawPath[furthest];
+                result.Add(waypoint);
+                anchor = waypoint;
+                index = furthest + 1;
+            }
+
+            return result;
+        }
+
+        private bool CanAutoTraverseCell(Vector2Int from, Vector2Int to)
+        {
+            if (!IsCellInsideWorld(to))
+                return false;
+
+            Vector3 fromWorld = CellToWorld(from);
+            fromWorld.y = PawnGroundYOffset + activeConstructionFloor * ConstructionFloorHeight;
+            Vector3 toWorld = CellToWorld(to);
+            toWorld.y = fromWorld.y;
+            return CanAutoTraverseWorldLine(fromWorld, toWorld);
+        }
+
+        private bool CanAutoTraverseSegment(Vector2Int from, Vector2Int to)
+        {
+            Vector3 fromWorld = CellToWorld(from);
+            fromWorld.y = PawnGroundYOffset + activeConstructionFloor * ConstructionFloorHeight;
+            Vector3 toWorld = CellToWorld(to);
+            toWorld.y = fromWorld.y;
+            return CanAutoTraverseWorldLine(fromWorld, toWorld);
+        }
+
+        private bool CanAutoTraverseWorldLine(Vector3 fromWorld, Vector3 toWorld)
+        {
+            float distance = Vector3.Distance(fromWorld, toWorld);
+            int samples = Mathf.Max(1, Mathf.CeilToInt(distance / (CellSize * 0.18f)));
+            for (int i = 1; i <= samples; i++)
+            {
+                Vector3 sample = Vector3.Lerp(fromWorld, toWorld, i / (float)samples);
+                if (IsPawnPositionBlocked(sample))
+                    return false;
+            }
+
+            return true;
+        }
+
+        private static float EstimateAutoPathCost(Vector2Int from, Vector2Int to)
+        {
+            int dx = Mathf.Abs(from.x - to.x);
+            int dy = Mathf.Abs(from.y - to.y);
+            int diagonal = Mathf.Min(dx, dy);
+            int straight = Mathf.Max(dx, dy) - diagonal;
+            return diagonal * 1.41421356f + straight;
+        }
+
+        private static bool IsCellInsideWorld(Vector2Int cell)
+        {
+            return cell.x >= 0 && cell.x < GridSize && cell.y >= 0 && cell.y < GridSize;
         }
 
         private void CreateOrMoveTargetMarker(Vector2Int cell)
         {
+            Vector3 markerPosition = CellToWorld(cell);
+            markerPosition.y = PawnGroundYOffset + activeConstructionFloor * ConstructionFloorHeight;
+            CreateOrMoveTargetMarker(markerPosition);
+        }
+
+        private void CreateOrMoveTargetMarker(Vector3 worldPoint)
+        {
             if (moveTargetMarker == null)
                 moveTargetMarker = CreateMoveTargetMarker();
 
-            moveTargetMarker.transform.position = CellToWorld(cell) + new Vector3(0f, 0.18f, 0f);
+            moveTargetMarker.transform.position = worldPoint;
             moveTargetMarker.SetActive(true);
         }
 
@@ -5654,6 +7227,9 @@ namespace Dynasty.Legacy.Symbioz
         private void ClearMoveTargetMarker()
         {
             hasAutoMoveTarget = false;
+            autoMovePath.Clear();
+            autoMovePathIndex = 0;
+            autoMoveStuckSeconds = 0f;
             if (moveTargetMarker != null)
                 moveTargetMarker.SetActive(false);
         }
@@ -5719,7 +7295,7 @@ namespace Dynasty.Legacy.Symbioz
             SelectCell(GetCenterDoorCell());
 
             if (transitionPromptText != null)
-                transitionPromptText.text = $"Do you want to transfer to {GetOppositeLocationName()}?";
+                transitionPromptText.text = $"Перейти в локацию «{GetOppositeLocationDisplayName(pawnCell)}»?";
 
             if (transitionPanel != null)
                 transitionPanel.gameObject.SetActive(true);
@@ -5874,12 +7450,12 @@ namespace Dynasty.Legacy.Symbioz
         private static string ResolveWorldDayPhase(float hour, float daylight)
         {
             if (hour >= 5f && hour < 8f)
-                return "Dawn";
+                return "Рассвет";
             if (hour >= 8f && hour < 17f)
-                return "Day";
+                return "День";
             if (hour >= 17f && hour < 21f)
-                return "Evening";
-            return daylight > 0.15f ? "Twilight" : "Night";
+                return "Вечер";
+            return daylight > 0.15f ? "Сумерки" : "Ночь";
         }
 
         private void SelectCell(Vector2Int cell)
@@ -5888,7 +7464,8 @@ namespace Dynasty.Legacy.Symbioz
             selectedCell = cell;
             hasSelectedObject = TryResolveObjectAtCell(cell, out selectedObjectAnchorCell, out PlacedObject selectedObject);
             if (cursor != null)
-                cursor.transform.position = CellToWorld(cell) + new Vector3(0f, 0.035f, 0f);
+                cursor.transform.position = CellToWorld(cell)
+                    + new Vector3(0f, activeConstructionFloor * ConstructionFloorHeight + 0.035f, 0f);
 
             UpdateSelectedObjectFrame(selectedObjectAnchorCell, selectedObject);
         }
@@ -5947,6 +7524,22 @@ namespace Dynasty.Legacy.Symbioz
                 && aAnchor.x + aSize.x > bAnchor.x
                 && aAnchor.y < bAnchor.y + bSize.y
                 && aAnchor.y + aSize.y > bAnchor.y;
+        }
+
+        private static bool CanReplaceObjectKind(ObjectKind existingKind, ObjectKind nextKind)
+        {
+            if (existingKind == nextKind)
+                return true;
+
+            if (existingKind == ObjectKind.BuildPlot && nextKind == ObjectKind.Foundation)
+                return true;
+
+            return IsModularConstructionKind(existingKind) && IsModularConstructionKind(nextKind);
+        }
+
+        private static bool IsModularConstructionKind(ObjectKind kind)
+        {
+            return IsConstructionBaseKind(kind);
         }
 
         private static Vector2Int GetObjectFootprintCells(ObjectKind kind)
@@ -6033,7 +7626,9 @@ namespace Dynasty.Legacy.Symbioz
 
             Vector2Int size = GetObjectFootprintCells(placed.Kind);
             Vector3 centerOffset = new Vector3((size.x - 1) * 0.5f, 0f, (size.y - 1) * 0.5f);
-            selectedObjectFrame.transform.position = CellToWorld(anchorCell) + centerOffset + new Vector3(0f, 0.052f, 0f);
+            selectedObjectFrame.transform.position = CellToWorld(anchorCell)
+                + centerOffset
+                + new Vector3(0f, activeConstructionFloor * ConstructionFloorHeight + 0.052f, 0f);
             ConfigureFootprintFrame(selectedObjectFrameLines, size, new Color(1f, 0.85f, 0.28f, 0.92f));
             selectedObjectFrame.SetActive(true);
         }
@@ -6193,64 +7788,64 @@ namespace Dynasty.Legacy.Symbioz
             {
                 float zoom = worldCamera != null ? worldCamera.orthographicSize : 0f;
                 int objectCount = placedObjects != null ? placedObjects.Count : 0;
-                statsText.text = $"{GetLocationName(currentLocation)}  |  TIME {worldTimeLabel} {worldDayPhase}  |  MAP {GridSize} x {GridSize}  |  ZOOM {zoom:0.0}  |  MODE {selectedTool}  |  OBJECTS {objectCount}";
+                statsText.text = $"{GetLocationDisplayName(currentLocation)}  |  ЭТАЖ {activeConstructionFloor + 1}  |  ВРЕМЯ {worldTimeLabel} {worldDayPhase}  |  КАРТА {GridSize} x {GridSize}  |  МАСШТАБ {zoom:0.0}  |  РЕЖИМ {GetBuildToolDisplayName(selectedTool)}  |  ОБЪЕКТЫ {objectCount}";
             }
 
             if (commandText != null)
             {
                 commandText.text = isEditingNote
-                    ? "Sign: type a note or command: wall, road, repair, plot, delete."
-                    : "Tap selects cell  |  Hold cell opens actions  |  Build carousel -> OK/X  |  Two fingers move  |  U delete";
+                    ? "Табличка: фундамент, пол, стена, дверь, проход, лестница или удалить."
+                    : "1 Фундамент  |  2 Пол  |  3 Стена  |  4 Дверь  |  5 Проход  |  6 Лестница  |  R Поворот  |  U Удалить";
             }
 
             if (selectionText != null)
             {
                 string selectedObject = ResolveSelectedObjectLabel();
                 selectionText.text =
-                    $"Selected\n" +
-                    $"Cell: {selectedCell.x:000}:{selectedCell.y:000}\n" +
-                    $"Tool: {selectedTool}\n" +
-                    $"Object: {selectedObject}" +
-                    (hasPendingBuildKind ? $"\nPending: {GetObjectDisplayName(pendingBuildKind)}" : string.Empty);
+                    $"Выбрано\n" +
+                    $"Клетка: {selectedCell.x:000}:{selectedCell.y:000}\n" +
+                    $"Инструмент: {GetBuildToolDisplayName(selectedTool)}\n" +
+                    $"Объект: {selectedObject}" +
+                    (hasPendingBuildKind ? $"\nОжидает постройки: {GetObjectDisplayName(pendingBuildKind)}" : string.Empty);
             }
 
             if (detailText != null)
             {
-                string state = hasMoveTarget ? "Moving" : "Idle";
+                string state = hasMoveTarget ? "Движется" : "Бездействует";
                 detailText.text =
-                    $"Architect pawn\n" +
-                    $"Name: {localDisplayName ?? "Architect-001"}\n" +
-                    $"Hanedan: {localDynastyName ?? "BlackYang"}\n" +
-                    $"Age: {Mathf.Max(0, localPlayerAge)}\n" +
-                    $"State: {state}\n" +
-                    $"Cell: {pawnCell.x:000}:{pawnCell.y:000}\n" +
-                    $"Target: {targetCell.x:000}:{targetCell.y:000}\n" +
-                    $"Online seen: {remotePawns.Count}\n" +
-                    $"Selected: {selectedCell.x:000}:{selectedCell.y:000}\n\n" +
-                    $"Survival\n" +
-                    $"HP: {pawnHp:0}/{100}\n" +
-                    $"Satiety: {pawnSatiety:0}/{SatietyMax:0}\n" +
-                    $"Carry: {carriedWeight:0.0}/{CarryWeightMax:0} kg\n" +
-                    $"Berries: {carriedBerries}\n\n" +
-                    $"Location\n" +
-                    $"{GetLocationName(currentLocation)}\n" +
-                    $"World time: {worldTimeLabel} {worldDayPhase}\n" +
-                    $"Door: {GetDoorLabel()}\n\n" +
-                    $"Creator tools\n" +
-                    $"11: wall on selected cell\n" +
-                    $"22: road on selected cell\n" +
-                    $"33: sign or blueprint command\n" +
-                    $"44: wooden repair planks\n" +
-                    $"55: reserve build square\n" +
-                    $"66: sleeping bag; two side by side become tent\n" +
-                    $"T+1: 6x4 community storage\n" +
-                    $"T+2: 6x4 slum trade center\n" +
-                    $"U: delete selected object";
+                    $"Персонаж-архитектор\n" +
+                    $"Имя: {localDisplayName ?? "Архитектор-001"}\n" +
+                    $"Династия: {localDynastyName ?? "BlackYang"}\n" +
+                    $"Возраст: {Mathf.Max(0, localPlayerAge)}\n" +
+                    $"Состояние: {state}\n" +
+                    $"Клетка: {pawnCell.x:000}:{pawnCell.y:000}\n" +
+                    $"Цель: {targetCell.x:000}:{targetCell.y:000}\n" +
+                    $"Игроков рядом: {remotePawns.Count}\n" +
+                    $"Выбрано: {selectedCell.x:000}:{selectedCell.y:000}\n\n" +
+                    $"Выживание\n" +
+                    $"Здоровье: {pawnHp:0}/{100}\n" +
+                    $"Сытость: {pawnSatiety:0}/{SatietyMax:0}\n" +
+                    $"Груз: {carriedWeight:0.0}/{CarryWeightMax:0} кг\n" +
+                    $"Ягоды: {carriedBerries}\n\n" +
+                    $"Локация\n" +
+                    $"{GetLocationDisplayName(currentLocation)}\n" +
+                    $"Мировое время: {worldTimeLabel} {worldDayPhase}\n" +
+                    $"Переход: {GetDoorLabel()}\n\n" +
+                    $"Инструменты строительства\n" +
+                    $"11: стена в выбранной клетке\n" +
+                    $"22: дорога в выбранной клетке\n" +
+                    $"33: табличка или команда чертежа\n" +
+                    $"44: деревянный ремонтный настил\n" +
+                    $"55: зарезервировать участок\n" +
+                    $"66: спальник; два соседних образуют палатку\n" +
+                    $"T+1: общий склад 6x4\n" +
+                    $"T+2: торговый центр трущоб 6x4\n" +
+                    $"U: удалить выбранный объект";
             }
 
             if (runtimeLogText != null)
             {
-                runtimeLogText.text = "Runtime log\n" + SymbiozRuntimeLog.GetRecentText();
+                runtimeLogText.text = "Журнал выполнения\n" + SymbiozRuntimeLog.GetRecentText();
             }
 
             if (materiaText != null)
@@ -6258,33 +7853,33 @@ namespace Dynasty.Legacy.Symbioz
                 int players = CountPlayersOnCurrentLocation();
                 int targetBushes = Mathf.Max(MateriaBerryBushesPerPlayer, players * MateriaBerryBushesPerPlayer);
                 int targetTrees = Mathf.Max(MateriaTreeMinimum, players * MateriaTreesPerPlayer);
-                string selectedMateria = "Selected resource: none";
-                string rangeStatus = "move closer";
+                string selectedMateria = "Ресурс не выбран";
+                string rangeStatus = "подойдите ближе";
                 if (TryResolveObjectAtCell(selectedCell, out Vector2Int selectedAnchor, out PlacedObject selected) && selected != null)
                 {
                     selectedMateria = selected.Kind switch
                     {
-                        ObjectKind.BerryBush => $"Selected bush: {ParseBerryBushBerries(selected.Note)}/{BerryBushMaxBerries} berries",
-                        ObjectKind.Tree => $"Selected tree: {ParseTreeWood(selected.Note)} logs",
-                        ObjectKind.StoneQuarry => "Selected worksite: stone quarry",
-                        ObjectKind.Sawmill => "Selected worksite: sawmill",
-                        _ => "Selected resource: none"
+                        ObjectKind.BerryBush => $"Выбран куст: {ParseBerryBushBerries(selected.Note)}/{BerryBushMaxBerries} ягод",
+                        ObjectKind.Tree => $"Выбрано дерево: {ParseTreeWood(selected.Note)} брёвен",
+                        ObjectKind.StoneQuarry => "Выбрано рабочее место: каменоломня",
+                        ObjectKind.Sawmill => "Выбрано рабочее место: лесопилка",
+                        _ => "Ресурс не выбран"
                     };
-                    rangeStatus = IsObjectInInteractRange(selectedAnchor, selected.Kind) ? "ready" : "move closer";
+                    rangeStatus = IsObjectInInteractRange(selectedAnchor, selected.Kind) ? "готово" : "подойдите ближе";
                 }
 
                 string chopStatus = hasActiveTreeChop
-                    ? $"Chop: {Mathf.Max(0f, activeTreeChopFinishTime - Time.unscaledTime):0}s"
-                    : "Chop: idle";
+                    ? $"Рубка: {Mathf.Max(0f, activeTreeChopFinishTime - Time.unscaledTime):0} с"
+                    : "Рубка: не выполняется";
                 string workStatus = isResourceWorking
-                    ? $"Work: {GetObjectDisplayName(activeResourceKind)} next +1 in {Mathf.Max(0f, nextResourceWorkTickTime - Time.unscaledTime):0}s"
-                    : "Work: idle";
+                    ? $"Работа: {GetObjectDisplayName(activeResourceKind)}, +1 через {Mathf.Max(0f, nextResourceWorkTickTime - Time.unscaledTime):0} с"
+                    : "Работа: не выполняется";
                 materiaText.text =
-                    $"Materia generator\n" +
-                    $"Players: {players}  Bushes: {CountBerryBushesWithFood()}/{targetBushes}  Trees: {CountResourceTrees()}/{targetTrees}\n" +
-                    $"Bag: stone {carriedStone}  wood {carriedWood}  berries {carriedBerries}\n" +
+                    $"Генератор Материи\n" +
+                    $"Игроки: {players}  Кусты: {CountBerryBushesWithFood()}/{targetBushes}  Деревья: {CountResourceTrees()}/{targetTrees}\n" +
+                    $"Рюкзак: камень {carriedStone}  древесина {carriedWood}  ягоды {carriedBerries}\n" +
                     $"{selectedMateria}\n" +
-                    $"{chopStatus}  {workStatus}  Range: {rangeStatus}";
+                    $"{chopStatus}  {workStatus}  Дистанция: {rangeStatus}";
             }
         }
 
@@ -6296,7 +7891,10 @@ namespace Dynasty.Legacy.Symbioz
             LocationId fromLocation = currentLocation;
             Vector2Int triggerCell = pawnCell;
             currentLocation = GetTransitionTargetForCell(currentLocation, triggerCell);
-            placedObjects = placedObjectsByLocation[currentLocation];
+            SymbiozNetworkPawn.SetLocalWorldLocation((int)currentLocation);
+            activeConstructionFloor = 0;
+            cameraFloorFocusHeight = 0f;
+            BindActiveFloorObjects();
 
             DestroyChildren(objectsRoot);
             DestroyChildren(doorsRoot);
@@ -6521,30 +8119,31 @@ namespace Dynasty.Legacy.Symbioz
             if (placedObjects != null && placedObjects.TryGetValue(selectedCell, out PlacedObject placed))
             {
                 if (placed.Kind == ObjectKind.Sign && !string.IsNullOrWhiteSpace(placed.Note))
-                    return $"Sign: {placed.Note}";
+                    return $"Табличка: {placed.Note}";
 
                 if (placed.Kind == ObjectKind.BerryBush)
-                    return $"Berry bush: {ParseBerryBushBerries(placed.Note)}/{BerryBushMaxBerries}";
+                    return $"Ягодный куст: {ParseBerryBushBerries(placed.Note)}/{BerryBushMaxBerries}";
 
                 if (placed.Kind == ObjectKind.Tree)
-                    return $"Tree: {ParseTreeWood(placed.Note)} logs";
+                    return $"Дерево: {ParseTreeWood(placed.Note)} брёвен";
 
                 if (placed.Kind == ObjectKind.SleepingBag && TryParseSleeperProfile(placed.Note, out PlayerSleeperProfile profile))
-                    return $"Sleeper: {SafeStatusValue(profile.Nick)} / {SafeStatusValue(profile.Dynasty)}";
+                    return $"Спальник: {SafeStatusValue(profile.Nick)} / {SafeStatusValue(profile.Dynasty)}";
 
-                return placed.Kind.ToString();
+                return GetObjectDisplayName(placed.Kind);
             }
 
-            return "empty soil";
+            return "свободная земля";
         }
 
         private void ReturnToMain()
         {
-            SceneManager.LoadScene("Main");
+            SceneManager.LoadScene("DynastyLegacy");
         }
 
         private void RebuildPlacedObjectsForCurrentLocation()
         {
+            NormalizeLoadedStairEndpointWalls();
             var snapshots = new List<ObjectSnapshot>(placedObjects.Count);
             foreach (KeyValuePair<Vector2Int, PlacedObject> pair in placedObjects)
             {
@@ -6553,7 +8152,10 @@ namespace Dynasty.Legacy.Symbioz
             }
 
             placedObjects = new Dictionary<Vector2Int, PlacedObject>();
-            placedObjectsByLocation[currentLocation] = placedObjects;
+            if (activeConstructionFloor == 0)
+                placedObjectsByLocation[currentLocation] = placedObjects;
+            else
+                upperPlacedObjectsByLocation[currentLocation] = placedObjects;
 
             for (int i = 0; i < snapshots.Count; i++)
             {
@@ -6564,14 +8166,69 @@ namespace Dynasty.Legacy.Symbioz
                         ? CreateBerryBushObject(snapshot.Cell, ParseBerryBushBerries(snapshot.Note))
                         : snapshot.Kind == ObjectKind.Tree
                             ? CreateTreeObject(snapshot.Cell, ParseTreeVariant(snapshot.Note), ParseTreeWood(snapshot.Note))
-                            : CreateBlockObject(snapshot.Cell, snapshot.Kind);
+                            : CreateBlockObject(snapshot.Cell, snapshot.Kind, snapshot.Note);
                 placed.Note = snapshot.Note ?? string.Empty;
                 UpdateSignLabel(placed);
                 UpdateSleepingBagStatusLabel(placed);
                 placedObjects[snapshot.Cell] = placed;
             }
 
+            if (activeConstructionFloor > 0)
+            {
+                Dictionary<Vector2Int, PlacedObject> lowerFloor = GetFloorObjects(currentLocation, activeConstructionFloor - 1);
+                foreach (KeyValuePair<Vector2Int, PlacedObject> pair in lowerFloor)
+                {
+                    if (pair.Value == null || pair.Value.Kind != ObjectKind.Stairs)
+                        continue;
+
+                    CreateStairsModule(
+                        pair.Key,
+                        ParseConstructionRotationNoAlloc(pair.Value.Note),
+                        pair.Value.Note);
+                }
+            }
+
             RefreshAllConnectedBuildTiles();
+        }
+
+        private void NormalizeLoadedStairEndpointWalls()
+        {
+            if (placedObjects == null || placedObjects.Count == 0)
+                return;
+
+            var stairs = new List<KeyValuePair<Vector2Int, PlacedObject>>();
+            foreach (KeyValuePair<Vector2Int, PlacedObject> pair in placedObjects)
+            {
+                if (pair.Value != null && pair.Value.Kind == ObjectKind.Stairs)
+                    stairs.Add(pair);
+            }
+
+            for (int i = 0; i < stairs.Count; i++)
+            {
+                Vector2Int stairCell = stairs[i].Key;
+                int upperEdge = ParseConstructionRotationNoAlloc(stairs[i].Value.Note);
+                for (int endpointIndex = 0; endpointIndex < 2; endpointIndex++)
+                {
+                    int stairEdge = endpointIndex == 0 ? upperEdge : (upperEdge + 2) % 4;
+                    Vector2Int neighborCell = stairEdge switch
+                    {
+                        0 => stairCell + Vector2Int.up,
+                        1 => stairCell + Vector2Int.right,
+                        2 => stairCell + Vector2Int.down,
+                        _ => stairCell + Vector2Int.left
+                    };
+                    int neighborEdge = (stairEdge + 2) % 4;
+                    if (!placedObjects.TryGetValue(neighborCell, out PlacedObject neighbor)
+                        || neighbor == null
+                        || !IsConstructionBaseKind(neighbor.Kind)
+                        || GetConstructionEdgeToken(neighbor.Note, neighborEdge) != "wall")
+                    {
+                        continue;
+                    }
+
+                    neighbor.Note = SetConstructionEdge(neighbor.Note, neighborEdge, ObjectKind.Passage);
+                }
+            }
         }
 
         private void SavePersistentWorld()
@@ -6619,7 +8276,7 @@ namespace Dynasty.Legacy.Symbioz
         {
             var save = new WorldSaveData
             {
-                version = 1,
+                version = 2,
                 currentLocation = currentLocation.ToString()
             };
 
@@ -6637,6 +8294,23 @@ namespace Dynasty.Legacy.Symbioz
 
                     locationSave.objects.Add(new ObjectSaveData
                     {
+                        floor = 0,
+                        x = pair.Key.x,
+                        y = pair.Key.y,
+                        kind = pair.Value.Kind.ToString(),
+                        note = pair.Value.Note ?? string.Empty
+                    });
+                }
+
+                Dictionary<Vector2Int, PlacedObject> upperObjects = GetFloorObjects(location.Key, 1);
+                foreach (KeyValuePair<Vector2Int, PlacedObject> pair in upperObjects)
+                {
+                    if (pair.Value == null)
+                        continue;
+
+                    locationSave.objects.Add(new ObjectSaveData
+                    {
+                        floor = 1,
                         x = pair.Key.x,
                         y = pair.Key.y,
                         kind = pair.Value.Kind.ToString(),
@@ -6685,6 +8359,11 @@ namespace Dynasty.Legacy.Symbioz
                 if (locationObjects != null)
                     count += locationObjects.Count;
             }
+            foreach (Dictionary<Vector2Int, PlacedObject> locationObjects in upperPlacedObjectsByLocation.Values)
+            {
+                if (locationObjects != null)
+                    count += locationObjects.Count;
+            }
 
             return count;
         }
@@ -6719,13 +8398,12 @@ namespace Dynasty.Legacy.Symbioz
 
             foreach (Dictionary<Vector2Int, PlacedObject> locationObjects in placedObjectsByLocation.Values)
                 locationObjects.Clear();
+            foreach (Dictionary<Vector2Int, PlacedObject> locationObjects in upperPlacedObjectsByLocation.Values)
+                locationObjects.Clear();
 
             foreach (LocationSaveData locationSave in save.locations)
             {
                 if (locationSave == null || !Enum.TryParse(locationSave.id, out LocationId locationId))
-                    continue;
-
-                if (!placedObjectsByLocation.TryGetValue(locationId, out Dictionary<Vector2Int, PlacedObject> locationObjects))
                     continue;
 
                 if (locationSave.objects == null)
@@ -6740,6 +8418,10 @@ namespace Dynasty.Legacy.Symbioz
                     if (IsPortalReservedCell(cell, locationId))
                         continue;
 
+                    int floor = save.version >= 2 ? objectSave.floor : 0;
+                    if (floor < 0 || floor > 1)
+                        continue;
+                    Dictionary<Vector2Int, PlacedObject> locationObjects = GetFloorObjects(locationId, floor);
                     locationObjects[cell] = new PlacedObject
                     {
                         Kind = kind,
@@ -6760,7 +8442,7 @@ namespace Dynasty.Legacy.Symbioz
             }
 
             EnsureAllLocationDefaults();
-            placedObjects = placedObjectsByLocation[currentLocation];
+            BindActiveFloorObjects();
 
             if (rebuildScene && objectsRoot != null && doorsRoot != null)
             {
@@ -7153,12 +8835,13 @@ namespace Dynasty.Legacy.Symbioz
             var root = new GameObject("RemoteArchitect_" + SanitizeFileSuffix(playerData.clientId));
             root.transform.SetParent(playersRoot != null ? playersRoot : worldRoot, false);
             root.transform.position = ClampPawnPosition(new Vector3(playerData.x, 0.08f, playerData.z));
+            CreatePawnShadow(root.transform, "RemoteArchitectGroundShadow");
 
             GameObject sprite = new GameObject("RemoteArchitectSprite", typeof(MeshFilter), typeof(MeshRenderer));
             sprite.transform.SetParent(root.transform, false);
-            sprite.transform.localPosition = new Vector3(0f, 0.13f, 0.07f);
+            sprite.transform.localPosition = new Vector3(0f, -PawnGroundYOffset + 0.015f, 0.07f);
             MeshFilter spriteMeshFilter = sprite.GetComponent<MeshFilter>();
-            spriteMeshFilter.sharedMesh = CreatePawnQuadMesh("RemoteArchitectSprite_Mesh", ResolvePawnUv(3, 0, false));
+            spriteMeshFilter.sharedMesh = GetOrCreatePawnAnimationMesh(3, PawnIdleFrameIndex, false);
             MeshRenderer spriteRenderer = sprite.GetComponent<MeshRenderer>();
             spriteRenderer.sharedMaterial = pawnIdleMaterial != null
                 ? pawnIdleMaterial
@@ -7190,7 +8873,7 @@ namespace Dynasty.Legacy.Symbioz
                 LastFacingView = 0,
                 LastFacingFlipX = false,
                 ViewIndex = 3,
-                ViewFrame = 0,
+                ViewFrame = PawnIdleFrameIndex,
                 ViewFlipX = false,
                 LastNetworkMoving = playerData.moving,
                 LastNetworkSequence = Math.Max(0, playerData.sequence),
@@ -7202,7 +8885,7 @@ namespace Dynasty.Legacy.Symbioz
 
         private static string FormatRemotePawnLabel(PlayerPresenceData playerData)
         {
-            string name = string.IsNullOrWhiteSpace(playerData.displayName) ? "Architect" : playerData.displayName;
+            string name = string.IsNullOrWhiteSpace(playerData.displayName) ? "Архитектор" : playerData.displayName;
             return string.IsNullOrWhiteSpace(playerData.dynasty) ? name : $"{name}\n{playerData.dynasty}";
         }
 
@@ -7338,6 +9021,7 @@ namespace Dynasty.Legacy.Symbioz
             {
                 nextView = ResolveIdleViewForFacing(remotePawn.LastFacingView);
                 nextFlip = false;
+                nextFrame = PawnIdleFrameIndex;
                 remotePawn.AnimationFrame = 0;
                 remotePawn.AnimationTimer = 0f;
             }
@@ -7351,9 +9035,7 @@ namespace Dynasty.Legacy.Symbioz
             remotePawn.ViewFrame = nextFrame;
             remotePawn.ViewFlipX = nextFlip;
             remotePawn.ViewUsesIdleMaterial = nextUsesIdleMaterial;
-            remotePawn.SpriteMeshFilter.sharedMesh = CreatePawnQuadMesh(
-                $"RemoteArchitectSprite_Mesh_{nextView}_{nextFrame}_{nextFlip}",
-                ResolvePawnUv(nextView, nextFrame, nextFlip));
+            remotePawn.SpriteMeshFilter.sharedMesh = GetOrCreatePawnAnimationMesh(nextView, nextFrame, nextFlip);
         }
 
         private void ApplyRemotePawnAnimationMaterial(RemotePawn remotePawn, bool idle)
@@ -7573,21 +9255,21 @@ namespace Dynasty.Legacy.Symbioz
                 return;
 
             playerStatusText.text =
-                $"Nick: {SafeStatusValue(profile.Nick)}\n" +
-                $"Hanedan: {SafeStatusValue(profile.Dynasty)}\n" +
-                $"Age: {Mathf.Max(0, profile.Age)}\n" +
-                $"Client ID: {SafeStatusValue(profile.ClientId)}\n\n" +
-                $"Status\n" +
-                $"State: Offline / resting\n" +
-                $"Last seen: {SafeStatusValue(profile.LastSeen)}\n" +
-                $"Location: {SafeStatusValue(profile.Location)}\n" +
-                $"Cell: {profile.CellX:000}:{profile.CellY:000}\n\n" +
-                $"Survival\n" +
-                $"HP: {profile.Hp:0}/{100}\n" +
-                $"Satiety: {profile.Satiety:0}/{SatietyMax:0}\n" +
-                $"Carry weight: {profile.CarryWeight:0.0}/{CarryWeightMax:0} kg\n" +
-                $"Berries: {profile.Berries}\n\n" +
-                $"This sleeping bag remains in the shared server world after the player leaves.";
+                $"Имя: {SafeStatusValue(profile.Nick)}\n" +
+                $"Династия: {SafeStatusValue(profile.Dynasty)}\n" +
+                $"Возраст: {Mathf.Max(0, profile.Age)}\n" +
+                $"ID клиента: {SafeStatusValue(profile.ClientId)}\n\n" +
+                $"Статус\n" +
+                $"Состояние: не в сети / отдыхает\n" +
+                $"Последний вход: {SafeStatusValue(profile.LastSeen)}\n" +
+                $"Локация: {GetLocationDisplayName(profile.Location)}\n" +
+                $"Клетка: {profile.CellX:000}:{profile.CellY:000}\n\n" +
+                $"Выживание\n" +
+                $"Здоровье: {profile.Hp:0}/{100}\n" +
+                $"Сытость: {profile.Satiety:0}/{SatietyMax:0}\n" +
+                $"Вес груза: {profile.CarryWeight:0.0}/{CarryWeightMax:0} кг\n" +
+                $"Ягоды: {profile.Berries}\n\n" +
+                $"Этот спальник остаётся в общем серверном мире после выхода игрока.";
 
             playerStatusPanel.gameObject.SetActive(true);
             SymbiozRuntimeLog.Write("PROFILE", $"Opened sleeper status nick={profile.Nick} client={profile.ClientId}");
@@ -7701,7 +9383,7 @@ namespace Dynasty.Legacy.Symbioz
 
         private static string SafeStatusValue(string value)
         {
-            return string.IsNullOrWhiteSpace(value) ? "Unknown" : value;
+            return string.IsNullOrWhiteSpace(value) ? "Неизвестно" : value;
         }
 
         private void LoadResourceInventory()
@@ -7963,11 +9645,41 @@ namespace Dynasty.Legacy.Symbioz
             };
         }
 
+        private static string GetLocationDisplayName(LocationId location)
+        {
+            return location switch
+            {
+                LocationId.FirstSoil => "Трущобы",
+                LocationId.ReturnYard => "Элизиум",
+                LocationId.CityGate => "Городские ворота",
+                LocationId.CityCenter => "Центр города",
+                _ => "Неизвестная локация"
+            };
+        }
+
+        private static string GetLocationDisplayName(string storedLocation)
+        {
+            if (string.Equals(storedLocation, FirstLocationName, StringComparison.OrdinalIgnoreCase))
+                return GetLocationDisplayName(LocationId.FirstSoil);
+            if (string.Equals(storedLocation, SecondLocationName, StringComparison.OrdinalIgnoreCase))
+                return GetLocationDisplayName(LocationId.ReturnYard);
+            if (string.Equals(storedLocation, ThirdLocationName, StringComparison.OrdinalIgnoreCase))
+                return GetLocationDisplayName(LocationId.CityGate);
+            if (string.Equals(storedLocation, FourthLocationName, StringComparison.OrdinalIgnoreCase))
+                return GetLocationDisplayName(LocationId.CityCenter);
+            return SafeStatusValue(storedLocation);
+        }
+
         private string GetDoorLabel()
         {
             return IsCityGateLocation(currentLocation)
-                ? $"Gate to {GetOppositeLocationName(selectedCell)}"
-                : $"Portal to {GetOppositeLocationName(selectedCell)}";
+                ? $"Ворота в локацию «{GetOppositeLocationDisplayName(selectedCell)}»"
+                : $"Портал в локацию «{GetOppositeLocationDisplayName(selectedCell)}»";
+        }
+
+        private string GetOppositeLocationDisplayName(Vector2Int triggerCell)
+        {
+            return GetLocationDisplayName(GetTransitionTargetForCell(currentLocation, triggerCell));
         }
 
         private string GetOppositeLocationName()
@@ -8041,7 +9753,7 @@ namespace Dynasty.Legacy.Symbioz
         private Vector3 ScreenToGround(Vector2 screen)
         {
             Ray ray = worldCamera.ScreenPointToRay(screen);
-            Plane ground = new Plane(Vector3.up, Vector3.zero);
+            Plane ground = new Plane(Vector3.up, new Vector3(0f, cameraFloorFocusHeight, 0f));
             if (ground.Raycast(ray, out float distance))
                 return ray.GetPoint(distance);
 
@@ -8053,20 +9765,20 @@ namespace Dynasty.Legacy.Symbioz
             return Quaternion.Euler(IsoCameraPitch, IsoCameraYaw, 0f);
         }
 
-        private static Vector3 CameraPositionForFocus(Vector3 focus)
+        private Vector3 CameraPositionForFocus(Vector3 focus)
         {
-            Vector3 flatFocus = new Vector3(focus.x, 0f, focus.z);
-            return flatFocus - IsoCameraRotation() * Vector3.forward * IsoCameraDistance;
+            Vector3 floorFocus = new Vector3(focus.x, cameraFloorFocusHeight, focus.z);
+            return floorFocus - IsoCameraRotation() * Vector3.forward * IsoCameraDistance;
         }
 
-        private static Vector3 CameraFocusFromPosition(Vector3 cameraPosition)
+        private Vector3 CameraFocusFromPosition(Vector3 cameraPosition)
         {
             Ray ray = new Ray(cameraPosition, IsoCameraRotation() * Vector3.forward);
-            Plane ground = new Plane(Vector3.up, Vector3.zero);
+            Plane ground = new Plane(Vector3.up, new Vector3(0f, cameraFloorFocusHeight, 0f));
             if (ground.Raycast(ray, out float distance))
                 return ray.GetPoint(distance);
 
-            return new Vector3(cameraPosition.x, 0f, cameraPosition.z);
+            return new Vector3(cameraPosition.x, cameraFloorFocusHeight, cameraPosition.z);
         }
 
         private Vector3 CellToWorld(Vector2Int cell)
@@ -8093,7 +9805,7 @@ namespace Dynasty.Legacy.Symbioz
             float half = GridSize * CellSize * 0.5f;
             position.x = Mathf.Clamp(position.x, -half + 0.5f, half - 0.5f);
             position.z = Mathf.Clamp(position.z, -half + 0.5f, half - 0.5f);
-            position.y = 0.08f;
+            position.y = PawnGroundYOffset + activeConstructionFloor * ConstructionFloorHeight;
             return position;
         }
 

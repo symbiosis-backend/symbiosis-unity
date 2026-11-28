@@ -182,6 +182,12 @@ namespace FishNet.Managing.Transporting
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         internal void SendToClient(byte channelId, ArraySegment<byte> segment, NetworkConnection connection, bool splitLargeMessages = true)
         {
+            SendToClient(channelId, segment, connection, splitLargeMessages, forceNewBuffer: false);
+        }
+
+        internal void SendToClient(byte channelId, ArraySegment<byte> segment, NetworkConnection connection,
+            bool splitLargeMessages, bool forceNewBuffer)
+        {
             if (connection == null)
                 return;
 
@@ -190,7 +196,7 @@ namespace FishNet.Managing.Transporting
                 SendSplitData(connection, ref segment, requiredMessages, maxMessageSize);
             //Split not needed.
             else
-                connection.SendToClient(channelId, segment);
+                connection.SendToClient(channelId, segment, forceNewBuffer);
         }
 
         /// <summary>

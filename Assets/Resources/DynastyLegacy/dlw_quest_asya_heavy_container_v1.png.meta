@@ -1,0 +1,871 @@
+fileFormatVersion: 2
+guid: 4ea5d57eef1e4284f88dc1daf75530bf
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1590349700540740193
+    second: dlw_quest_asya_heavy_container_v1_0
+  - first:
+      213: 1108106347386171876
+    second: dlw_quest_asya_heavy_container_v1_1
+  - first:
+      213: -1513417381514874935
+    second: dlw_quest_asya_heavy_container_v1_2
+  - first:
+      213: -7868471621772322231
+    second: dlw_quest_asya_heavy_container_v1_3
+  - first:
+      213: 2472461190935325746
+    second: dlw_quest_asya_heavy_container_v1_4
+  - first:
+      213: -8243572881266557056
+    second: dlw_quest_asya_heavy_container_v1_5
+  - first:
+      213: 8423448782078836477
+    second: dlw_quest_asya_heavy_container_v1_6
+  - first:
+      213: -4204609790686531179
+    second: dlw_quest_asya_heavy_container_v1_7
+  - first:
+      213: -7127695823500874588
+    second: dlw_quest_asya_heavy_container_v1_8
+  - first:
+      213: 1917604394691131176
+    second: dlw_quest_asya_heavy_container_v1_9
+  - first:
+      213: -5489175417777334847
+    second: dlw_quest_asya_heavy_container_v1_10
+  - first:
+      213: 6561704780593833799
+    second: dlw_quest_asya_heavy_container_v1_11
+  - first:
+      213: -1681778454720600613
+    second: dlw_quest_asya_heavy_container_v1_12
+  - first:
+      213: -2014616227041444631
+    second: dlw_quest_asya_heavy_container_v1_13
+  - first:
+      213: 2050129359654338161
+    second: dlw_quest_asya_heavy_container_v1_14
+  - first:
+      213: -8648733891059447368
+    second: dlw_quest_asya_heavy_container_v1_15
+  - first:
+      213: 1299574114689206889
+    second: dlw_quest_asya_heavy_container_v1_16
+  - first:
+      213: 7789266014483548487
+    second: dlw_quest_asya_heavy_container_v1_17
+  - first:
+      213: -1584734095882456036
+    second: dlw_quest_asya_heavy_container_v1_18
+  - first:
+      213: 4165486346693927639
+    second: dlw_quest_asya_heavy_container_v1_19
+  - first:
+      213: 3486028140387489110
+    second: dlw_quest_asya_heavy_container_v1_20
+  - first:
+      213: 6159943440362524006
+    second: dlw_quest_asya_heavy_container_v1_21
+  - first:
+      213: -9152914320762893818
+    second: dlw_quest_asya_heavy_container_v1_22
+  - first:
+      213: -2856886879546630388
+    second: dlw_quest_asya_heavy_container_v1_23
+  - first:
+      213: -1458297594171851498
+    second: dlw_quest_asya_heavy_container_v1_24
+  - first:
+      213: 2583651472644391251
+    second: dlw_quest_asya_heavy_container_v1_25
+  - first:
+      213: 851752982197511844
+    second: dlw_quest_asya_heavy_container_v1_26
+  - first:
+      213: 7245554791672132475
+    second: dlw_quest_asya_heavy_container_v1_27
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: dlw_quest_asya_heavy_container_v1_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1197
+        width: 63
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 162316960ae021610800000000000000
+      internalID: 1590349700540740193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dlw_quest_asya_heavy_container_v1_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1254
+        height: 1234
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e1fe491ad8c06f00800000000000000
+      internalID: 1108106347386171876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dlw_quest_asya_heavy_container_v1_2
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 1217
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cf67e1f8e24ffae0800000000000000
+      internalID: -1513417381514874935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dlw_quest_asya_heavy_container_v1_3
+      rect:
+        serializedVersion: 2
+        x: 577
+        y: 1205
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94ad40bbfb29dc290800000000000000
+      internalID: -7868471621772322231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dlw_quest_asya_heavy_container_v1_4
+      rect:
+        serializedVersion: 2
+        x: 852
+        y: 1221
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23ca3ae7a52ff4220800000000000000
+      internalID: 2472461190935325746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dlw_quest_asya_heavy_container_v1_5
+      rect:
+        serializedVersion: 2
+        x: 922
+        y: 1228
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08f301c0422f89d80800000000000000
+      internalID: -8243572881266557056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dlw_quest_asya_heavy_container_v1_6
+      rect:
+        serializedVersion: 2
+        x: 1174
+        y: 1116
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfe7187b90a16e470800000000000000
+      internalID: 8423448782078836477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dlw_quest_asya_heavy_container_v1_7
+      rect:
+        serializedVersion: 2
+        x: 1190
+        y: 980
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 591fffe1ca936a5c0800000000000000
+      internalID: -4204609790686531179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dlw_quest_asya_heavy_container_v1_8
+      rect:
+        serializedVersion: 2
+        x: 1183
+        y: 942
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ace135a966551d90800000000000000
+      internalID: -7127695823500874588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dlw_quest_asya_heavy_container_v1_9
+      rect:
+        serializedVersion: 2
+        x: 1206
+        y: 529
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 827fa4d7903bc9a10800000000000000
+      internalID: 1917604394691131176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dlw_quest_asya_heavy_container_v1_10
+      rect:
+        serializedVersion: 2
+        x: 1204
+        y: 409
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c553995a0882d3b0800000000000000
+      internalID: -5489175417777334847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dlw_quest_asya_heavy_container_v1_11
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 208
+        width: 19
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74727488bbbdf0b50800000000000000
+      internalID: 6561704780593833799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dlw_quest_asya_heavy_container_v1_12
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 176
+        width: 21
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd52977e76f19a8e0800000000000000
+      internalID: -1681778454720600613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dlw_quest_asya_heavy_container_v1_13
+      rect:
+        serializedVersion: 2
+        x: 1181
+        y: 166
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ecf4742735aa04e0800000000000000
+      internalID: -2014616227041444631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dlw_quest_asya_heavy_container_v1_14
+      rect:
+        serializedVersion: 2
+        x: 1173
+        y: 134
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17ebbc16ac5837c10800000000000000
+      internalID: 2050129359654338161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dlw_quest_asya_heavy_container_v1_15
+      rect:
+        serializedVersion: 2
+        x: 1190
+        y: 113
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b9058a595689f780800000000000000
+      internalID: -8648733891059447368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dlw_quest_asya_heavy_container_v1_16
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 15
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96ac75995c3090210800000000000000
+      internalID: 1299574114689206889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dlw_quest_asya_heavy_container_v1_17
+      rect:
+        serializedVersion: 2
+        x: 659
+        y: 23
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 749805ebb28091c60800000000000000
+      internalID: 7789266014483548487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dlw_quest_asya_heavy_container_v1_18
+      rect:
+        serializedVersion: 2
+        x: 693
+        y: 20
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c14f97f6cb4e10ae0800000000000000
+      internalID: -1584734095882456036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dlw_quest_asya_heavy_container_v1_19
+      rect:
+        serializedVersion: 2
+        x: 729
+        y: 14
+        width: 18
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d26e6b33c7cec930800000000000000
+      internalID: 4165486346693927639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dlw_quest_asya_heavy_container_v1_20
+      rect:
+        serializedVersion: 2
+        x: 766
+        y: 7
+        width: 25
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 655dfc8bf1cd06030800000000000000
+      internalID: 3486028140387489110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dlw_quest_asya_heavy_container_v1_21
+      rect:
+        serializedVersion: 2
+        x: 834
+        y: 15
+        width: 23
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66d4e471ce38c7550800000000000000
+      internalID: 6159943440362524006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dlw_quest_asya_heavy_container_v1_22
+      rect:
+        serializedVersion: 2
+        x: 852
+        y: 2
+        width: 31
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60a87536be05af080800000000000000
+      internalID: -9152914320762893818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dlw_quest_asya_heavy_container_v1_23
+      rect:
+        serializedVersion: 2
+        x: 1051
+        y: 18
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0f162df48c4a58d0800000000000000
+      internalID: -2856886879546630388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dlw_quest_asya_heavy_container_v1_24
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 8
+        width: 17
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61d7492801613cbe0800000000000000
+      internalID: -1458297594171851498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dlw_quest_asya_heavy_container_v1_25
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 10
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 351426a5359fad320800000000000000
+      internalID: 2583651472644391251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dlw_quest_asya_heavy_container_v1_26
+      rect:
+        serializedVersion: 2
+        x: 981
+        y: 7
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a6234413d802db00800000000000000
+      internalID: 851752982197511844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dlw_quest_asya_heavy_container_v1_27
+      rect:
+        serializedVersion: 2
+        x: 1085
+        y: 7
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b733f36c1b16d8460800000000000000
+      internalID: 7245554791672132475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      dlw_quest_asya_heavy_container_v1_0: 1590349700540740193
+      dlw_quest_asya_heavy_container_v1_1: 1108106347386171876
+      dlw_quest_asya_heavy_container_v1_10: -5489175417777334847
+      dlw_quest_asya_heavy_container_v1_11: 6561704780593833799
+      dlw_quest_asya_heavy_container_v1_12: -1681778454720600613
+      dlw_quest_asya_heavy_container_v1_13: -2014616227041444631
+      dlw_quest_asya_heavy_container_v1_14: 2050129359654338161
+      dlw_quest_asya_heavy_container_v1_15: -8648733891059447368
+      dlw_quest_asya_heavy_container_v1_16: 1299574114689206889
+      dlw_quest_asya_heavy_container_v1_17: 7789266014483548487
+      dlw_quest_asya_heavy_container_v1_18: -1584734095882456036
+      dlw_quest_asya_heavy_container_v1_19: 4165486346693927639
+      dlw_quest_asya_heavy_container_v1_2: -1513417381514874935
+      dlw_quest_asya_heavy_container_v1_20: 3486028140387489110
+      dlw_quest_asya_heavy_container_v1_21: 6159943440362524006
+      dlw_quest_asya_heavy_container_v1_22: -9152914320762893818
+      dlw_quest_asya_heavy_container_v1_23: -2856886879546630388
+      dlw_quest_asya_heavy_container_v1_24: -1458297594171851498
+      dlw_quest_asya_heavy_container_v1_25: 2583651472644391251
+      dlw_quest_asya_heavy_container_v1_26: 851752982197511844
+      dlw_quest_asya_heavy_container_v1_27: 7245554791672132475
+      dlw_quest_asya_heavy_container_v1_3: -7868471621772322231
+      dlw_quest_asya_heavy_container_v1_4: 2472461190935325746
+      dlw_quest_asya_heavy_container_v1_5: -8243572881266557056
+      dlw_quest_asya_heavy_container_v1_6: 8423448782078836477
+      dlw_quest_asya_heavy_container_v1_7: -4204609790686531179
+      dlw_quest_asya_heavy_container_v1_8: -7127695823500874588
+      dlw_quest_asya_heavy_container_v1_9: 1917604394691131176
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

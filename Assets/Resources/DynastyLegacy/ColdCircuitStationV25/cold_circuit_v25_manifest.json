@@ -1,0 +1,111 @@
+{
+  "artVersion": 25,
+  "width": 1600,
+  "height": 1500,
+  "runtimeId": "ImperialAmmoniaStation",
+  "sector": 31,
+  "layers": [
+    {
+      "file": "cold_circuit_v25_000.svg",
+      "paintStart": 0,
+      "paintEnd": 1,
+      "primitiveCount": 1
+    },
+    {
+      "file": "cold_circuit_v25_001.svg",
+      "paintStart": 1,
+      "paintEnd": 2,
+      "primitiveCount": 1
+    },
+    {
+      "file": "cold_circuit_v25_002.svg",
+      "paintStart": 2,
+      "paintEnd": 3,
+      "primitiveCount": 1
+    },
+    {
+      "file": "cold_circuit_v25_003.svg",
+      "paintStart": 3,
+      "paintEnd": 227,
+      "primitiveCount": 224
+    },
+    {
+      "file": "cold_circuit_v25_004.svg",
+      "paintStart": 227,
+      "paintEnd": 246,
+      "primitiveCount": 19
+    },
+    {
+      "file": "cold_circuit_v25_005.svg",
+      "paintStart": 246,
+      "paintEnd": 265,
+      "primitiveCount": 19
+    },
+    {
+      "file": "cold_circuit_v25_006.svg",
+      "paintStart": 265,
+      "paintEnd": 328,
+      "primitiveCount": 63
+    },
+    {
+      "file": "cold_circuit_v25_007.svg",
+      "paintStart": 328,
+      "paintEnd": 347,
+      "primitiveCount": 19
+    },
+    {
+      "file": "cold_circuit_v25_008.svg",
+      "paintStart": 347,
+      "paintEnd": 366,
+      "primitiveCount": 19
+    },
+    {
+      "file": "cold_circuit_v25_009.svg",
+      "paintStart": 366,
+      "paintEnd": 434,
+      "primitiveCount": 68
+    },
+    {
+      "file": "cold_circuit_v25_010.svg",
+      "paintStart": 434,
+      "paintEnd": 453,
+      "primitiveCount": 19
+    },
+    {
+      "file": "cold_circuit_v25_011.svg",
+      "paintStart": 453,
+      "paintEnd": 472,
+      "primitiveCount": 19
+    },
+    {
+      "file": "cold_circuit_v25_012.svg",
+      "paintStart": 472,
+      "paintEnd": 530,
+      "primitiveCount": 58
+    },
+    {
+      "file": "cold_circuit_v25_013.svg",
+      "paintStart": 530,
+      "paintEnd": 732,
+      "primitiveCount": 202
+    },
+    {
+      "file": "cold_circuit_v25_014.svg",
+      "paintStart": 732,
+      "paintEnd": 948,
+      "primitiveCount": 216
+    },
+    {
+      "file": "cold_circuit_v25_015.svg",
+      "paintStart": 948,
+      "paintEnd": 1198,
+      "primitiveCount": 250
+    },
+    {
+      "file": "cold_circuit_v25_016.svg",
+      "paintStart": 1198,
+      "paintEnd": 1396,
+      "primitiveCount": 198
+    }
+  ]
+}

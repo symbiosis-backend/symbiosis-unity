@@ -810,10 +810,10 @@ namespace MahjongGame
 
         private void ResolveDefaultArtSprites()
         {
-            parryPanelSprite = parryPanelSprite != null ? parryPanelSprite : Resources.Load<Sprite>(ParryWindowResourcePath);
-            parryHeadSprite = parryHeadSprite != null ? parryHeadSprite : Resources.Load<Sprite>(ParryHeadResourcePath);
-            parryBodySprite = parryBodySprite != null ? parryBodySprite : Resources.Load<Sprite>(ParryBodyResourcePath);
-            parryLegsSprite = parryLegsSprite != null ? parryLegsSprite : Resources.Load<Sprite>(ParryLegsResourcePath);
+            parryPanelSprite = parryPanelSprite != null ? parryPanelSprite : global::DownloadedResources.Load<Sprite>(ParryWindowResourcePath);
+            parryHeadSprite = parryHeadSprite != null ? parryHeadSprite : global::DownloadedResources.Load<Sprite>(ParryHeadResourcePath);
+            parryBodySprite = parryBodySprite != null ? parryBodySprite : global::DownloadedResources.Load<Sprite>(ParryBodyResourcePath);
+            parryLegsSprite = parryLegsSprite != null ? parryLegsSprite : global::DownloadedResources.Load<Sprite>(ParryLegsResourcePath);
 
 #if UNITY_EDITOR
             parryPanelSprite = parryPanelSprite != null

@@ -1133,7 +1133,7 @@ namespace MahjongGame
     [Serializable]
     public sealed class PlayerProfile
     {
-        public const int CurrentDataVersion = 12;
+        public const int CurrentDataVersion = 13;
 
         [Header("Identity")]
         public string LocalProfileId;
@@ -1147,6 +1147,7 @@ namespace MahjongGame
         public int AllianceLevel;
         public int ProfileSlotIndex;
         public string DisplayName;
+        public bool HasUsedFreeProfileRename;
         public int Age;
         public PlayerGender Gender;
 
@@ -1155,6 +1156,7 @@ namespace MahjongGame
 
         [Header("Visual")]
         public int AvatarId;
+        public string CustomAvatarPhotoId;
         public string FrameId;
 
         [Header("Global Profile")]
@@ -1200,6 +1202,7 @@ namespace MahjongGame
         public bool IsProfileCompleted;
         [NonSerialized] public bool IsDeveloper;
         [NonSerialized] public bool HasInfiniteCurrency;
+        [NonSerialized] private List<string> serverProfileTitleIds;
         public int DataVersion;
 
         public string Id => LocalProfileId;
@@ -1213,6 +1216,7 @@ namespace MahjongGame
         public bool HasCurrencies => Currencies != null;
         public bool HasEnergy => Energy != null;
         public bool HasActiveNoAds => Ads != null && Ads.HasActiveNoAds();
+        public IReadOnlyList<string> ServerProfileTitleIds => serverProfileTitleIds ?? (IReadOnlyList<string>)Array.Empty<string>();
 
         public event Action ProfileChanged;
         public event Action<string> DisplayNameChanged;
@@ -1235,11 +1239,13 @@ namespace MahjongGame
             AllianceLevel = 0;
             ProfileSlotIndex = 1;
             DisplayName = string.Empty;
+            HasUsedFreeProfileRename = false;
             Age = 0;
             Gender = PlayerGender.NotSpecified;
             FriendPublicIds = new List<string>();
 
             AvatarId = 0;
+            CustomAvatarPhotoId = string.Empty;
             FrameId = string.Empty;
 
             GlobalTitleId = string.Empty;
@@ -1450,6 +1456,32 @@ namespace MahjongGame
             ProfileChanged?.Invoke();
         }
 
+        public void SetServerProfileTitles(IReadOnlyList<string> titleIds)
+        {
+            if (serverProfileTitleIds == null)
+                serverProfileTitleIds = new List<string>();
+            else
+                serverProfileTitleIds.Clear();
+
+            if (titleIds == null)
+                return;
+
+            for (int i = 0; i < titleIds.Count; i++)
+            {
+                string titleId = string.IsNullOrWhiteSpace(titleIds[i]) ? string.Empty : titleIds[i].Trim();
+                if (!string.IsNullOrEmpty(titleId) && !serverProfileTitleIds.Contains(titleId))
+                    serverProfileTitleIds.Add(titleId);
+            }
+        }
+
+        public bool HasServerProfileTitle(string titleId)
+        {
+            if (string.IsNullOrWhiteSpace(titleId) || serverProfileTitleIds == null)
+                return false;
+
+            return serverProfileTitleIds.Contains(titleId.Trim());
+        }
+
         public int GetAccountExpRequiredForNextLevel()
         {
             return 100 + Mathf.Max(0, AccountLevel - 1) * 50;
@@ -1627,6 +1659,7 @@ namespace MahjongGame
             if (!Enum.IsDefined(typeof(PlayerGender), Gender))
                 Gender = PlayerGender.NotSpecified;
             AvatarId = Mathf.Max(0, AvatarId);
+            CustomAvatarPhotoId = CustomAvatarPhotoId ?? string.Empty;
             GlobalRankPoints = Mathf.Max(0, GlobalRankPoints);
             GlobalRankTier = string.IsNullOrWhiteSpace(GlobalRankTier) || GlobalRankTier.Trim().Equals("Unranked", StringComparison.OrdinalIgnoreCase)
                 ? RankedBattleService.GetCurrentTier(GlobalRankPoints)

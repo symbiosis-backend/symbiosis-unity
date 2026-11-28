@@ -324,18 +324,18 @@ namespace MahjongGame
                 return null;
 
             cachedDoorSpriteResourcePath = resourcePath;
-            doorSprite = Resources.Load<Sprite>(resourcePath);
+            doorSprite = global::DownloadedResources.Load<Sprite>(resourcePath);
             if (doorSprite != null)
                 return doorSprite;
 
-            Sprite[] sprites = Resources.LoadAll<Sprite>(resourcePath);
+            Sprite[] sprites = global::DownloadedResources.LoadAll<Sprite>(resourcePath);
             if (sprites != null && sprites.Length > 0)
             {
                 doorSprite = sprites[0];
                 return doorSprite;
             }
 
-            Texture2D texture = Resources.Load<Texture2D>(resourcePath);
+            Texture2D texture = global::DownloadedResources.Load<Texture2D>(resourcePath);
             if (texture != null)
                 doorSprite = Sprite.Create(texture, new Rect(0f, 0f, texture.width, texture.height), new Vector2(0.5f, 0.5f), 100f);
 
@@ -378,9 +378,9 @@ namespace MahjongGame
 
         private static bool DoorResourceExists(string resourcePath)
         {
-            return Resources.Load<Sprite>(resourcePath) != null ||
-                Resources.Load<Texture2D>(resourcePath) != null ||
-                Resources.LoadAll<Sprite>(resourcePath).Length > 0;
+            return global::DownloadedResources.Load<Sprite>(resourcePath) != null ||
+                global::DownloadedResources.Load<Texture2D>(resourcePath) != null ||
+                global::DownloadedResources.LoadAll<Sprite>(resourcePath).Length > 0;
         }
 
         public bool IsReady()
@@ -770,7 +770,7 @@ namespace MahjongGame
         private void EnsureAudio()
         {
             if (doorClip == null && !string.IsNullOrWhiteSpace(doorClipResourcePath))
-                doorClip = Resources.Load<AudioClip>(doorClipResourcePath);
+                doorClip = global::DownloadedResources.Load<AudioClip>(doorClipResourcePath);
 
             if (audioSource == null)
                 audioSource = GetComponent<AudioSource>();

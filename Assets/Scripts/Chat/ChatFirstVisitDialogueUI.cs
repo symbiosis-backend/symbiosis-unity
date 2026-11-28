@@ -382,7 +382,7 @@ namespace MahjongGame
             GameObject portraitObject = new GameObject("Portrait", typeof(RectTransform), typeof(CanvasRenderer), typeof(RawImage), typeof(AspectRatioFitter));
             portraitObject.transform.SetParent(portraitHolder, false);
             RawImage portrait = portraitObject.GetComponent<RawImage>();
-            Texture2D portraitTexture = Resources.Load<Texture2D>(texturePath);
+            Texture2D portraitTexture = global::DownloadedResources.Load<Texture2D>(texturePath);
             portrait.texture = portraitTexture;
             portrait.uvRect = uvRect;
             portrait.raycastTarget = false;
@@ -517,11 +517,11 @@ namespace MahjongGame
             if (cachedProfileAvatarFrameSprite != null)
                 return cachedProfileAvatarFrameSprite;
 
-            cachedProfileAvatarFrameSprite = Resources.Load<Sprite>(ProfileAvatarFrameResourcePath);
+            cachedProfileAvatarFrameSprite = global::DownloadedResources.Load<Sprite>(ProfileAvatarFrameResourcePath);
             if (cachedProfileAvatarFrameSprite != null)
                 return cachedProfileAvatarFrameSprite;
 
-            Sprite[] sprites = Resources.LoadAll<Sprite>(ProfileAvatarFrameResourcePath);
+            Sprite[] sprites = global::DownloadedResources.LoadAll<Sprite>(ProfileAvatarFrameResourcePath);
             if (sprites != null && sprites.Length > 0)
                 cachedProfileAvatarFrameSprite = sprites[0];
             return cachedProfileAvatarFrameSprite;

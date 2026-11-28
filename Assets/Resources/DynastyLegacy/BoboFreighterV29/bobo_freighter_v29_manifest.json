@@ -1,0 +1,119 @@
+{
+  "artVersion": 29,
+  "motionVersion": 11,
+  "width": 1008,
+  "height": 1561,
+  "transitionSeconds": 3,
+  "layers": [
+    {
+      "file": "bobo_freighter_v29_layer_000_01_rear_frame.svg",
+      "dx": 0,
+      "dy": 0,
+      "primitiveCount": 3
+    },
+    {
+      "file": "bobo_freighter_v29_layer_001_flight_upper_feed_left.svg",
+      "dx": 40,
+      "dy": 0,
+      "primitiveCount": 8
+    },
+    {
+      "file": "bobo_freighter_v29_layer_002_flight_rail_left.svg",
+      "dx": 40,
+      "dy": 0,
+      "primitiveCount": 75
+    },
+    {
+      "file": "bobo_freighter_v29_layer_003_flight_upper_feed_right.svg",
+      "dx": -40,
+      "dy": 0,
+      "primitiveCount": 8
+    },
+    {
+      "file": "bobo_freighter_v29_layer_004_flight_rail_right.svg",
+      "dx": -40,
+      "dy": 0,
+      "primitiveCount": 75
+    },
+    {
+      "file": "bobo_freighter_v29_layer_005_flight_engine_left.svg",
+      "dx": 110,
+      "dy": 0,
+      "primitiveCount": 97
+    },
+    {
+      "file": "bobo_freighter_v29_layer_006_flight_engine_right.svg",
+      "dx": -110,
+      "dy": 0,
+      "primitiveCount": 97
+    },
+    {
+      "file": "bobo_freighter_v29_layer_007_04_eight_cargo_bays.svg",
+      "dx": 0,
+      "dy": 0,
+      "primitiveCount": 207
+    },
+    {
+      "file": "bobo_freighter_v29_layer_008_04_eight_cargo_bays.svg",
+      "dx": 0,
+      "dy": 0,
+      "primitiveCount": 207
+    },
+    {
+      "file": "bobo_freighter_v29_layer_009_04_eight_cargo_bays.svg",
+      "dx": 0,
+      "dy": 0,
+      "primitiveCount": 138
+    },
+    {
+      "file": "bobo_freighter_v29_layer_010_fixed_spine_slide_receivers.svg",
+      "dx": 0,
+      "dy": 0,
+      "primitiveCount": 6
+    },
+    {
+      "file": "bobo_freighter_v29_layer_011_flight_spine.svg",
+      "dx": 0,
+      "dy": -140,
+      "primitiveCount": 220
+    },
+    {
+      "file": "bobo_freighter_v29_layer_012_flight_spine.svg",
+      "dx": 0,
+      "dy": -140,
+      "primitiveCount": 51
+    },
+    {
+      "file": "bobo_freighter_v29_layer_013_flight_cockpit.svg",
+      "dx": 0,
+      "dy": 0,
+      "primitiveCount": 154
+    },
+    {
+      "file": "bobo_freighter_v29_layer_014_07_pod_clamps.svg",
+      "dx": 0,
+      "dy": 0,
+      "primitiveCount": 150
+    },
+    {
+      "file": "bobo_freighter_v29_layer_015_07_pod_clamps.svg",
+      "dx": 0,
+      "dy": 0,
+      "primitiveCount": 150
+    },
+    {
+      "file": "bobo_freighter_v29_layer_016_07_pod_clamps.svg",
+      "dx": 0,
+      "dy": 0,
+      "primitiveCount": 150
+    },
+    {
+      "file": "bobo_freighter_v29_layer_017_07_pod_clamps.svg",
+      "dx": 0,
+      "dy": 0,
+      "primitiveCount": 150
+    }
+  ],
+  "source": "Docs/art/sources/bobo-freighter-vector-2026-11-22/bobo-freighter-v29.svg",
+  "limits": "Local source installation; Unity import/GameView/compilation not run"
+}

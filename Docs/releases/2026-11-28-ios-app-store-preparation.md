@@ -1,0 +1,81 @@
+# iOS App Store preparation — 2026-11-28
+
+Status: PREPARATION IN PROGRESS. No new IPA, TestFlight device test or Apple review submission is claimed.
+
+## Verified identities and access
+
+- Product: `Dynasty: Legacy – Symbiosis` (exact Google Play spelling, user requires the same name).
+- Source version: `1.0.30`, source build `100047`. Do not confuse this Android/source value with a newly uploaded iOS build.
+- Bundle ID `com.ozkullar.dlsymbiosis`; Apple app `6769736966`; Apple team `32VM68DZD8`.
+- Apple Developer: Helin; membership renewal 2027-05-16. Distribution certificate and `DLSymbiosis App Store 2026` profile expire 2027-07-21.
+- User explicitly approved Apple Developer Program License Agreement LYL262 dated 2026-10-29. Accepted in browser; developer certificate/profile access subsequently available. No purchase or renewal performed.
+- Unity Cloud: Mykhaylov account, organization `18968335639150`, project `5d44265a-8c62-4419-b8a5-bd5cd51ba695`.
+- Existing target `dlsymbiosis-ios-release`, last successful cloud build `8`, six successful builds shown. Target still references OLD branch `codex/mobile-1.0.26`.
+- Existing configuration: Unity 6000.5.1f1, macOS Sequoia, Xcode 26.2.0, Apple Silicon, Mac Standard/free-tier eligible. Check remaining free allowance before triggering; do not authorize paid overage implicitly.
+- Signing credential `DLSymbiosis Apple Distribution 2026` already stored in Unity Cloud. No secrets copied into repository or report.
+- Existing cloud pre-export is `IosCiBuild.PrepareIosSettings`; it does NOT build thin content. Do not run it on new full authored inputs without thin preparation.
+
+## Apple history and store metadata
+
+- Existing App Store release: 1.0.25 / 100027, REJECTED, unresolved 4.3.0 Design: Spam. Latest reviewer message 2026-08-25 invites resubmission after adjustments; it is not an approval.
+- Latest TestFlight train shown: 1.0.26 / 100028, uploaded 2026-08-14, EXPIRED.
+- Exact new title and English subtitle `Your life among the stars` saved successfully in App Store Connect. Screenshot/icon still comes from OLD uploaded build until replaced.
+- Attempt to add RU name returned Apple's name-already-used error. RU/TR/DE additions must be verified individually; do not report them as saved or substitute a different title. User rejected alternate title.
+- Superseding user decision: existing slogan from `GameLocalization.cs` key `dlw.main.post_login.gateway`: RU `Врата во вселенные`, EN `Gateway to Universes`, TR `Evrenlere açılan kapı`, DE `Tor zu den Universen`. EN/TR/DE saved and observed `Сохранено`; RU localization remains blocked. Previous suggested subtitles superseded.
+- User clarified main genre: online MMORPG/open world. Apple game subcategories changed from Puzzle/Board to Role Playing/Adventure and saved. Additional Mahjong/SymbiGrid modes remain secondary in copy.
+- Live Google Play listing (read through internal browser) is updated 2026-11-28, version1.0.30, primary Role Playing. Search-engine cached result from August is obsolete.
+
+## Source changes in this preparation
+
+Added iOS platform route/manifest/build target to full-content pipeline; first-install one-time content remount now includes iOS. Editor bypass remains local. iOS player export rejects main authoring directory and requires migrated bootstrap-only snapshot plus local iOS pack validation. iOS settings use current source version, landscape, canonical product name and explicit opaque1024 icon.
+
+iOS session persistence now uses Keychain with `AfterFirstUnlockThisDeviceOnly`, no plaintext fallback on native error. Legacy migration and logout failures retain a revocation tombstone; Android legacy behavior preserved. Security.framework explicitly linked for UnityFramework. Native build/device validation remains pending.
+
+New snapshot tool: `Tools/iOS/prepare-release-snapshot.ps1`; refuses existing destination/main-project path, copies authored Assets/Packages/ProjectSettings and build tools, not Library/.git/secrets/user settings/build outputs. No authoring asset migration.
+
+## Confirmed remaining technical gates
+
+1. Build iOS AssetBundles on macOS/iOS target from fresh isolated source; publish ONLY `full-game-v1/iOS` static directory after integrity validation, then verify public exact manifest/all pack sizes/sample hashes/Range. Public iOS manifest returned404 on 2026-11-28. Android bundles cannot be reused on iOS.
+2. New source callback `IosCiBuild.PrepareThinIosBuildAutomationExport` runs only in actual `UNITY_CLOUD_BUILD` batch+iOS context, builds separate packs, validates and applies settings. Outside UBA it fails before mutation (offline harness PASS). `Tools/iOS/collect-cloud-content.sh` validates and creates a sidecar ZIP in documented `OUTPUT_DIRECTORY` after Xcode packaging. UBA artifact collection of that ZIP must be proven by the first run. Configure hooks on a reviewed new release branch. No automatic build-on-push enabled.
+3. Google login implementation is Android-only; `GoogleProfileAuthUI.Start` exits before building UI on iOS. Current iOS therefore uses own-account login, which has a4.8 exception; lack of Apple login alone is not a blocker for that existing configuration. Confirm actual device UI. Google iOS support would require a separate working implementation/privacy-equivalent login; do not claim it works.
+4. Follow-up routing audit: `MonetizationService.ArePurchasesSupported` returns false on native iOS and `ConfigureDefaultProviders` installs real IAP ONLY on Android. `MainShopUI` omits paid packages on iOS. Google-only verifier is not reached by the default iOS route. Do not enable it for iOS. For full purchase parity with Play, implement server-authoritative Apple StoreKit verification/idempotency and Sandbox testing first. Review3.1.3(b) for existing cross-platform paid entitlements, and ensure store metadata does not advertise unavailable iOS purchases.
+5. Audit actual built SDK privacy manifests, required-reason APIs, ATT/consent, iOS AdMob configuration, permissions and privacy labels. Do not copy Android advertising disclosures blindly.
+6. iOS uses foreground UnityWebRequest downloader; Android foreground service does not provide iOS background execution. Test pause/resume/cache after suspend/termination, low storage, network loss and app update. Native background URLSession/Background Assets is a separate implementation if required. No background promise in iOS metadata until verified.
+7. Build signed IPA; inspect bundle identity/version/icons/entitlements/bootstrap-only content and actual installed size. Run on real iPhone via new TestFlight: clean first download, content remount once, subsequent cache reuse, tutorial/needs/effects/home/station docking, login/session/deletion/chat safeguards/purchases/ads. No old Android video substitutes for these checks.
+8. Replace old screenshots with compatible Apple device slots and actual matching iOS UI; submit current reviewer path and isolated review account credentials through ASC only. Do not reuse exposed old demo credentials in repository.
+
+## Asset sources
+
+- Canonical icon `Assets/Scripts/Mahjong/Sprites/DLSicon.png`: visually inspected,1024×1024, all alpha255. Same DLS dual gold/silver emblem as current source; no new generation needed.
+- New localized marketing screenshots in `StoreAssets/GooglePlay/{en-US,ru-RU,tr-TR,de-DE}`. Three1080 variants per locale: professions, legacy, dynasty. English second slide uses v3. Existing source dimensions1920×1080 (earlier originals1672×941) require Apple size adaptation/device QA; not yet uploaded. Shared `04-actual-gameplay-1080.png` exists; verify no Android-specific UI.
+- Older `Builds/PlayStore/FinalCovers` and July marketing notes describe previous Mahjong positioning and must not replace current assets.
+
+## Public read-only verification
+
+2026-11-28: home/privacy/terms/account-deletion HTTP200; iOS full-game manifest HTTP404. Backend endpoint source remains `https://dlsymbiosis.com`; no API, database, container restart or player data change performed. Full authenticated iOS API compatibility remains pending device build.
+
+## Apple rules checked against official sources
+
+- [Review Guidelines](https://developer.apple.com/app-store/review/guidelines/):2.5.2 disallows remote executable code changing app functionality. Asset delivery must contain data/assets for compiled reviewed functionality, with full reviewer access.2.5.4 restricts background modes;1.2 requires UGC safeguards;4.8 governs third-party login;5.1.1 requires policy and in-app account deletion;3.1 covers digital purchases. Existing4.3 rejection requires a truthful new gameplay description and demonstration, not just renaming.
+- [Submission SDK requirement announcement](https://developer.apple.com/news/?id=6lxhtioi): April2026 iOS26SDK minimum. Existing Xcode26.2 configuration is plausible; verify actual archive SDK and current acceptance when building. [Submission page](https://developer.apple.com/app-store/submitting/) announces iOS27 minimum from April2027, not yet applicable to this November2026 release.
+- [Third-party SDK requirements](https://developer.apple.com/support/third-party-SDK-requirements/): inspect manifests/signatures in final archive, not only source presence.
+- [ASC release notes](https://developer.apple.com/help/app-store-connect/release-notes/): new age questionnaire includes shared location and dating/relationships. Current ASC rating13+ globally with regional exceptions; review actual game content, chat, paid-play/virtual betting, violence and chance-based rewards before answers. Never copy PEGI3 from Google Play as Apple questionnaire results.
+- DSA trader status and any China compliance declarations need factual/legal owner input; do not invent a status or registration.
+
+## Measurements
+
+New iOS client size: NOT MEASURED. iOS first-download bytes/package count: NOT MEASURED (not built). Source Android baseline1167272299bytes/261packs and Play80.1MB are Android evidence only and are not iOS estimates.
+
+## Name conflict search — 2026-11-28
+
+Only one app visible in Account Holder's ASC list: own6769736966. Exact name saved for EN/TR/DE; RU rejects it as already used. Public search found exact name only for own Android game/Ozkullar and its AppAgg listing. Similar Apple title `Legacy Dynasty` (6827836037) is a sports companion by Tommy Bruggeman, not an exact match or proof of the conflict source.
+
+Official public Apple software search queried US (`Dynasty Legacy Symbiosis`, `DLSymbiosis`) and RU/TR/DE (`Dynasty Legacy`). No exact title or own bundle returned. Full non-sensitive results: `StoreAssets/AppStore/name-search-20261128.json`. Search does not expose unpublished name reservations; do not claim global/trademark availability or ownership of the conflicting reservation. Apple FAQ says uniqueness is per localization; similar errors on Developer Forums are not an official diagnosis. User requires exact Play title: no punctuation workaround or duplicate app.
+
+## Verification checkpoints
+
+Prepared `C:/Unity Projects/Symbiosis-release-ios-20261128` with12627asset files/3648968163source bytes, not client/download measurements. Signing-file/private-key scans PASS. User's main Git index unchanged (0 staged paths); temporary index contains current release inputs,7797changed paths vs old July HEAD. No push claimed yet.
+
+Offline session harness PASS: Android legacy preservation; iOS migration success/failure; unavailable Keychain; failed logout tombstone. Actual iOS C# callback compiles against focused API stubs and rejects non-cloud execution. Bash/PowerShell syntax PASS. Native ObjC/Xcode and iPhone pending.
+
+Fresh isolated Unity Windows snapshot compiled scripts successfully with existing warnings; initial asset import/integration checks still running. Compile alone is not gameplay/device proof. Global static checks fail in existing `DLWAchievementsWindow.cs` standalone shell and `DLWOkeyGame.Help.cs:30` modal guard; no full suite PASS.

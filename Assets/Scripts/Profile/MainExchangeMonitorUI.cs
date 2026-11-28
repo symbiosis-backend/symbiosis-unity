@@ -8,8 +8,6 @@ namespace MahjongGame
 {
     public static class MainExchangeMonitorBootstrap
     {
-        private const string MainSceneName = "Main";
-
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void Initialize()
         {
@@ -30,7 +28,7 @@ namespace MahjongGame
 
         private static void EnsureForScene(Scene scene)
         {
-            if (!scene.IsValid() || !scene.isLoaded || scene != SceneManager.GetActiveScene() || scene.name != MainSceneName)
+            if (!scene.IsValid() || !scene.isLoaded || scene != SceneManager.GetActiveScene() || !MainSceneResponsiveLayout.IsMainHubScene(scene.name))
                 return;
 
             Canvas canvas = CentralPointLayout.ResolveMainCanvas();
@@ -550,8 +548,8 @@ namespace MahjongGame
             float screenWidth = Screen.width > 0 ? Screen.width / scaleFactor : 0f;
             float screenHeight = Screen.height > 0 ? Screen.height / scaleFactor : 0f;
 
-            rootWidth = Mathf.Max(measuredWidth, canvasWidth, screenWidth);
-            rootHeight = Mathf.Max(measuredHeight, canvasHeight, screenHeight);
+            rootWidth = measuredWidth > 8f ? measuredWidth : Mathf.Max(canvasWidth, screenWidth);
+            rootHeight = measuredHeight > 8f ? measuredHeight : Mathf.Max(canvasHeight, screenHeight);
             if (rootWidth <= 8f)
                 rootWidth = 1920f;
             if (rootHeight <= 8f)

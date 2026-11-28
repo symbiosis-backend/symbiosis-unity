@@ -1,0 +1,39 @@
+{
+  "artVersion": 18,
+  "width": 900,
+  "height": 900,
+  "runtimeId": "ArgusDefenseGarrison",
+  "sector": 15,
+  "layers": [
+    {
+      "file": "argus_garrison_v18_000.svg",
+      "paintStart": 0,
+      "paintEnd": 180,
+      "primitiveCount": 180
+    },
+    {
+      "file": "argus_garrison_v18_001.svg",
+      "paintStart": 180,
+      "paintEnd": 360,
+      "primitiveCount": 180
+    },
+    {
+      "file": "argus_garrison_v18_002.svg",
+      "paintStart": 360,
+      "paintEnd": 540,
+      "primitiveCount": 180
+    },
+    {
+      "file": "argus_garrison_v18_003.svg",
+      "paintStart": 540,
+      "paintEnd": 720,
+      "primitiveCount": 180
+    },
+    {
+      "file": "argus_garrison_v18_004.svg",
+      "paintStart": 720,
+      "paintEnd": 803,
+      "primitiveCount": 83
+    }
+  ]
+}

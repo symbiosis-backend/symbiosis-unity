@@ -36,3 +36,7 @@
 -dontwarn com.google.android.libraries.ads.mobile.sdk.rewarded.RewardedAdPreloader
 -dontwarn com.google.android.libraries.ads.mobile.sdk.rewardedinterstitial.RewardedInterstitialAd
 -dontwarn com.google.android.libraries.ads.mobile.sdk.rewardedinterstitial.RewardedInterstitialAdEventCallback
+
+# Called from Unity through AndroidJavaClass, so R8 must keep the bridge name.
+-keep class com.ozkullar.symbiosis.auth.SecureSessionTokenStore { public *; }
+-keep class com.ozkullar.symbiosis.content.FullGameDownloadService { public *; }

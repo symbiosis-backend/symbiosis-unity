@@ -12,17 +12,20 @@ namespace Dynasty.Legacy.CorrosionCollapse.Core
         private readonly IReadOnlyList<PlayerState> players;
         private readonly IReadOnlyDictionary<int, PlayerView> playerViews;
         private readonly BoardMover mover;
+        private readonly BullEventView bullEventView;
 
         public CorrosionWaveSystem(
             BoardGraph graph,
             IReadOnlyList<PlayerState> players,
             IReadOnlyDictionary<int, PlayerView> playerViews,
-            BoardMover mover)
+            BoardMover mover,
+            BullEventView bullView)
         {
             this.graph = graph;
             this.players = players;
             this.playerViews = playerViews;
             this.mover = mover;
+            bullEventView = bullView;
         }
 
         public IEnumerator Trigger(BoardNode sourceNode)
@@ -36,6 +39,11 @@ namespace Dynasty.Legacy.CorrosionCollapse.Core
             Debug.Log($"[Tile] BlackRed Corrosion Wave on line {triggeredLineId}");
             Debug.Log($"[Tile] BlackRed: Corrosion Wave triggered on line {triggeredLineId}.");
 
+            if (bullEventView != null)
+            {
+                yield return bullEventView.PlayCharge(sourceNode.position);
+            }
+
             foreach (PlayerState player in players)
             {
                 if (player == null || player.finished || player.currentNode == null || player.currentNode.routeLineId != triggeredLineId)
@@ -47,7 +55,13 @@ namespace Dynasty.Legacy.CorrosionCollapse.Core
                 if (!playerViews.TryGetValue(player.playerId, out PlayerView view))
                 {
                     player.currentNode = safeZone;
+                    player.score = safeZone.progressIndex;
                     continue;
+                }
+
+                if (bullEventView != null)
+                {
+                    yield return bullEventView.PlayRetreatPulse(player.currentNode.position);
                 }
 
                 yield return mover.MoveToNodeByPreviousPath(player, view, safeZone);

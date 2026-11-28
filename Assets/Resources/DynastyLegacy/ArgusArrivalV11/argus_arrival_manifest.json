@@ -1,0 +1,43 @@
+{
+  "artVersion": 11,
+  "date": "2026-11-24",
+  "canvas": [
+    1600,
+    360
+  ],
+  "sectors": {
+    "prime": {
+      "entryId": "15",
+      "title": "ARGUS PRIME"
+    },
+    "cryo": {
+      "entryId": "15С",
+      "title": "ARGUS CRYO"
+    },
+    "vita": {
+      "entryId": "24Л",
+      "title": "ARGUS VITA"
+    },
+    "ferrum": {
+      "entryId": "24П",
+      "title": "ARGUS FERRUM"
+    }
+  },
+  "medallionRect": [
+    42,
+    36,
+    276,
+    276
+  ],
+  "nativeSvgLayers": 18,
+  "status": "user authorized installation; local source/resources in progress, Unity not launched",
+  "layer_order": [
+    "frame",
+    "imperial_medallion",
+    "retainers",
+    "caption_LANG",
+    "territory_LANG",
+    "title_SECTOR",
+    "number_SECTOR"
+  ]
+}

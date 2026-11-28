@@ -492,7 +492,7 @@ public static class BattlePopupStyle
 
 	private static Sprite[] LoadBattleButtonAtlasSprites()
 	{
-		Texture2D texture2D = Resources.Load<Texture2D>("Mahjong/Sprites/BattleUI/ButtonsForBattleMahjong");
+		Texture2D texture2D = global::DownloadedResources.Load<Texture2D>("Mahjong/Sprites/BattleUI/ButtonsForBattleMahjong");
 		if (texture2D == null)
 		{
 			return new Sprite[0];
@@ -567,16 +567,16 @@ public static class BattlePopupStyle
 		{
 			return cachedBattleLobbyButtonSprite;
 		}
-		Texture2D texture2D = Resources.Load<Texture2D>("Mahjong/Sprites/BattleLobbyUI/BattleLobbyButtonsV2");
+		Texture2D texture2D = global::DownloadedResources.Load<Texture2D>("Mahjong/Sprites/BattleLobbyUI/BattleLobbyButtonsV2");
 		if (texture2D != null)
 		{
 			cachedBattleLobbyButtonSprite = Sprite.Create(texture2D, new Rect(0f, 0f, texture2D.width, texture2D.height), new Vector2(0.5f, 0.5f), 100f, 0u, SpriteMeshType.FullRect, BattleLobbyButtonBorder);
 			return cachedBattleLobbyButtonSprite;
 		}
-		Sprite sprite = Resources.Load<Sprite>("Mahjong/Sprites/BattleLobbyUI/BattleLobbyButtonsV2");
+		Sprite sprite = global::DownloadedResources.Load<Sprite>("Mahjong/Sprites/BattleLobbyUI/BattleLobbyButtonsV2");
 		if (sprite == null)
 		{
-			Sprite[] array = Resources.LoadAll<Sprite>("Mahjong/Sprites/BattleLobbyUI/BattleLobbyButtonsV2");
+			Sprite[] array = global::DownloadedResources.LoadAll<Sprite>("Mahjong/Sprites/BattleLobbyUI/BattleLobbyButtonsV2");
 			if (array != null && array.Length != 0)
 			{
 				sprite = array[0];
@@ -598,10 +598,10 @@ public static class BattlePopupStyle
 			MahjongGame.LocalizedTextStyle.EnsureRuntimeFallbacks(cachedFont);
 			return cachedFont;
 		}
-		cachedFont = Resources.Load<TMP_FontAsset>("Fonts/Philosopher-Regular");
+		cachedFont = global::DownloadedResources.Load<TMP_FontAsset>("Fonts/Philosopher-Regular");
 		if (cachedFont == null)
 		{
-			Font font = Resources.Load<Font>("Fonts/Philosopher-Regular");
+			Font font = global::DownloadedResources.Load<Font>("Fonts/Philosopher-Regular");
 			if (font != null)
 			{
 				cachedFont = TMP_FontAsset.CreateFontAsset(font);
@@ -613,7 +613,7 @@ public static class BattlePopupStyle
 		}
 		if (cachedFont == null)
 		{
-			cachedFont = Resources.Load<TMP_FontAsset>("Fonts/Trade SDF");
+			cachedFont = global::DownloadedResources.Load<TMP_FontAsset>("Fonts/Trade SDF");
 		}
 		if (cachedFont == null)
 		{
@@ -659,7 +659,7 @@ public static class BattlePopupStyle
 
 	private static Sprite LoadLargestSprite(string resourcePath, string preferredSpriteName)
 	{
-		Sprite[] array = Resources.LoadAll<Sprite>(resourcePath);
+		Sprite[] array = global::DownloadedResources.LoadAll<Sprite>(resourcePath);
 		if (array != null && array.Length != 0)
 		{
 			if (!string.IsNullOrWhiteSpace(preferredSpriteName))
@@ -691,7 +691,7 @@ public static class BattlePopupStyle
 				return sprite;
 			}
 		}
-		return Resources.Load<Sprite>(resourcePath);
+		return global::DownloadedResources.Load<Sprite>(resourcePath);
 	}
 
 	private static Sprite CreateRuntimeSpriteVariant(Sprite source, Rect targetRect)
@@ -713,7 +713,7 @@ public static class BattlePopupStyle
 	{
 		if (usefulRect.width <= 0.5f || usefulRect.height <= 0.5f)
 		{
-			Texture2D texture2D = Resources.Load<Texture2D>(resourcePath);
+			Texture2D texture2D = global::DownloadedResources.Load<Texture2D>(resourcePath);
 			if (texture2D != null)
 			{
 				return Sprite.Create(texture2D, new Rect(0f, 0f, texture2D.width, texture2D.height), new Vector2(0.5f, 0.5f), 100f, 0u, SpriteMeshType.FullRect);
@@ -722,7 +722,7 @@ public static class BattlePopupStyle
 		Sprite sprite = LoadLargestSprite(resourcePath, null);
 		if (sprite == null)
 		{
-			Texture2D texture2D2 = Resources.Load<Texture2D>(resourcePath);
+			Texture2D texture2D2 = global::DownloadedResources.Load<Texture2D>(resourcePath);
 			if (texture2D2 != null)
 			{
 				sprite = Sprite.Create(texture2D2, new Rect(0f, 0f, texture2D2.width, texture2D2.height), new Vector2(0.5f, 0.5f), 100f, 0u, SpriteMeshType.FullRect);
@@ -977,7 +977,7 @@ public static class BattleTileUpgradeVisual
 	{
 		if (cachedUpgradeMarkSprite == null)
 		{
-			cachedUpgradeMarkSprite = Resources.Load<Sprite>(UpgradeMarkResourcePath);
+			cachedUpgradeMarkSprite = global::DownloadedResources.Load<Sprite>(UpgradeMarkResourcePath);
 		}
 		return cachedUpgradeMarkSprite;
 	}

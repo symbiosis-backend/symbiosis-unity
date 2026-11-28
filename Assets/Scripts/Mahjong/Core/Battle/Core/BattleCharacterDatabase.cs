@@ -424,6 +424,22 @@ namespace MahjongGame
             return string.IsNullOrWhiteSpace(id) ? string.Empty : id.Trim();
         }
 
+        public static string GetLocalizedClassName(BattleCharacterData data)
+        {
+            string classKey = data?.AnimalType switch
+            {
+                CharacterAnimalType.Tiger => "battle.character.rail.class.vanguard",
+                CharacterAnimalType.Fox => "battle.character.rail.class.scout",
+                CharacterAnimalType.Wolf => "battle.character.rail.class.duelist",
+                CharacterAnimalType.Bear => "battle.character.rail.class.sentinel",
+                CharacterAnimalType.Dragon => "battle.character.rail.class.arcanist",
+                CharacterAnimalType.Dog => "battle.character.rail.class.tracker",
+                _ => "battle.character.rail.class.fighter"
+            };
+
+            return GameLocalization.Text(classKey);
+        }
+
         private static string GetBuiltInArchetypeDisplayName(string id)
         {
             if (string.IsNullOrWhiteSpace(id))
@@ -668,10 +684,10 @@ namespace MahjongGame
                 if (runtimeAvatarSprites.TryGetValue(resourcePath, out Sprite cached))
                     return cached;
 
-                Sprite sprite = Resources.Load<Sprite>(resourcePath);
+                Sprite sprite = global::DownloadedResources.Load<Sprite>(resourcePath);
                 if (sprite == null)
                 {
-                    Texture2D texture = Resources.Load<Texture2D>(resourcePath);
+                    Texture2D texture = global::DownloadedResources.Load<Texture2D>(resourcePath);
                     if (texture != null)
                     {
                         sprite = Sprite.Create(
@@ -755,7 +771,7 @@ namespace MahjongGame
                     if (runtimeModelPrefabs.TryGetValue(resourcePath, out GameObject cached))
                         return cached;
 
-                    GameObject prefab = Resources.Load<GameObject>(resourcePath);
+                    GameObject prefab = global::DownloadedResources.Load<GameObject>(resourcePath);
                     if (prefab == null)
                         continue;
 
@@ -797,7 +813,7 @@ namespace MahjongGame
                 if (runtimeModelTextures.TryGetValue(resourcePath, out Texture2D cached))
                     return cached;
 
-                Texture2D texture = Resources.Load<Texture2D>(resourcePath);
+                Texture2D texture = global::DownloadedResources.Load<Texture2D>(resourcePath);
                 if (texture == null)
                     continue;
 

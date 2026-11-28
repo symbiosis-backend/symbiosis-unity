@@ -15,7 +15,7 @@ namespace MahjongGame
     public sealed class AllianceUI : MonoBehaviour
     {
         private const int RootCanvasSortingOrder = 30120;
-        private const string MainSceneName = "Main";
+        private const string MainSceneName = "DynastyLegacy";
         private const string AllianceSceneName = "Alliance";
         private const string AllianceDoorSpriteResourcePath = "Mahjong/Sprites/Doors/AirlockDoorLeaf_Cohesive";
         private const string AllianceBridgeLandscapeSpritePath = "Mahjong/Sprites/Alliance/AllianceBridgeLandscapeBG";
@@ -391,6 +391,12 @@ namespace MahjongGame
                 }
                 yield return new WaitForSecondsRealtime(12f);
             }
+        }
+
+        public void OpenFromCosmic()
+        {
+            if (panelRoot != null && !panelRoot.activeSelf)
+                TogglePanel();
         }
 
         private void TogglePanel()
@@ -2879,7 +2885,7 @@ namespace MahjongGame
             if (image == null)
                 return;
 
-            Sprite bridgeSprite = IsLandscapeLayout() ? Resources.Load<Sprite>(AllianceBridgeLandscapeSpritePath) : null;
+            Sprite bridgeSprite = IsLandscapeLayout() ? global::DownloadedResources.Load<Sprite>(AllianceBridgeLandscapeSpritePath) : null;
             if (bridgeSprite != null)
             {
                 image.sprite = bridgeSprite;
@@ -2889,7 +2895,7 @@ namespace MahjongGame
             }
             else
             {
-                Sprite sprite = Resources.Load<Sprite>(AllianceWindowSpritePath);
+                Sprite sprite = global::DownloadedResources.Load<Sprite>(AllianceWindowSpritePath);
                 if (sprite != null)
                 {
                     image.sprite = sprite;
@@ -2915,11 +2921,11 @@ namespace MahjongGame
             if (cachedMemberActionGearSprite != null)
                 return cachedMemberActionGearSprite;
 
-            cachedMemberActionGearSprite = Resources.Load<Sprite>(MemberActionGearSpritePath);
+            cachedMemberActionGearSprite = global::DownloadedResources.Load<Sprite>(MemberActionGearSpritePath);
             if (cachedMemberActionGearSprite != null)
                 return cachedMemberActionGearSprite;
 
-            Sprite[] sprites = Resources.LoadAll<Sprite>(MemberActionGearSpritePath);
+            Sprite[] sprites = global::DownloadedResources.LoadAll<Sprite>(MemberActionGearSpritePath);
             if (sprites != null && sprites.Length > 0)
             {
                 for (int i = 0; i < sprites.Length; i++)
@@ -2942,11 +2948,11 @@ namespace MahjongGame
             if (cachedMembersIconSprite != null)
                 return cachedMembersIconSprite;
 
-            cachedMembersIconSprite = Resources.Load<Sprite>(MembersIconSpritePath);
+            cachedMembersIconSprite = global::DownloadedResources.Load<Sprite>(MembersIconSpritePath);
             if (cachedMembersIconSprite != null)
                 return cachedMembersIconSprite;
 
-            Sprite[] sprites = Resources.LoadAll<Sprite>(MembersIconSpritePath);
+            Sprite[] sprites = global::DownloadedResources.LoadAll<Sprite>(MembersIconSpritePath);
             if (sprites != null && sprites.Length > 0)
             {
                 cachedMembersIconSprite = sprites[0];

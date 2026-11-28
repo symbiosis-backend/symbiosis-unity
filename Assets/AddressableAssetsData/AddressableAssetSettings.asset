@@ -16,10 +16,11 @@ MonoBehaviour:
   m_currentHash:
     serializedVersion: 2
     Hash: 00000000000000000000000000000000
+  m_ExtractTypeTreeData: 0
   m_OptimizeCatalogSize: 0
   m_BuildRemoteCatalog: 1
-  m_CatalogRequestsTimeout: 0
-  m_DisableCatalogUpdateOnStart: 0
+  m_CatalogRequestsTimeout: 30
+  m_DisableCatalogUpdateOnStart: 1
   m_InternalIdNamingMode: 0
   m_InternalBundleIdMode: 1
   m_AssetLoadMode: 0
@@ -59,7 +60,7 @@ MonoBehaviour:
   m_CustomContentStateBuildPath: 
   m_ContentStateBuildPath: 
   m_BuildAddressablesWithPlayerBuild: 0
-  m_overridePlayerVersion: '[UnityEditor.PlayerSettings.bundleVersion]'
+  m_overridePlayerVersion: home-interiors-v1
   m_GroupAssets:
   - {fileID: 11400000, guid: a6e379bbc49de3a40bf9e931e6647e3c, type: 2}
   - {fileID: 11400000, guid: 62c7b051c37fc5444ae94c7064c7d9fe, type: 2}
@@ -77,11 +78,11 @@ MonoBehaviour:
       - m_Id: 4a3616dc2d8a2c740b5e924f7786a658
         m_Value: '[UnityEngine.AddressableAssets.Addressables.BuildPath]/[BuildTarget]'
       - m_Id: 6d434425b5ead5347b56e6e96918c332
-        m_Value: 'ServerData/[BuildTarget]'
+        m_Value: 'ServerData/content/home-interiors-v1/[BuildTarget]'
       - m_Id: 786031e7b0e53cd489070aa0cbe62119
         m_Value: '{UnityEngine.AddressableAssets.Addressables.RuntimePath}/[BuildTarget]'
       - m_Id: f6a3acec96aa71948840c6faddb68c36
-        m_Value: 'https://dlsymbiosis.com/downloads/addressables/[BuildTarget]'
+        m_Value: 'https://dlsymbiosis.com/downloads/content/home-interiors-v1/[BuildTarget]'
     m_ProfileEntryNames:
     - m_Id: 2e497c69877d69444a8ac270a72dae6b
       m_Name: BuildTarget
@@ -102,6 +103,7 @@ MonoBehaviour:
   m_LabelTable:
     m_LabelNames:
     - default
+    - dlw-home-interiors-v1
   m_SchemaTemplates: []
   m_GroupTemplateObjects:
   - {fileID: 11400000, guid: d151472049396f148b930e2401010842, type: 2}

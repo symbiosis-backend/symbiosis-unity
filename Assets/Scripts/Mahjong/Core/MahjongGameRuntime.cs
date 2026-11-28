@@ -362,7 +362,7 @@ namespace MahjongGame
         private Sprite LoadIntroInfoWindowSprite()
         {
             if (introInfoWindowSprite == null)
-                introInfoWindowSprite = Resources.Load<Sprite>(IntroInfoWindowResourcePath);
+                introInfoWindowSprite = global::DownloadedResources.Load<Sprite>(IntroInfoWindowResourcePath);
 
             return introInfoWindowSprite;
         }
@@ -370,7 +370,7 @@ namespace MahjongGame
         private Sprite LoadIntroTitlePlaqueSprite()
         {
             if (introTitlePlaqueSprite == null)
-                introTitlePlaqueSprite = Resources.Load<Sprite>(IntroTitlePlaqueResourcePath);
+                introTitlePlaqueSprite = global::DownloadedResources.Load<Sprite>(IntroTitlePlaqueResourcePath);
 
             return introTitlePlaqueSprite;
         }
@@ -378,7 +378,7 @@ namespace MahjongGame
         private Sprite LoadIntroStartButtonSprite()
         {
             if (introStartButtonSprite == null)
-                introStartButtonSprite = Resources.Load<Sprite>(IntroStartButtonResourcePath);
+                introStartButtonSprite = global::DownloadedResources.Load<Sprite>(IntroStartButtonResourcePath);
 
             return introStartButtonSprite;
         }

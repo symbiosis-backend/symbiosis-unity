@@ -11,8 +11,6 @@ namespace MahjongGame
 {
     public static class MainWeeklyRewardBootstrap
     {
-        private const string MainSceneName = "Main";
-
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void Initialize()
         {
@@ -33,7 +31,7 @@ namespace MahjongGame
 
         private static void EnsureForScene(Scene scene)
         {
-            if (!scene.IsValid() || !scene.isLoaded || scene != SceneManager.GetActiveScene() || scene.name != MainSceneName)
+            if (!scene.IsValid() || !scene.isLoaded || scene != SceneManager.GetActiveScene() || !MainSceneResponsiveLayout.IsMainHubScene(scene.name))
                 return;
 
             Canvas canvas = CentralPointLayout.ResolveMainCanvas();
@@ -185,14 +183,14 @@ namespace MahjongGame
 
         private bool ShouldRestoreMainUiOnDisable()
         {
-            if (!Application.isPlaying)
+            if (!Application.isPlaying || !gameObject.activeInHierarchy)
                 return false;
 
             Scene activeScene = SceneManager.GetActiveScene();
             return activeScene.IsValid()
                 && gameObject.scene.IsValid()
                 && activeScene == gameObject.scene
-                && string.Equals(activeScene.name, "Main", StringComparison.Ordinal);
+                && MainSceneResponsiveLayout.IsMainHubScene(activeScene.name);
         }
 
         protected override void BuildContent(Transform window)
@@ -315,8 +313,8 @@ namespace MahjongGame
             float scaleFactor = rootCanvas != null ? Mathf.Max(0.01f, rootCanvas.scaleFactor) : 1f;
             float screenWidth = Screen.width > 0 ? Screen.width / scaleFactor : 0f;
             float screenHeight = Screen.height > 0 ? Screen.height / scaleFactor : 0f;
-            float rootWidth = Mathf.Max(measuredWidth, canvasWidth, screenWidth);
-            float rootHeight = Mathf.Max(measuredHeight, canvasHeight, screenHeight);
+            float rootWidth = measuredWidth > 8f ? measuredWidth : Mathf.Max(canvasWidth, screenWidth);
+            float rootHeight = measuredHeight > 8f ? measuredHeight : Mathf.Max(canvasHeight, screenHeight);
             if (rootWidth <= 8f)
                 rootWidth = 1920f;
             if (rootHeight <= 8f)
@@ -1226,11 +1224,11 @@ namespace MahjongGame
             if (cachedCelestialFrameSprite != null)
                 return cachedCelestialFrameSprite;
 
-            cachedCelestialFrameSprite = Resources.Load<Sprite>(CelestialFrameResourcePath);
+            cachedCelestialFrameSprite = global::DownloadedResources.Load<Sprite>(CelestialFrameResourcePath);
             if (cachedCelestialFrameSprite != null)
                 return cachedCelestialFrameSprite;
 
-            Texture2D texture = Resources.Load<Texture2D>(CelestialFrameResourcePath);
+            Texture2D texture = global::DownloadedResources.Load<Texture2D>(CelestialFrameResourcePath);
             if (texture != null)
                 cachedCelestialFrameSprite = Sprite.Create(texture, new Rect(0f, 0f, texture.width, texture.height), new Vector2(0.5f, 0.5f), 100f);
 
@@ -1396,7 +1394,7 @@ namespace MahjongGame
 
         private static Sprite LoadNamedSprite(string resourcePath, string spriteName)
         {
-            Sprite[] sprites = Resources.LoadAll<Sprite>(resourcePath);
+            Sprite[] sprites = global::DownloadedResources.LoadAll<Sprite>(resourcePath);
             if (sprites != null)
             {
                 for (int i = 0; i < sprites.Length; i++)
@@ -1409,7 +1407,7 @@ namespace MahjongGame
                     return sprites[0];
             }
 
-            return Resources.Load<Sprite>(resourcePath);
+            return global::DownloadedResources.Load<Sprite>(resourcePath);
         }
 
         private static string FormatAmount(int value)
@@ -1638,7 +1636,7 @@ namespace MahjongGame
             Scene activeScene = SceneManager.GetActiveScene();
             return activeScene.IsValid()
                 && activeScene.isLoaded
-                && string.Equals(activeScene.name, "Main", StringComparison.Ordinal);
+                && MainSceneResponsiveLayout.IsMainHubScene(activeScene.name);
         }
 
         private static void RelayoutWeeklyRewardButtons()
@@ -1661,7 +1659,7 @@ namespace MahjongGame
             for (int i = 0; i < objects.Length; i++)
             {
                 GameObject obj = objects[i];
-                if (obj != null && string.Equals(obj.name, objectName, StringComparison.Ordinal))
+                if (obj != null && obj.activeSelf != active && string.Equals(obj.name, objectName, StringComparison.Ordinal))
                     obj.SetActive(active);
             }
         }
@@ -1672,7 +1670,7 @@ namespace MahjongGame
             for (int i = 0; i < components.Length; i++)
             {
                 T component = components[i];
-                if (component != null)
+                if (component != null && component.gameObject.activeSelf != active)
                     component.gameObject.SetActive(active);
             }
         }

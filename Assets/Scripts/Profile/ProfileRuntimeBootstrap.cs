@@ -20,6 +20,11 @@ namespace MahjongGame
 
         public static void EnsureServices()
         {
+            if (Content.FullGameContentService.Enabled && !Content.FullGameContentService.IsReady)
+            {
+                Content.FullGameContentService.WhenReady(EnsureServices);
+                return;
+            }
             EnsureComponent<ProfileService>("ProfileService");
             EnsureComponent<CurrencyService>("CurrencyService");
             EnsureComponent<MailboxService>("MailboxService");
@@ -31,6 +36,8 @@ namespace MahjongGame
 
         public static PlayerProfile TryGetProfile()
         {
+            if (ProfileService.I != null && ProfileService.I.Current != null)
+                return ProfileService.I.Current;
             EnsureServices();
             return ProfileService.I != null ? ProfileService.I.Current : null;
         }

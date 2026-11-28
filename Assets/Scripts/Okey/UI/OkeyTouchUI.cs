@@ -815,7 +815,7 @@ namespace OzGame.Okey
             var key = $"{color}/{tile.number}";
             if (tileSprites.TryGetValue(key, out var cached)) return cached;
 
-            var texture = Resources.Load<Texture2D>($"Okey/Tiles/{key}");
+            var texture = global::DownloadedResources.Load<Texture2D>($"Okey/Tiles/{key}");
             if (texture == null)
             {
                 tileSprites[key] = null;
@@ -832,7 +832,7 @@ namespace OzGame.Okey
             var key = $"Special/{name}";
             if (tileSprites.TryGetValue(key, out var cached)) return cached;
 
-            var texture = Resources.Load<Texture2D>($"Okey/Tiles/{name}");
+            var texture = global::DownloadedResources.Load<Texture2D>($"Okey/Tiles/{name}");
             if (texture == null)
             {
                 tileSprites[key] = null;

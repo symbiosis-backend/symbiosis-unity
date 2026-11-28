@@ -8,7 +8,7 @@ namespace MahjongGame
 {
     public sealed class MainGameLaunchBootstrap : MonoBehaviour
     {
-        private const string MainSceneName = "Main";
+        private const string RetiredLegacyHubSceneName = "__RetiredLegacyHub";
         private const string RootName = "BrainGamesPermanentLaunchCanvas";
         private const int SortingOrder = 29000;
 
@@ -17,8 +17,6 @@ namespace MahjongGame
         private const string OrbiosisSpritePath = "Orbiosis/OrbiosisLogo_Symmetric_ImageGen_02_Clean";
         private const string OrbiosisDevelopmentBadgeName = "OrbiosisDevelopmentBadge";
         private const string SymbiozSpritePath = "DynastyLegacy/DynastyLegacyButton";
-        private static readonly bool SymbiozLaunchEnabled = false;
-
         private static MainGameLaunchBootstrap instance;
         private static Sprite mahjongSprite;
         private static Sprite symbiGridSprite;
@@ -32,7 +30,9 @@ namespace MahjongGame
         private Button mahjongButton;
         private Button symbiGridButton;
         private Button orbiosisButton;
+        private Button corrosionCollapseButton;
         private Button symbiozButton;
+        private Button dynastyCouncilButton;
         private SceneNavigator sceneNavigator;
         private float nextGuardRealtime;
         private bool actionsConfigured;
@@ -56,7 +56,7 @@ namespace MahjongGame
             if (!IsUsableScene(scene))
                 return;
 
-            if (!string.Equals(scene.name, MainSceneName, System.StringComparison.Ordinal))
+            if (!string.Equals(scene.name, RetiredLegacyHubSceneName, System.StringComparison.Ordinal))
                 return;
 
             leavingMainScene = false;
@@ -87,6 +87,22 @@ namespace MahjongGame
             StartCoroutine(WarmMainLaunchLayer());
         }
 
+        private void OnEnable()
+        {
+            ProfileService.ProfileChanged -= OnProfileChanged;
+            ProfileService.ProfileChanged += OnProfileChanged;
+        }
+
+        private void OnDisable()
+        {
+            ProfileService.ProfileChanged -= OnProfileChanged;
+        }
+
+        private void OnProfileChanged()
+        {
+            EnsureLaunchLayer();
+        }
+
         private IEnumerator WarmMainLaunchLayer()
         {
             for (int i = 0; i < 180; i++)
@@ -112,7 +128,7 @@ namespace MahjongGame
         {
             Scene activeScene = SceneManager.GetActiveScene();
             if (leavingMainScene || !isActiveAndEnabled || gameObject.scene != activeScene ||
-                !string.Equals(activeScene.name, MainSceneName, System.StringComparison.Ordinal))
+                !string.Equals(activeScene.name, RetiredLegacyHubSceneName, System.StringComparison.Ordinal))
                 return;
 
             if (!eventSystemChecked)
@@ -165,8 +181,8 @@ namespace MahjongGame
 
         public static void PrepareForSceneExit(string targetSceneName)
         {
-            if (!string.Equals(SceneManager.GetActiveScene().name, MainSceneName, System.StringComparison.Ordinal) ||
-                string.Equals(targetSceneName, MainSceneName, System.StringComparison.Ordinal))
+            if (!string.Equals(SceneManager.GetActiveScene().name, RetiredLegacyHubSceneName, System.StringComparison.Ordinal) ||
+                string.Equals(targetSceneName, RetiredLegacyHubSceneName, System.StringComparison.Ordinal))
                 return;
 
             leavingMainScene = true;
@@ -256,7 +272,10 @@ namespace MahjongGame
             symbiGridButton = EnsureButton(symbiGridButton, "BrainGamesPermanentSymbiGridButton", "SYMBIGRID", LoadSprite(ref symbiGridSprite, SymbiGridSpritePath), true, true);
             orbiosisButton = EnsureButton(orbiosisButton, "BrainGamesPermanentOrbiosisButton", "ORBIOSIS", LoadSprite(ref orbiosisSprite, OrbiosisSpritePath), false, true);
             EnsureOrbiosisDevelopmentBadge(orbiosisButton);
-            symbiozButton = EnsureButton(symbiozButton, "BrainGamesPermanentSymbiozButton", "Dynasty Legacy - Symbiosis", LoadSprite(ref symbiozSprite, SymbiozSpritePath), true, SymbiozLaunchEnabled);
+            bool developerGamesEnabled = MainSceneResponsiveLayout.IsOzkullarDeveloperSession;
+            corrosionCollapseButton = EnsureButton(corrosionCollapseButton, "BrainGamesPermanentCorrosionCollapseButton", "CORROSION COLLAPSE", null, false, developerGamesEnabled);
+            symbiozButton = EnsureButton(symbiozButton, "BrainGamesPermanentSymbiozButton", "Dynasty Legacy - Symbiosis", LoadSprite(ref symbiozSprite, SymbiozSpritePath), true, developerGamesEnabled);
+            dynastyCouncilButton = EnsureButton(dynastyCouncilButton, "BrainGamesPermanentDynastyCouncilButton", "ПЕСКИ ПРЕДАТЕЛЬСТВА", null, false, developerGamesEnabled);
 
             if (!actionsConfigured)
             {
@@ -323,9 +342,14 @@ namespace MahjongGame
         {
             LayoutButton(mahjongButton, new Vector2(-230f, 108f), new Vector2(400f, 150f));
             LayoutButton(symbiGridButton, new Vector2(230f, 108f), new Vector2(400f, 150f));
-            LayoutButton(orbiosisButton, new Vector2(0f, -72f), new Vector2(400f, 150f));
-            if (SymbiozLaunchEnabled)
-                LayoutButton(symbiozButton, new Vector2(230f, -72f), new Vector2(560f, 136f));
+            bool developerGamesEnabled = MainSceneResponsiveLayout.IsOzkullarDeveloperSession;
+            LayoutButton(orbiosisButton, developerGamesEnabled ? new Vector2(-510f, -72f) : new Vector2(0f, -72f), developerGamesEnabled ? new Vector2(300f, 150f) : new Vector2(400f, 150f));
+            if (developerGamesEnabled)
+            {
+                LayoutButton(corrosionCollapseButton, new Vector2(-175f, -72f), new Vector2(300f, 150f));
+                LayoutButton(symbiozButton, new Vector2(175f, -72f), new Vector2(320f, 136f));
+                LayoutButton(dynastyCouncilButton, new Vector2(510f, -72f), new Vector2(300f, 150f));
+            }
         }
 
         private static void LayoutButton(Button button, Vector2 position, Vector2 size)
@@ -358,7 +382,9 @@ namespace MahjongGame
             ConfigureButton(mahjongButton, OpenMahjong);
             ConfigureButton(symbiGridButton, OpenSymbiGrid);
             ConfigureButton(orbiosisButton, OpenOrbiosis);
-            ConfigureButton(symbiozButton, SymbiozLaunchEnabled ? OpenSymbioz : null);
+            ConfigureButton(corrosionCollapseButton, OpenCorrosionCollapse);
+            ConfigureButton(symbiozButton, OpenSymbioz);
+            ConfigureButton(dynastyCouncilButton, OpenDynastyCouncil);
         }
 
         private static void ConfigureButton(Button button, UnityEngine.Events.UnityAction action)
@@ -417,6 +443,13 @@ namespace MahjongGame
                 return;
 
             Transform existing = buttonRect.Find(OrbiosisDevelopmentBadgeName);
+            if (MainSceneResponsiveLayout.IsOrbiosisAccessEnabled)
+            {
+                if (existing != null)
+                    existing.gameObject.SetActive(false);
+                return;
+            }
+
             TextMeshProUGUI text = existing != null ? existing.GetComponentInChildren<TextMeshProUGUI>(true) : null;
             if (text == null)
             {
@@ -484,21 +517,46 @@ namespace MahjongGame
 
         private void OpenSymbioz()
         {
+            if (!MainSceneResponsiveLayout.IsSymbiozAccessEnabled)
+            {
+                Debug.LogWarning("[MainGameLaunchBootstrap] Dynasty Legacy access denied: a verified Ozkullar developer session is required.");
+                return;
+            }
+
             if (!MainHubStateController.CanOpenMainWindow("SymbiozLogin"))
                 return;
 
             SetLaunchLayerVisible(false);
 
-            MainSceneResponsiveLayout layout = FindAnyObjectByType<MainSceneResponsiveLayout>();
-            if (layout != null)
-            {
-                layout.OpenSymbiozLoginFromMainLaunch();
-                return;
-            }
-
             SceneNavigator navigator = ResolveSceneNavigator();
             if (navigator != null)
                 navigator.LoadSymbiozFlagship();
+        }
+
+        private void OpenCorrosionCollapse()
+        {
+            if (!MainSceneResponsiveLayout.IsCorrosionCollapseAccessEnabled)
+            {
+                Debug.LogWarning("[MainGameLaunchBootstrap] Corrosion Collapse access denied: a verified Ozkullar developer session is required.");
+                return;
+            }
+
+            Debug.Log("[MainGameLaunchBootstrap] Corrosion Collapse launch clicked.");
+            SceneNavigator navigator = ResolveSceneNavigator();
+            if (navigator != null)
+                navigator.LoadCorrosionCollapse();
+        }
+
+        private void OpenDynastyCouncil()
+        {
+            if (!MainSceneResponsiveLayout.IsOzkullarDeveloperSession)
+            {
+                Debug.LogWarning("[MainGameLaunchBootstrap] Dynasty Council access denied: a verified Ozkullar developer session is required.");
+                return;
+            }
+
+            Debug.Log("[MainGameLaunchBootstrap] Dynasty Council launch clicked.");
+            DynastyCards.DynastyCardsAccess.Load(DynastyCards.DynastyCardsAccess.LobbyScene);
         }
 
         private SceneNavigator ResolveSceneNavigator()
@@ -524,18 +582,18 @@ namespace MahjongGame
             if (cache != null)
                 return cache;
 
-            Texture2D texture = Resources.Load<Texture2D>(path);
+            Texture2D texture = global::DownloadedResources.Load<Texture2D>(path);
             if (texture != null)
             {
                 cache = Sprite.Create(texture, new Rect(0f, 0f, texture.width, texture.height), new Vector2(0.5f, 0.5f), 100f);
                 return cache;
             }
 
-            cache = Resources.Load<Sprite>(path);
+            cache = global::DownloadedResources.Load<Sprite>(path);
             if (cache != null)
                 return cache;
 
-            Sprite[] sprites = Resources.LoadAll<Sprite>(path);
+            Sprite[] sprites = global::DownloadedResources.LoadAll<Sprite>(path);
             if (sprites != null && sprites.Length > 0)
                 cache = sprites[0];
 
@@ -574,7 +632,9 @@ namespace MahjongGame
             SetButtonRaycast(mahjongButton, visible);
             SetButtonRaycast(symbiGridButton, visible);
             SetButtonRaycast(orbiosisButton, visible);
-            SetButtonRaycast(symbiozButton, visible && SymbiozLaunchEnabled);
+            SetButtonRaycast(corrosionCollapseButton, visible && MainSceneResponsiveLayout.IsCorrosionCollapseAccessEnabled);
+            SetButtonRaycast(symbiozButton, visible && MainSceneResponsiveLayout.IsSymbiozAccessEnabled);
+            SetButtonRaycast(dynastyCouncilButton, visible && MainSceneResponsiveLayout.IsOzkullarDeveloperSession);
         }
 
         private static void SetButtonRaycast(Button button, bool enabled)

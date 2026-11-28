@@ -525,7 +525,7 @@ namespace MahjongGame
             if (blockSprites != null)
                 return blockSprites;
 
-            Texture2D atlas = Resources.Load<Texture2D>(BlockAtlasResourcePath);
+            Texture2D atlas = global::DownloadedResources.Load<Texture2D>(BlockAtlasResourcePath);
             if (atlas != null)
             {
                 float halfWidth = atlas.width * 0.5f;

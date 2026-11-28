@@ -7,7 +7,7 @@ namespace MahjongGame
     {
         private static readonly string[] AdminSceneNames =
         {
-            "Main"
+            "DynastyLegacy"
         };
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]

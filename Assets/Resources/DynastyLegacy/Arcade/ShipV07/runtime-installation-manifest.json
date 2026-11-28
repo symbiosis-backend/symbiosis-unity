@@ -1,0 +1,433 @@
+{
+  "date": "2026-11-24",
+  "status": "LOCAL source integration; Unity/Play/build not run",
+  "hullVersion": 7,
+  "weaponVersion": 5,
+  "adapter": "Assets/Scripts/Cosmic/DLWCorrosionShipArt.cs",
+  "resourceRoot": "DynastyLegacy/Arcade/ShipV07/",
+  "mapping": {
+    "canvas": "640x760",
+    "authoredUnit": 560,
+    "center": "320,380",
+    "assemblyOrigin": "320,392",
+    "moduleViewBox": "-55 -110 110 150",
+    "modulePivot": "0.5,0.2666667",
+    "moduleFinalScale": 1.25,
+    "moduleStartScale": 0.12,
+    "paintOrder": [
+      "hull-layer-03",
+      "hull-base-without-cannon",
+      "hull-layer-01",
+      "hull-layer-02",
+      "hull-layer-04",
+      "base-cannon-rank",
+      "stable-weapon-slots"
+    ]
+  },
+  "sourceManifests": [
+    "Docs/art/sources/corrosion-arcade-ship-art-2026-11-24/integration-handoff-v07-2026-11-24/MANIFEST.json",
+    "Docs/art/sources/corrosion-arcade-ship-art-2026-11-24/integration-handoff-v06-2026-11-24/PINNED-MANIFEST.json",
+    "Docs/art/sources/corrosion-arcade-ship-art-2026-11-24/exports-v05/weapon-manifest.json"
+  ],
+  "items": [
+    {
+      "resource": "DynastyLegacy/Arcade/ShipV07/active-support-drone",
+      "source": "Docs\\art\\sources\\corrosion-arcade-ship-art-2026-11-24\\integration-handoff-v06-2026-11-24\\active-support-drone.png",
+      "sha256Source": "1052d0046ad90297a44a3fe290074d4f4df922ab37c076f6bf3563a06519538a",
+      "sha256Resource": "1052d0046ad90297a44a3fe290074d4f4df922ab37c076f6bf3563a06519538a",
+      "dimensions": "192x192"
+    },
+    {
+      "resource": "DynastyLegacy/Arcade/ShipV07/base-cannon-r1",
+      "source": "Docs\\art\\sources\\corrosion-arcade-ship-art-2026-11-24\\integration-handoff-v07-2026-11-24\\base-cannon-r1.png",
+      "sha256Source": "849d6ef46f720c0a9f9aa430dce5830b5898de4dc37bca054df91b6f9e9f02b0",
+      "sha256Resource": "849d6ef46f720c0a9f9aa430dce5830b5898de4dc37bca054df91b6f9e9f02b0",
+      "dimensions": "640x760"
+    },
+    {
+      "resource": "DynastyLegacy/Arcade/ShipV07/base-cannon-r3",
+      "source": "Docs\\art\\sources\\corrosion-arcade-ship-art-2026-11-24\\integration-handoff-v07-2026-11-24\\base-cannon-r3.png",
+      "sha256Source": "e60b0c92e67897f6300edb9dd68f67e9bab199abdb77694847c6ee8f7db3c656",
+      "sha256Resource": "e60b0c92e67897f6300edb9dd68f67e9bab199abdb77694847c6ee8f7db3c656",
+      "dimensions": "640x760"
+    },
+    {
+      "resource": "DynastyLegacy/Arcade/ShipV07/base-cannon-r5",
+      "source": "Docs\\art\\sources\\corrosion-arcade-ship-art-2026-11-24\\integration-handoff-v07-2026-11-24\\base-cannon-r5.png",
+      "sha256Source": "2ddd45f4d6f5d8467da27c0d65f00ba4a06707cce5e29647188c407d16887056",
+      "sha256Resource": "2ddd45f4d6f5d8467da27c0d65f00ba4a06707cce5e29647188c407d16887056",
+      "dimensions": "640x760"
+    },
+    {
+      "resource": "DynastyLegacy/Arcade/ShipV07/hull-base-without-cannon",
+      "source": "Docs\\art\\sources\\corrosion-arcade-ship-art-2026-11-24\\integration-handoff-v07-2026-11-24\\hull-base-without-cannon.png",
+      "sha256Source": "cac7ae9c461300f2c63eadc252a148ca106eb93aca40084bfa85077d62b86a56",
+      "sha256Resource": "cac7ae9c461300f2c63eadc252a148ca106eb93aca40084bfa85077d62b86a56",
+      "dimensions": "640x760"
+    },
+    {
+      "resource": "DynastyLegacy/Arcade/ShipV07/hull-layer-01",
+      "source": "Docs\\art\\sources\\corrosion-arcade-ship-art-2026-11-24\\integration-handoff-v07-2026-11-24\\hull-layer-01.png",
+      "sha256Source": "1167164a81c44b6d97f23835717b5d59b33d77d4277b82edd6bc942e2c3833c4",
+      "sha256Resource": "1167164a81c44b6d97f23835717b5d59b33d77d4277b82edd6bc942e2c3833c4",
+      "dimensions": "640x760"
+    },
+    {
+      "resource": "DynastyLegacy/Arcade/ShipV07/hull-layer-02",
+      "source": "Docs\\art\\sources\\corrosion-arcade-ship-art-2026-11-24\\integration-handoff-v07-2026-11-24\\hull-layer-02.png",
+      "sha256Source": "967d63401929295b6ed165c3c64aba9fd2bb3d2e86fc31db24562fd989942251",
+      "sha256Resource": "967d63401929295b6ed165c3c64aba9fd2bb3d2e86fc31db24562fd989942251",
+      "dimensions": "640x760"
+    },
+    {
+      "resource": "DynastyLegacy/Arcade/ShipV07/hull-layer-03",
+      "source": "Docs\\art\\sources\\corrosion-arcade-ship-art-2026-11-24\\integration-handoff-v07-2026-11-24\\hull-layer-03.png",
+      "sha256Source": "5d5ccf95f79f45ebdbbfcffb408cca53250e654f9a8a6e55d498a94b95400710",
+      "sha256Resource": "5d5ccf95f79f45ebdbbfcffb408cca53250e654f9a8a6e55d498a94b95400710",
+      "dimensions": "640x760"
+    },
+    {
+      "resource": "DynastyLegacy/Arcade/ShipV07/hull-layer-04",
+      "source": "Docs\\art\\sources\\corrosion-arcade-ship-art-2026-11-24\\integration-handoff-v07-2026-11-24\\hull-layer-04.png",
+      "sha256Source": "29bbca9189177ffab1b4274bdfeb555ea697885c49340f9c12daa43248255ebc",
+      "sha256Resource": "29bbca9189177ffab1b4274bdfeb555ea697885c49340f9c12daa43248255ebc",
+      "dimensions": "640x760"
+    },
+    {
+      "resource": "DynastyLegacy/Arcade/ShipV07/weapon-acid-r1",
+      "source": "Docs\\art\\sources\\corrosion-arcade-ship-art-2026-11-24\\exports-v05\\weapon-acid-r1.png",
+      "sha256Source": "ae50e279379b8167eb7a5cd0a385eb69c19528c450d3e6e63492aad2dd269f20",
+      "sha256Resource": "ae50e279379b8167eb7a5cd0a385eb69c19528c450d3e6e63492aad2dd269f20",
+      "dimensions": "220x300"
+    },
+    {
+      "resource": "DynastyLegacy/Arcade/ShipV07/weapon-acid-r3",
+      "source": "Docs\\art\\sources\\corrosion-arcade-ship-art-2026-11-24\\exports-v05\\weapon-acid-r3.png",
+      "sha256Source": "1bdf3b84739b841c0d3ee287008684f1b30512674550ac35df54156b4af3d1fc",
+      "sha256Resource": "1bdf3b84739b841c0d3ee287008684f1b30512674550ac35df54156b4af3d1fc",
+      "dimensions": "220x300"
+    },
+    {
+      "resource": "DynastyLegacy/Arcade/ShipV07/weapon-acid-r5",
+      "source": "Docs\\art\\sources\\corrosion-arcade-ship-art-2026-11-24\\exports-v05\\weapon-acid-r5.png",
+      "sha256Source": "68e424629e9b13bdac689cb4195a624f7cbbdb8e8ba8cb0ed44b9cd80a2945e9",
+      "sha256Resource": "68e424629e9b13bdac689cb4195a624f7cbbdb8e8ba8cb0ed44b9cd80a2945e9",
+      "dimensions": "220x300"
+    },
+    {
+      "resource": "DynastyLegacy/Arcade/ShipV07/weapon-cannon-r1",
+      "source": "Docs\\art\\sources\\corrosion-arcade-ship-art-2026-11-24\\exports-v05\\weapon-cannon-r1.png",
+      "sha256Source": "9e13a46615561e69a3a1f6965aa17341a237ec63fd26a2c53a795c90c1de4ed1",
+      "sha256Resource": "9e13a46615561e69a3a1f6965aa17341a237ec63fd26a2c53a795c90c1de4ed1",
+      "dimensions": "220x300"
+    },
+    {
+      "resource": "DynastyLegacy/Arcade/ShipV07/weapon-cannon-r3",
+      "source": "Docs\\art\\sources\\corrosion-arcade-ship-art-2026-11-24\\exports-v05\\weapon-cannon-r3.png",
+      "sha256Source": "a93cc484b7fe7de6815b33ba9df85119f4d6ad3c5c8e638b14cc6e9a5aac2c84",
+      "sha256Resource": "a93cc484b7fe7de6815b33ba9df85119f4d6ad3c5c8e638b14cc6e9a5aac2c84",
+      "dimensions": "220x300"
+    },
+    {
+      "resource": "DynastyLegacy/Arcade/ShipV07/weapon-cannon-r5",
+      "source": "Docs\\art\\sources\\corrosion-arcade-ship-art-2026-11-24\\exports-v05\\weapon-cannon-r5.png",
+      "sha256Source": "b5a129928eda2d10fe3ebf2bf83158928e48cdabc341c08bece7bb223d09f26c",
+      "sha256Resource": "b5a129928eda2d10fe3ebf2bf83158928e48cdabc341c08bece7bb223d09f26c",
+      "dimensions": "220x300"
+    },
+    {
+      "resource": "DynastyLegacy/Arcade/ShipV07/weapon-cryo-r1",
+      "source": "Docs\\art\\sources\\corrosion-arcade-ship-art-2026-11-24\\exports-v05\\weapon-cryo-r1.png",
+      "sha256Source": "e8dbf142b1f3339f3192e9bd7d0a1653b2f1ab5e2aeac4ced8e9844e703beb26",
+      "sha256Resource": "e8dbf142b1f3339f3192e9bd7d0a1653b2f1ab5e2aeac4ced8e9844e703beb26",
+      "dimensions": "220x300"
+    },
+    {
+      "resource": "DynastyLegacy/Arcade/ShipV07/weapon-cryo-r3",
+      "source": "Docs\\art\\sources\\corrosion-arcade-ship-art-2026-11-24\\exports-v05\\weapon-cryo-r3.png",
+      "sha256Source": "b01fdd9a6d342602ca0b9499a8da1eb4fa638225184e83ccd10b4b81839b3ed6",
+      "sha256Resource": "b01fdd9a6d342602ca0b9499a8da1eb4fa638225184e83ccd10b4b81839b3ed6",
+      "dimensions": "220x300"
+    },
+    {
+      "resource": "DynastyLegacy/Arcade/ShipV07/weapon-cryo-r5",
+      "source": "Docs\\art\\sources\\corrosion-arcade-ship-art-2026-11-24\\exports-v05\\weapon-cryo-r5.png",
+      "sha256Source": "ca0f2ac629b5f9aa258f4899eaee667b026b192c3003c489dfb50a6f2c405f2d",
+      "sha256Resource": "ca0f2ac629b5f9aa258f4899eaee667b026b192c3003c489dfb50a6f2c405f2d",
+      "dimensions": "220x300"
+    },
+    {
+      "resource": "DynastyLegacy/Arcade/ShipV07/weapon-drone-r1",
+      "source": "Docs\\art\\sources\\corrosion-arcade-ship-art-2026-11-24\\exports-v05\\weapon-drone-r1.png",
+      "sha256Source": "7d3b871db7daf3f1981c0459bca14d3efb0ddbd89284c7183602c147c877d3b4",
+      "sha256Resource": "7d3b871db7daf3f1981c0459bca14d3efb0ddbd89284c7183602c147c877d3b4",
+      "dimensions": "220x300"
+    },
+    {
+      "resource": "DynastyLegacy/Arcade/ShipV07/weapon-drone-r3",
+      "source": "Docs\\art\\sources\\corrosion-arcade-ship-art-2026-11-24\\exports-v05\\weapon-drone-r3.png",
+      "sha256Source": "016a80d373109222c1477864402836a452d0137cd2be75c9935c155e889ce80e",
+      "sha256Resource": "016a80d373109222c1477864402836a452d0137cd2be75c9935c155e889ce80e",
+      "dimensions": "220x300"
+    },
+    {
+      "resource": "DynastyLegacy/Arcade/ShipV07/weapon-drone-r5",
+      "source": "Docs\\art\\sources\\corrosion-arcade-ship-art-2026-11-24\\exports-v05\\weapon-drone-r5.png",
+      "sha256Source": "c0d01151b562e19a909f4ce47ed3f20e3d767d0a1f7a6569a3ab767253a121b8",
+      "sha256Resource": "c0d01151b562e19a909f4ce47ed3f20e3d767d0a1f7a6569a3ab767253a121b8",
+      "dimensions": "220x300"
+    },
+    {
+      "resource": "DynastyLegacy/Arcade/ShipV07/weapon-flame-r1",
+      "source": "Docs\\art\\sources\\corrosion-arcade-ship-art-2026-11-24\\exports-v05\\weapon-flame-r1.png",
+      "sha256Source": "f1f7a9585e79138afb354dce04faac2a58653389ca473fb90025505307fedd4f",
+      "sha256Resource": "f1f7a9585e79138afb354dce04faac2a58653389ca473fb90025505307fedd4f",
+      "dimensions": "220x300"
+    },
+    {
+      "resource": "DynastyLegacy/Arcade/ShipV07/weapon-flame-r3",
+      "source": "Docs\\art\\sources\\corrosion-arcade-ship-art-2026-11-24\\exports-v05\\weapon-flame-r3.png",
+      "sha256Source": "ff933a8a5aa9749395cfe17c08a0de778a75a03117b7bdb2027f194e590e6094",
+      "sha256Resource": "ff933a8a5aa9749395cfe17c08a0de778a75a03117b7bdb2027f194e590e6094",
+      "dimensions": "220x300"
+    },
+    {
+      "resource": "DynastyLegacy/Arcade/ShipV07/weapon-flame-r5",
+      "source": "Docs\\art\\sources\\corrosion-arcade-ship-art-2026-11-24\\exports-v05\\weapon-flame-r5.png",
+      "sha256Source": "9a416f1c370a34bad3f2211cae9d6cd12c6e8b336be6139e3afa331efe8a3093",
+      "sha256Resource": "9a416f1c370a34bad3f2211cae9d6cd12c6e8b336be6139e3afa331efe8a3093",
+      "dimensions": "220x300"
+    },
+    {
+      "resource": "DynastyLegacy/Arcade/ShipV07/weapon-gravity-r1",
+      "source": "Docs\\art\\sources\\corrosion-arcade-ship-art-2026-11-24\\exports-v05\\weapon-gravity-r1.png",
+      "sha256Source": "c694c489fb0d0d18f5f1a5498e721f12bd19d386c27adea60fc27b98ae86d02e",
+      "sha256Resource": "c694c489fb0d0d18f5f1a5498e721f12bd19d386c27adea60fc27b98ae86d02e",
+      "dimensions": "220x300"
+    },
+    {
+      "resource": "DynastyLegacy/Arcade/ShipV07/weapon-gravity-r3",
+      "source": "Docs\\art\\sources\\corrosion-arcade-ship-art-2026-11-24\\exports-v05\\weapon-gravity-r3.png",
+      "sha256Source": "a64ddf6f50488f77f39aee118940d9c0716df7e49a1af94b30e2e06022337bd8",
+      "sha256Resource": "a64ddf6f50488f77f39aee118940d9c0716df7e49a1af94b30e2e06022337bd8",
+      "dimensions": "220x300"
+    },
+    {
+      "resource": "DynastyLegacy/Arcade/ShipV07/weapon-gravity-r5",
+      "source": "Docs\\art\\sources\\corrosion-arcade-ship-art-2026-11-24\\exports-v05\\weapon-gravity-r5.png",
+      "sha256Source": "4c83bbd45ca9deaaadf2e8836943dddbafef34ec8b709de23143e6a534a884ea",
+      "sha256Resource": "4c83bbd45ca9deaaadf2e8836943dddbafef34ec8b709de23143e6a534a884ea",
+      "dimensions": "220x300"
+    },
+    {
+      "resource": "DynastyLegacy/Arcade/ShipV07/weapon-ion-r1",
+      "source": "Docs\\art\\sources\\corrosion-arcade-ship-art-2026-11-24\\exports-v05\\weapon-ion-r1.png",
+      "sha256Source": "415e02ae855c39373585c4aec1fcda1c4dbbfe4850fe83c7a5e4202bfe451a4b",
+      "sha256Resource": "415e02ae855c39373585c4aec1fcda1c4dbbfe4850fe83c7a5e4202bfe451a4b",
+      "dimensions": "220x300"
+    },
+    {
+      "resource": "DynastyLegacy/Arcade/ShipV07/weapon-ion-r3",
+      "source": "Docs\\art\\sources\\corrosion-arcade-ship-art-2026-11-24\\exports-v05\\weapon-ion-r3.png",
+      "sha256Source": "76525a025ce45a6cb88e3ca5c8c5a49248b79992135eb7d9d8882d43be58646f",
+      "sha256Resource": "76525a025ce45a6cb88e3ca5c8c5a49248b79992135eb7d9d8882d43be58646f",
+      "dimensions": "220x300"
+    },
+    {
+      "resource": "DynastyLegacy/Arcade/ShipV07/weapon-ion-r5",
+      "source": "Docs\\art\\sources\\corrosion-arcade-ship-art-2026-11-24\\exports-v05\\weapon-ion-r5.png",
+      "sha256Source": "177b321725db67f8c159c6009d2f91beccc8c5a02d5157359fba91ff3d1db3bd",
+      "sha256Resource": "177b321725db67f8c159c6009d2f91beccc8c5a02d5157359fba91ff3d1db3bd",
+      "dimensions": "220x300"
+    },
+    {
+      "resource": "DynastyLegacy/Arcade/ShipV07/weapon-laser-r1",
+      "source": "Docs\\art\\sources\\corrosion-arcade-ship-art-2026-11-24\\exports-v05\\weapon-laser-r1.png",
+      "sha256Source": "c48ba246de9bc760590410c1e20e85994048f985e9daf18ad4decc7efd6c2f16",
+      "sha256Resource": "c48ba246de9bc760590410c1e20e85994048f985e9daf18ad4decc7efd6c2f16",
+      "dimensions": "220x300"
+    },
+    {
+      "resource": "DynastyLegacy/Arcade/ShipV07/weapon-laser-r3",
+      "source": "Docs\\art\\sources\\corrosion-arcade-ship-art-2026-11-24\\exports-v05\\weapon-laser-r3.png",
+      "sha256Source": "0a4e84867c2a43c8066acb52d9dde1103e9772303907b75e52cbd2e01fc2399c",
+      "sha256Resource": "0a4e84867c2a43c8066acb52d9dde1103e9772303907b75e52cbd2e01fc2399c",
+      "dimensions": "220x300"
+    },
+    {
+      "resource": "DynastyLegacy/Arcade/ShipV07/weapon-laser-r5",
+      "source": "Docs\\art\\sources\\corrosion-arcade-ship-art-2026-11-24\\exports-v05\\weapon-laser-r5.png",
+      "sha256Source": "43e32d9aad63ef8435ae558f696d96418a331b51617bcb040aebf7f85c3e3a08",
+      "sha256Resource": "43e32d9aad63ef8435ae558f696d96418a331b51617bcb040aebf7f85c3e3a08",
+      "dimensions": "220x300"
+    },
+    {
+      "resource": "DynastyLegacy/Arcade/ShipV07/weapon-missile-r1",
+      "source": "Docs\\art\\sources\\corrosion-arcade-ship-art-2026-11-24\\exports-v05\\weapon-missile-r1.png",
+      "sha256Source": "4205d85698f656b23921e94d4274bb9a91f9b9547106243da9f1dc797114d2c4",
+      "sha256Resource": "4205d85698f656b23921e94d4274bb9a91f9b9547106243da9f1dc797114d2c4",
+      "dimensions": "220x300"
+    },
+    {
+      "resource": "DynastyLegacy/Arcade/ShipV07/weapon-missile-r3",
+      "source": "Docs\\art\\sources\\corrosion-arcade-ship-art-2026-11-24\\exports-v05\\weapon-missile-r3.png",
+      "sha256Source": "f275a1215cbae7c26ee6285bd547507f84171b56bcd288796b8840c02263a7ff",
+      "sha256Resource": "f275a1215cbae7c26ee6285bd547507f84171b56bcd288796b8840c02263a7ff",
+      "dimensions": "220x300"
+    },
+    {
+      "resource": "DynastyLegacy/Arcade/ShipV07/weapon-missile-r5",
+      "source": "Docs\\art\\sources\\corrosion-arcade-ship-art-2026-11-24\\exports-v05\\weapon-missile-r5.png",
+      "sha256Source": "d20d2d4ecd5383eabf932c65c04a5fbe4cc383fa6e7fe6a6918deffa85070c51",
+      "sha256Resource": "d20d2d4ecd5383eabf932c65c04a5fbe4cc383fa6e7fe6a6918deffa85070c51",
+      "dimensions": "220x300"
+    },
+    {
+      "resource": "DynastyLegacy/Arcade/ShipV07/weapon-mortar-r1",
+      "source": "Docs\\art\\sources\\corrosion-arcade-ship-art-2026-11-24\\exports-v05\\weapon-mortar-r1.png",
+      "sha256Source": "df26d11af26843aa4cf815ef0abf9d3df7441ae394fd099f1407120ce2605f64",
+      "sha256Resource": "df26d11af26843aa4cf815ef0abf9d3df7441ae394fd099f1407120ce2605f64",
+      "dimensions": "220x300"
+    },
+    {
+      "resource": "DynastyLegacy/Arcade/ShipV07/weapon-mortar-r3",
+      "source": "Docs\\art\\sources\\corrosion-arcade-ship-art-2026-11-24\\exports-v05\\weapon-mortar-r3.png",
+      "sha256Source": "c70d0d067b6f6614b6e5851628b5883af1bdd1c3758e4d153bee27771c102991",
+      "sha256Resource": "c70d0d067b6f6614b6e5851628b5883af1bdd1c3758e4d153bee27771c102991",
+      "dimensions": "220x300"
+    },
+    {
+      "resource": "DynastyLegacy/Arcade/ShipV07/weapon-mortar-r5",
+      "source": "Docs\\art\\sources\\corrosion-arcade-ship-art-2026-11-24\\exports-v05\\weapon-mortar-r5.png",
+      "sha256Source": "2952244af692fb02b0d8ac69f9a89ac90288d7afb95fa710b595c66d0f6786ef",
+      "sha256Resource": "2952244af692fb02b0d8ac69f9a89ac90288d7afb95fa710b595c66d0f6786ef",
+      "dimensions": "220x300"
+    },
+    {
+      "resource": "DynastyLegacy/Arcade/ShipV07/weapon-plasma-r1",
+      "source": "Docs\\art\\sources\\corrosion-arcade-ship-art-2026-11-24\\exports-v05\\weapon-plasma-r1.png",
+      "sha256Source": "f64aa39f3279c28612ce3b9d92166d9900fa253e27455235e48321db153ab120",
+      "sha256Resource": "f64aa39f3279c28612ce3b9d92166d9900fa253e27455235e48321db153ab120",
+      "dimensions": "220x300"
+    },
+    {
+      "resource": "DynastyLegacy/Arcade/ShipV07/weapon-plasma-r3",
+      "source": "Docs\\art\\sources\\corrosion-arcade-ship-art-2026-11-24\\exports-v05\\weapon-plasma-r3.png",
+      "sha256Source": "da156cccfadd5fbceac0f72088cad6c756a0898a7e1b7d20f103c76c5e6d3d1b",
+      "sha256Resource": "da156cccfadd5fbceac0f72088cad6c756a0898a7e1b7d20f103c76c5e6d3d1b",
+      "dimensions": "220x300"
+    },
+    {
+      "resource": "DynastyLegacy/Arcade/ShipV07/weapon-plasma-r5",
+      "source": "Docs\\art\\sources\\corrosion-arcade-ship-art-2026-11-24\\exports-v05\\weapon-plasma-r5.png",
+      "sha256Source": "f7a409aadc022d0d610d852f9d7278ad72b266cf72e7df89c3e3c29ac438b445",
+      "sha256Resource": "f7a409aadc022d0d610d852f9d7278ad72b266cf72e7df89c3e3c29ac438b445",
+      "dimensions": "220x300"
+    },
+    {
+      "resource": "DynastyLegacy/Arcade/ShipV07/weapon-rail-r1",
+      "source": "Docs\\art\\sources\\corrosion-arcade-ship-art-2026-11-24\\exports-v05\\weapon-rail-r1.png",
+      "sha256Source": "d96b4230c891790a7427d27b6d079584d79bcde360fa1f339651063b55744fc2",
+      "sha256Resource": "d96b4230c891790a7427d27b6d079584d79bcde360fa1f339651063b55744fc2",
+      "dimensions": "220x300"
+    },
+    {
+      "resource": "DynastyLegacy/Arcade/ShipV07/weapon-rail-r3",
+      "source": "Docs\\art\\sources\\corrosion-arcade-ship-art-2026-11-24\\exports-v05\\weapon-rail-r3.png",
+      "sha256Source": "7d0c099357f0fe3b5156266222120f212543fce17fb61450f44421177e3e80e2",
+      "sha256Resource": "7d0c099357f0fe3b5156266222120f212543fce17fb61450f44421177e3e80e2",
+      "dimensions": "220x300"
+    },
+    {
+      "resource": "DynastyLegacy/Arcade/ShipV07/weapon-rail-r5",
+      "source": "Docs\\art\\sources\\corrosion-arcade-ship-art-2026-11-24\\exports-v05\\weapon-rail-r5.png",
+      "sha256Source": "21343a436a3e816de4a521ed5db7fc3c606ead43acd93da1c53bd6b80d72afd8",
+      "sha256Resource": "21343a436a3e816de4a521ed5db7fc3c606ead43acd93da1c53bd6b80d72afd8",
+      "dimensions": "220x300"
+    },
+    {
+      "resource": "DynastyLegacy/Arcade/ShipV07/weapon-ricochet-r1",
+      "source": "Docs\\art\\sources\\corrosion-arcade-ship-art-2026-11-24\\exports-v05\\weapon-ricochet-r1.png",
+      "sha256Source": "89ad6faaaf255469547c3102b8ad8ae44b19946182d035e9f13ab5123a74223f",
+      "sha256Resource": "89ad6faaaf255469547c3102b8ad8ae44b19946182d035e9f13ab5123a74223f",
+      "dimensions": "220x300"
+    },
+    {
+      "resource": "DynastyLegacy/Arcade/ShipV07/weapon-ricochet-r3",
+      "source": "Docs\\art\\sources\\corrosion-arcade-ship-art-2026-11-24\\exports-v05\\weapon-ricochet-r3.png",
+      "sha256Source": "93d5ed143d22a8393882f60cc687bc359ba64484fe366e54f81a0cfdd09c2a95",
+      "sha256Resource": "93d5ed143d22a8393882f60cc687bc359ba64484fe366e54f81a0cfdd09c2a95",
+      "dimensions": "220x300"
+    },
+    {
+      "resource": "DynastyLegacy/Arcade/ShipV07/weapon-ricochet-r5",
+      "source": "Docs\\art\\sources\\corrosion-arcade-ship-art-2026-11-24\\exports-v05\\weapon-ricochet-r5.png",
+      "sha256Source": "69924ad444a42d2a5af33b269d987ad197e863858489b44b03e19f4f599c3034",
+      "sha256Resource": "69924ad444a42d2a5af33b269d987ad197e863858489b44b03e19f4f599c3034",
+      "dimensions": "220x300"
+    },
+    {
+      "resource": "DynastyLegacy/Arcade/ShipV07/weapon-shotgun-r1",
+      "source": "Docs\\art\\sources\\corrosion-arcade-ship-art-2026-11-24\\exports-v05\\weapon-shotgun-r1.png",
+      "sha256Source": "d86b23d65e7729d52c05a3a435b1f40e443a232a5751e7db626286613fd7bcf7",
+      "sha256Resource": "d86b23d65e7729d52c05a3a435b1f40e443a232a5751e7db626286613fd7bcf7",
+      "dimensions": "220x300"
+    },
+    {
+      "resource": "DynastyLegacy/Arcade/ShipV07/weapon-shotgun-r3",
+      "source": "Docs\\art\\sources\\corrosion-arcade-ship-art-2026-11-24\\exports-v05\\weapon-shotgun-r3.png",
+      "sha256Source": "f1c5c99a8c819114bda593d90d57cfa83558d9ff186042438075085e584799bc",
+      "sha256Resource": "f1c5c99a8c819114bda593d90d57cfa83558d9ff186042438075085e584799bc",
+      "dimensions": "220x300"
+    },
+    {
+      "resource": "DynastyLegacy/Arcade/ShipV07/weapon-shotgun-r5",
+      "source": "Docs\\art\\sources\\corrosion-arcade-ship-art-2026-11-24\\exports-v05\\weapon-shotgun-r5.png",
+      "sha256Source": "d6056f7f0ac15c90b8b96623904d929291eaafef41f61ed005794b205dc34b40",
+      "sha256Resource": "d6056f7f0ac15c90b8b96623904d929291eaafef41f61ed005794b205dc34b40",
+      "dimensions": "220x300"
+    },
+    {
+      "resource": "DynastyLegacy/Arcade/ShipV07/weapon-sonic-r1",
+      "source": "Docs\\art\\sources\\corrosion-arcade-ship-art-2026-11-24\\exports-v05\\weapon-sonic-r1.png",
+      "sha256Source": "39367533f59a199289e5b74d1ec39eaedc9fe913b42e4b3b7fb8050527cfa058",
+      "sha256Resource": "39367533f59a199289e5b74d1ec39eaedc9fe913b42e4b3b7fb8050527cfa058",
+      "dimensions": "220x300"
+    },
+    {
+      "resource": "DynastyLegacy/Arcade/ShipV07/weapon-sonic-r3",
+      "source": "Docs\\art\\sources\\corrosion-arcade-ship-art-2026-11-24\\exports-v05\\weapon-sonic-r3.png",
+      "sha256Source": "a09c6787874386bcee4c30f789ed8ff936c32de194de6093042d6eb2fac58743",
+      "sha256Resource": "a09c6787874386bcee4c30f789ed8ff936c32de194de6093042d6eb2fac58743",
+      "dimensions": "220x300"
+    },
+    {
+      "resource": "DynastyLegacy/Arcade/ShipV07/weapon-sonic-r5",
+      "source": "Docs\\art\\sources\\corrosion-arcade-ship-art-2026-11-24\\exports-v05\\weapon-sonic-r5.png",
+      "sha256Source": "f57126d4ebc287a04dbe32f752a25351017ce79ad49a45cf663ba8f5a935299b",
+      "sha256Resource": "f57126d4ebc287a04dbe32f752a25351017ce79ad49a45cf663ba8f5a935299b",
+      "dimensions": "220x300"
+    },
+    {
+      "resource": "DynastyLegacy/Arcade/ShipV07/weapon-tesla-r1",
+      "source": "Docs\\art\\sources\\corrosion-arcade-ship-art-2026-11-24\\exports-v05\\weapon-tesla-r1.png",
+      "sha256Source": "798d6ccf9d3b2876b35911a783aa51a1589d8aade663d71e2a1086a81d50fa82",
+      "sha256Resource": "798d6ccf9d3b2876b35911a783aa51a1589d8aade663d71e2a1086a81d50fa82",
+      "dimensions": "220x300"
+    },
+    {
+      "resource": "DynastyLegacy/Arcade/ShipV07/weapon-tesla-r3",
+      "source": "Docs\\art\\sources\\corrosion-arcade-ship-art-2026-11-24\\exports-v05\\weapon-tesla-r3.png",
+      "sha256Source": "d42bf3e86b0528dc9320bba5bdb91b55eea6410737707d2916c195957a1a7da4",
+      "sha256Resource": "d42bf3e86b0528dc9320bba5bdb91b55eea6410737707d2916c195957a1a7da4",
+      "dimensions": "220x300"
+    },
+    {
+      "resource": "DynastyLegacy/Arcade/ShipV07/weapon-tesla-r5",
+      "source": "Docs\\art\\sources\\corrosion-arcade-ship-art-2026-11-24\\exports-v05\\weapon-tesla-r5.png",
+      "sha256Source": "99a663d0dd892cf6801d5ff779a93788d43e5236d1cf7f30e1dc976250a2316f",
+      "sha256Resource": "99a663d0dd892cf6801d5ff779a93788d43e5236d1cf7f30e1dc976250a2316f",
+      "dimensions": "220x300"
+    }
+  ]
+}

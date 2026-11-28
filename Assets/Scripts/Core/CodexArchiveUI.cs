@@ -22,7 +22,7 @@ public sealed class CodexArchiveUI : MonoBehaviour
         [TextArea(3, 8)] public string chronicles;
     }
 
-    [SerializeField] private string mainSceneName = "Main";
+    [SerializeField] private string mainSceneName = "DynastyLegacy";
     [SerializeField] private bool buildDefaultLayout = true;
     [SerializeField] private string[] categories = Array.Empty<string>();
     [SerializeField] private Entry[] entries = Array.Empty<Entry>();
@@ -186,7 +186,7 @@ public sealed class CodexArchiveUI : MonoBehaviour
     {
         RemoveGeneratedLayout();
 
-        titleFont = Resources.Load<TMP_FontAsset>("Fonts & Materials/LiberationSans SDF");
+        titleFont = global::DownloadedResources.Load<TMP_FontAsset>("Fonts & Materials/LiberationSans SDF");
         bodyFont = titleFont;
 
         Camera camera = Camera.main != null ? Camera.main : CreateCamera();

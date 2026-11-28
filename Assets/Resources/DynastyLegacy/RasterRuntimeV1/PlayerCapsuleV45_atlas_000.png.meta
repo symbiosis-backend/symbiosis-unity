@@ -1,0 +1,2223 @@
+fileFormatVersion: 2
+guid: a3b00b87a7da24c45aa86d04b7513a6c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8554344669701404673
+    second: PlayerCapsuleV45_atlas_000_0
+  - first:
+      213: 3927956079292207134
+    second: PlayerCapsuleV45_atlas_000_1
+  - first:
+      213: -3837831552708383206
+    second: PlayerCapsuleV45_atlas_000_2
+  - first:
+      213: 1384386791446097097
+    second: PlayerCapsuleV45_atlas_000_3
+  - first:
+      213: 992480118460131280
+    second: PlayerCapsuleV45_atlas_000_4
+  - first:
+      213: 3097853770560989058
+    second: PlayerCapsuleV45_atlas_000_5
+  - first:
+      213: 9102031171224417217
+    second: PlayerCapsuleV45_atlas_000_6
+  - first:
+      213: -4278374912669976760
+    second: PlayerCapsuleV45_atlas_000_7
+  - first:
+      213: -5892461648210316525
+    second: PlayerCapsuleV45_atlas_000_8
+  - first:
+      213: -2442050074346352726
+    second: PlayerCapsuleV45_atlas_000_9
+  - first:
+      213: 1594600397804200204
+    second: PlayerCapsuleV45_atlas_000_10
+  - first:
+      213: 1506612762456372835
+    second: PlayerCapsuleV45_atlas_000_11
+  - first:
+      213: -5953582958592747274
+    second: PlayerCapsuleV45_atlas_000_12
+  - first:
+      213: -7120447217367287129
+    second: PlayerCapsuleV45_atlas_000_13
+  - first:
+      213: 8564793386080029957
+    second: PlayerCapsuleV45_atlas_000_14
+  - first:
+      213: -5223513635861732144
+    second: PlayerCapsuleV45_atlas_000_15
+  - first:
+      213: -9110267491091247184
+    second: PlayerCapsuleV45_atlas_000_16
+  - first:
+      213: -967622509917689954
+    second: PlayerCapsuleV45_atlas_000_17
+  - first:
+      213: -1756218708762525094
+    second: PlayerCapsuleV45_atlas_000_18
+  - first:
+      213: 2340933291162258569
+    second: PlayerCapsuleV45_atlas_000_19
+  - first:
+      213: 645264962248168678
+    second: PlayerCapsuleV45_atlas_000_20
+  - first:
+      213: 5290858403183550663
+    second: PlayerCapsuleV45_atlas_000_21
+  - first:
+      213: 4826940599905746070
+    second: PlayerCapsuleV45_atlas_000_22
+  - first:
+      213: -943092347054627276
+    second: PlayerCapsuleV45_atlas_000_23
+  - first:
+      213: 2753288751762134419
+    second: PlayerCapsuleV45_atlas_000_24
+  - first:
+      213: 2828495874141773678
+    second: PlayerCapsuleV45_atlas_000_25
+  - first:
+      213: 4464995900254785954
+    second: PlayerCapsuleV45_atlas_000_26
+  - first:
+      213: -6176856999777944010
+    second: PlayerCapsuleV45_atlas_000_27
+  - first:
+      213: 1843328379584399628
+    second: PlayerCapsuleV45_atlas_000_28
+  - first:
+      213: 2334887770475859941
+    second: PlayerCapsuleV45_atlas_000_29
+  - first:
+      213: 1506831438566039978
+    second: PlayerCapsuleV45_atlas_000_30
+  - first:
+      213: -1403432668079150944
+    second: PlayerCapsuleV45_atlas_000_31
+  - first:
+      213: -8992962154117081957
+    second: PlayerCapsuleV45_atlas_000_32
+  - first:
+      213: -8852746032450697079
+    second: PlayerCapsuleV45_atlas_000_33
+  - first:
+      213: -3809435796159842422
+    second: PlayerCapsuleV45_atlas_000_34
+  - first:
+      213: -5829010011566123789
+    second: PlayerCapsuleV45_atlas_000_35
+  - first:
+      213: -5766772538192519005
+    second: PlayerCapsuleV45_atlas_000_36
+  - first:
+      213: 9094413757164124119
+    second: PlayerCapsuleV45_atlas_000_37
+  - first:
+      213: -3205805358008564625
+    second: PlayerCapsuleV45_atlas_000_38
+  - first:
+      213: 1049662684070089753
+    second: PlayerCapsuleV45_atlas_000_39
+  - first:
+      213: 4034747619856718481
+    second: PlayerCapsuleV45_atlas_000_40
+  - first:
+      213: 8601495391085382963
+    second: PlayerCapsuleV45_atlas_000_41
+  - first:
+      213: -1954231195543459443
+    second: PlayerCapsuleV45_atlas_000_42
+  - first:
+      213: 1815703728263162957
+    second: PlayerCapsuleV45_atlas_000_43
+  - first:
+      213: 937011084605535872
+    second: PlayerCapsuleV45_atlas_000_44
+  - first:
+      213: 2128777205199836363
+    second: PlayerCapsuleV45_atlas_000_45
+  - first:
+      213: -7230042794379168436
+    second: PlayerCapsuleV45_atlas_000_46
+  - first:
+      213: -944269225676184455
+    second: PlayerCapsuleV45_atlas_000_47
+  - first:
+      213: 3436280605234173423
+    second: PlayerCapsuleV45_atlas_000_48
+  - first:
+      213: -8046074867305329753
+    second: PlayerCapsuleV45_atlas_000_49
+  - first:
+      213: 8526885515666544132
+    second: PlayerCapsuleV45_atlas_000_50
+  - first:
+      213: 3229842102727655481
+    second: PlayerCapsuleV45_atlas_000_51
+  - first:
+      213: -7709234369977321657
+    second: PlayerCapsuleV45_atlas_000_52
+  - first:
+      213: 7806720328321479605
+    second: PlayerCapsuleV45_atlas_000_53
+  - first:
+      213: 4764693885328917085
+    second: PlayerCapsuleV45_atlas_000_54
+  - first:
+      213: -5334495321655004465
+    second: PlayerCapsuleV45_atlas_000_55
+  - first:
+      213: -647351565865550542
+    second: PlayerCapsuleV45_atlas_000_56
+  - first:
+      213: 4771221867454610314
+    second: PlayerCapsuleV45_atlas_000_57
+  - first:
+      213: -5566099780439795919
+    second: PlayerCapsuleV45_atlas_000_58
+  - first:
+      213: -8736604243146458833
+    second: PlayerCapsuleV45_atlas_000_59
+  - first:
+      213: -4451845875715674373
+    second: PlayerCapsuleV45_atlas_000_60
+  - first:
+      213: -1026119853233954378
+    second: PlayerCapsuleV45_atlas_000_61
+  - first:
+      213: 5437719284912264874
+    second: PlayerCapsuleV45_atlas_000_62
+  - first:
+      213: 6096062143571743259
+    second: PlayerCapsuleV45_atlas_000_63
+  - first:
+      213: -3931240986034155607
+    second: PlayerCapsuleV45_atlas_000_64
+  - first:
+      213: -7817503476545680228
+    second: PlayerCapsuleV45_atlas_000_65
+  - first:
+      213: 7152344815958775578
+    second: PlayerCapsuleV45_atlas_000_66
+  - first:
+      213: 7036930703341591243
+    second: PlayerCapsuleV45_atlas_000_67
+  - first:
+      213: -664134967727364773
+    second: PlayerCapsuleV45_atlas_000_68
+  - first:
+      213: -1847104744607471418
+    second: PlayerCapsuleV45_atlas_000_69
+  - first:
+      213: 6956719431879317293
+    second: PlayerCapsuleV45_atlas_000_70
+  - first:
+      213: -6135594896681114050
+    second: PlayerCapsuleV45_atlas_000_71
+  - first:
+      213: -5362666641846202942
+    second: PlayerCapsuleV45_atlas_000_72
+  - first:
+      213: 2742703936972011825
+    second: PlayerCapsuleV45_atlas_000_73
+  - first:
+      213: -5914749992404967010
+    second: PlayerCapsuleV45_atlas_000_74
+  - first:
+      213: -4943345095473243622
+    second: PlayerCapsuleV45_atlas_000_75
+  - first:
+      213: 5998159369731884472
+    second: PlayerCapsuleV45_atlas_000_76
+  - first:
+      213: 5046285386768010986
+    second: PlayerCapsuleV45_atlas_000_77
+  - first:
+      213: -4303672087449843936
+    second: PlayerCapsuleV45_atlas_000_78
+  - first:
+      213: -8632526557848742139
+    second: PlayerCapsuleV45_atlas_000_79
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: 50
+    textureCompression: 1
+    compressionQuality: 75
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 1
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_0
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 1214
+        width: 446
+        height: 831
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 108fecb772327b670800000000000000
+      internalID: 8554344669701404673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_1
+      rect:
+        serializedVersion: 2
+        x: 471
+        y: 2020
+        width: 65
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e105c8f2e37e28630800000000000000
+      internalID: 3927956079292207134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_2
+      rect:
+        serializedVersion: 2
+        x: 614
+        y: 1760
+        width: 203
+        height: 285
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1ee70959884dbac0800000000000000
+      internalID: -3837831552708383206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_3
+      rect:
+        serializedVersion: 2
+        x: 828
+        y: 2031
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cc23e7b374563310800000000000000
+      internalID: 1384386791446097097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_4
+      rect:
+        serializedVersion: 2
+        x: 1145
+        y: 2031
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d7247bc86ff5cd00800000000000000
+      internalID: 992480118460131280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_5
+      rect:
+        serializedVersion: 2
+        x: 1167
+        y: 2018
+        width: 22
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28764685799cdfa20800000000000000
+      internalID: 3097853770560989058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_6
+      rect:
+        serializedVersion: 2
+        x: 1177
+        y: 2010
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c33d572029e05e70800000000000000
+      internalID: 9102031171224417217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_7
+      rect:
+        serializedVersion: 2
+        x: 1414
+        y: 1639
+        width: 234
+        height: 406
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 847fc5a4fa820a4c0800000000000000
+      internalID: -4278374912669976760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_8
+      rect:
+        serializedVersion: 2
+        x: 370
+        y: 1810
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 313bfcdb955c93ea0800000000000000
+      internalID: -5892461648210316525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_9
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 1877
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aaf8eda55681c1ed0800000000000000
+      internalID: -2442050074346352726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_10
+      rect:
+        serializedVersion: 2
+        x: 607
+        y: 1584
+        width: 47
+        height: 182
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c01e0ddfc98212610800000000000000
+      internalID: 1594600397804200204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_11
+      rect:
+        serializedVersion: 2
+        x: 613
+        y: 1684
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3663848335098e410800000000000000
+      internalID: 1506612762456372835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_12
+      rect:
+        serializedVersion: 2
+        x: 645
+        y: 1951
+        width: 6
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f89244b7df906da0800000000000000
+      internalID: -5953582958592747274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_13
+      rect:
+        serializedVersion: 2
+        x: 799
+        y: 1553
+        width: 23
+        height: 191
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7aa77e64bf61f2d90800000000000000
+      internalID: -7120447217367287129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_14
+      rect:
+        serializedVersion: 2
+        x: 1162
+        y: 1618
+        width: 33
+        height: 392
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50d4ae7d4324cd670800000000000000
+      internalID: 8564793386080029957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_15
+      rect:
+        serializedVersion: 2
+        x: 1164
+        y: 1943
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d46d07060a5287b0800000000000000
+      internalID: -5223513635861732144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_16
+      rect:
+        serializedVersion: 2
+        x: 1414
+        y: 1567
+        width: 25
+        height: 75
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bf87b03cf3d19180800000000000000
+      internalID: -9110267491091247184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_17
+      rect:
+        serializedVersion: 2
+        x: 1418
+        y: 1655
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e972fa334705292f0800000000000000
+      internalID: -967622509917689954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_18
+      rect:
+        serializedVersion: 2
+        x: 1419
+        y: 1782
+        width: 27
+        height: 222
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a528054a368a0a7e0800000000000000
+      internalID: -1756218708762525094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_19
+      rect:
+        serializedVersion: 2
+        x: 1424
+        y: 1794
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98ccc9eec6aac7020800000000000000
+      internalID: 2340933291162258569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_20
+      rect:
+        serializedVersion: 2
+        x: 1175
+        y: 1598
+        width: 20
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e4decc701174f800800000000000000
+      internalID: 645264962248168678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_21
+      rect:
+        serializedVersion: 2
+        x: 366
+        y: 1580
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c065ae7fa7ec6940800000000000000
+      internalID: 5290858403183550663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_22
+      rect:
+        serializedVersion: 2
+        x: 828
+        y: 1524
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69cfa41c6ecbcf240800000000000000
+      internalID: 4826940599905746070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_23
+      rect:
+        serializedVersion: 2
+        x: 1145
+        y: 1524
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4366b6fc18679e2f0800000000000000
+      internalID: -943092347054627276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_24
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 1452
+        width: 6
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3955cdc3885a53620800000000000000
+      internalID: 2753288751762134419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_25
+      rect:
+        serializedVersion: 2
+        x: 671
+        y: 1415
+        width: 89
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6fd0e2f206d04720800000000000000
+      internalID: 2828495874141773678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_26
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 1376
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a1134e5d1ad6fd30800000000000000
+      internalID: 4464995900254785954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_27
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 1348
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63eb9dbf845674aa0800000000000000
+      internalID: -6176856999777944010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_28
+      rect:
+        serializedVersion: 2
+        x: 572
+        y: 1316
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0946851561d49910800000000000000
+      internalID: 1843328379584399628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_29
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 987
+        width: 82
+        height: 221
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ef0e957e00376020800000000000000
+      internalID: 2334887770475859941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_30
+      rect:
+        serializedVersion: 2
+        x: 395
+        y: 987
+        width: 82
+        height: 221
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa1ae18b53759e410800000000000000
+      internalID: 1506831438566039978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_31
+      rect:
+        serializedVersion: 2
+        x: 526
+        y: 1182
+        width: 50
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a8a6f09c61068ce0800000000000000
+      internalID: -1403432668079150944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_32
+      rect:
+        serializedVersion: 2
+        x: 624
+        y: 1027
+        width: 49
+        height: 181
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b94d15d4194923380800000000000000
+      internalID: -8992962154117081957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_33
+      rect:
+        serializedVersion: 2
+        x: 955
+        y: 1027
+        width: 49
+        height: 181
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9880709236ab42580800000000000000
+      internalID: -8852746032450697079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_34
+      rect:
+        serializedVersion: 2
+        x: 1010
+        y: 1073
+        width: 73
+        height: 135
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a873c3f935a222bc0800000000000000
+      internalID: -3809435796159842422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_35
+      rect:
+        serializedVersion: 2
+        x: 1090
+        y: 1050
+        width: 80
+        height: 147
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f4d76427423b1fa0800000000000000
+      internalID: -5829010011566123789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_36
+      rect:
+        serializedVersion: 2
+        x: 1177
+        y: 1073
+        width: 73
+        height: 135
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a0ae802eee48ffa0800000000000000
+      internalID: -5766772538192519005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_37
+      rect:
+        serializedVersion: 2
+        x: 1256
+        y: 1184
+        width: 36
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d7713cb029d53e70800000000000000
+      internalID: 9094413757164124119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_38
+      rect:
+        serializedVersion: 2
+        x: 1574
+        y: 1184
+        width: 36
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f640bd01301b283d0800000000000000
+      internalID: -3205805358008564625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_39
+      rect:
+        serializedVersion: 2
+        x: 1616
+        y: 1155
+        width: 23
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9141bf956a6219e00800000000000000
+      internalID: 1049662684070089753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_40
+      rect:
+        serializedVersion: 2
+        x: 1673
+        y: 1111
+        width: 74
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19a99ef459d4ef730800000000000000
+      internalID: 4034747619856718481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_41
+      rect:
+        serializedVersion: 2
+        x: 1753
+        y: 1155
+        width: 23
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33dcdca4c76ae5770800000000000000
+      internalID: 8601495391085382963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_42
+      rect:
+        serializedVersion: 2
+        x: 1782
+        y: 1113
+        width: 226
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8925a4e41d21e4e0800000000000000
+      internalID: -1954231195543459443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_43
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1069
+        width: 78
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4c6a7cbbeca23910800000000000000
+      internalID: 1815703728263162957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_44
+      rect:
+        serializedVersion: 2
+        x: 1256
+        y: 1072
+        width: 36
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0863480fd9ee00d00800000000000000
+      internalID: 937011084605535872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_45
+      rect:
+        serializedVersion: 2
+        x: 1574
+        y: 1072
+        width: 36
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc492e1e69fea8d10800000000000000
+      internalID: 2128777205199836363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_46
+      rect:
+        serializedVersion: 2
+        x: 483
+        y: 1021
+        width: 18
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c45382a826ab9ab90800000000000000
+      internalID: -7230042794379168436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_47
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 1021
+        width: 18
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 974ec37642845e2f0800000000000000
+      internalID: -944269225676184455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_48
+      rect:
+        serializedVersion: 2
+        x: 516
+        y: 1021
+        width: 19
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe51c87110f10bf20800000000000000
+      internalID: 3436280605234173423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_49
+      rect:
+        serializedVersion: 2
+        x: 533
+        y: 1021
+        width: 18
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ab4112c989965090800000000000000
+      internalID: -8046074867305329753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_50
+      rect:
+        serializedVersion: 2
+        x: 550
+        y: 1021
+        width: 18
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4065ab9f235955670800000000000000
+      internalID: 8526885515666544132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_51
+      rect:
+        serializedVersion: 2
+        x: 566
+        y: 1021
+        width: 18
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 930ceada744b2dc20800000000000000
+      internalID: 3229842102727655481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_52
+      rect:
+        serializedVersion: 2
+        x: 583
+        y: 1021
+        width: 18
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 747f44f8f2c430590800000000000000
+      internalID: -7709234369977321657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_53
+      rect:
+        serializedVersion: 2
+        x: 599
+        y: 1021
+        width: 19
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b33c6ed6ca075c60800000000000000
+      internalID: 7806720328321479605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_54
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 905
+        width: 63
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d52818228d79f1240800000000000000
+      internalID: 4764693885328917085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_55
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 905
+        width: 63
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc235c0b4c018f5b0800000000000000
+      internalID: -5334495321655004465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_56
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 909
+        width: 130
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23d7acf3e252407f0800000000000000
+      internalID: -647351565865550542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_57
+      rect:
+        serializedVersion: 2
+        x: 277
+        y: 909
+        width: 130
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8b353a6209c63240800000000000000
+      internalID: 4771221867454610314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_58
+      rect:
+        serializedVersion: 2
+        x: 413
+        y: 917
+        width: 39
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 137918a7dbd31c2b0800000000000000
+      internalID: -5566099780439795919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_59
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 917
+        width: 39
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f29b518bab851c680800000000000000
+      internalID: -8736604243146458833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_60
+      rect:
+        serializedVersion: 2
+        x: 503
+        y: 921
+        width: 24
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfeed2f43cdd732c0800000000000000
+      internalID: -4451845875715674373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_61
+      rect:
+        serializedVersion: 2
+        x: 819
+        y: 921
+        width: 24
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b1a30b1e6d72c1f0800000000000000
+      internalID: -1026119853233954378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_62
+      rect:
+        serializedVersion: 2
+        x: 849
+        y: 921
+        width: 137
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa69c7d11e8a67b40800000000000000
+      internalID: 5437719284912264874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_63
+      rect:
+        serializedVersion: 2
+        x: 992
+        y: 921
+        width: 137
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b12dc44a830999450800000000000000
+      internalID: 6096062143571743259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_64
+      rect:
+        serializedVersion: 2
+        x: 1135
+        y: 924
+        width: 22
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9af4afcd62d6179c0800000000000000
+      internalID: -3931240986034155607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_65
+      rect:
+        serializedVersion: 2
+        x: 1163
+        y: 924
+        width: 21
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9c0d1ac106a28390800000000000000
+      internalID: -7817503476545680228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_66
+      rect:
+        serializedVersion: 2
+        x: 1190
+        y: 928
+        width: 23
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a17545227bb324360800000000000000
+      internalID: 7152344815958775578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_67
+      rect:
+        serializedVersion: 2
+        x: 1219
+        y: 929
+        width: 28
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bca17b1013338a160800000000000000
+      internalID: 7036930703341591243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_68
+      rect:
+        serializedVersion: 2
+        x: 1489
+        y: 929
+        width: 28
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b55e1bdf3c488c6f0800000000000000
+      internalID: -664134967727364773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_69
+      rect:
+        serializedVersion: 2
+        x: 1523
+        y: 942
+        width: 30
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c8abba6504cd56e0800000000000000
+      internalID: -1847104744607471418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_70
+      rect:
+        serializedVersion: 2
+        x: 1821
+        y: 942
+        width: 30
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d27593b077b3b8060800000000000000
+      internalID: 6956719431879317293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_71
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 872
+        width: 11
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e366f9103fcf9daa0800000000000000
+      internalID: -6135594896681114050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_72
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 872
+        width: 11
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cd8be31a1bf395b0800000000000000
+      internalID: -5362666641846202942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_73
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 885
+        width: 48
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 139384ff2ba001620800000000000000
+      internalID: 2742703936972011825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_74
+      rect:
+        serializedVersion: 2
+        x: 381
+        y: 885
+        width: 45
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e91257738369aeda0800000000000000
+      internalID: -5914749992404967010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_75
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 885
+        width: 45
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1ad52e93d5b56bb0800000000000000
+      internalID: -4943345095473243622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_76
+      rect:
+        serializedVersion: 2
+        x: 483
+        y: 888
+        width: 35
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b5cc0bca2ebd3350800000000000000
+      internalID: 5998159369731884472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_77
+      rect:
+        serializedVersion: 2
+        x: 524
+        y: 888
+        width: 35
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aee4d89a2d1080640800000000000000
+      internalID: 5046285386768010986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_78
+      rect:
+        serializedVersion: 2
+        x: 565
+        y: 888
+        width: 35
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 027c9cdc9094644c0800000000000000
+      internalID: -4303672087449843936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PlayerCapsuleV45_atlas_000_79
+      rect:
+        serializedVersion: 2
+        x: 606
+        y: 888
+        width: 35
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 507dc4d25da133880800000000000000
+      internalID: -8632526557848742139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      PlayerCapsuleV45_atlas_000_0: 8554344669701404673
+      PlayerCapsuleV45_atlas_000_1: 3927956079292207134
+      PlayerCapsuleV45_atlas_000_10: 1594600397804200204
+      PlayerCapsuleV45_atlas_000_11: 1506612762456372835
+      PlayerCapsuleV45_atlas_000_12: -5953582958592747274
+      PlayerCapsuleV45_atlas_000_13: -7120447217367287129
+      PlayerCapsuleV45_atlas_000_14: 8564793386080029957
+      PlayerCapsuleV45_atlas_000_15: -5223513635861732144
+      PlayerCapsuleV45_atlas_000_16: -9110267491091247184
+      PlayerCapsuleV45_atlas_000_17: -967622509917689954
+      PlayerCapsuleV45_atlas_000_18: -1756218708762525094
+      PlayerCapsuleV45_atlas_000_19: 2340933291162258569
+      PlayerCapsuleV45_atlas_000_2: -3837831552708383206
+      PlayerCapsuleV45_atlas_000_20: 645264962248168678
+      PlayerCapsuleV45_atlas_000_21: 5290858403183550663
+      PlayerCapsuleV45_atlas_000_22: 4826940599905746070
+      PlayerCapsuleV45_atlas_000_23: -943092347054627276
+      PlayerCapsuleV45_atlas_000_24: 2753288751762134419
+      PlayerCapsuleV45_atlas_000_25: 2828495874141773678
+      PlayerCapsuleV45_atlas_000_26: 4464995900254785954
+      PlayerCapsuleV45_atlas_000_27: -6176856999777944010
+      PlayerCapsuleV45_atlas_000_28: 1843328379584399628
+      PlayerCapsuleV45_atlas_000_29: 2334887770475859941
+      PlayerCapsuleV45_atlas_000_3: 1384386791446097097
+      PlayerCapsuleV45_atlas_000_30: 1506831438566039978
+      PlayerCapsuleV45_atlas_000_31: -1403432668079150944
+      PlayerCapsuleV45_atlas_000_32: -8992962154117081957
+      PlayerCapsuleV45_atlas_000_33: -8852746032450697079
+      PlayerCapsuleV45_atlas_000_34: -3809435796159842422
+      PlayerCapsuleV45_atlas_000_35: -5829010011566123789
+      PlayerCapsuleV45_atlas_000_36: -5766772538192519005
+      PlayerCapsuleV45_atlas_000_37: 9094413757164124119
+      PlayerCapsuleV45_atlas_000_38: -3205805358008564625
+      PlayerCapsuleV45_atlas_000_39: 1049662684070089753
+      PlayerCapsuleV45_atlas_000_4: 992480118460131280
+      PlayerCapsuleV45_atlas_000_40: 4034747619856718481
+      PlayerCapsuleV45_atlas_000_41: 8601495391085382963
+      PlayerCapsuleV45_atlas_000_42: -1954231195543459443
+      PlayerCapsuleV45_atlas_000_43: 1815703728263162957
+      PlayerCapsuleV45_atlas_000_44: 937011084605535872
+      PlayerCapsuleV45_atlas_000_45: 2128777205199836363
+      PlayerCapsuleV45_atlas_000_46: -7230042794379168436
+      PlayerCapsuleV45_atlas_000_47: -944269225676184455
+      PlayerCapsuleV45_atlas_000_48: 3436280605234173423
+      PlayerCapsuleV45_atlas_000_49: -8046074867305329753
+      PlayerCapsuleV45_atlas_000_5: 3097853770560989058
+      PlayerCapsuleV45_atlas_000_50: 8526885515666544132
+      PlayerCapsuleV45_atlas_000_51: 3229842102727655481
+      PlayerCapsuleV45_atlas_000_52: -7709234369977321657
+      PlayerCapsuleV45_atlas_000_53: 7806720328321479605
+      PlayerCapsuleV45_atlas_000_54: 4764693885328917085
+      PlayerCapsuleV45_atlas_000_55: -5334495321655004465
+      PlayerCapsuleV45_atlas_000_56: -647351565865550542
+      PlayerCapsuleV45_atlas_000_57: 4771221867454610314
+      PlayerCapsuleV45_atlas_000_58: -5566099780439795919
+      PlayerCapsuleV45_atlas_000_59: -8736604243146458833
+      PlayerCapsuleV45_atlas_000_6: 9102031171224417217
+      PlayerCapsuleV45_atlas_000_60: -4451845875715674373
+      PlayerCapsuleV45_atlas_000_61: -1026119853233954378
+      PlayerCapsuleV45_atlas_000_62: 5437719284912264874
+      PlayerCapsuleV45_atlas_000_63: 6096062143571743259
+      PlayerCapsuleV45_atlas_000_64: -3931240986034155607
+      PlayerCapsuleV45_atlas_000_65: -7817503476545680228
+      PlayerCapsuleV45_atlas_000_66: 7152344815958775578
+      PlayerCapsuleV45_atlas_000_67: 7036930703341591243
+      PlayerCapsuleV45_atlas_000_68: -664134967727364773
+      PlayerCapsuleV45_atlas_000_69: -1847104744607471418
+      PlayerCapsuleV45_atlas_000_7: -4278374912669976760
+      PlayerCapsuleV45_atlas_000_70: 6956719431879317293
+      PlayerCapsuleV45_atlas_000_71: -6135594896681114050
+      PlayerCapsuleV45_atlas_000_72: -5362666641846202942
+      PlayerCapsuleV45_atlas_000_73: 2742703936972011825
+      PlayerCapsuleV45_atlas_000_74: -5914749992404967010
+      PlayerCapsuleV45_atlas_000_75: -4943345095473243622
+      PlayerCapsuleV45_atlas_000_76: 5998159369731884472
+      PlayerCapsuleV45_atlas_000_77: 5046285386768010986
+      PlayerCapsuleV45_atlas_000_78: -4303672087449843936
+      PlayerCapsuleV45_atlas_000_79: -8632526557848742139
+      PlayerCapsuleV45_atlas_000_8: -5892461648210316525
+      PlayerCapsuleV45_atlas_000_9: -2442050074346352726
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

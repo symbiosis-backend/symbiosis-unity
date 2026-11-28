@@ -499,18 +499,18 @@ namespace MahjongGame
 
         private static Sprite LoadTournamentSprite(string resourcePath, Vector4 border)
         {
-            Texture2D texture = Resources.Load<Texture2D>(resourcePath);
+            Texture2D texture = global::DownloadedResources.Load<Texture2D>(resourcePath);
             if (texture != null)
             {
                 Rect rect = new Rect(0f, 0f, texture.width, texture.height);
                 return Sprite.Create(texture, rect, new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect, border);
             }
 
-            Sprite sprite = Resources.Load<Sprite>(resourcePath);
+            Sprite sprite = global::DownloadedResources.Load<Sprite>(resourcePath);
             if (sprite != null)
                 return sprite;
 
-            Sprite[] sprites = Resources.LoadAll<Sprite>(resourcePath);
+            Sprite[] sprites = global::DownloadedResources.LoadAll<Sprite>(resourcePath);
             if (sprites != null && sprites.Length > 0)
                 return sprites[0];
 

@@ -27,7 +27,8 @@ namespace Dynasty.Legacy.CorrosionCollapse.UI
             }
 
             var sorted = players
-                .OrderByDescending(player => graph?.GetProgress(player.currentNode) ?? 0)
+                .OrderBy(player => player.placement == 0 ? int.MaxValue : player.placement)
+                .ThenByDescending(player => graph?.GetProgress(player.currentNode) ?? 0)
                 .ThenByDescending(player => player.score)
                 .ToList();
 
@@ -85,7 +86,7 @@ namespace Dynasty.Legacy.CorrosionCollapse.UI
             {
                 nameText.text = player.nickname;
                 scoreText.text = player.score.ToString();
-                statusText.text = player.finished ? "FINISHED" : player.eliminated ? "ELIMINATED" : player.hasShortcutPass ? "PASS" : player.extraRollAvailable ? "EXTRA" : player.skipNextTurn ? "SKIP" : "ALIVE";
+                statusText.text = player.placement > 0 ? $"#{player.placement} +{player.reward}" : player.eliminated ? "OUT" : player.hasShortcutPass ? "PASS" : player.extraRollAvailable ? "EXTRA" : player.skipNextTurn ? "SKIP" : "RACE";
                 statusText.color = player.finished
                     ? new Color(0.95f, 0.76f, 0.22f, 1f)
                     : player.eliminated

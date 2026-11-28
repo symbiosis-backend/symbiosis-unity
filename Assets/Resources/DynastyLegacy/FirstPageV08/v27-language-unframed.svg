@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720"><defs>
+<linearGradient id="veil"><stop stop-color="#071019" stop-opacity=".86" /><stop offset=".45" stop-color="#071019" stop-opacity=".5" /><stop offset="1" stop-color="#071019" stop-opacity=".05" /></linearGradient>
+<linearGradient id="bottom" x2="0" y2="1"><stop stop-color="#08111a" stop-opacity="0" /><stop offset="1" stop-color="#08111a" stop-opacity=".98" /></linearGradient>
+<linearGradient id="st08-panel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4b5557" /><stop offset=".45" stop-color="#23343d" /><stop offset="1" stop-color="#101c24" /></linearGradient>
+    <linearGradient id="st08-pod" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#818379" /><stop offset=".17" stop-color="#39474b" /><stop offset=".8" stop-color="#19272e" /><stop offset="1" stop-color="#0b141a" /></linearGradient>
+    <linearGradient id="st08-amber" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f0c576" /><stop offset=".44" stop-color="#b87937" /><stop offset="1" stop-color="#5d351b" /></linearGradient>
+    </defs><path d="M94 414H296" fill="none" stroke="#455357" stroke-width="1" stroke-linejoin="round" /></svg>

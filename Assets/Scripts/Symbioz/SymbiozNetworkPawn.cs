@@ -2,6 +2,7 @@ using FishNet.Connection;
 using FishNet.Object;
 using FishNet.Transporting;
 using MahjongGame;
+using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
@@ -14,14 +15,15 @@ namespace Dynasty.Legacy.Symbioz
     [DisallowMultipleComponent]
     public sealed class SymbiozNetworkPawn : NetworkBehaviour
     {
-        private const float BaseSpeedCellsPerSecond = 4.2f;
+        private const float BaseSpeedCellsPerSecond = 4.4f;
         private const float CellSize = 1f;
         private const float StateSendInterval = 1f / 24f;
         private const float OwnerVisualSmoothTime = 0.035f;
         private const float RemoteVisualSmoothTime = 0.095f;
         private const float RemoteInterpolationBackTime = 0.18f;
         private const float RemoteMaxExtrapolationTime = 0.08f;
-        private const float OwnerPredictionBlend = 0.55f;
+        private const float OwnerReconciliationSharpness = 7.5f;
+        private const float OwnerMaxServerExtrapolationTime = 0.12f;
         private const float RemoteSnapDistance = 4.5f;
         private const float InputSendInterval = 1f / 30f;
         private const float InputIdleResendInterval = 0.18f;
@@ -29,7 +31,7 @@ namespace Dynasty.Legacy.Symbioz
         private const float MeetInteractionDistance = 2.25f;
         private const float MeetClickRayDistance = 200f;
         private const int MaxBufferedStates = 12;
-        private const string UnknownStatusLabel = "Citizen";
+        private const string UnknownStatusLabel = "Горожанин";
         private const string MeetPrefsPrefix = "DynastyLegacySymbiozMeetKnown_";
 
         private Vector2 serverInput;
@@ -45,6 +47,7 @@ namespace Dynasty.Legacy.Symbioz
         private Vector2 lastSentInput;
         private Vector2 predictedOwnerInput;
         private Vector3 visualSmoothVelocity;
+        private float lastOwnerStateReceivedTime;
         private MeshRenderer bodyRenderer;
         private MeshRenderer headRenderer;
         private TextMeshPro identityLabel;
@@ -64,14 +67,37 @@ namespace Dynasty.Legacy.Symbioz
         private Transform visualRoot;
         private int activeTargetOwnerId = -1;
         private int pendingRequesterOwnerId = -1;
+        private int serverWorldLocation;
+        private int serverWorldFloor;
+        private int targetWorldFloor;
+        private bool serverUsesWorldV2;
         private readonly List<NetworkState> stateBuffer = new List<NetworkState>(MaxBufferedStates);
 
         public static Transform LocalOwnedTransform { get; private set; }
         public static Vector2 LocalNavigationInput { get; private set; }
+        public static int LocalWorldLocation { get; private set; }
+        public static int LocalOwnedFloor { get; private set; }
+        private static Func<Vector3, Vector3, Vector3> movementConstraint;
 
         public static void SetLocalNavigationInput(Vector2 input)
         {
             LocalNavigationInput = input.sqrMagnitude > 1f ? input.normalized : input;
+        }
+
+        public static void SetLocalWorldLocation(int location)
+        {
+            LocalWorldLocation = Mathf.Clamp(location, 0, 3);
+        }
+
+        public static void SetMovementConstraint(Func<Vector3, Vector3, Vector3> constraint)
+        {
+            movementConstraint = constraint;
+        }
+
+        public static void ClearMovementConstraint(Func<Vector3, Vector3, Vector3> constraint)
+        {
+            if (movementConstraint == constraint)
+                movementConstraint = null;
         }
 
         private readonly struct NetworkState
@@ -80,15 +106,27 @@ namespace Dynasty.Legacy.Symbioz
             public readonly Vector3 Velocity;
             public readonly Vector2 Facing;
             public readonly bool Moving;
+            public readonly int Location;
+            public readonly int Floor;
             public readonly float ServerTime;
             public readonly float ReceivedTime;
 
-            public NetworkState(Vector3 position, Vector3 velocity, Vector2 facing, bool moving, float serverTime, float receivedTime)
+            public NetworkState(
+                Vector3 position,
+                Vector3 velocity,
+                Vector2 facing,
+                bool moving,
+                int location,
+                int floor,
+                float serverTime,
+                float receivedTime)
             {
                 Position = position;
                 Velocity = velocity;
                 Facing = facing;
                 Moving = moving;
+                Location = location;
+                Floor = floor;
                 ServerTime = serverTime;
                 ReceivedTime = receivedTime;
             }
@@ -105,6 +143,8 @@ namespace Dynasty.Legacy.Symbioz
                 Vector3.zero,
                 targetFacing,
                 false,
+                serverWorldLocation,
+                serverWorldFloor,
                 Time.time,
                 Time.unscaledTime));
             if (ShouldCreateVisuals())
@@ -134,6 +174,7 @@ namespace Dynasty.Legacy.Symbioz
 
             if (LocalOwnedTransform == transform)
                 LocalOwnedTransform = null;
+            LocalOwnedFloor = 0;
             LocalNavigationInput = Vector2.zero;
         }
 
@@ -141,13 +182,17 @@ namespace Dynasty.Legacy.Symbioz
         {
             if (LocalOwnedTransform == transform)
                 LocalOwnedTransform = null;
+            LocalOwnedFloor = 0;
             LocalNavigationInput = Vector2.zero;
         }
 
         private void UpdateLocalOwnedReference()
         {
             if (IsOwner && IsClient)
+            {
                 LocalOwnedTransform = transform;
+                LocalOwnedFloor = targetWorldFloor;
+            }
         }
 
         private void LogClientOwnership(string source)
@@ -191,26 +236,7 @@ namespace Dynasty.Legacy.Symbioz
 
         private void SendOwnerInput()
         {
-            Keyboard keyboard = Keyboard.current;
-            Vector2 input = Vector2.zero;
-            if (keyboard == null)
-            {
-                input = LocalNavigationInput;
-            }
-            else
-            {
-                if (keyboard.wKey.isPressed || keyboard.upArrowKey.isPressed)
-                    input.y += 1f;
-                if (keyboard.sKey.isPressed || keyboard.downArrowKey.isPressed)
-                    input.y -= 1f;
-                if (keyboard.aKey.isPressed || keyboard.leftArrowKey.isPressed)
-                    input.x -= 1f;
-                if (keyboard.dKey.isPressed || keyboard.rightArrowKey.isPressed)
-                    input.x += 1f;
-
-                if (input.sqrMagnitude <= 0.001f)
-                    input = LocalNavigationInput;
-            }
+            Vector2 input = LocalNavigationInput;
 
             if (input.sqrMagnitude > 1f)
                 input.Normalize();
@@ -220,11 +246,21 @@ namespace Dynasty.Legacy.Symbioz
             if (!changed && now < nextInputSendTime)
                 return;
 
+            bool isStopping = hasSentInput
+                && lastSentInput.sqrMagnitude > 0.001f
+                && input.sqrMagnitude <= 0.001f;
+            if (isStopping)
+                visualSmoothVelocity = Vector3.zero;
+
             hasSentInput = true;
             lastSentInput = input;
             predictedOwnerInput = input;
             nextInputSendTime = now + (input.sqrMagnitude > 0.001f ? InputSendInterval : InputIdleResendInterval);
-            SubmitInputServerRpc(input.x, input.y, now, Channel.Unreliable);
+            Channel inputChannel = input.sqrMagnitude > 0.001f ? Channel.Unreliable : Channel.Reliable;
+            if (SymbiozFishNetWorldBridge.ClientSupportsFloorProtocolV2)
+                SubmitInputV2ServerRpc(input.x, input.y, LocalWorldLocation, now, inputChannel);
+            else
+                SubmitInputServerRpc(input.x, input.y, now, inputChannel);
         }
 
         private void ServerMove()
@@ -237,8 +273,13 @@ namespace Dynasty.Legacy.Symbioz
             if (moving)
                 serverFacing = input.normalized;
 
-            serverVelocity = new Vector3(input.x, 0f, input.y) * (BaseSpeedCellsPerSecond * CellSize);
-            transform.position += serverVelocity * Time.deltaTime;
+            Vector3 requestedVelocity = new Vector3(input.x, 0f, input.y) * (BaseSpeedCellsPerSecond * CellSize);
+            Vector3 previousPosition = transform.position;
+            Vector3 desiredPosition = previousPosition + requestedVelocity * Time.deltaTime;
+            transform.position = ApplyMovementConstraint(previousPosition, desiredPosition);
+            serverVelocity = Time.deltaTime > 0.00001f
+                ? (transform.position - previousPosition) / Time.deltaTime
+                : Vector3.zero;
 
             if (Time.time >= nextStateSendTime)
             {
@@ -251,6 +292,16 @@ namespace Dynasty.Legacy.Symbioz
                     moving,
                     Time.time,
                     Channel.Unreliable);
+                BroadcastStateV2ObserversRpc(
+                    transform.position,
+                    serverVelocity,
+                    serverFacing.x,
+                    serverFacing.y,
+                    moving,
+                    serverWorldLocation,
+                    serverWorldFloor,
+                    Time.time,
+                    Channel.Unreliable);
             }
         }
 
@@ -260,6 +311,7 @@ namespace Dynasty.Legacy.Symbioz
                 return;
 
             Vector3 desired = IsOwner ? ResolveOwnerPredictedPosition() : ResolveBufferedRemotePosition();
+            desired = ApplyMovementConstraint(transform.position, desired);
             float distance = Vector3.Distance(transform.position, desired);
             if (distance > RemoteSnapDistance)
             {
@@ -268,28 +320,62 @@ namespace Dynasty.Legacy.Symbioz
                 return;
             }
 
-            float smoothTime = IsOwner ? OwnerVisualSmoothTime : RemoteVisualSmoothTime;
-            transform.position = Vector3.SmoothDamp(
+            if (IsOwner)
+            {
+                transform.position = desired;
+                visualSmoothVelocity = Vector3.zero;
+                return;
+            }
+
+            Vector3 current = transform.position;
+            Vector3 smoothed = Vector3.SmoothDamp(
                 transform.position,
                 desired,
                 ref visualSmoothVelocity,
-                smoothTime,
+                RemoteVisualSmoothTime,
                 Mathf.Infinity,
                 Time.deltaTime);
+            transform.position = ApplyMovementConstraint(current, smoothed);
+        }
+
+        private Vector3 ApplyMovementConstraint(Vector3 current, Vector3 desired)
+        {
+            if (IsServer
+                && serverUsesWorldV2
+                && SymbiozFishNetWorldBridge.TryResolveServerPawnMovement(
+                    serverWorldLocation,
+                    serverWorldFloor,
+                    current,
+                    desired,
+                    out Vector3 serverResolved,
+                    out int resolvedFloor))
+            {
+                serverWorldFloor = resolvedFloor;
+                return serverResolved;
+            }
+
+            return movementConstraint != null && IsOwner
+                ? movementConstraint(current, desired)
+                : desired;
         }
 
         private Vector3 ResolveOwnerPredictedPosition()
         {
-            Vector3 desired = targetPosition;
-            if (predictedOwnerInput.sqrMagnitude <= 0.001f)
-                return desired;
-
             Vector2 input = predictedOwnerInput;
             if (input.sqrMagnitude > 1f)
                 input.Normalize();
 
-            Vector3 predicted = transform.position + new Vector3(input.x, 0f, input.y) * (BaseSpeedCellsPerSecond * CellSize * Time.deltaTime);
-            return Vector3.Lerp(desired, predicted, OwnerPredictionBlend);
+            Vector3 predicted = transform.position
+                + new Vector3(input.x, 0f, input.y) * (BaseSpeedCellsPerSecond * CellSize * Time.deltaTime);
+            float stateAge = input.sqrMagnitude > 0.001f
+                ? Mathf.Clamp(
+                    Time.unscaledTime - lastOwnerStateReceivedTime,
+                    0f,
+                    OwnerMaxServerExtrapolationTime)
+                : 0f;
+            Vector3 projectedServerPosition = targetPosition + serverVelocity * stateAge;
+            float reconciliation = 1f - Mathf.Exp(-OwnerReconciliationSharpness * Time.deltaTime);
+            return Vector3.Lerp(predicted, projectedServerPosition, reconciliation);
         }
 
         private Vector3 ResolveBufferedRemotePosition()
@@ -304,26 +390,32 @@ namespace Dynasty.Legacy.Symbioz
                 return only.Position + only.Velocity * extrapolate;
             }
 
-            float renderTime = Time.time - RemoteInterpolationBackTime;
+            float renderTime = Time.unscaledTime - RemoteInterpolationBackTime;
             for (int i = 0; i < stateBuffer.Count - 1; i++)
             {
                 NetworkState older = stateBuffer[i];
                 NetworkState newer = stateBuffer[i + 1];
-                if (older.ServerTime > renderTime || newer.ServerTime < renderTime)
+                if (older.ReceivedTime > renderTime || newer.ReceivedTime < renderTime)
                     continue;
 
-                float span = Mathf.Max(0.0001f, newer.ServerTime - older.ServerTime);
-                float t = Mathf.Clamp01((renderTime - older.ServerTime) / span);
+                float span = Mathf.Max(0.0001f, newer.ReceivedTime - older.ReceivedTime);
+                float t = Mathf.Clamp01((renderTime - older.ReceivedTime) / span);
                 return Vector3.LerpUnclamped(older.Position, newer.Position, t);
             }
 
             NetworkState latest = stateBuffer[stateBuffer.Count - 1];
-            float extraSeconds = Mathf.Min(Mathf.Max(0f, renderTime - latest.ServerTime), RemoteMaxExtrapolationTime);
+            float extraSeconds = Mathf.Min(Mathf.Max(0f, renderTime - latest.ReceivedTime), RemoteMaxExtrapolationTime);
             return latest.Position + latest.Velocity * extraSeconds;
         }
 
         [ServerRpc]
         private void SubmitInputServerRpc(float x, float y, float clientRealtime, Channel channel = Channel.Unreliable)
+        {
+            serverUsesWorldV2 = false;
+            ApplyServerInput(x, y);
+        }
+
+        private void ApplyServerInput(float x, float y)
         {
             serverInput = new Vector2(Mathf.Clamp(x, -1f, 1f), Mathf.Clamp(y, -1f, 1f));
             if (serverInput.sqrMagnitude > 1f)
@@ -411,7 +503,7 @@ namespace Dynasty.Legacy.Symbioz
         {
             SymbiozNetworkPawn responder = FindPawnByOwnerId(responderOwnerId);
             string label = responder != null ? responder.ResolveVisibleName() : UnknownStatusLabel;
-            ShowInfoPanel("Meet declined", $"{label} declined the introduction.");
+            ShowInfoPanel("Знакомство отклонено", $"{label}: знакомство отклонено.");
         }
 
         [ObserversRpc(BufferLast = true)]
@@ -424,10 +516,68 @@ namespace Dynasty.Legacy.Symbioz
             float serverTime,
             Channel channel = Channel.Unreliable)
         {
+            if (SymbiozFishNetWorldBridge.ClientSupportsFloorProtocolV2)
+                return;
+
+            ApplyReceivedNetworkState(
+                position,
+                velocity,
+                facingX,
+                facingY,
+                moving,
+                0,
+                0,
+                serverTime);
+        }
+
+        [ObserversRpc(BufferLast = true)]
+        private void BroadcastStateV2ObserversRpc(
+            Vector3 position,
+            Vector3 velocity,
+            float facingX,
+            float facingY,
+            bool moving,
+            int location,
+            int floor,
+            float serverTime,
+            Channel channel = Channel.Unreliable)
+        {
+            ApplyReceivedNetworkState(position, velocity, facingX, facingY, moving, location, floor, serverTime);
+        }
+
+        [ServerRpc]
+        private void SubmitInputV2ServerRpc(float x, float y, int location, float clientRealtime, Channel channel = Channel.Unreliable)
+        {
+            serverUsesWorldV2 = true;
+            int nextLocation = Mathf.Clamp(location, 0, 3);
+            if (serverWorldLocation != nextLocation)
+            {
+                serverWorldLocation = nextLocation;
+                serverWorldFloor = 0;
+            }
+            ApplyServerInput(x, y);
+        }
+
+        private void ApplyReceivedNetworkState(
+            Vector3 position,
+            Vector3 velocity,
+            float facingX,
+            float facingY,
+            bool moving,
+            int location,
+            int floor,
+            float serverTime)
+        {
+            bool floorChanged = targetWorldFloor != floor || serverWorldLocation != location;
             targetPosition = position;
             serverVelocity = velocity;
+            lastOwnerStateReceivedTime = Time.unscaledTime;
             targetFacing = new Vector2(facingX, facingY);
             targetMoving = moving;
+            serverWorldLocation = Mathf.Clamp(location, 0, 3);
+            targetWorldFloor = Mathf.Clamp(floor, 0, 1);
+            if (floorChanged)
+                stateBuffer.Clear();
 
             if (!IsOwner)
             {
@@ -436,14 +586,16 @@ namespace Dynasty.Legacy.Symbioz
                     velocity,
                     targetFacing,
                     moving,
+                    serverWorldLocation,
+                    targetWorldFloor,
                     serverTime,
                     Time.unscaledTime));
                 return;
             }
 
-            float maxCorrection = moving ? 0.75f : 0.35f;
-            if (Vector3.Distance(transform.position, position) > maxCorrection)
-                transform.position = position;
+            LocalOwnedFloor = targetWorldFloor;
+            if (floorChanged)
+                visualSmoothVelocity = Vector3.zero;
         }
 
         private void AddBufferedState(NetworkState state)
@@ -607,10 +759,10 @@ namespace Dynasty.Legacy.Symbioz
             pendingRequesterOwnerId = -1;
             bool known = target.IsKnownToLocalClient();
 
-            socialTitleText.text = known ? "Player status" : "Unknown player";
+            socialTitleText.text = known ? "Статус игрока" : "Незнакомый игрок";
             socialBodyText.text = known
-                ? $"{target.ResolveVisibleName()}\nDynasty: {SafeText(target.dynastyName, "Unknown")}\nAge: {(target.profileAge > 0 ? target.profileAge.ToString() : "Unknown")}\nDistance: {distance:0.0} cells"
-                : $"{UnknownStatusLabel}\nYou have not met this player yet.\nDistance: {distance:0.0} cells";
+                ? $"{target.ResolveVisibleName()}\nДинастия: {SafeText(target.dynastyName, "Неизвестно")}\nВозраст: {(target.profileAge > 0 ? target.profileAge.ToString() : "Неизвестно")}\nРасстояние: {distance:0.0} клеток"
+                : $"{UnknownStatusLabel}\nВы ещё не знакомы с этим игроком.\nРасстояние: {distance:0.0} клеток";
 
             SetButtonVisible(meetButton, !known && activeTargetOwnerId >= 0);
             SetButtonVisible(acceptMeetButton, false);
@@ -623,8 +775,8 @@ namespace Dynasty.Legacy.Symbioz
             EnsureSocialUi();
             bool known = IsKnownProfile(requesterProfileId);
             string requesterLabel = known && !string.IsNullOrWhiteSpace(requesterName) ? requesterName.Trim() : UnknownStatusLabel;
-            socialTitleText.text = "Meet request";
-            socialBodyText.text = $"{requesterLabel} wants to meet you.\nDo you want to meet?";
+            socialTitleText.text = "Запрос на знакомство";
+            socialBodyText.text = $"{requesterLabel} хочет с вами познакомиться.\nПознакомиться?";
             SetButtonVisible(meetButton, false);
             SetButtonVisible(acceptMeetButton, true);
             SetButtonVisible(declineMeetButton, true);
@@ -634,11 +786,11 @@ namespace Dynasty.Legacy.Symbioz
         private void ShowMetConfirmedPanel(string otherProfileId, string otherName, string otherDynasty, int otherAge)
         {
             EnsureSocialUi();
-            socialTitleText.text = "Introduced";
+            socialTitleText.text = "Вы познакомились";
             socialBodyText.text =
-                $"{SafeText(otherName, "Player")}\n" +
-                $"Dynasty: {SafeText(otherDynasty, "Unknown")}\n" +
-                $"Age: {(otherAge > 0 ? otherAge.ToString() : "Unknown")}";
+                $"{SafeText(otherName, "Игрок")}\n" +
+                $"Династия: {SafeText(otherDynasty, "Неизвестно")}\n" +
+                $"Возраст: {(otherAge > 0 ? otherAge.ToString() : "Неизвестно")}";
             SetButtonVisible(meetButton, false);
             SetButtonVisible(acceptMeetButton, false);
             SetButtonVisible(declineMeetButton, false);
@@ -691,12 +843,12 @@ namespace Dynasty.Legacy.Symbioz
             Image image = panelObject.GetComponent<Image>();
             image.color = new Color(0.025f, 0.034f, 0.031f, 0.985f);
 
-            socialTitleText = CreateSocialText(rect, "Title", "Player status", 34f, FontStyles.Bold, TextAlignmentOptions.Left, new Vector2(34f, -30f), new Vector2(560f, 54f));
+            socialTitleText = CreateSocialText(rect, "Title", "Статус игрока", 34f, FontStyles.Bold, TextAlignmentOptions.Left, new Vector2(34f, -30f), new Vector2(560f, 54f));
             socialBodyText = CreateSocialText(rect, "Body", string.Empty, 26f, FontStyles.Normal, TextAlignmentOptions.TopLeft, new Vector2(36f, -98f), new Vector2(688f, 190f));
 
-            meetButton = CreateSocialButton(rect, "MeetButton", "Meet", new Vector2(-168f, 48f), new Vector2(170f, 58f), SendMeetRequestForActiveTarget);
-            acceptMeetButton = CreateSocialButton(rect, "AcceptMeet", "Yes", new Vector2(-168f, 48f), new Vector2(170f, 58f), AcceptPendingMeet);
-            declineMeetButton = CreateSocialButton(rect, "DeclineMeet", "No", new Vector2(32f, 48f), new Vector2(170f, 58f), DeclinePendingMeet);
+            meetButton = CreateSocialButton(rect, "MeetButton", "Познакомиться", new Vector2(-168f, 48f), new Vector2(190f, 58f), SendMeetRequestForActiveTarget);
+            acceptMeetButton = CreateSocialButton(rect, "AcceptMeet", "Да", new Vector2(-168f, 48f), new Vector2(170f, 58f), AcceptPendingMeet);
+            declineMeetButton = CreateSocialButton(rect, "DeclineMeet", "Нет", new Vector2(32f, 48f), new Vector2(170f, 58f), DeclinePendingMeet);
             closeSocialButton = CreateSocialButton(rect, "Close", "X", new Vector2(316f, -38f), new Vector2(76f, 54f), HideSocialPanel);
             SetButtonVisible(acceptMeetButton, false);
             SetButtonVisible(declineMeetButton, false);
@@ -757,7 +909,7 @@ namespace Dynasty.Legacy.Symbioz
                 return;
 
             RequestMeetServerRpc(activeTargetOwnerId);
-            ShowInfoPanel("Meet request", "Request sent. Waiting for answer.");
+            ShowInfoPanel("Запрос на знакомство", "Запрос отправлен. Ожидаем ответ.");
         }
 
         private void AcceptPendingMeet()
@@ -766,7 +918,7 @@ namespace Dynasty.Legacy.Symbioz
                 return;
 
             RespondMeetServerRpc(pendingRequesterOwnerId, true);
-            ShowInfoPanel("Meet request", "Answer sent.");
+            ShowInfoPanel("Запрос на знакомство", "Ответ отправлен.");
         }
 
         private void DeclinePendingMeet()

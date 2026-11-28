@@ -30,6 +30,7 @@ namespace MahjongGame
         [SerializeField] private TMP_Text titleText;
         [SerializeField] private Button globalChannelButton;
         [SerializeField] private Button mahjongChannelButton;
+        [SerializeField] private Button symbiGridChannelButton;
         [SerializeField] private Button developerSupportChannelButton;
         [SerializeField] private Button autoTranslateButton;
         [SerializeField] private Image toggleUnreadDot;
@@ -60,6 +61,7 @@ namespace MahjongGame
         [SerializeField] private Button supportRejectedButton;
         [SerializeField] private Button supportClosedButton;
         [SerializeField] private Button supportVotingButton;
+        [SerializeField] private Button supportEditMessageButton;
         [SerializeField] private TMP_InputField supportCommentInput;
         [SerializeField] private Button supportCommentSendButton;
         [SerializeField] private Button supportActionCloseButton;
@@ -76,6 +78,8 @@ namespace MahjongGame
         private int lastSupportTapPointerId = int.MinValue;
         private Vector2 lastSupportTapPosition;
         private bool loadingOlderSupport;
+        private SupportInputMode supportInputMode;
+        private long selectedSupportCommentId;
         private readonly Dictionary<long, DeveloperSupportRequestCardUI> developerSupportCards = new Dictionary<long, DeveloperSupportRequestCardUI>();
         private readonly Stack<DeveloperSupportRequestCardUI> developerSupportCardPool = new Stack<DeveloperSupportRequestCardUI>();
         private readonly HashSet<long> developerSupportSeenIds = new HashSet<long>();
@@ -83,6 +87,13 @@ namespace MahjongGame
         private readonly List<long> developerSupportRemovalBuffer = new List<long>();
 
         private const float SupportDoubleTapSeconds = 0.45f;
+
+        private enum SupportInputMode
+        {
+            AddComment,
+            EditMessage,
+            EditComment
+        }
 
         public bool AutoTranslationEnabled => AppSettings.I == null || AppSettings.I.ChatAutoTranslateEnabled;
 
@@ -384,7 +395,8 @@ namespace MahjongGame
             closeButton = CreateButton(panelRoot.transform, "CloseButton", "X", new Vector2(1f, 1f), new Vector2(-34f, -34f), new Vector2(48f, 48f));
             globalChannelButton = CreateButton(panelRoot.transform, "GlobalChannelButton", "Global", new Vector2(0f, 1f), new Vector2(78f, -92f), new Vector2(118f, 42f));
             mahjongChannelButton = CreateButton(panelRoot.transform, "MahjongChannelButton", "Mahjong", new Vector2(0f, 1f), new Vector2(208f, -92f), new Vector2(136f, 42f));
-            developerSupportChannelButton = CreateButton(panelRoot.transform, "DeveloperSupportChannelButton", "Support", new Vector2(0f, 1f), new Vector2(370f, -92f), new Vector2(170f, 42f));
+            symbiGridChannelButton = CreateButton(panelRoot.transform, "SymbiGridChannelButton", "SymbiGrid", new Vector2(0f, 1f), new Vector2(356f, -92f), new Vector2(136f, 42f));
+            developerSupportChannelButton = CreateButton(panelRoot.transform, "DeveloperSupportChannelButton", "Support", new Vector2(0f, 1f), new Vector2(518f, -92f), new Vector2(170f, 42f));
             autoTranslateButton = CreateButton(panelRoot.transform, "AutoTranslateButton", string.Empty, new Vector2(1f, 1f), new Vector2(-250f, -92f), new Vector2(260f, 58f));
             EnsureDeveloperSupportNotificationDots();
 
@@ -492,6 +504,7 @@ namespace MahjongGame
             supportRejectedButton = CreateButton(supportActionMenuRoot.transform, "RejectedButton", "", Vector2.zero, Vector2.zero, new Vector2(220f, 64f));
             supportClosedButton = CreateButton(supportActionMenuRoot.transform, "ClosedButton", "", Vector2.zero, Vector2.zero, new Vector2(220f, 64f));
             supportVotingButton = CreateButton(supportActionMenuRoot.transform, "VotingButton", "", Vector2.zero, Vector2.zero, new Vector2(220f, 64f));
+            supportEditMessageButton = CreateButton(supportActionMenuRoot.transform, "EditMessageButton", "", Vector2.zero, Vector2.zero, new Vector2(220f, 64f));
 
             supportCommentInput = CreateInput(supportActionMenuRoot.transform);
             supportCommentInput.gameObject.name = "DeveloperCommentInput";
@@ -637,6 +650,8 @@ namespace MahjongGame
             float channelWidth = Mathf.Clamp(panelWidth * 0.13f, 178f, 250f);
             float channelGap = Mathf.Clamp(panelWidth * 0.014f, 18f, 28f);
             float autoTranslateWidth = Mathf.Clamp(panelWidth * 0.16f, 200f, 310f);
+            float channelAvailableWidth = panelWidth - contentLeft - contentRight - autoTranslateWidth - channelGap * 4f;
+            channelWidth = Mathf.Min(channelWidth, Mathf.Max(112f, channelAvailableWidth / 4f));
             float channelY = -insetTop - headerHeight * 0.5f;
             float messageTop = insetTop + headerHeight + 20f;
             float inputBottom = insetBottom + 18f;
@@ -668,10 +683,12 @@ namespace MahjongGame
             MainLobbyButtonStyle.ApplyCloseIconButton(closeButton);
             SetAnchoredRect(globalChannelButton != null ? globalChannelButton.transform as RectTransform : null, new Vector2(0f, 1f), new Vector2(contentLeft + channelWidth * 0.5f, channelY), new Vector2(channelWidth, headerHeight));
             SetAnchoredRect(mahjongChannelButton != null ? mahjongChannelButton.transform as RectTransform : null, new Vector2(0f, 1f), new Vector2(contentLeft + channelWidth * 1.5f + channelGap, channelY), new Vector2(channelWidth, headerHeight));
-            SetAnchoredRect(developerSupportChannelButton != null ? developerSupportChannelButton.transform as RectTransform : null, new Vector2(0f, 1f), new Vector2(contentLeft + channelWidth * 2.5f + channelGap * 2f, channelY), new Vector2(channelWidth, headerHeight));
+            SetAnchoredRect(symbiGridChannelButton != null ? symbiGridChannelButton.transform as RectTransform : null, new Vector2(0f, 1f), new Vector2(contentLeft + channelWidth * 2.5f + channelGap * 2f, channelY), new Vector2(channelWidth, headerHeight));
+            SetAnchoredRect(developerSupportChannelButton != null ? developerSupportChannelButton.transform as RectTransform : null, new Vector2(0f, 1f), new Vector2(contentLeft + channelWidth * 3.5f + channelGap * 3f, channelY), new Vector2(channelWidth, headerHeight));
             SetAnchoredRect(autoTranslateButton != null ? autoTranslateButton.transform as RectTransform : null, new Vector2(1f, 1f), new Vector2(-contentRight - autoTranslateWidth * 0.5f, channelY), new Vector2(autoTranslateWidth, headerHeight));
             ConfigureButtonLabel(globalChannelButton, 30f, 18f);
             ConfigureButtonLabel(mahjongChannelButton, 30f, 18f);
+            ConfigureButtonLabel(symbiGridChannelButton, 28f, 16f);
             ConfigureButtonLabel(developerSupportChannelButton, 28f, 16f);
             ConfigureButtonLabel(autoTranslateButton, 26f, 15f);
             LayoutActionMenu(Mathf.Max(contentLeft, contentRight), messageTop, panelWidth, panelHeight);
@@ -786,8 +803,9 @@ namespace MahjongGame
             SetAnchoredRect(supportConfirmedButton != null ? supportConfirmedButton.transform as RectTransform : null, new Vector2(0.5f, 0.5f), new Vector2(-statusStep, topRowY), new Vector2(statusWidth, statusHeight));
             SetAnchoredRect(supportUnderReviewButton != null ? supportUnderReviewButton.transform as RectTransform : null, new Vector2(0.5f, 0.5f), new Vector2(0f, topRowY), new Vector2(statusWidth, statusHeight));
             SetAnchoredRect(supportRejectedButton != null ? supportRejectedButton.transform as RectTransform : null, new Vector2(0.5f, 0.5f), new Vector2(statusStep, topRowY), new Vector2(statusWidth, statusHeight));
-            SetAnchoredRect(supportClosedButton != null ? supportClosedButton.transform as RectTransform : null, new Vector2(0.5f, 0.5f), new Vector2(-statusStep * 0.5f, bottomRowY), new Vector2(statusWidth, statusHeight));
-            SetAnchoredRect(supportVotingButton != null ? supportVotingButton.transform as RectTransform : null, new Vector2(0.5f, 0.5f), new Vector2(statusStep * 0.5f, bottomRowY), new Vector2(statusWidth, statusHeight));
+            SetAnchoredRect(supportClosedButton != null ? supportClosedButton.transform as RectTransform : null, new Vector2(0.5f, 0.5f), new Vector2(-statusStep, bottomRowY), new Vector2(statusWidth, statusHeight));
+            SetAnchoredRect(supportVotingButton != null ? supportVotingButton.transform as RectTransform : null, new Vector2(0.5f, 0.5f), new Vector2(0f, bottomRowY), new Vector2(statusWidth, statusHeight));
+            SetAnchoredRect(supportEditMessageButton != null ? supportEditMessageButton.transform as RectTransform : null, new Vector2(0.5f, 0.5f), new Vector2(statusStep, bottomRowY), new Vector2(statusWidth, statusHeight));
 
             float commentHeight = Mathf.Clamp(height * 0.19f, 82f, 104f);
             float sendWidth = 190f;
@@ -801,6 +819,7 @@ namespace MahjongGame
             ConfigureButtonLabel(supportRejectedButton, 25f, 16f);
             ConfigureButtonLabel(supportClosedButton, 25f, 16f);
             ConfigureButtonLabel(supportVotingButton, 25f, 16f);
+            ConfigureButtonLabel(supportEditMessageButton, 25f, 16f);
             ConfigureButtonLabel(supportCommentSendButton, 24f, 16f);
         }
 
@@ -861,6 +880,12 @@ namespace MahjongGame
                 mahjongChannelButton.onClick.AddListener(SelectMahjongChannel);
             }
 
+            if (symbiGridChannelButton != null)
+            {
+                symbiGridChannelButton.onClick.RemoveListener(SelectSymbiGridChannel);
+                symbiGridChannelButton.onClick.AddListener(SelectSymbiGridChannel);
+            }
+
             if (developerSupportChannelButton != null)
             {
                 developerSupportChannelButton.onClick.RemoveListener(SelectDeveloperSupportChannel);
@@ -898,10 +923,15 @@ namespace MahjongGame
                 supportVotingButton.onClick.RemoveListener(SetSelectedSupportVoting);
                 supportVotingButton.onClick.AddListener(SetSelectedSupportVoting);
             }
+            if (supportEditMessageButton != null)
+            {
+                supportEditMessageButton.onClick.RemoveListener(BeginSelectedSupportMessageEdit);
+                supportEditMessageButton.onClick.AddListener(BeginSelectedSupportMessageEdit);
+            }
             if (supportCommentSendButton != null)
             {
-                supportCommentSendButton.onClick.RemoveListener(SendSelectedSupportComment);
-                supportCommentSendButton.onClick.AddListener(SendSelectedSupportComment);
+                supportCommentSendButton.onClick.RemoveListener(SubmitSupportInput);
+                supportCommentSendButton.onClick.AddListener(SubmitSupportInput);
             }
             if (supportActionCloseButton != null)
             {
@@ -948,6 +978,9 @@ namespace MahjongGame
             if (mahjongChannelButton != null)
                 mahjongChannelButton.onClick.RemoveListener(SelectMahjongChannel);
 
+            if (symbiGridChannelButton != null)
+                symbiGridChannelButton.onClick.RemoveListener(SelectSymbiGridChannel);
+
             if (developerSupportChannelButton != null)
                 developerSupportChannelButton.onClick.RemoveListener(SelectDeveloperSupportChannel);
 
@@ -964,8 +997,10 @@ namespace MahjongGame
                 supportClosedButton.onClick.RemoveListener(SetSelectedSupportClosed);
             if (supportVotingButton != null)
                 supportVotingButton.onClick.RemoveListener(SetSelectedSupportVoting);
+            if (supportEditMessageButton != null)
+                supportEditMessageButton.onClick.RemoveListener(BeginSelectedSupportMessageEdit);
             if (supportCommentSendButton != null)
-                supportCommentSendButton.onClick.RemoveListener(SendSelectedSupportComment);
+                supportCommentSendButton.onClick.RemoveListener(SubmitSupportInput);
             if (supportActionCloseButton != null)
                 supportActionCloseButton.onClick.RemoveListener(HideSupportActionMenu);
 
@@ -1004,6 +1039,11 @@ namespace MahjongGame
             SelectChannel(GlobalChatService.ChannelMahjong);
         }
 
+        private void SelectSymbiGridChannel()
+        {
+            SelectChannel(GlobalChatService.ChannelSymbiGrid);
+        }
+
         private void SelectDeveloperSupportChannel()
         {
             SelectChannel(GlobalChatService.ChannelDeveloperSupport);
@@ -1022,6 +1062,13 @@ namespace MahjongGame
 
             if (panelRoot != null && panelRoot.activeSelf)
                 StartCoroutine(GlobalChatService.I.Refresh());
+        }
+
+        public void OpenChannel(string channel)
+        {
+            SelectChannel(channel);
+            if (panelRoot != null && !panelRoot.activeSelf)
+                TogglePanel();
         }
 
         private void ToggleAutoTranslation()
@@ -1300,7 +1347,7 @@ namespace MahjongGame
                 HideSupportActionMenu();
         }
 
-        private void SendSelectedSupportComment()
+        private void SubmitSupportInput()
         {
             if (sending || GlobalChatService.I == null || selectedActionMessage == null || supportCommentInput == null)
                 return;
@@ -1309,6 +1356,23 @@ namespace MahjongGame
             if (string.IsNullOrWhiteSpace(text))
             {
                 RefreshStatus(GameLocalization.Text("chat.support.comment_empty"));
+                return;
+            }
+
+            if (supportInputMode == SupportInputMode.EditMessage)
+            {
+                StartCoroutine(EditSelectedSupportMessageRoutine(selectedActionMessage, text));
+                return;
+            }
+            if (supportInputMode == SupportInputMode.EditComment)
+            {
+                GlobalChatService.DeveloperSupportComment comment = FindSupportComment(selectedActionMessage, selectedSupportCommentId);
+                if (comment == null)
+                {
+                    RefreshStatus(GameLocalization.Text("chat.support.invalid_status"));
+                    return;
+                }
+                StartCoroutine(EditSelectedSupportCommentRoutine(selectedActionMessage, comment, text));
                 return;
             }
 
@@ -1337,6 +1401,97 @@ namespace MahjongGame
                 supportCommentInput.ActivateInputField();
         }
 
+        private void BeginSelectedSupportMessageEdit()
+        {
+            if (selectedActionMessage == null || !selectedActionMessage.isDeveloper || !CanManageDeveloperSupport())
+                return;
+
+            supportInputMode = SupportInputMode.EditMessage;
+            selectedSupportCommentId = 0L;
+            if (supportCommentInput != null)
+            {
+                supportCommentInput.characterLimit = 1000;
+                supportCommentInput.text = selectedActionMessage.text ?? string.Empty;
+                if (supportCommentInput.placeholder is TMP_Text placeholder)
+                    placeholder.text = GameLocalization.Text("chat.support.edit_placeholder") + "...";
+                supportCommentInput.ActivateInputField();
+                supportCommentInput.MoveTextEnd(false);
+            }
+            SetButtonText(supportCommentSendButton, GameLocalization.Text("chat.support.edit_save"));
+            if (supportActionTitleText != null)
+                supportActionTitleText.text = GameLocalization.Text("chat.support.edit_message");
+        }
+
+        private void BeginSelectedSupportCommentEdit(GlobalChatService.DeveloperSupportComment comment)
+        {
+            if (selectedActionMessage == null || comment == null || !comment.isDeveloper || !CanManageDeveloperSupport())
+                return;
+
+            supportInputMode = SupportInputMode.EditComment;
+            selectedSupportCommentId = comment.id;
+            if (supportCommentInput != null)
+            {
+                supportCommentInput.characterLimit = 800;
+                supportCommentInput.text = comment.text ?? string.Empty;
+                if (supportCommentInput.placeholder is TMP_Text placeholder)
+                    placeholder.text = GameLocalization.Text("chat.support.edit_placeholder") + "...";
+                supportCommentInput.ActivateInputField();
+                supportCommentInput.MoveTextEnd(false);
+            }
+            SetButtonText(supportCommentSendButton, GameLocalization.Text("chat.support.edit_save"));
+            if (supportActionTitleText != null)
+                supportActionTitleText.text = GameLocalization.Text("chat.support.edit_comment");
+        }
+
+        private IEnumerator EditSelectedSupportMessageRoutine(GlobalChatService.GlobalChatMessage message, string text)
+        {
+            sending = true;
+            SetSupportButtonsInteractable(false);
+            bool success = false;
+            yield return GlobalChatService.I.EditDeveloperSupportMessage(message, text, (ok, response) =>
+            {
+                success = ok;
+                RefreshStatus(response);
+            });
+            if (success)
+            {
+                SetSupportButtonsInteractable(true);
+                sending = false;
+                HideSupportActionMenu();
+                yield break;
+            }
+
+            SetSupportButtonsInteractable(true);
+            RefreshSupportStatusButtons(selectedActionMessage);
+            sending = false;
+        }
+
+        private IEnumerator EditSelectedSupportCommentRoutine(
+            GlobalChatService.GlobalChatMessage message,
+            GlobalChatService.DeveloperSupportComment comment,
+            string text)
+        {
+            sending = true;
+            SetSupportButtonsInteractable(false);
+            bool success = false;
+            yield return GlobalChatService.I.EditDeveloperComment(message, comment, text, (ok, response) =>
+            {
+                success = ok;
+                RefreshStatus(response);
+            });
+            if (success)
+            {
+                SetSupportButtonsInteractable(true);
+                sending = false;
+                HideSupportActionMenu();
+                yield break;
+            }
+
+            SetSupportButtonsInteractable(true);
+            RefreshSupportStatusButtons(selectedActionMessage);
+            sending = false;
+        }
+
         private void SetSupportButtonsInteractable(bool interactable)
         {
             if (supportConfirmedButton != null)
@@ -1349,6 +1504,10 @@ namespace MahjongGame
                 supportClosedButton.interactable = interactable;
             if (supportVotingButton != null)
                 supportVotingButton.interactable = interactable;
+            if (supportEditMessageButton != null)
+                supportEditMessageButton.interactable = interactable &&
+                                                        selectedActionMessage != null &&
+                                                        selectedActionMessage.isDeveloper;
             if (supportCommentSendButton != null)
                 supportCommentSendButton.interactable = interactable;
             if (supportActionCloseButton != null)
@@ -1431,6 +1590,27 @@ namespace MahjongGame
                    GlobalChatService.I.CanManageDeveloperSupport;
         }
 
+        internal void HandleSupportMessageEdit(long messageId)
+        {
+            GlobalChatService.GlobalChatMessage message = FindMessageById(messageId);
+            if (message == null || !message.isDeveloper || !CanManageDeveloperSupport())
+                return;
+
+            ShowSupportActionMenu(message);
+            BeginSelectedSupportMessageEdit();
+        }
+
+        internal void HandleSupportCommentEdit(long messageId, long commentId)
+        {
+            GlobalChatService.GlobalChatMessage message = FindMessageById(messageId);
+            GlobalChatService.DeveloperSupportComment comment = FindSupportComment(message, commentId);
+            if (message == null || comment == null || !comment.isDeveloper || !CanManageDeveloperSupport())
+                return;
+
+            ShowSupportActionMenu(message);
+            BeginSelectedSupportCommentEdit(comment);
+        }
+
         private bool IsChildOfSupportActionMenu(GameObject target)
         {
             if (target == null || supportActionMenuRoot == null)
@@ -1452,17 +1632,8 @@ namespace MahjongGame
         {
             HideActionMenu();
             selectedActionMessage = message;
-            if (supportActionTitleText != null)
-            {
-                string name = string.IsNullOrWhiteSpace(message.nickname) ? GameLocalization.Text("common.player") : message.nickname.Trim();
-                supportActionTitleText.text = GameLocalization.Format(
-                    "chat.support.manage_title",
-                    Escape(name) + GetOwnerBadgeRichText(message.isDeveloper),
-                    Escape(GetSupportStatusSummary(message)));
-            }
             RefreshSupportStatusButtons(message);
-            if (supportCommentInput != null)
-                supportCommentInput.text = string.Empty;
+            ResetSupportInputMode();
             if (supportActionMenuRoot != null)
             {
                 supportActionMenuRoot.SetActive(true);
@@ -1477,7 +1648,41 @@ namespace MahjongGame
                 supportActionMenuRoot.SetActive(false);
             if (supportCommentInput != null)
                 supportCommentInput.text = string.Empty;
+            supportInputMode = SupportInputMode.AddComment;
+            selectedSupportCommentId = 0L;
             selectedActionMessage = null;
+        }
+
+        private void ResetSupportInputMode()
+        {
+            supportInputMode = SupportInputMode.AddComment;
+            selectedSupportCommentId = 0L;
+            if (supportActionTitleText != null && selectedActionMessage != null)
+            {
+                string name = string.IsNullOrWhiteSpace(selectedActionMessage.nickname)
+                    ? GameLocalization.Text("common.player")
+                    : selectedActionMessage.nickname.Trim();
+                supportActionTitleText.text = GameLocalization.Format(
+                    "chat.support.manage_title",
+                    Escape(name) + GetOwnerBadgeRichText(selectedActionMessage.isDeveloper),
+                    Escape(GetSupportStatusSummary(selectedActionMessage)));
+            }
+            if (supportCommentInput != null)
+            {
+                supportCommentInput.characterLimit = 800;
+                supportCommentInput.text = string.Empty;
+                if (supportCommentInput.placeholder is TMP_Text placeholder)
+                    placeholder.text = GameLocalization.Text("chat.support.comment_placeholder") + "...";
+            }
+            SetButtonText(supportCommentSendButton, GameLocalization.Text("chat.support.comment_send"));
+            if (supportEditMessageButton != null)
+            {
+                bool canEditMessage = selectedActionMessage != null &&
+                                      selectedActionMessage.isDeveloper &&
+                                      CanManageDeveloperSupport();
+                supportEditMessageButton.gameObject.SetActive(canEditMessage);
+                supportEditMessageButton.interactable = canEditMessage && !sending;
+            }
         }
 
         private void ResetSupportTap()
@@ -1535,6 +1740,23 @@ namespace MahjongGame
                 GlobalChatService.GlobalChatMessage message = messages[i];
                 if (message != null && message.id == messageId)
                     return message;
+            }
+
+            return null;
+        }
+
+        private static GlobalChatService.DeveloperSupportComment FindSupportComment(
+            GlobalChatService.GlobalChatMessage message,
+            long commentId)
+        {
+            if (message == null || message.comments == null || commentId <= 0L)
+                return null;
+
+            for (int i = 0; i < message.comments.Length; i++)
+            {
+                GlobalChatService.DeveloperSupportComment comment = message.comments[i];
+                if (comment != null && comment.id == commentId)
+                    return comment;
             }
 
             return null;
@@ -2128,12 +2350,14 @@ namespace MahjongGame
 
             SetButtonText(globalChannelButton, GameLocalization.Text("chat.channel.global"));
             SetButtonText(mahjongChannelButton, GameLocalization.Text("chat.channel.mahjong"));
+            SetButtonText(symbiGridChannelButton, GameLocalization.Text("chat.channel.symbigrid"));
             SetButtonText(developerSupportChannelButton, GameLocalization.Text("chat.channel.developer_support"));
             RefreshAutoTranslateButton();
 
             string currentChannel = GlobalChatService.I != null ? GlobalChatService.I.CurrentChannel : GlobalChatService.ChannelGlobal;
             ApplyChannelButton(globalChannelButton, currentChannel == GlobalChatService.ChannelGlobal);
             ApplyChannelButton(mahjongChannelButton, currentChannel == GlobalChatService.ChannelMahjong);
+            ApplyChannelButton(symbiGridChannelButton, currentChannel == GlobalChatService.ChannelSymbiGrid);
             ApplyChannelButton(developerSupportChannelButton, currentChannel == GlobalChatService.ChannelDeveloperSupport);
             ConfigureComposerForChannel(currentChannel);
         }
@@ -2164,14 +2388,23 @@ namespace MahjongGame
             SetButtonText(supportRejectedButton, GameLocalization.Text("chat.support.status.rejected"));
             SetButtonText(supportClosedButton, GameLocalization.Text("chat.support.status.closed"));
             SetButtonText(supportVotingButton, GameLocalization.Text("chat.support.status.voting"));
-            SetButtonText(supportCommentSendButton, GameLocalization.Text("chat.support.comment_send"));
+            SetButtonText(supportEditMessageButton, GameLocalization.Text("chat.support.edit"));
+            SetButtonText(
+                supportCommentSendButton,
+                GameLocalization.Text(supportInputMode == SupportInputMode.AddComment
+                    ? "chat.support.comment_send"
+                    : "chat.support.edit_save"));
             RefreshAutoTranslateButton();
             if (selectedActionMessage != null)
                 RefreshSupportStatusButtons(selectedActionMessage);
             RefreshChannelChrome();
 
             if (supportCommentInput != null && supportCommentInput.placeholder is TMP_Text supportPlaceholder)
-                supportPlaceholder.text = GameLocalization.Text("chat.support.comment_placeholder") + "...";
+            {
+                supportPlaceholder.text = GameLocalization.Text(supportInputMode == SupportInputMode.AddComment
+                    ? "chat.support.comment_placeholder"
+                    : "chat.support.edit_placeholder") + "...";
+            }
         }
 
         private void RefreshStatus(string value)

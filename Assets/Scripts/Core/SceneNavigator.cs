@@ -11,13 +11,14 @@ namespace MahjongGame
     {
         [Header("Scene Names")]
         [SerializeField] private string entryScene = "Entry";
-        [SerializeField] private string mainScene = "Main";
+        [SerializeField] private string mainScene = "DynastyLegacy";
         [SerializeField] private string lobbyMahjongScene = "LobbyMahjong";
         [SerializeField] private string battleLobbyMahjongScene = "LobbyMahjongBattle";
         [SerializeField] private string gameMahjongScene = "GameMahjong";
         [SerializeField] private string symSudokuScene = "SymSudoku";
         [SerializeField] private string symbiGridScene = "SymbiGrid";
         [SerializeField] private string orbiosisScene = "Orbiosis";
+        [SerializeField] private string corrosionCollapseScene = "CorrosionCollapse";
         [SerializeField] private string symbiozFlagshipScene = "SymbiozFlagship";
         [SerializeField] private string ozLobbyScene = "OzLobby";
         [SerializeField] private string ozGameScene = "OzGame";
@@ -67,8 +68,10 @@ namespace MahjongGame
         [SerializeField] private int mahjongModeSortingOrder = 32758;
 
         private const string MahjongEndlessDevelopmentBadgeName = "MahjongEndlessDevelopmentBadge";
+        private static string mainReturnSceneOverride;
 
         private bool isLoading;
+        private bool waitingForRemoteContent;
         private float loadingStartedRealtime = -1f;
         private Sprite moonFxSprite;
         private GameObject mahjongModeOverlay;
@@ -82,7 +85,8 @@ namespace MahjongGame
         private RectTransform mahjongEndlessDevelopmentCard;
         private const float LoadingStaleSeconds = 6f;
 
-        public static bool IsMahjongEndlessAccessEnabled => false;
+        public static bool IsMahjongEndlessAccessEnabled =>
+            MainSceneResponsiveLayout.IsMahjongEndlessAccessEnabled;
 
         public string CurrentSceneName => SceneManager.GetActiveScene().name;
 
@@ -101,6 +105,11 @@ namespace MahjongGame
         {
             isLoading = false;
             loadingStartedRealtime = -1f;
+
+            if (string.Equals(scene.name, mainScene, System.StringComparison.Ordinal))
+            {
+                ClearMainReturnSceneOverride();
+            }
         }
 
         public bool IsCurrentScene(string sceneName)
@@ -110,25 +119,37 @@ namespace MahjongGame
 
         public void LoadEntry()
         {
+            ClearMainReturnSceneOverride();
             LoadSceneByName(entryScene);
+        }
+
+        public static void SetMainReturnSceneOverride(string sceneName)
+        {
+            mainReturnSceneOverride = string.IsNullOrWhiteSpace(sceneName) ? null : sceneName;
+        }
+
+        public static void ClearMainReturnSceneOverride()
+        {
+            mainReturnSceneOverride = null;
         }
 
         public void LoadMain()
         {
             bool fromMahjong = IsCurrentScene(lobbyMahjongScene) || IsCurrentScene(battleLobbyMahjongScene) || IsCurrentScene(gameMahjongScene);
+            string targetMainScene = ResolveMainReturnScene();
 
             if (fromMahjong && useDoorFxForMahjongBackToMain)
             {
-                LoadSceneByName(mainScene, false, true, false, ResolveCurrentMahjongDoorSpriteResourcePath(), IsCurrentMahjongDoorReversed());
+                LoadSceneByName(targetMainScene, false, true, false, ResolveCurrentMahjongDoorSpriteResourcePath(), IsCurrentMahjongDoorReversed());
                 return;
             }
 
-            LoadSceneByName(mainScene);
+            LoadSceneByName(targetMainScene);
         }
 
         public void LoadLobbyMahjong()
         {
-            bool fromMain = IsCurrentScene(mainScene);
+            bool fromMain = IsCurrentMainScene();
             if (fromMain && ShowMainMahjongModeChoice())
                 return;
 
@@ -141,23 +162,30 @@ namespace MahjongGame
 
         public void LoadBattleLobbyMahjong()
         {
-            bool useDoor = useDoorFxForMahjong && (!IsCurrentScene(mainScene) || useDoorFxForMainToMahjong);
-            LoadSceneByName(battleLobbyMahjongScene, false, useDoor, IsCurrentScene(mainScene) && useMoonFxForMainToMahjong, battleDoorSpriteResourcePath);
+            bool fromMain = IsCurrentMainScene();
+            bool useDoor = useDoorFxForMahjong && (!fromMain || useDoorFxForMainToMahjong);
+            LoadSceneByName(battleLobbyMahjongScene, false, useDoor, fromMain && useMoonFxForMainToMahjong, battleDoorSpriteResourcePath);
         }
 
         public void LoadEndlessLobbyMahjong()
         {
-            if (IsCurrentScene(mainScene) && !IsMahjongEndlessAccessEnabled)
+            if (!IsMahjongEndlessAccessEnabled)
             {
-                if (mahjongModeOverlay == null)
-                    ShowMainMahjongModeChoice();
+                if (IsCurrentMainScene())
+                {
+                    if (mahjongModeOverlay == null)
+                        ShowMainMahjongModeChoice();
 
-                ShowMainMahjongEndlessDevelopmentNotice();
+                    ShowMainMahjongEndlessDevelopmentNotice();
+                }
+
+                Debug.LogWarning("[SceneNavigator] Mahjong Endless access denied: a verified Ozkullar developer session is required.");
                 return;
             }
 
-            bool useDoor = useDoorFxForMahjong && (!IsCurrentScene(mainScene) || useDoorFxForMainToMahjong);
-            LoadSceneByName(lobbyMahjongScene, false, useDoor, IsCurrentScene(mainScene) && useMoonFxForMainToMahjong, endlessDoorSpriteResourcePath, endlessDoorReverseMirroring);
+            bool fromMain = IsCurrentMainScene();
+            bool useDoor = useDoorFxForMahjong && (!fromMain || useDoorFxForMainToMahjong);
+            LoadSceneByName(lobbyMahjongScene, false, useDoor, fromMain && useMoonFxForMainToMahjong, endlessDoorSpriteResourcePath, endlessDoorReverseMirroring);
         }
 
         public void LoadGameMahjong()
@@ -178,11 +206,35 @@ namespace MahjongGame
 
         public void LoadOrbiosis()
         {
+            if (!MainSceneResponsiveLayout.IsOrbiosisAccessEnabled)
+            {
+                Debug.LogWarning("[SceneNavigator] Orbiosis access denied: a verified Ozkullar developer session is required.");
+                return;
+            }
+
             LoadSceneByName(orbiosisScene, false, false, false);
+        }
+
+        public void LoadCorrosionCollapse()
+        {
+            if (!MainSceneResponsiveLayout.IsCorrosionCollapseAccessEnabled)
+            {
+                Debug.LogWarning("[SceneNavigator] Corrosion Collapse access denied: a verified Ozkullar developer session is required.");
+                return;
+            }
+
+            SceneOrientationPolicy.ApplyLandscapeOnly();
+            LoadSceneByName(corrosionCollapseScene, false, true, false, sharedDoorSpriteResourcePath);
         }
 
         public void LoadSymbiozFlagship()
         {
+            if (!MainSceneResponsiveLayout.IsSymbiozAccessEnabled)
+            {
+                Debug.LogWarning("[SceneNavigator] Dynasty Legacy access denied: a verified Ozkullar developer session is required.");
+                return;
+            }
+
             if (DlsDesktopClientBootstrap.ShouldBlockEarlyDirectGameEntry())
             {
                 Debug.Log("[SceneNavigator] Early desktop shell Symbioz entry click ignored. Platform entry is still warming up.");
@@ -217,7 +269,7 @@ namespace MahjongGame
         {
             if (useDoorFxForMahjongBackToMain)
             {
-                LoadSceneByName(mainScene, false, true, false, ResolveCurrentMahjongDoorSpriteResourcePath(), IsCurrentMahjongDoorReversed());
+                LoadSceneByName(ResolveMainReturnScene(), false, true, false, ResolveCurrentMahjongDoorSpriteResourcePath(), IsCurrentMahjongDoorReversed());
                 return;
             }
 
@@ -231,22 +283,27 @@ namespace MahjongGame
 
         public void BackFromSymSudoku()
         {
-            LoadSceneByName(mainScene, false, true, false, sharedDoorSpriteResourcePath);
+            LoadSceneByName(ResolveMainReturnScene(), false, true, false, sharedDoorSpriteResourcePath);
         }
 
         public void BackFromSymbiGrid()
         {
-            LoadSceneByName(mainScene, false, false, false);
+            LoadSceneByName(ResolveMainReturnScene(), false, false, false);
         }
 
         public void BackFromOrbiosis()
         {
-            LoadSceneByName(mainScene, false, true, false, sharedDoorSpriteResourcePath);
+            LoadSceneByName(ResolveMainReturnScene(), false, true, false, sharedDoorSpriteResourcePath);
+        }
+
+        public void BackFromCorrosionCollapse()
+        {
+            LoadSceneByName(ResolveMainReturnScene(), false, true, false, sharedDoorSpriteResourcePath);
         }
 
         public void BackFromSymbiozFlagship()
         {
-            LoadSceneByName(mainScene, false, true, false, sharedDoorSpriteResourcePath);
+            LoadSceneByName(ResolveMainReturnScene(), false, true, false, sharedDoorSpriteResourcePath);
         }
 
         public void BackFromBlockBust()
@@ -256,7 +313,17 @@ namespace MahjongGame
 
         public void BackFromOzLobby()
         {
-            LoadSceneByName(mainScene, false, true, false, sharedDoorSpriteResourcePath);
+            LoadSceneByName(ResolveMainReturnScene(), false, true, false, sharedDoorSpriteResourcePath);
+        }
+
+        private bool IsCurrentMainScene()
+        {
+            return IsCurrentScene(mainScene) || IsCurrentScene(ResolveMainReturnScene());
+        }
+
+        private string ResolveMainReturnScene()
+        {
+            return string.IsNullOrWhiteSpace(mainReturnSceneOverride) ? mainScene : mainReturnSceneOverride;
         }
 
         public void ReloadCurrentScene()
@@ -1132,19 +1199,33 @@ namespace MahjongGame
             if (cachedSprite != null || string.IsNullOrWhiteSpace(resourcePath))
                 return cachedSprite;
 
-            Sprite sprite = Resources.Load<Sprite>(resourcePath);
+            Sprite sprite = global::DownloadedResources.Load<Sprite>(resourcePath);
             if (sprite != null)
                 return sprite;
 
-            Texture2D texture = Resources.Load<Texture2D>(resourcePath);
+            Texture2D texture = global::DownloadedResources.Load<Texture2D>(resourcePath);
             if (texture == null)
                 return null;
 
             return Sprite.Create(texture, new Rect(0f, 0f, texture.width, texture.height), new Vector2(0.5f, 0.5f), 100f);
         }
 
+        private IEnumerator LoadAfterRemoteContent(string sceneName, bool reload, bool door, bool moon, string sprite, bool reverse)
+        {
+            waitingForRemoteContent = true;
+            yield return Content.RemoteContentService.WaitForPilotReadiness();
+            waitingForRemoteContent = false;
+            LoadSceneByName(sceneName, reload, door, moon, sprite, reverse);
+        }
+
         private void LoadSceneByName(string sceneName, bool allowReloadSameScene = false, bool useDoorFx = false, bool useMainMoonFx = false, string doorSpriteResourcePath = null, bool reverseDoorMirroring = false)
         {
+            if (!Content.RemoteContentService.IsPilotReady)
+            {
+                if (!waitingForRemoteContent)
+                    StartCoroutine(LoadAfterRemoteContent(sceneName, allowReloadSameScene, useDoorFx, useMainMoonFx, doorSpriteResourcePath, reverseDoorMirroring));
+                return;
+            }
             if (isLoading)
             {
                 if (loadingStartedRealtime > 0f && Time.realtimeSinceStartup - loadingStartedRealtime > LoadingStaleSeconds)
@@ -1237,12 +1318,7 @@ namespace MahjongGame
 
         private bool IsPortraitOnlyScene(string sceneName)
         {
-#if UNITY_IOS
-            return false;
-#else
-            return sceneName == symbiGridScene
-                || sceneName == orbiosisScene;
-#endif
+            return sceneName == orbiosisScene;
         }
 
         private bool TryStartMoonFxThenLoad(string sceneName, bool useDoorFx, string doorSpriteResourcePath, bool reverseDoorMirroring)
@@ -1261,7 +1337,7 @@ namespace MahjongGame
                 return false;
 
             if (moonFxSprite == null && !string.IsNullOrWhiteSpace(moonFxSpriteResourcePath))
-                moonFxSprite = Resources.Load<Sprite>(moonFxSpriteResourcePath);
+                moonFxSprite = global::DownloadedResources.Load<Sprite>(moonFxSpriteResourcePath);
 
             if (moonFxSprite == null)
             {

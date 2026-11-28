@@ -73,7 +73,7 @@ namespace MahjongGame.Monetization
                 timeout = 30
             };
             request.SetRequestHeader("Content-Type", "application/json");
-            request.SetRequestHeader("X-Session-Token", sessionToken);
+            ProfileService.ApplySessionAuthorization(request, sessionToken);
             BackendEndpoints.ApplyClientVersionHeaders(request);
             yield return request.SendWebRequest();
 
@@ -118,10 +118,7 @@ namespace MahjongGame.Monetization
 
         private static string GetSessionToken()
         {
-            if (ProfileService.I != null && !string.IsNullOrWhiteSpace(ProfileService.I.CurrentSessionToken))
-                return ProfileService.I.CurrentSessionToken;
-
-            return PlayerPrefs.GetString("symbiosis_server_session_token", string.Empty);
+            return ProfileService.GetCurrentSessionToken();
         }
     }
 }

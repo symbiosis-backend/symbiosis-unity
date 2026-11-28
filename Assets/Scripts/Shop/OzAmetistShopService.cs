@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using UnityEngine;
 using MahjongGame.Monetization;
@@ -13,9 +13,9 @@ namespace MahjongGame
         public const string ProductLegend = "oz_ametist_legend";
         public const string ProductWeeklyNoAds = "weekly_no_ads";
 
-        public const int FreeAmetistAmount = 5;
-        public const int RewardedAdAmetistAmount = 10;
-        public const int DailyRewardedAdLimit = 6;
+        public const int FreeAmetistAmount = 1;
+        public const int RewardedAdAmetistAmount = 3;
+        public const int DailyRewardedAdLimit = 3;
 
         private const string FreeClaimPrefix = "shop_ozametist_free_claimed_";
         private const string AdDatePrefix = "shop_ozametist_ad_date_";
@@ -42,82 +42,20 @@ namespace MahjongGame
             catalogRegisteredForService = service;
         }
 
-        public static bool HasClaimedFree()
-        {
-            return PlayerPrefs.GetInt(FreeClaimPrefix + GetProfileKey(), 0) == 1;
-        }
-
-        public static bool CanClaimFree()
-        {
-            return !HasClaimedFree() && HasCurrencyProfile();
-        }
-
+        public static bool HasClaimedFree() => ViolitShopBonusService.Current?.freeAvailable == false;
+        public static bool CanClaimFree() => ViolitShopBonusService.Current?.freeAvailable == true && !ViolitShopBonusService.Busy;
+        // Compatibility: returns whether the asynchronous server claim was started.
         public static bool TryClaimFree()
         {
-            if (!CanClaimFree())
-                return false;
-
-            CurrencyService.I.AddOzAmetist(FreeAmetistAmount);
-            PlayerPrefs.SetInt(FreeClaimPrefix + GetProfileKey(), 1);
-            PlayerPrefs.Save();
+            if (!CanClaimFree()) return false;
+            ViolitShopBonusService.ClaimFree(null);
             return true;
         }
-
-        public static int GetDailyAdClaims()
-        {
-            string key = GetProfileKey();
-            string today = GetTodayKey();
-            string storedDate = PlayerPrefs.GetString(AdDatePrefix + key, string.Empty);
-
-            if (!string.Equals(storedDate, today, StringComparison.Ordinal))
-                return 0;
-
-            return Mathf.Clamp(PlayerPrefs.GetInt(AdCountPrefix + key, 0), 0, DailyRewardedAdLimit);
-        }
-
-        public static int GetRemainingDailyAdClaims()
-        {
-            return Mathf.Max(0, DailyRewardedAdLimit - GetDailyAdClaims());
-        }
-
-        public static bool CanClaimRewardedAd()
-        {
-            return HasCurrencyProfile() && GetRemainingDailyAdClaims() > 0;
-        }
-
-        public static bool CanStartRewardedAd()
-        {
-            MonetizationService service = MonetizationService.Ensure();
-            return CanClaimRewardedAd() && service.CanShowRewardedAd(MonetizationService.AmetistRewardedPlacementId);
-        }
-
-        public static void TryClaimRewardedAd(Action<bool, string> onComplete)
-        {
-            if (!CanClaimRewardedAd())
-            {
-                onComplete?.Invoke(false, "shop.ad_limit");
-                return;
-            }
-
-            MonetizationService service = MonetizationService.Ensure();
-            service.ShowRewardedAd(MonetizationService.AmetistRewardedPlacementId, result =>
-            {
-                if (!result.IsCompleted)
-                {
-                    onComplete?.Invoke(false, string.IsNullOrWhiteSpace(result.Message) ? "shop.ad_not_ready" : result.Message);
-                    return;
-                }
-
-                string key = GetProfileKey();
-                int newCount = GetDailyAdClaims() + 1;
-
-                CurrencyService.I.AddOzAmetist(RewardedAdAmetistAmount);
-                PlayerPrefs.SetString(AdDatePrefix + key, GetTodayKey());
-                PlayerPrefs.SetInt(AdCountPrefix + key, newCount);
-                PlayerPrefs.Save();
-                onComplete?.Invoke(true, string.Empty);
-            });
-        }
+        public static int GetDailyAdClaims() => DailyRewardedAdLimit - GetRemainingDailyAdClaims();
+        public static int GetRemainingDailyAdClaims() => ViolitShopBonusService.Current?.adRemaining ?? 0;
+        public static bool CanClaimRewardedAd() => !ViolitShopBonusService.Busy && GetRemainingDailyAdClaims() > 0;
+        public static bool CanStartRewardedAd() => CanClaimRewardedAd() && MonetizationService.Ensure().CanShowViolitRewardedAd();
+        public static void TryClaimRewardedAd(Action<bool, string> onComplete) => ViolitShopBonusService.ClaimAd(onComplete);
 
         public static bool CanPurchase(string productId)
         {
@@ -222,6 +160,105 @@ namespace MahjongGame
         private static string GetTodayKey()
         {
             return DateTime.Now.ToString("yyyyMMdd");
+        }
+    }
+}
+
+namespace MahjongGame
+{
+    internal static class ViolitShopBonusService
+    {
+        [Serializable] internal sealed class Snapshot
+        {
+            public bool success, freeAvailable, adVerified;
+            public int amethystBalance, adRemaining, grantAmount;
+            public string error, adTicket, pendingAdTicket, utcDay;
+        }
+        [Serializable] private sealed class BonusRequest { public string action, adTicket, token; }
+        private static Snapshot snapshot;
+        private static string snapshotSession, completedTicket, completedSession, failureSession;
+        internal static bool Unavailable => failureSession == ProfileService.GetCurrentSessionToken();
+        public static bool Busy { get; private set; }
+        internal static Snapshot Current => snapshotSession == ProfileService.GetCurrentSessionToken() &&
+            snapshot?.utcDay == DateTime.UtcNow.ToString("yyyy-MM-dd") ? snapshot : null;
+
+        internal static void Refresh(Action<bool, string> done = null) => Start("status", done);
+        internal static void ClaimFree(Action<bool, string> done) => Start("free", done);
+        internal static void ClaimAd(Action<bool, string> done) => Start("ad", done);
+        private static void Start(string action, Action<bool, string> done)
+        {
+            if (Busy) { done?.Invoke(false, "dlw.tablet.shop.bonus_busy"); return; }
+            Busy = true;
+            MonetizationService.Ensure().StartCoroutine(Run(action, ProfileService.GetCurrentSessionToken(), done));
+        }
+        private static System.Collections.IEnumerator Run(string action, string session, Action<bool, string> done)
+        {
+            Snapshot result = null;
+            string error = null;
+            try
+            {
+                if (string.IsNullOrEmpty(session)) { error = "shop.purchase_auth_required"; yield break; }
+                if (action != "ad")
+                {
+                    yield return Send(action, null, session, value => result = value);
+                    if (result?.success != true) error = result?.error ?? "dlw.tablet.shop.bonus_unavailable";
+                    yield break;
+                }
+                yield return Send("ad_start", null, session, value => result = value);
+                if (result?.success != true) { error = result?.error ?? "dlw.tablet.shop.bonus_unavailable"; yield break; }
+                string ticket = !string.IsNullOrEmpty(result.pendingAdTicket) ? result.pendingAdTicket : result.adTicket;
+                if (string.IsNullOrEmpty(ticket)) { error = "dlw.tablet.shop.bonus_unavailable"; yield break; }
+                bool earned = completedSession == session && completedTicket == ticket;
+                if (!earned && !result.adVerified)
+                {
+                    if (!MonetizationService.Ensure().CanShowViolitRewardedAd()) { error = "shop.ad_not_ready"; yield break; }
+                    MahjongGame.Monetization.RewardedAdResult? ad = null;
+                    MonetizationService.Ensure().ShowViolitRewardedAd(ticket, value => ad = value);
+                    yield return new UnityEngine.WaitUntil(() => ad.HasValue || session != ProfileService.GetCurrentSessionToken());
+                    if (session != ProfileService.GetCurrentSessionToken() || ad?.IsCompleted != true)
+                    { error = "shop.ad_not_ready"; yield break; }
+                    completedSession = session; completedTicket = ticket;
+                }
+                for (int attempt = 0; attempt < 8; attempt++)
+                {
+                    yield return Send("ad_claim", ticket, session, value => result = value);
+                    if (result?.success == true) { completedTicket = null; break; }
+                    if (result?.error != "shop.violit.ad_not_verified" || attempt == 7) break;
+                    yield return new UnityEngine.WaitForSecondsRealtime(2f);
+                }
+                if (result?.success != true) error = result?.error ?? "dlw.tablet.shop.bonus_unavailable";
+            }
+            finally
+            {
+                if (error != null) failureSession = session;
+                Busy = false;
+                done?.Invoke(error == null && result?.success == true && session == ProfileService.GetCurrentSessionToken(),
+                    session != ProfileService.GetCurrentSessionToken() ? "shop.purchase_auth_required" : error);
+            }
+        }
+        private static System.Collections.IEnumerator Send(string action, string ticket, string session, Action<Snapshot> done)
+        {
+            if (session != ProfileService.GetCurrentSessionToken()) { done(null); yield break; }
+            string url = MahjongGame.Networking.BackendEndpoints.BuildUrl(MahjongGame.Networking.BackendEndpoints.PrimaryBaseUrl, "/shop/violit/bonus");
+            using var request = new UnityEngine.Networking.UnityWebRequest(url, "POST");
+            request.uploadHandler = new UnityEngine.Networking.UploadHandlerRaw(System.Text.Encoding.UTF8.GetBytes(
+                UnityEngine.JsonUtility.ToJson(new BonusRequest { action = action, adTicket = ticket, token = session })));
+            request.downloadHandler = new UnityEngine.Networking.DownloadHandlerBuffer();
+            request.timeout = 20;
+            request.SetRequestHeader("Content-Type", "application/json");
+            ProfileService.ApplySessionAuthorization(request, session);
+            MahjongGame.Networking.BackendEndpoints.ApplyClientVersionHeaders(request);
+            yield return request.SendWebRequest();
+            Snapshot response = null;
+            try { response = UnityEngine.JsonUtility.FromJson<Snapshot>(request.downloadHandler.text); } catch (Exception) { }
+            if (request.result != UnityEngine.Networking.UnityWebRequest.Result.Success && response?.success == true) response = null;
+            if (session != ProfileService.GetCurrentSessionToken()) { done(null); yield break; }
+            if (response?.success == true)
+            {
+                snapshot = response; snapshotSession = session; failureSession = null;
+                if (CurrencyService.I != null) CurrencyService.I.SetOzAmetist(Math.Max(0, response.amethystBalance));
+            }
+            done(response);
         }
     }
 }

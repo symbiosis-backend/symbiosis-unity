@@ -14,7 +14,43 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
   m_GroupName: RemoteContent
   m_GUID: 0226f42ceaac37f4cb15a3294d121f9d
-  m_SerializeEntries: []
+  m_SerializeEntries:
+  - m_GUID: 13244ba5c56248b4a63d2c8ca5a23083
+    m_Address: DynastyLegacy/UI/dlw_personal_storage_interior_v71
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - dlw-home-interiors-v1
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 143e7f4a76524952b5432d4c41bdbaec
+    m_Address: DynastyLegacy/UI/dlw_home_entry_interior_v30
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - dlw-home-interiors-v1
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 24d38f30f0504c8ebad993b519aa2f65
+    m_Address: DynastyLegacy/dlw_slums_hygiene_interior_v173
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - dlw-home-interiors-v1
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 6f96f05698c1438594bb07d3ba320bb6
+    m_Address: DynastyLegacy/UI/dlw_home_management_interior_v82
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - dlw-home-interiors-v1
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 88b8e01106e742a7b9565a8afb4220a9
+    m_Address: DynastyLegacy/UI/dlw_home_management_empty_shelf_v1
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - dlw-home-interiors-v1
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: b2b2ec0e994b41dba230a380cfe03336
+    m_Address: DynastyLegacy/dlw_lastlight_rest_interior_v117
+    m_ReadOnly: 0
+    m_SerializedLabels:
+    - dlw-home-interiors-v1
+    FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 0
   m_Settings: {fileID: 11400000, guid: 9357ca23c20105f468c2ae1cd0520544, type: 2}
   m_SchemaSet:

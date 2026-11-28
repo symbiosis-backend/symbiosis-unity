@@ -7,7 +7,7 @@ namespace MahjongGame
     {
         private static readonly string[] FriendsSceneNames =
         {
-            "Main"
+            "DynastyLegacy"
         };
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]

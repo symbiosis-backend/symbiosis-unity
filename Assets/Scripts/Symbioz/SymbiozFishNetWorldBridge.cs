@@ -35,10 +35,37 @@ namespace Dynasty.Legacy.Symbioz
         public string[] Note;
     }
 
+    public struct SymbiozWorldBuildV2Broadcast : IBroadcast
+    {
+        public int Location;
+        public int Floor;
+        public int X;
+        public int Y;
+        public int Kind;
+        public string Note;
+        public bool Removed;
+    }
+
+    public struct SymbiozWorldSnapshotV2RequestBroadcast : IBroadcast
+    {
+        public int Location;
+    }
+
+    public struct SymbiozWorldSnapshotV2Broadcast : IBroadcast
+    {
+        public int Location;
+        public int Revision;
+        public int[] Floor;
+        public int[] X;
+        public int[] Y;
+        public int[] Kind;
+        public string[] Note;
+    }
+
     [DisallowMultipleComponent]
     public sealed class SymbiozFishNetWorldBridge : MonoBehaviour
     {
-        private const int MaxObjectsPerSnapshot = 4096;
+        private const int MaxObjectsPerSnapshot = 8192;
         private const int GridSize = 275;
         private const int LocationCount = 4;
         private const int SlumsLocation = 0;
@@ -50,13 +77,21 @@ namespace Dynasty.Legacy.Symbioz
         private const int StoneTowerKind = 14;
         private const int StoneKeepKind = 15;
         private const int CastleKind = 16;
+        private const int FoundationKind = 17;
+        private const int FloorKind = 18;
+        private const int DoorKind = 19;
+        private const int PassageKind = 20;
+        private const int StairsKind = 21;
+        private const float CellSize = 1f;
+        private const float PawnGroundYOffset = 0.18f;
         private const int TreeVariantCount = 5;
         private const int TreeWoodYield = 3;
         private const int ServerTreeMinimumPerLocation = 45;
         private const int ServerVisibleTreeMinimumPerLocation = 16;
         private const int ServerVisibleTreeRadiusCells = 28;
         private const int ServerTreeEdgeMarginCells = 5;
-        private const string ServerWorldFileName = "dynasty_legacy_symbioz_dedicated_world_v1.json";
+        private const string ServerWorldFileName = "dynasty_legacy_symbioz_dedicated_world_v2.json";
+        private const string LegacyDedicatedWorldFileName = "dynasty_legacy_symbioz_dedicated_world_v1.json";
         private const string LegacySharedWorldPath = "/opt/symbiosis/backend/downloads/world-state/dynasty-symbioz-world.json";
         private const float ServerSaveDebounceSeconds = 0.75f;
 
@@ -65,10 +100,14 @@ namespace Dynasty.Legacy.Symbioz
         private NetworkManager networkManager;
         private bool registeredClient;
         private bool registeredServer;
+        private bool serverSupportsFloorV2;
+        private bool clientWasStarted;
         private bool serverWorldLoaded;
         private bool serverSavePending;
         private float nextServerSaveTime;
         private int revision;
+        private static SymbiozFishNetWorldBridge activeServerBridge;
+        internal static bool ClientSupportsFloorProtocolV2 { get; private set; }
 
         public void Initialize(SymbiozFlagshipPrototype owner)
         {
@@ -78,6 +117,7 @@ namespace Dynasty.Legacy.Symbioz
         private void Update()
         {
             ResolveNetworkManager();
+            UpdateClientProtocolState();
             RegisterIfReady();
             FlushServerWorldSaveIfNeeded(false);
         }
@@ -85,29 +125,61 @@ namespace Dynasty.Legacy.Symbioz
         private void OnDestroy()
         {
             FlushServerWorldSaveIfNeeded(true);
+            if (activeServerBridge == this)
+                activeServerBridge = null;
+            ClientSupportsFloorProtocolV2 = false;
 
             if (networkManager == null)
                 return;
 
             if (registeredClient && networkManager.ClientManager != null)
             {
-                networkManager.ClientManager.UnregisterBroadcast<SymbiozWorldBuildBroadcast>(OnClientWorldDelta);
-                networkManager.ClientManager.UnregisterBroadcast<SymbiozWorldSnapshotBroadcast>(OnClientSnapshot);
+                networkManager.ClientManager.UnregisterBroadcast<SymbiozWorldBuildBroadcast>(OnClientLegacyWorldDelta);
+                networkManager.ClientManager.UnregisterBroadcast<SymbiozWorldSnapshotBroadcast>(OnClientLegacySnapshot);
+                networkManager.ClientManager.UnregisterBroadcast<SymbiozWorldBuildV2Broadcast>(OnClientWorldDelta);
+                networkManager.ClientManager.UnregisterBroadcast<SymbiozWorldSnapshotV2Broadcast>(OnClientSnapshot);
             }
 
             if (registeredServer && networkManager.ServerManager != null)
             {
-                networkManager.ServerManager.UnregisterBroadcast<SymbiozWorldBuildBroadcast>(OnServerBuildCommand);
-                networkManager.ServerManager.UnregisterBroadcast<SymbiozWorldSnapshotRequestBroadcast>(OnServerSnapshotRequest);
+                networkManager.ServerManager.UnregisterBroadcast<SymbiozWorldBuildBroadcast>(OnServerLegacyBuildCommand);
+                networkManager.ServerManager.UnregisterBroadcast<SymbiozWorldBuildV2Broadcast>(OnServerBuildCommand);
+                networkManager.ServerManager.UnregisterBroadcast<SymbiozWorldSnapshotRequestBroadcast>(OnServerLegacySnapshotRequest);
+                networkManager.ServerManager.UnregisterBroadcast<SymbiozWorldSnapshotV2RequestBroadcast>(OnServerSnapshotRequest);
             }
         }
 
         public bool SubmitBuildCommand(int location, int x, int y, int kind, string note)
         {
-            SymbiozRuntimeLog.Write("NET", $"Submit build location={location} cell={x}:{y} kind={kind} note='{note}'");
-            var message = new SymbiozWorldBuildBroadcast
+            return SubmitBuildCommand(location, 0, x, y, kind, note);
+        }
+
+        public bool SubmitBuildCommand(int location, int floor, int x, int y, int kind, string note)
+        {
+            SymbiozRuntimeLog.Write("NET", $"Submit build location={location} floor={floor} cell={x}:{y} kind={kind} note='{note}'");
+            if (floor == 0)
+            {
+                return SendOrApplyLegacy(new SymbiozWorldBuildBroadcast
+                {
+                    Location = location,
+                    X = x,
+                    Y = y,
+                    Kind = kind,
+                    Note = note ?? string.Empty,
+                    Removed = false
+                });
+            }
+
+            if (!serverSupportsFloorV2)
+            {
+                SymbiozRuntimeLog.Write("NET", "Upper-floor build rejected: dedicated server has not confirmed Symbioz world protocol V2.");
+                return false;
+            }
+
+            var message = new SymbiozWorldBuildV2Broadcast
             {
                 Location = location,
+                Floor = floor,
                 X = x,
                 Y = y,
                 Kind = kind,
@@ -120,10 +192,35 @@ namespace Dynasty.Legacy.Symbioz
 
         public bool SubmitDeleteCommand(int location, int x, int y)
         {
-            SymbiozRuntimeLog.Write("NET", $"Submit delete location={location} cell={x}:{y}");
-            var message = new SymbiozWorldBuildBroadcast
+            return SubmitDeleteCommand(location, 0, x, y);
+        }
+
+        public bool SubmitDeleteCommand(int location, int floor, int x, int y)
+        {
+            SymbiozRuntimeLog.Write("NET", $"Submit delete location={location} floor={floor} cell={x}:{y}");
+            if (floor == 0)
+            {
+                return SendOrApplyLegacy(new SymbiozWorldBuildBroadcast
+                {
+                    Location = location,
+                    X = x,
+                    Y = y,
+                    Kind = 0,
+                    Note = string.Empty,
+                    Removed = true
+                });
+            }
+
+            if (!serverSupportsFloorV2)
+            {
+                SymbiozRuntimeLog.Write("NET", "Upper-floor delete rejected: dedicated server has not confirmed Symbioz world protocol V2.");
+                return false;
+            }
+
+            var message = new SymbiozWorldBuildV2Broadcast
             {
                 Location = location,
+                Floor = floor,
                 X = x,
                 Y = y,
                 Kind = 0,
@@ -153,8 +250,10 @@ namespace Dynasty.Legacy.Symbioz
 
             if (!registeredClient && networkManager.ClientManager != null && networkManager.ClientManager.Started)
             {
-                networkManager.ClientManager.RegisterBroadcast<SymbiozWorldBuildBroadcast>(OnClientWorldDelta);
-                networkManager.ClientManager.RegisterBroadcast<SymbiozWorldSnapshotBroadcast>(OnClientSnapshot);
+                networkManager.ClientManager.RegisterBroadcast<SymbiozWorldBuildBroadcast>(OnClientLegacyWorldDelta);
+                networkManager.ClientManager.RegisterBroadcast<SymbiozWorldSnapshotBroadcast>(OnClientLegacySnapshot);
+                networkManager.ClientManager.RegisterBroadcast<SymbiozWorldBuildV2Broadcast>(OnClientWorldDelta);
+                networkManager.ClientManager.RegisterBroadcast<SymbiozWorldSnapshotV2Broadcast>(OnClientSnapshot);
                 registeredClient = true;
                 SymbiozRuntimeLog.Write("NET", "FishNet client broadcasts registered.");
                 for (int location = 0; location < LocationCount; location++)
@@ -163,17 +262,42 @@ namespace Dynasty.Legacy.Symbioz
 
             if (!registeredServer && networkManager.ServerManager != null && networkManager.ServerManager.Started)
             {
-                networkManager.ServerManager.RegisterBroadcast<SymbiozWorldBuildBroadcast>(OnServerBuildCommand, false);
-                networkManager.ServerManager.RegisterBroadcast<SymbiozWorldSnapshotRequestBroadcast>(OnServerSnapshotRequest, false);
+                networkManager.ServerManager.RegisterBroadcast<SymbiozWorldBuildBroadcast>(OnServerLegacyBuildCommand, false);
+                networkManager.ServerManager.RegisterBroadcast<SymbiozWorldBuildV2Broadcast>(OnServerBuildCommand, false);
+                networkManager.ServerManager.RegisterBroadcast<SymbiozWorldSnapshotRequestBroadcast>(OnServerLegacySnapshotRequest, false);
+                networkManager.ServerManager.RegisterBroadcast<SymbiozWorldSnapshotV2RequestBroadcast>(OnServerSnapshotRequest, false);
                 registeredServer = true;
+                serverSupportsFloorV2 = true;
                 LoadServerWorld();
+                activeServerBridge = this;
                 EnsureServerSlumsResourceWorksites();
                 EnsureServerMateriaTrees();
                 SymbiozRuntimeLog.Write("NET", "FishNet server broadcasts registered.");
             }
         }
 
-        private bool SendOrApplyServer(SymbiozWorldBuildBroadcast message)
+        private void UpdateClientProtocolState()
+        {
+            bool clientStarted = networkManager != null
+                && networkManager.ClientManager != null
+                && networkManager.ClientManager.Started;
+            if (!clientStarted && clientWasStarted)
+            {
+                serverSupportsFloorV2 = false;
+                ClientSupportsFloorProtocolV2 = false;
+            }
+            else if (clientStarted && !clientWasStarted && registeredClient)
+            {
+                serverSupportsFloorV2 = false;
+                ClientSupportsFloorProtocolV2 = false;
+                for (int location = 0; location < LocationCount; location++)
+                    RequestSnapshot(location);
+            }
+
+            clientWasStarted = clientStarted;
+        }
+
+        private bool SendOrApplyServer(SymbiozWorldBuildV2Broadcast message)
         {
             ResolveNetworkManager();
             if (networkManager != null && networkManager.ClientManager != null && networkManager.ClientManager.Started)
@@ -195,21 +319,90 @@ namespace Dynasty.Legacy.Symbioz
             return false;
         }
 
+        private bool SendOrApplyLegacy(SymbiozWorldBuildBroadcast message)
+        {
+            ResolveNetworkManager();
+            if (networkManager != null && networkManager.ClientManager != null && networkManager.ClientManager.Started)
+            {
+                networkManager.ClientManager.Broadcast(message, Channel.Reliable);
+                return true;
+            }
+
+            if (networkManager != null && networkManager.ServerManager != null && networkManager.ServerManager.Started)
+            {
+                OnServerLegacyBuildCommand(null, message);
+                return true;
+            }
+
+            SymbiozRuntimeLog.Write("NET", $"No FishNet connection. Legacy command rejected removed={message.Removed} location={message.Location} cell={message.X}:{message.Y}");
+            return false;
+        }
+
         private void RequestSnapshot(int location)
         {
             if (networkManager == null || networkManager.ClientManager == null || !networkManager.ClientManager.Started)
                 return;
 
             networkManager.ClientManager.Broadcast(new SymbiozWorldSnapshotRequestBroadcast { Location = location }, Channel.Reliable);
+            networkManager.ClientManager.Broadcast(new SymbiozWorldSnapshotV2RequestBroadcast { Location = location }, Channel.Reliable);
         }
 
-        private void OnServerBuildCommand(NetworkConnection connection, SymbiozWorldBuildBroadcast message)
+        private void OnServerBuildCommand(NetworkConnection connection, SymbiozWorldBuildV2Broadcast message)
         {
-            if (!IsValidCell(message.X, message.Y))
+            if (message.Location < 0
+                || message.Location >= LocationCount
+                || message.Floor < 0
+                || message.Floor > 1
+                || !IsValidCell(message.X, message.Y)
+                || (!message.Removed && !IsPlayerBuildableKind(message.Kind))
+                || (!message.Removed && IsConstructionBaseKind(message.Kind) && !IsValidConstructionNote(message.Note)))
                 return;
 
+            int key = MakeKey(message.Location, message.Floor, message.X, message.Y);
+            bool hasExistingObject = serverWorld.TryGetValue(key, out ServerWorldObject existing);
+            if (!message.Removed && message.Floor == 1 && message.Kind != FloorKind)
+            {
+                SymbiozRuntimeLog.Write("NET", $"Server rejected unsupported upper-floor kind location={message.Location} cell={message.X}:{message.Y} kind={message.Kind}");
+                return;
+            }
+            if (message.Removed
+                && message.Floor == 0
+                && serverWorld.ContainsKey(MakeKey(message.Location, 1, message.X, message.Y)))
+            {
+                SymbiozRuntimeLog.Write("NET", $"Server rejected support deletion below upper floor location={message.Location} cell={message.X}:{message.Y}");
+                if (hasExistingObject)
+                    ResendLegacyGroundObject(connection, existing);
+                return;
+            }
             if (!message.Removed
-                && !IsServerObjectFootprintFree(message.Location, new Vector2Int(message.X, message.Y), message.Kind, MakeKey(message.Location, message.X, message.Y)))
+                && IsConstructionBaseKind(message.Kind)
+                && message.Kind != FoundationKind
+                && !hasExistingObject)
+            {
+                if (message.Floor == 1
+                    && message.Kind == FloorKind
+                    && serverWorld.TryGetValue(MakeKey(message.Location, 0, message.X, message.Y), out ServerWorldObject support)
+                    && (support.Kind == FoundationKind || support.Kind == FloorKind))
+                {
+                    // Пол второго этажа разрешён над несущей плитой первого.
+                }
+                else
+                {
+                    SymbiozRuntimeLog.Write("NET", $"Server rejected module without foundation location={message.Location} cell={message.X}:{message.Y} kind={message.Kind}");
+                    return;
+                }
+            }
+
+            if (!message.Removed
+                && hasExistingObject
+                && !CanReplaceServerObjectKind(existing.Kind, message.Kind))
+            {
+                SymbiozRuntimeLog.Write("NET", $"Server rejected replacement location={message.Location} cell={message.X}:{message.Y} oldKind={existing.Kind} newKind={message.Kind}");
+                return;
+            }
+
+            if (!message.Removed
+                && !IsServerObjectFootprintFree(message.Location, message.Floor, new Vector2Int(message.X, message.Y), message.Kind, key))
             {
                 SymbiozRuntimeLog.Write("NET", $"Server rejected overlapping build location={message.Location} cell={message.X}:{message.Y} kind={message.Kind}");
                 return;
@@ -219,29 +412,166 @@ namespace Dynasty.Legacy.Symbioz
             BroadcastDelta(message);
         }
 
-        private void ApplyServerMutation(SymbiozWorldBuildBroadcast message)
+        private void ResendLegacyGroundObject(NetworkConnection connection, ServerWorldObject existing)
         {
-            int key = MakeKey(message.Location, message.X, message.Y);
+            if (connection == null
+                || existing.Floor != 0
+                || networkManager == null
+                || networkManager.ServerManager == null
+                || !networkManager.ServerManager.Started)
+            {
+                return;
+            }
+
+            networkManager.ServerManager.Broadcast(connection, new SymbiozWorldBuildBroadcast
+            {
+                Location = existing.Location,
+                X = existing.X,
+                Y = existing.Y,
+                Kind = existing.Kind,
+                Note = existing.Note ?? string.Empty,
+                Removed = false
+            }, false, Channel.Reliable);
+        }
+
+        private void OnServerLegacyBuildCommand(NetworkConnection connection, SymbiozWorldBuildBroadcast message)
+        {
+            OnServerBuildCommand(connection, new SymbiozWorldBuildV2Broadcast
+            {
+                Location = message.Location,
+                Floor = 0,
+                X = message.X,
+                Y = message.Y,
+                Kind = message.Kind,
+                Note = message.Note ?? string.Empty,
+                Removed = message.Removed
+            });
+        }
+
+        private static bool IsPlayerBuildableKind(int kind)
+        {
+            return kind == 0
+                || kind == 1
+                || kind == SignKind
+                || kind == 3
+                || kind == 4
+                || kind == 5
+                || kind == 8
+                || kind == 9
+                || kind == StoneQuarryKind
+                || kind == SawmillKind
+                || IsConstructionBaseKind(kind);
+        }
+
+        private static bool CanReplaceServerObjectKind(int existingKind, int nextKind)
+        {
+            if (existingKind == nextKind)
+                return true;
+
+            if (existingKind == 4 && nextKind == FoundationKind)
+                return true;
+
+            if (existingKind == SignKind && IsPlayerBuildableKind(nextKind))
+                return true;
+
+            return IsConstructionBaseKind(existingKind) && IsConstructionBaseKind(nextKind);
+        }
+
+        private static bool IsConstructionBaseKind(int kind)
+        {
+            return kind == FoundationKind
+                || kind == FloorKind
+                || kind == StairsKind;
+        }
+
+        private static bool IsValidConstructionNote(string note)
+        {
+            if (string.IsNullOrEmpty(note))
+                return true;
+            if (note.Length > 160)
+                return false;
+
+            string[] parts = note.Split(';');
+            var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            for (int i = 0; i < parts.Length; i++)
+            {
+                string part = parts[i].Trim();
+                int separator = part.IndexOf('=');
+                if (separator <= 0 || separator == part.Length - 1)
+                    return false;
+
+                string key = part.Substring(0, separator);
+                string value = part.Substring(separator + 1);
+                if (!seen.Add(key))
+                    return false;
+
+                if (string.Equals(key, "rotation", StringComparison.OrdinalIgnoreCase))
+                {
+                    if (!int.TryParse(value, out int rotation) || rotation < 0 || rotation > 3)
+                        return false;
+                    continue;
+                }
+
+                if (key.Length != 5
+                    || !key.StartsWith("edge", StringComparison.OrdinalIgnoreCase)
+                    || key[4] < '0'
+                    || key[4] > '3')
+                {
+                    return false;
+                }
+
+                if (!string.Equals(value, "wall", StringComparison.OrdinalIgnoreCase)
+                    && !string.Equals(value, "door", StringComparison.OrdinalIgnoreCase)
+                    && !string.Equals(value, "passage", StringComparison.OrdinalIgnoreCase))
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        private void ApplyServerMutation(SymbiozWorldBuildV2Broadcast message)
+        {
+            int key = MakeKey(message.Location, message.Floor, message.X, message.Y);
             if (message.Removed)
                 serverWorld.Remove(key);
             else
-                serverWorld[key] = new ServerWorldObject(message.Location, message.X, message.Y, message.Kind, message.Note);
+                serverWorld[key] = new ServerWorldObject(message.Location, message.Floor, message.X, message.Y, message.Kind, message.Note);
 
             revision++;
             ScheduleServerWorldSave();
         }
 
-        private void BroadcastDelta(SymbiozWorldBuildBroadcast message)
+        private void BroadcastDelta(SymbiozWorldBuildV2Broadcast message)
         {
             if (networkManager == null || networkManager.ServerManager == null || !networkManager.ServerManager.Started)
                 return;
 
+            if (message.Floor == 0)
+            {
+                networkManager.ServerManager.Broadcast(new SymbiozWorldBuildBroadcast
+                {
+                    Location = message.Location,
+                    X = message.X,
+                    Y = message.Y,
+                    Kind = message.Kind,
+                    Note = message.Note ?? string.Empty,
+                    Removed = message.Removed
+                }, false, Channel.Reliable);
+                return;
+            }
+
             networkManager.ServerManager.Broadcast(message, false, Channel.Reliable);
         }
 
-        private void OnServerSnapshotRequest(NetworkConnection connection, SymbiozWorldSnapshotRequestBroadcast request)
+        private void OnServerSnapshotRequest(NetworkConnection connection, SymbiozWorldSnapshotV2RequestBroadcast request)
         {
-            if (connection == null || networkManager == null || networkManager.ServerManager == null)
+            if (connection == null
+                || request.Location < 0
+                || request.Location >= LocationCount
+                || networkManager == null
+                || networkManager.ServerManager == null)
                 return;
 
             EnsureServerSlumsResourceWorksites();
@@ -250,6 +580,51 @@ namespace Dynasty.Legacy.Symbioz
             foreach (ServerWorldObject value in serverWorld.Values)
             {
                 if (value.Location == request.Location)
+                {
+                    objects.Add(value);
+                    if (objects.Count >= MaxObjectsPerSnapshot)
+                        break;
+                }
+            }
+
+            var snapshot = new SymbiozWorldSnapshotV2Broadcast
+            {
+                Location = request.Location,
+                Revision = revision,
+                Floor = new int[objects.Count],
+                X = new int[objects.Count],
+                Y = new int[objects.Count],
+                Kind = new int[objects.Count],
+                Note = new string[objects.Count]
+            };
+
+            for (int i = 0; i < objects.Count; i++)
+            {
+                snapshot.Floor[i] = objects[i].Floor;
+                snapshot.X[i] = objects[i].X;
+                snapshot.Y[i] = objects[i].Y;
+                snapshot.Kind[i] = objects[i].Kind;
+                snapshot.Note[i] = objects[i].Note ?? string.Empty;
+            }
+
+            networkManager.ServerManager.Broadcast(connection, snapshot, false, Channel.Reliable);
+        }
+
+        private void OnServerLegacySnapshotRequest(NetworkConnection connection, SymbiozWorldSnapshotRequestBroadcast request)
+        {
+            if (connection == null
+                || request.Location < 0
+                || request.Location >= LocationCount
+                || networkManager == null
+                || networkManager.ServerManager == null)
+                return;
+
+            EnsureServerSlumsResourceWorksites();
+            EnsureServerMateriaTreesForLocation(request.Location);
+            var objects = new List<ServerWorldObject>();
+            foreach (ServerWorldObject value in serverWorld.Values)
+            {
+                if (value.Location == request.Location && value.Floor == 0)
                 {
                     objects.Add(value);
                     if (objects.Count >= MaxObjectsPerSnapshot)
@@ -266,7 +641,6 @@ namespace Dynasty.Legacy.Symbioz
                 Kind = new int[objects.Count],
                 Note = new string[objects.Count]
             };
-
             for (int i = 0; i < objects.Count; i++)
             {
                 snapshot.X[i] = objects[i].X;
@@ -285,11 +659,21 @@ namespace Dynasty.Legacy.Symbioz
 
             serverWorldLoaded = true;
             string path = GetServerWorldPath();
+            bool loadedLegacyDedicatedFile = false;
             if (!File.Exists(path))
             {
-                SymbiozRuntimeLog.Write("NET", "Dedicated world save not found. path=" + path);
-                TryImportLegacySharedWorldIfBetter(0);
-                return;
+                string legacyDedicatedPath = Path.Combine(Application.persistentDataPath, LegacyDedicatedWorldFileName);
+                if (File.Exists(legacyDedicatedPath))
+                {
+                    path = legacyDedicatedPath;
+                    loadedLegacyDedicatedFile = true;
+                }
+                else
+                {
+                    SymbiozRuntimeLog.Write("NET", "Dedicated world save not found. path=" + path);
+                    TryImportLegacySharedWorldIfBetter(0);
+                    return;
+                }
             }
 
             try
@@ -306,8 +690,12 @@ namespace Dynasty.Legacy.Symbioz
                     if (item == null || !IsValidCell(item.X, item.Y))
                         continue;
 
-                    serverWorld[MakeKey(item.Location, item.X, item.Y)] = new ServerWorldObject(
+                    int floor = save.Version >= 2 ? item.Floor : 0;
+                    if (floor < 0 || floor > 1)
+                        continue;
+                    serverWorld[MakeKey(item.Location, floor, item.X, item.Y)] = new ServerWorldObject(
                         item.Location,
+                        floor,
                         item.X,
                         item.Y,
                         item.Kind,
@@ -315,6 +703,8 @@ namespace Dynasty.Legacy.Symbioz
                 }
 
                 SymbiozRuntimeLog.Write("NET", $"Dedicated world loaded. objects={serverWorld.Count} revision={revision} path={path}");
+                if (loadedLegacyDedicatedFile)
+                    ScheduleServerWorldSave();
                 TryImportLegacySharedWorldIfBetter(serverWorld.Count);
             }
             catch (Exception exception)
@@ -355,8 +745,9 @@ namespace Dynasty.Legacy.Symbioz
                             if (item == null || !IsValidCell(item.x, item.y) || !TryParseKind(item.kind, out int kindValue))
                                 continue;
 
-                            serverWorld[MakeKey(locationValue, item.x, item.y)] = new ServerWorldObject(
+                            serverWorld[MakeKey(locationValue, 0, item.x, item.y)] = new ServerWorldObject(
                                 locationValue,
+                                0,
                                 item.x,
                                 item.y,
                                 kindValue,
@@ -401,7 +792,7 @@ namespace Dynasty.Legacy.Symbioz
                 Directory.CreateDirectory(Path.GetDirectoryName(path));
                 var save = new ServerWorldSave
                 {
-                    Version = 1,
+                    Version = 2,
                     Revision = revision,
                     Objects = new List<ServerWorldObjectSave>(serverWorld.Count)
                 };
@@ -411,6 +802,7 @@ namespace Dynasty.Legacy.Symbioz
                     save.Objects.Add(new ServerWorldObjectSave
                     {
                         Location = value.Location,
+                        Floor = value.Floor,
                         X = value.X,
                         Y = value.Y,
                         Kind = value.Kind,
@@ -433,20 +825,30 @@ namespace Dynasty.Legacy.Symbioz
             return Path.Combine(Application.persistentDataPath, ServerWorldFileName);
         }
 
-        private void OnClientWorldDelta(SymbiozWorldBuildBroadcast message)
+        private void OnClientWorldDelta(SymbiozWorldBuildV2Broadcast message)
         {
-            prototype?.ApplyServerWorldDelta(message.Location, message.X, message.Y, message.Kind, message.Note, message.Removed);
+            serverSupportsFloorV2 = true;
+            ClientSupportsFloorProtocolV2 = true;
+            prototype?.ApplyServerWorldDelta(message.Location, message.Floor, message.X, message.Y, message.Kind, message.Note, message.Removed);
         }
 
-        private void OnClientSnapshot(SymbiozWorldSnapshotBroadcast snapshot)
+        private void OnClientLegacyWorldDelta(SymbiozWorldBuildBroadcast message)
         {
-            if (prototype == null || snapshot.X == null || snapshot.Y == null || snapshot.Kind == null)
+            prototype?.ApplyServerWorldDelta(message.Location, 0, message.X, message.Y, message.Kind, message.Note, message.Removed);
+        }
+
+        private void OnClientSnapshot(SymbiozWorldSnapshotV2Broadcast snapshot)
+        {
+            serverSupportsFloorV2 = true;
+            ClientSupportsFloorProtocolV2 = true;
+            if (prototype == null || snapshot.Floor == null || snapshot.X == null || snapshot.Y == null || snapshot.Kind == null)
                 return;
 
-            int count = Mathf.Min(snapshot.X.Length, Mathf.Min(snapshot.Y.Length, snapshot.Kind.Length));
+            int count = Mathf.Min(snapshot.Floor.Length, Mathf.Min(snapshot.X.Length, Mathf.Min(snapshot.Y.Length, snapshot.Kind.Length)));
             if (count == 0)
             {
-                SymbiozRuntimeLog.Write("NET", $"Empty dedicated snapshot ignored. location={snapshot.Location} revision={snapshot.Revision}");
+                prototype.ClearLocationFromServer(snapshot.Location);
+                SymbiozRuntimeLog.Write("NET", $"Empty dedicated snapshot applied. location={snapshot.Location} revision={snapshot.Revision}");
                 prototype.EnsureLocationDefaultsFromServer(snapshot.Location);
                 return;
             }
@@ -456,8 +858,25 @@ namespace Dynasty.Legacy.Symbioz
             for (int i = 0; i < count; i++)
             {
                 string note = snapshot.Note != null && i < snapshot.Note.Length ? snapshot.Note[i] : string.Empty;
-                prototype.ApplyServerWorldDelta(snapshot.Location, snapshot.X[i], snapshot.Y[i], snapshot.Kind[i], note, false);
+                prototype.ApplyServerWorldDelta(snapshot.Location, snapshot.Floor[i], snapshot.X[i], snapshot.Y[i], snapshot.Kind[i], note, false);
             }
+            prototype.EnsureLocationDefaultsFromServer(snapshot.Location);
+        }
+
+        private void OnClientLegacySnapshot(SymbiozWorldSnapshotBroadcast snapshot)
+        {
+            if (prototype == null || snapshot.X == null || snapshot.Y == null || snapshot.Kind == null)
+                return;
+
+            int count = Mathf.Min(snapshot.X.Length, Mathf.Min(snapshot.Y.Length, snapshot.Kind.Length));
+            prototype.ClearFloorFromServer(snapshot.Location, 0);
+            for (int i = 0; i < count; i++)
+            {
+                string note = snapshot.Note != null && i < snapshot.Note.Length ? snapshot.Note[i] : string.Empty;
+                prototype.ApplyServerWorldDelta(snapshot.Location, 0, snapshot.X[i], snapshot.Y[i], snapshot.Kind[i], note, false);
+            }
+
+            SymbiozRuntimeLog.Write("NET", $"Legacy dedicated snapshot applied. location={snapshot.Location} revision={snapshot.Revision} objects={count}");
             prototype.EnsureLocationDefaultsFromServer(snapshot.Location);
         }
 
@@ -468,7 +887,257 @@ namespace Dynasty.Legacy.Symbioz
 
         private static int MakeKey(int location, int x, int y)
         {
-            return (location << 24) ^ (x << 12) ^ y;
+            return MakeKey(location, 0, x, y);
+        }
+
+        private static int MakeKey(int location, int floor, int x, int y)
+        {
+            return ((location * 2 + Mathf.Clamp(floor, 0, 1)) << 24) ^ (x << 12) ^ y;
+        }
+
+        internal static bool TryResolveServerPawnMovement(
+            int location,
+            int currentFloor,
+            Vector3 current,
+            Vector3 desired,
+            out Vector3 resolved,
+            out int resolvedFloor)
+        {
+            if (activeServerBridge == null || !activeServerBridge.serverWorldLoaded)
+            {
+                resolved = desired;
+                resolvedFloor = Mathf.Clamp(currentFloor, 0, 1);
+                return false;
+            }
+
+            resolved = activeServerBridge.ResolveServerPawnMovement(
+                Mathf.Clamp(location, 0, LocationCount - 1),
+                Mathf.Clamp(currentFloor, 0, 1),
+                current,
+                desired,
+                out resolvedFloor);
+            return true;
+        }
+
+        private Vector3 ResolveServerPawnMovement(int location, int currentFloor, Vector3 current, Vector3 desired, out int resolvedFloor)
+        {
+            Vector3 delta = desired - current;
+            delta.y = 0f;
+            int stepCount = Mathf.Max(1, Mathf.CeilToInt(delta.magnitude / (CellSize * 0.08f)));
+            Vector3 step = delta / stepCount;
+            Vector3 resolved = current;
+            resolvedFloor = currentFloor;
+            for (int i = 0; i < stepCount; i++)
+            {
+                Vector3 next = ResolveServerPawnCollisionStep(location, resolvedFloor, resolved, step);
+                if ((next - resolved).sqrMagnitude < 0.0000001f)
+                    break;
+
+                resolved = next;
+                resolvedFloor = ResolveServerFloorTransition(location, resolved, resolvedFloor);
+            }
+
+            resolved.y = ResolveServerWalkSurfaceHeight(location, resolved, resolvedFloor);
+            return resolved;
+        }
+
+        private int ResolveServerFloorTransition(int location, Vector3 worldPosition, int currentFloor)
+        {
+            Vector2Int cell = ServerWorldToCell(worldPosition);
+            if (!serverWorld.TryGetValue(MakeKey(location, 0, cell.x, cell.y), out ServerWorldObject placed)
+                || placed.Kind != StairsKind)
+            {
+                return currentFloor;
+            }
+
+            int rotation = ParseServerConstructionRotation(placed.Note);
+            Vector3 offset = worldPosition - ServerCellToWorld(cell);
+            Vector3 stairLocal = Quaternion.Euler(0f, -rotation * 90f, 0f) * offset;
+            float progress = Mathf.InverseLerp(-0.5f, 0.5f, stairLocal.z);
+            if (currentFloor == 0 && progress >= 0.82f)
+                return 1;
+            if (currentFloor == 1 && progress <= 0.18f)
+                return 0;
+            return currentFloor;
+        }
+
+        private Vector3 ResolveServerPawnCollisionStep(int location, int floor, Vector3 current, Vector3 delta)
+        {
+            Vector3 desired = ClampServerPawnPosition(current + delta);
+            if (!IsServerPawnPositionBlocked(location, floor, desired))
+                return desired;
+
+            Vector3 xOnly = ClampServerPawnPosition(current + new Vector3(delta.x, 0f, 0f));
+            if (Mathf.Abs(delta.x) > 0.0001f && !IsServerPawnPositionBlocked(location, floor, xOnly))
+                return xOnly;
+
+            Vector3 zOnly = ClampServerPawnPosition(current + new Vector3(0f, 0f, delta.z));
+            return Mathf.Abs(delta.z) > 0.0001f && !IsServerPawnPositionBlocked(location, floor, zOnly)
+                ? zOnly
+                : current;
+        }
+
+        private bool IsServerPawnPositionBlocked(int location, int floor, Vector3 worldPosition)
+        {
+            return IsServerPawnProbeBlocked(location, floor, worldPosition)
+                || IsServerPawnProbeBlocked(location, floor, worldPosition + new Vector3(0.34f, 0f, 0f))
+                || IsServerPawnProbeBlocked(location, floor, worldPosition + new Vector3(-0.34f, 0f, 0f))
+                || IsServerPawnProbeBlocked(location, floor, worldPosition + new Vector3(0f, 0f, 0.34f))
+                || IsServerPawnProbeBlocked(location, floor, worldPosition + new Vector3(0f, 0f, -0.34f));
+        }
+
+        private bool IsServerPawnProbeBlocked(int location, int floor, Vector3 worldPosition)
+        {
+            Vector2Int centerCell = ServerWorldToCell(worldPosition);
+            if (floor > 0)
+            {
+                bool hasUpperSurface = serverWorld.TryGetValue(
+                    MakeKey(location, floor, centerCell.x, centerCell.y),
+                    out ServerWorldObject upperSurface)
+                    && IsConstructionBaseKind(upperSurface.Kind);
+                bool hasConnectingStairs = serverWorld.TryGetValue(
+                    MakeKey(location, floor - 1, centerCell.x, centerCell.y),
+                    out ServerWorldObject connectingStairs)
+                    && connectingStairs.Kind == StairsKind;
+                if (!hasUpperSurface && !hasConnectingStairs)
+                    return true;
+            }
+
+            if (serverWorld.TryGetValue(MakeKey(location, floor, centerCell.x, centerCell.y), out ServerWorldObject centered)
+                && centered.Kind == 0)
+            {
+                return true;
+            }
+
+            const float halfEdgeLength = 0.52f;
+            const float halfWallThickness = 0.1f;
+            for (int x = -1; x <= 1; x++)
+            {
+                for (int y = -1; y <= 1; y++)
+                {
+                    Vector2Int candidate = centerCell + new Vector2Int(x, y);
+                    if (!IsValidCell(candidate.x, candidate.y)
+                        || !serverWorld.TryGetValue(MakeKey(location, floor, candidate.x, candidate.y), out ServerWorldObject placed)
+                        || !IsConstructionBaseKind(placed.Kind))
+                    {
+                        continue;
+                    }
+
+                    Vector3 local = worldPosition - ServerCellToWorld(candidate);
+                    int stairRotation = placed.Kind == StairsKind ? ParseServerConstructionRotation(placed.Note) : -1;
+                    for (int edge = 0; edge < 4; edge++)
+                    {
+                        bool stairSideRail = stairRotation >= 0 && !IsServerStairEndpointEdge(stairRotation, edge);
+                        if (!stairSideRail
+                            && (!ServerNoteHasWall(placed.Note, edge)
+                            || stairRotation >= 0 && IsServerStairEndpointEdge(stairRotation, edge)
+                            || IsServerWallOpenedByAdjacentStairs(location, floor, candidate, edge)))
+                        {
+                            continue;
+                        }
+
+                        bool blocked = edge switch
+                        {
+                            0 => Mathf.Abs(local.z - 0.5f) <= halfWallThickness && Mathf.Abs(local.x) <= halfEdgeLength,
+                            1 => Mathf.Abs(local.x - 0.5f) <= halfWallThickness && Mathf.Abs(local.z) <= halfEdgeLength,
+                            2 => Mathf.Abs(local.z + 0.5f) <= halfWallThickness && Mathf.Abs(local.x) <= halfEdgeLength,
+                            _ => Mathf.Abs(local.x + 0.5f) <= halfWallThickness && Mathf.Abs(local.z) <= halfEdgeLength
+                        };
+                        if (blocked)
+                            return true;
+                    }
+                }
+            }
+
+            return false;
+        }
+
+        private bool IsServerWallOpenedByAdjacentStairs(int location, int floor, Vector2Int wallCell, int wallEdge)
+        {
+            Vector2Int neighborCell = wallEdge switch
+            {
+                0 => wallCell + Vector2Int.up,
+                1 => wallCell + Vector2Int.right,
+                2 => wallCell + Vector2Int.down,
+                _ => wallCell + Vector2Int.left
+            };
+            int neighborEdge = (wallEdge + 2) % 4;
+            return IsValidCell(neighborCell.x, neighborCell.y)
+                && serverWorld.TryGetValue(MakeKey(location, floor, neighborCell.x, neighborCell.y), out ServerWorldObject neighbor)
+                && neighbor.Kind == StairsKind
+                && IsServerStairEndpointEdge(ParseServerConstructionRotation(neighbor.Note), neighborEdge);
+        }
+
+        private float ResolveServerWalkSurfaceHeight(int location, Vector3 worldPosition, int floor)
+        {
+            Vector2Int cell = ServerWorldToCell(worldPosition);
+            if (!serverWorld.TryGetValue(MakeKey(location, 0, cell.x, cell.y), out ServerWorldObject placed)
+                || placed.Kind != StairsKind)
+            {
+                return PawnGroundYOffset + Mathf.Clamp(floor, 0, 1) * 1.2f;
+            }
+
+            int rotation = ParseServerConstructionRotation(placed.Note);
+            Vector3 offset = worldPosition - ServerCellToWorld(cell);
+            Vector3 stairLocal = Quaternion.Euler(0f, -rotation * 90f, 0f) * offset;
+            return PawnGroundYOffset + Mathf.InverseLerp(-0.5f, 0.5f, stairLocal.z) * 1.2f;
+        }
+
+        private static bool ServerNoteHasWall(string note, int edge)
+        {
+            if (string.IsNullOrEmpty(note))
+                return false;
+
+            string marker = edge switch
+            {
+                0 => "edge0=wall",
+                1 => "edge1=wall",
+                2 => "edge2=wall",
+                _ => "edge3=wall"
+            };
+            return note.IndexOf(marker, StringComparison.OrdinalIgnoreCase) >= 0;
+        }
+
+        private static int ParseServerConstructionRotation(string note)
+        {
+            if (string.IsNullOrEmpty(note))
+                return 0;
+            if (note.IndexOf("rotation=1", StringComparison.OrdinalIgnoreCase) >= 0)
+                return 1;
+            if (note.IndexOf("rotation=2", StringComparison.OrdinalIgnoreCase) >= 0)
+                return 2;
+            return note.IndexOf("rotation=3", StringComparison.OrdinalIgnoreCase) >= 0 ? 3 : 0;
+        }
+
+        private static bool IsServerStairEndpointEdge(int rotation, int edge)
+        {
+            return edge == rotation || edge == (rotation + 2) % 4;
+        }
+
+        private static Vector2Int ServerWorldToCell(Vector3 world)
+        {
+            float half = GridSize * CellSize * 0.5f;
+            return ClampServerCell(new Vector2Int(
+                Mathf.FloorToInt((world.x + half) / CellSize),
+                Mathf.FloorToInt((world.z + half) / CellSize)));
+        }
+
+        private static Vector3 ServerCellToWorld(Vector2Int cell)
+        {
+            float half = GridSize * CellSize * 0.5f;
+            return new Vector3(
+                -half + (cell.x + 0.5f) * CellSize,
+                0f,
+                -half + (cell.y + 0.5f) * CellSize);
+        }
+
+        private static Vector3 ClampServerPawnPosition(Vector3 position)
+        {
+            float half = GridSize * CellSize * 0.5f;
+            position.x = Mathf.Clamp(position.x, -half + 0.5f, half - 0.5f);
+            position.z = Mathf.Clamp(position.z, -half + 0.5f, half - 0.5f);
+            position.y = PawnGroundYOffset;
+            return position;
         }
 
         private static int CountLegacyObjects(LegacyWorldSave legacy)
@@ -564,6 +1233,21 @@ namespace Dynasty.Legacy.Symbioz
                 case "Castle":
                     kind = CastleKind;
                     return true;
+                case "Foundation":
+                    kind = FoundationKind;
+                    return true;
+                case "Floor":
+                    kind = FloorKind;
+                    return true;
+                case "Door":
+                    kind = DoorKind;
+                    return true;
+                case "Passage":
+                    kind = PassageKind;
+                    return true;
+                case "Stairs":
+                    kind = StairsKind;
+                    return true;
                 default:
                     kind = 0;
                     return false;
@@ -615,7 +1299,7 @@ namespace Dynasty.Legacy.Symbioz
             if (!TryFindServerDefaultObjectCell(location, preferredCell, kind, searchLeft, out Vector2Int cell))
                 return 0;
 
-            serverWorld[MakeKey(location, cell.x, cell.y)] = new ServerWorldObject(location, cell.x, cell.y, kind, note ?? string.Empty);
+            serverWorld[MakeKey(location, 0, cell.x, cell.y)] = new ServerWorldObject(location, 0, cell.x, cell.y, kind, note ?? string.Empty);
             return 1;
         }
 
@@ -663,6 +1347,11 @@ namespace Dynasty.Legacy.Symbioz
 
         private bool IsServerObjectFootprintFree(int location, Vector2Int anchor, int kind, int ignoredKey = int.MinValue)
         {
+            return IsServerObjectFootprintFree(location, 0, anchor, kind, ignoredKey);
+        }
+
+        private bool IsServerObjectFootprintFree(int location, int floor, Vector2Int anchor, int kind, int ignoredKey = int.MinValue)
+        {
             Vector2Int size = GetServerFootprint(kind);
             for (int x = 0; x < size.x; x++)
             {
@@ -674,10 +1363,12 @@ namespace Dynasty.Legacy.Symbioz
 
                     foreach (ServerWorldObject value in serverWorld.Values)
                     {
-                        if (MakeKey(value.Location, value.X, value.Y) == ignoredKey)
+                        if (MakeKey(value.Location, value.Floor, value.X, value.Y) == ignoredKey)
                             continue;
 
-                        if (value.Location == location && CellInsideServerFootprint(cell, new Vector2Int(value.X, value.Y), value.Kind))
+                        if (value.Location == location
+                            && value.Floor == floor
+                            && CellInsideServerFootprint(cell, new Vector2Int(value.X, value.Y), value.Kind))
                             return false;
                     }
                 }
@@ -753,7 +1444,7 @@ namespace Dynasty.Legacy.Symbioz
         {
             int variant = Mathf.Abs((location * 37 + cell.x * 11 + cell.y * 17 + seed) % TreeVariantCount);
             string note = $"tree={variant};wood={TreeWoodYield}";
-            serverWorld[MakeKey(location, cell.x, cell.y)] = new ServerWorldObject(location, cell.x, cell.y, TreeKind, note);
+            serverWorld[MakeKey(location, 0, cell.x, cell.y)] = new ServerWorldObject(location, 0, cell.x, cell.y, TreeKind, note);
         }
 
         private int CountServerTrees(int location)
@@ -968,14 +1659,16 @@ namespace Dynasty.Legacy.Symbioz
         private readonly struct ServerWorldObject
         {
             public readonly int Location;
+            public readonly int Floor;
             public readonly int X;
             public readonly int Y;
             public readonly int Kind;
             public readonly string Note;
 
-            public ServerWorldObject(int location, int x, int y, int kind, string note)
+            public ServerWorldObject(int location, int floor, int x, int y, int kind, string note)
             {
                 Location = location;
+                Floor = floor;
                 X = x;
                 Y = y;
                 Kind = kind;
@@ -995,6 +1688,7 @@ namespace Dynasty.Legacy.Symbioz
         private sealed class ServerWorldObjectSave
         {
             public int Location;
+            public int Floor;
             public int X;
             public int Y;
             public int Kind;

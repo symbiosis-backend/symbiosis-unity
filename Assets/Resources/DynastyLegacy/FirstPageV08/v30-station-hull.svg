@@ -1,0 +1,21 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
+<defs>
+<linearGradient id="shell" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#2b3e47" /><stop offset=".5" stop-color="#1b2c35" /><stop offset="1" stop-color="#0d1922" /></linearGradient>
+<linearGradient id="edge" x2=".6" y2="1"><stop stop-color="#50616a" /><stop offset=".45" stop-color="#2b3c45" /><stop offset="1" stop-color="#15242d" /></linearGradient>
+<radialGradient id="warm" cx="43%" cy="36%" r="65%"><stop stop-color="#c5b385" /><stop offset=".45" stop-color="#a38b5c" /><stop offset="1" stop-color="#625538" /></radialGradient>
+<radialGradient id="halo"><stop stop-color="#b9a16c" stop-opacity=".12" /><stop offset=".6" stop-color="#aa925f" stop-opacity=".05" /><stop offset="1" stop-color="#aa925f" stop-opacity="0" /></radialGradient>
+</defs>
+<g id="station-seed">
+<circle cx="400" cy="400" r="231" fill="#08131b" />
+<circle cx="400" cy="400" r="226" fill="url(#edge)" />
+<circle cx="400" cy="400" r="216" fill="url(#shell)" stroke="#344b56" stroke-width="2" />
+<path d="M233 275A207 207 0 0 1 535 237M598 452A207 207 0 0 1 302 583" fill="none" stroke="#4e626b" stroke-width="2" opacity=".45" />
+<circle cx="400" cy="400" r="173" fill="none" stroke="#10212b" stroke-width="9" />
+<circle cx="400" cy="400" r="170" fill="none" stroke="#30454f" stroke-width="1.5" />
+<path d="M400 185V228M615 400H572M400 615V572M185 400H228" fill="none" stroke="#0c1b24" stroke-width="3" />
+<path d="M366 224H434L428 245H372Z M555 366L576 372V428L555 434Z M366 576H434L428 555H372Z" fill="#172934" stroke="#344a54" stroke-width="1.5" />
+<path d="M382 237H418M565 384V416M383 565H417" fill="none" stroke="#8f815d" stroke-width="3" opacity=".55" />
+<circle cx="400" cy="400" r="98" fill="#11212a" stroke="#344b55" stroke-width="2" />
+<path d="M331 332L345 346M468 332L454 346M469 468L455 454M331 468L345 454" stroke="#38505a" stroke-width="4" />
+</g></svg>

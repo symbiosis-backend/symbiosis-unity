@@ -629,17 +629,17 @@ public sealed class LocalWifiBattleLobbyUI : MonoBehaviour
 
 	private static Sprite LoadBattleLobbySprite(string resourcePath)
 	{
-		Texture2D texture2D = Resources.Load<Texture2D>(resourcePath);
+		Texture2D texture2D = global::DownloadedResources.Load<Texture2D>(resourcePath);
 		if (texture2D != null)
 		{
 			return Sprite.Create(texture2D, new Rect(0f, 0f, texture2D.width, texture2D.height), new Vector2(0.5f, 0.5f), 100f, 0u, SpriteMeshType.FullRect);
 		}
-		Sprite sprite = Resources.Load<Sprite>(resourcePath);
+		Sprite sprite = global::DownloadedResources.Load<Sprite>(resourcePath);
 		if (sprite != null)
 		{
 			return sprite;
 		}
-		Sprite[] array = Resources.LoadAll<Sprite>(resourcePath);
+		Sprite[] array = global::DownloadedResources.LoadAll<Sprite>(resourcePath);
 		if (array == null || array.Length == 0)
 		{
 			return null;

@@ -7,7 +7,7 @@ namespace MahjongGame
     [DisallowMultipleComponent]
     public sealed class WeeklyRewardButton : MonoBehaviour
     {
-        private const string MainLobbySceneName = "Main";
+        private const string MainLobbySceneName = "DynastyLegacy";
 
         [Header("Links")]
         [SerializeField] private Button button;

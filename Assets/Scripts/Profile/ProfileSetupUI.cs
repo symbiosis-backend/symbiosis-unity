@@ -1,4 +1,5 @@
 using TMPro;
+using MahjongGame.Cosmic;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -62,7 +63,7 @@ namespace MahjongGame
         private const string TurkishLanguageButtonResourcePath = "Mahjong/Sprites/TrButton";
         private const string GermanLanguageButtonResourcePath = "Mahjong/Sprites/ButtonDE";
         private const string SettingsWindowResourcePath = "Mahjong/Sprites/MainSettings/MainSettingsWindow";
-        private const string ProfileAvatarFrameResourcePath = "ProfileAvatars/ProfileAvatarFrameGenerated";
+        private const string ProfileAvatarFrameResourcePath = "DynastyLegacy/UI/dlw_dialogue_portrait_frame_v1";
         private const string DeveloperAccountLogin = "ozkullar";
         private const string DeveloperAccountEmail = "ozkullar@developer.symbiosis.local";
         private const float ProfileWindowSpriteWidth = 1513f;
@@ -104,6 +105,18 @@ namespace MahjongGame
 
         private RectTransform generatedRoot;
         private RectTransform windowRect;
+        private RectTransform authChoice;
+        private RawImage authGameLogo;
+        private Material authGameLogoMaterial;
+        private const string InitialLanguageSelectedKey = "DynastyLegacy.InitialLanguageSelected";
+        private RectTransform languageChoice;
+        private TMP_Text authLoginLabel;
+        private TMP_Text authRegisterLabel;
+        private TMP_Text authBackLabel;
+        private DLWAuthFormsV04 authFormsV04;
+        private bool authFormReturnInProgress;
+        private DLWProfileStepsV18 profileStepsV18;
+
         private RectTransform windowBackgroundRect;
         private RectTransform leftPaneRect;
         private RectTransform rightPaneRect;
@@ -155,11 +168,14 @@ namespace MahjongGame
         private string cachedLoginEmail = string.Empty;
         private string cachedLoginPassword = string.Empty;
         private string cachedLoginDynastyName = string.Empty;
+        private string googleAuthFlowToken = string.Empty;
+        private string googleVerifiedEmail = string.Empty;
         private ProfileService.AccountSlotInfo[] loginSlots = Array.Empty<ProfileService.AccountSlotInfo>();
         private RegisterStep registerStep = RegisterStep.Account;
         private bool continueInProgress;
         private bool loadingRememberedAccountSlots;
         private bool confirmingDeleteSlot;
+        private bool passwordRecoveryMode;
         private bool sanitizingNameInput;
         private bool subscribedToLanguageChanges;
         private Sprite cachedRussianLanguageButtonSprite;
@@ -222,6 +238,16 @@ namespace MahjongGame
             if (loginButton != null)
                 loginButton.interactable = true;
 
+            if (HasGoogleAuthFlow)
+            {
+                RefreshGenderButtons();
+                RefreshSlotButtons();
+                RefreshTabButtons();
+                ApplyAvatarVisual();
+                ApplyResponsiveLayout();
+                return;
+            }
+
             if (nameInput != null)
                 nameInput.text = string.Empty;
 
@@ -248,6 +274,7 @@ namespace MahjongGame
             loginSlotsLoaded = false;
             loadingRememberedAccountSlots = false;
             confirmingDeleteSlot = false;
+            passwordRecoveryMode = false;
             creatingSlotForExistingAccount = false;
             cachedLoginEmail = string.Empty;
             cachedLoginPassword = string.Empty;
@@ -260,6 +287,8 @@ namespace MahjongGame
             if (termsToggle != null)
                 termsToggle.isOn = LegalConsent.HasAcceptedCurrentVersion;
 
+            if (authChoice != null)
+                authChoice.gameObject.SetActive(false);
             if (TryStartRememberedAccountSlotPicker())
                 return;
 
@@ -268,6 +297,287 @@ namespace MahjongGame
             RefreshTabButtons();
             ApplyAvatarVisual();
             ApplyResponsiveLayout();
+            if (PlayerPrefs.GetInt(InitialLanguageSelectedKey, 0) == 0)
+                ShowInitialLanguageChoice();
+            else
+                ShowAuthChoice();
+        }
+
+        private static void CoverEntryForm(Image surface)
+        {
+            surface.color = new Color(.025f, .045f, .065f);
+            var texture = global::DownloadedResources.Load<Texture2D>("DynastyLegacy/dlw_main_menu_tablet_v1");
+            if (texture == null) return;
+
+            var cover = new GameObject("TabletBackdrop", typeof(RectTransform), typeof(RawImage)).GetComponent<RawImage>();
+            cover.rectTransform.SetParent(surface.rectTransform, false);
+            cover.rectTransform.SetAsFirstSibling();
+            cover.rectTransform.anchorMin = new Vector2(.035f, .055f);
+            cover.rectTransform.anchorMax = new Vector2(.965f, .945f);
+            cover.rectTransform.offsetMin = cover.rectTransform.offsetMax = Vector2.zero;
+            cover.texture = texture;
+            cover.uvRect = new Rect(.06f, .09f, .88f, .82f);
+            cover.raycastTarget = false;
+            surface.color = Color.clear;
+        }
+
+        private void ShowInitialLanguageChoice()
+        {
+            if (windowRect == null) return;
+            if (languageChoice == null)
+            {
+                var surface = new GameObject("InitialLanguageChoice", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+                languageChoice = surface.rectTransform;
+                languageChoice.SetParent(windowRect, false);
+                Stretch(languageChoice);
+                CoverEntryForm(surface);
+                CreateAuthGameLogo(languageChoice);
+
+                AddLanguage(GameLanguage.Russian, "Русский", .06f);
+                AddLanguage(GameLanguage.English, "English", .285f);
+                AddLanguage(GameLanguage.Turkish, "Türkçe", .51f);
+                AddLanguage(GameLanguage.German, "Deutsch", .735f);
+            }
+
+            languageChoice.SetAsLastSibling();
+            languageChoice.gameObject.SetActive(true);
+            EventSystem.current?.SetSelectedGameObject(languageChoice.GetComponentInChildren<Button>().gameObject);
+            DLWFirstPageV08.TryInstall(languageChoice);
+
+            void AddLanguage(GameLanguage language, string caption, float left)
+            {
+                Button button = null;
+                button = CreateEntryChoiceButton(languageChoice, language.ToString(), "", () =>
+                    AnimateEntryChoice(languageChoice, (RectTransform)button.transform, () =>
+                {
+                    SelectLanguage(language);
+                    PlayerPrefs.SetInt(InitialLanguageSelectedKey, 1);
+                    PlayerPrefs.Save();
+                    languageChoice.gameObject.SetActive(false);
+                    ShowAuthChoice();
+                }), new Vector2(left, .29f), new Vector2(left + .205f, .73f));
+
+                var flag = new GameObject("Flag", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+                flag.transform.SetParent(button.transform, false);
+                flag.sprite = GetLanguageButtonSprite(language);
+                flag.enabled = flag.sprite != null;
+                flag.preserveAspect = true;
+                flag.raycastTarget = false;
+                flag.rectTransform.anchorMin = new Vector2(.20f, .36f);
+                flag.rectTransform.anchorMax = new Vector2(.80f, .82f);
+                flag.rectTransform.offsetMin = flag.rectTransform.offsetMax = Vector2.zero;
+
+                TMP_Text label = DLWObjectWindowUi.Label(button.transform, "Language", caption, 44f,
+                    new Vector2(.05f, .08f), new Vector2(.95f, .32f));
+                label.alignment = TextAlignmentOptions.Center;
+                label.raycastTarget = false;
+                LocalizedTextStyle.Apply(label);
+            }
+        }
+
+        private void AnimateEntryChoice(RectTransform page, RectTransform chosen, System.Action next, bool reverse = false)
+        {
+            var authPresentation = page.GetComponent<DLWAuthChoiceV22>();
+            if (!reverse && authPresentation != null && authPresentation.TryOpenForm(this, chosen, next)) return;
+            var firstPage = page.GetComponent<DLWFirstPageV08>();
+            if (firstPage != null && firstPage.TryExpandChoice(chosen, next, reverse, this)) return;
+            var group = page.GetComponent<CanvasGroup>();
+            if (group == null) group = page.gameObject.AddComponent<CanvasGroup>();
+            if (!group.interactable) return;
+            group.interactable = false;
+            StartCoroutine(TransitionEntryChoice(page, chosen, next, reverse, group));
+        }
+
+        private System.Collections.IEnumerator TransitionEntryChoice(RectTransform page, RectTransform chosen,
+            System.Action next, bool reverse, CanvasGroup group)
+        {
+            var buttons = page.GetComponentsInChildren<Button>();
+            var positions = new Vector2[buttons.Length];
+            var fade = chosen.GetComponent<CanvasGroup>();
+            if (fade == null) fade = chosen.gameObject.AddComponent<CanvasGroup>();
+            // Native entry adapters own their full-screen backgrounds. Never
+            // reactivate the old tablet texture during a reverse transition.
+            bool nativeEntry = page.GetComponent<DLWFirstPageV08>() != null ||
+                page.GetComponent<DLWAuthChoiceV22>() != null;
+            var cover = nativeEntry ? null : page.Find("TabletBackdrop");
+            bool betweenChoicePages = page == languageChoice || (reverse && page == authChoice);
+            Vector3 scale = chosen.localScale;
+            Vector2 center = page.rect.center - (Vector2)chosen.localPosition;
+            for (int i = 0; i < buttons.Length; i++)
+                positions[i] = ((RectTransform)buttons[i].transform).anchoredPosition;
+
+            if (reverse)
+            {
+                if (cover != null) cover.gameObject.SetActive(betweenChoicePages);
+                page.SetAsLastSibling();
+            }
+            bool switched = reverse;
+            for (float elapsed = 0f; elapsed < .4f; elapsed += Time.unscaledDeltaTime)
+            {
+                float time = reverse ? .4f - elapsed : elapsed;
+                float move = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(time / .22f));
+                float reveal = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((time - .22f) / .18f));
+                for (int i = 0; i < buttons.Length; i++)
+                {
+                    var rect = (RectTransform)buttons[i].transform;
+                    float direction = rect.anchorMin.x + rect.anchorMax.x < 1f ? -1f : 1f;
+                    rect.anchoredPosition = positions[i] + (rect == chosen ? center :
+                        Vector2.right * direction * page.rect.width) * move;
+                }
+                chosen.localScale = scale * Mathf.Lerp(1f, 1.45f, reveal);
+                fade.alpha = 1f - reveal;
+                if (!betweenChoicePages && !switched && reveal > 0f)
+                {
+                    next();
+                    page.gameObject.SetActive(true);
+                    page.SetAsLastSibling();
+                    switched = true;
+                }
+                if (cover != null) cover.gameObject.SetActive(betweenChoicePages || reveal == 0f);
+                if (page == authChoice && authGameLogo != null)
+                    authGameLogo.gameObject.SetActive(reveal == 0f);
+                yield return null;
+            }
+            for (int i = 0; i < buttons.Length; i++)
+                ((RectTransform)buttons[i].transform).anchoredPosition = positions[i];
+            chosen.localScale = scale;
+            fade.alpha = 1f;
+            if (cover != null) cover.gameObject.SetActive(true);
+            if (page == authChoice && authGameLogo != null)
+                authGameLogo.gameObject.SetActive(true);
+            if (!reverse)
+            {
+                page.gameObject.SetActive(false);
+                if (!switched) next();
+            }
+            group.interactable = true;
+        }
+
+        private void ShowAuthChoice()
+        {
+            if (windowRect == null) return;
+            if (authChoice == null)
+            {
+                var image = new GameObject("AuthChoice", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+                authChoice = image.rectTransform;
+                authChoice.SetParent(windowRect, false);
+                Stretch(authChoice);
+                CoverEntryForm(image);
+                authGameLogo = CreateAuthGameLogo(authChoice);
+                Button login = CreateEntryChoiceButton(authChoice, "ChooseLogin", "", () => AnimateEntryChoice(authChoice, (RectTransform)authLoginLabel.GetComponentInParent<Button>().transform, ShowLoginMode),
+                    new Vector2(.10f, .39f), new Vector2(.48f, .60f));
+                Button register = CreateEntryChoiceButton(authChoice, "ChooseRegistration", "", () => AnimateEntryChoice(authChoice, (RectTransform)authRegisterLabel.GetComponentInParent<Button>().transform, ShowRegisterMode),
+                    new Vector2(.52f, .39f), new Vector2(.90f, .60f));
+                Button back = CreateEntryChoiceButton(authChoice, "BackToLanguage", "", () =>
+                {
+                    var presentation = authChoice.GetComponent<DLWAuthChoiceV22>();
+                    if (presentation != null && presentation.TryCloseToLanguages(this, ReturnToLanguages)) return;
+                    ReturnToLanguages();
+
+                    void ReturnToLanguages()
+                    {
+                        authChoice.gameObject.SetActive(false);
+                        ShowInitialLanguageChoice();
+                        var languagePresentation = languageChoice.GetComponent<DLWFirstPageV08>();
+                        if (languagePresentation != null && languagePresentation.TryReturnFromDLS(this)) return;
+                        var selected = languageChoice.Find((AppSettings.I != null ? AppSettings.I.Language : GameLanguage.Turkish).ToString()) as RectTransform;
+                        if (selected != null) AnimateEntryChoice(languageChoice, selected, null, reverse: true);
+                    }
+                }, new Vector2(.39f, .15f), new Vector2(.61f, .26f));
+                authBackLabel = back.GetComponentInChildren<TMP_Text>();
+                authLoginLabel = login.GetComponentInChildren<TMP_Text>();
+                authRegisterLabel = register.GetComponentInChildren<TMP_Text>();
+            }
+            authLoginLabel.text = ProfileUiText("Вход", "Sign in", "Giriş", "Anmelden");
+            authRegisterLabel.text = ProfileUiText("Регистрация", "Register", "Kayıt", "Registrieren");
+            authBackLabel.text = ProfileUiText("Назад", "Back", "Geri", "Zurück");
+            foreach (TMP_Text label in new[] { authLoginLabel, authRegisterLabel, authBackLabel })
+            {
+                LocalizedTextStyle.Apply(label);
+                label.fontStyle |= FontStyles.Bold;
+                label.enableAutoSizing = true;
+                label.alignment = TextAlignmentOptions.Center;
+                label.textWrappingMode = TextWrappingModes.NoWrap;
+                label.margin = new Vector4(12f, 4f, 12f, 4f);
+                label.characterSpacing = 2f;
+                label.color = Color.white;
+                label.enableVertexGradient = true;
+                var highlight = new Color(.99f, 1f, 1f);
+                var shade = new Color(.64f, .76f, .86f);
+                label.colorGradient = new VertexGradient(highlight, highlight, shade, shade);
+                var shadow = label.GetComponent<UnityEngine.UI.Shadow>();
+                if (shadow == null) shadow = label.gameObject.AddComponent<UnityEngine.UI.Shadow>();
+                shadow.effectColor = new Color(.01f, .025f, .045f, .85f);
+                shadow.effectDistance = new Vector2(1f, -2f);
+                label.fontSizeMin = 18f;
+                label.fontSizeMax = label == authBackLabel ? 84f : 156f;
+            }
+            authChoice.SetAsLastSibling();
+            authChoice.gameObject.SetActive(true);
+            DLWAuthChoiceV22.TryInstall(authChoice);
+            DLWEntryCosmosV26.SetCompactProgress(1f);
+            DLWEntryCosmosV26.SetConstructionProgress(1f);
+            EventSystem.current?.SetSelectedGameObject(authLoginLabel.GetComponentInParent<Button>().gameObject);
+        }
+
+        private RawImage CreateAuthGameLogo(RectTransform page)
+        {
+            Texture2D texture = global::DownloadedResources.Load<Texture2D>("DynastyLegacy/UI/DynastyLegacyAuthLogo");
+            if (texture == null)
+                return null;
+
+            var slot = new GameObject("GameLogoSlot", typeof(RectTransform)).GetComponent<RectTransform>();
+            slot.SetParent(page, false);
+            slot.anchorMin = new Vector2(.17f, .77f);
+            slot.anchorMax = new Vector2(.83f, .97f);
+            slot.offsetMin = Vector2.zero;
+            slot.offsetMax = Vector2.zero;
+
+            var logo = new GameObject("DynastyLegacyLogo", typeof(RectTransform), typeof(RawImage), typeof(AspectRatioFitter));
+            logo.transform.SetParent(slot, false);
+            var logoImage = logo.GetComponent<RawImage>();
+            logoImage.texture = texture;
+            logoImage.raycastTarget = false;
+            // Trim the transparent margins of the source art in the layout.
+            logoImage.uvRect = new Rect(36f / 2172f, 207f / 724f, 2118f / 2172f, 322f / 724f);
+
+            var fitter = logo.GetComponent<AspectRatioFitter>();
+            fitter.aspectMode = AspectRatioFitter.AspectMode.FitInParent;
+            fitter.aspectRatio = 2118f / 322f;
+
+            Shader shader = global::DownloadedResources.Load<Shader>("DynastyLegacy/UI/AuthLogoGlint");
+            if (shader != null && shader.isSupported)
+            {
+                if (authGameLogoMaterial == null)
+                    authGameLogoMaterial = new Material(shader) { hideFlags = HideFlags.HideAndDontSave };
+                logoImage.material = authGameLogoMaterial;
+            }
+            return logoImage;
+        }
+
+        private void PlayEntryClick()
+        {
+            AppSettings.I?.VibrateLight();
+            if (AppSettings.I != null && !AppSettings.I.SoundEnabled) return;
+            AudioClip clip = global::DownloadedResources.Load<AudioClip>("DynastyLegacy/dlw_tablet_click");
+            if (clip == null) return;
+            var source = GetComponent<AudioSource>();
+            if (source == null) source = gameObject.AddComponent<AudioSource>();
+            source.spatialBlend = 0f;
+            source.PlayOneShot(clip);
+        }
+
+        private Button CreateEntryChoiceButton(RectTransform parent, string name, string caption,
+            UnityEngine.Events.UnityAction action, Vector2 min, Vector2 max)
+        {
+            Button button = CreateButton(parent, name, caption, 42f);
+            RectTransform rect = (RectTransform)button.transform;
+            rect.anchorMin = min;
+            rect.anchorMax = max;
+            rect.offsetMin = rect.offsetMax = Vector2.zero;
+            button.onClick.AddListener(PlayEntryClick);
+            button.onClick.AddListener(action);
+            return button;
         }
 
         private bool TryStartRememberedAccountSlotPicker()
@@ -315,6 +625,14 @@ namespace MahjongGame
 
         private void OnDestroy()
         {
+            if(passwordHintPlaque!=null)Destroy(passwordHintPlaque.gameObject);
+            if (authGameLogoMaterial != null)
+            {
+                if (Application.isPlaying)
+                    Destroy(authGameLogoMaterial);
+                else
+                    DestroyImmediate(authGameLogoMaterial);
+            }
             ReleaseActiveInputs();
             UnsubscribeLanguageChanges();
             UnbindButtons();
@@ -323,6 +641,8 @@ namespace MahjongGame
 
         private void OnDisable()
         {
+            if(passwordHintRoutine!=null){StopCoroutine(passwordHintRoutine);passwordHintRoutine=null;}
+            if(passwordHintPlaque!=null)passwordHintPlaque.gameObject.SetActive(false);
             if (!Application.isPlaying)
                 return;
 
@@ -361,7 +681,7 @@ namespace MahjongGame
 #if UNITY_EDITOR
         private void QueueEditorRefresh()
         {
-            if (editorRefreshQueued)
+            if (editorRefreshQueued || EditorApplication.isPlayingOrWillChangePlaymode)
                 return;
 
             editorRefreshQueued = true;
@@ -371,7 +691,7 @@ namespace MahjongGame
         private void RunQueuedEditorRefresh()
         {
             editorRefreshQueued = false;
-            if (this == null || Application.isPlaying)
+            if (this == null || Application.isPlaying || EditorApplication.isPlayingOrWillChangePlaymode)
                 return;
 
             EnsureLandscapeHierarchy();
@@ -481,7 +801,7 @@ namespace MahjongGame
             Image windowImage = windowRect.GetComponent<Image>();
             if (windowImage != null)
             {
-                MainLobbyButtonStyle.ApplyProfileWindow(windowImage);
+                ApplyTabletWindow(windowImage);
                 windowImage.raycastTarget = false;
             }
 
@@ -709,7 +1029,7 @@ namespace MahjongGame
             windowRect.anchoredPosition = Vector2.zero;
 
             Image windowImage = window.GetComponent<Image>();
-            MainLobbyButtonStyle.ApplyProfileWindow(windowImage);
+            ApplyTabletWindow(windowImage);
             windowImage.raycastTarget = false;
 
             GameObject windowBackground = new GameObject("WindowBackground", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
@@ -836,6 +1156,11 @@ namespace MahjongGame
 
         private void BindButtons()
         {
+            // Controls generated in Edit Mode receive their sound bindings only at runtime.
+            if (generatedRoot != null)
+                foreach (Button button in generatedRoot.GetComponentsInChildren<Button>(true))
+                    DLWStationClickSound.Bind(button);
+
             if (previousAvatarButton != null)
                 previousAvatarButton.onClick.AddListener(OnClickLeft);
 
@@ -950,6 +1275,9 @@ namespace MahjongGame
 
         private void SelectGender(PlayerGender gender)
         {
+            if (profileStepsV18 != null && profileStepsV18.IsTransitioning)
+                return;
+
             selectedGender = gender;
             currentAvatarIndex = 0;
             RefreshGenderButtons();
@@ -958,6 +1286,8 @@ namespace MahjongGame
 
             if (creatingSlotForExistingAccount && registerStep == RegisterStep.Gender)
                 ShowRegisterStep(RegisterStep.Details);
+            else
+                PlayEntryClick();
         }
 
         private void SelectSlot(int slotIndex)
@@ -987,6 +1317,9 @@ namespace MahjongGame
 
         private void ShowRegisterMode()
         {
+            if (authChoice != null) authChoice.gameObject.SetActive(false);
+            ClearGoogleAuthFlow();
+            passwordRecoveryMode = false;
             loginMode = false;
             loginSlotsLoaded = false;
             loadingRememberedAccountSlots = false;
@@ -999,6 +1332,9 @@ namespace MahjongGame
 
         private void ShowLoginMode()
         {
+            if (authChoice != null) authChoice.gameObject.SetActive(false);
+            ClearGoogleAuthFlow();
+            passwordRecoveryMode = false;
             loginMode = true;
             loginSlotsLoaded = false;
             loadingRememberedAccountSlots = false;
@@ -1009,16 +1345,234 @@ namespace MahjongGame
             ApplyResponsiveLayout();
         }
 
+        public void BeginGoogleRegistration(string verifiedEmail, string authFlowToken)
+        {
+            ShowRegisterMode();
+            googleVerifiedEmail = string.IsNullOrWhiteSpace(verifiedEmail) ? string.Empty : verifiedEmail.Trim().ToLowerInvariant();
+            googleAuthFlowToken = authFlowToken ?? string.Empty;
+            selectedSlotIndex = 1;
+            if (emailInput != null)
+            {
+                emailInput.text = googleVerifiedEmail;
+                emailInput.interactable = false;
+            }
+            if (passwordInput != null)
+            {
+                passwordInput.text = string.Empty;
+                passwordInput.interactable = false;
+            }
+            ShowRegisterStep(RegisterStep.Gender);
+            SetError(string.Empty);
+            RefreshTabButtons();
+            ApplyResponsiveLayout();
+        }
+
+        public void BeginGoogleProfileCreation(
+            string verifiedEmail,
+            string dynastyName,
+            string authFlowToken,
+            int slotIndex,
+            ProfileService.AccountSlotInfo[] slots)
+        {
+            ClearGoogleAuthFlow();
+            googleVerifiedEmail = string.IsNullOrWhiteSpace(verifiedEmail) ? string.Empty : verifiedEmail.Trim().ToLowerInvariant();
+            googleAuthFlowToken = authFlowToken ?? string.Empty;
+            cachedLoginEmail = googleVerifiedEmail;
+            cachedLoginPassword = string.Empty;
+            cachedLoginDynastyName = dynastyName ?? string.Empty;
+            loginSlots = NormalizeSlots(slots);
+            loginSlotsLoaded = true;
+            selectedSlotIndex = Mathf.Clamp(slotIndex, 1, 3);
+            loginMode = false;
+            creatingSlotForExistingAccount = true;
+            registerStep = RegisterStep.Gender;
+            currentAvatarIndex = 0;
+            if (emailInput != null)
+            {
+                emailInput.text = googleVerifiedEmail;
+                emailInput.interactable = false;
+            }
+            if (passwordInput != null)
+            {
+                passwordInput.text = string.Empty;
+                passwordInput.interactable = false;
+            }
+            if (nameInput != null)
+                nameInput.text = string.Empty;
+            if (ageInput != null)
+                ageInput.text = string.Empty;
+            RefreshSlotButtons();
+            RefreshTabButtons();
+            RefreshGenderButtons();
+            ApplyAvatarVisual();
+            ApplyResponsiveLayout();
+            SetError(GoogleEmailVerifiedText());
+            ResetContinueState();
+        }
+
+        public void BeginGoogleSlotSelection(
+            string verifiedEmail,
+            string dynastyName,
+            string authFlowToken,
+            ProfileService.AccountSlotInfo[] slots)
+        {
+            ClearGoogleAuthFlow();
+            passwordRecoveryMode = false;
+            googleVerifiedEmail = string.IsNullOrWhiteSpace(verifiedEmail) ? string.Empty : verifiedEmail.Trim().ToLowerInvariant();
+            googleAuthFlowToken = authFlowToken ?? string.Empty;
+            cachedLoginEmail = googleVerifiedEmail;
+            cachedLoginPassword = string.Empty;
+            cachedLoginDynastyName = dynastyName ?? string.Empty;
+            loginSlots = NormalizeSlots(slots);
+            loginSlotsLoaded = true;
+            loadingRememberedAccountSlots = false;
+            loginMode = true;
+            creatingSlotForExistingAccount = false;
+            confirmingDeleteSlot = false;
+            registerStep = RegisterStep.Account;
+            selectedSlotIndex = FindFirstOccupiedSlot(loginSlots);
+            if (!ProfileService.I.LastAccountAllowsMultipleProfiles && GetSlotInfo(selectedSlotIndex).Occupied)
+            {
+                loginSlotsLoaded = false;
+                StartCoroutine(SelectGoogleProfileAndContinue());
+                return;
+            }
+
+            if (emailInput != null)
+            {
+                emailInput.SetTextWithoutNotify(googleVerifiedEmail);
+                emailInput.interactable = false;
+            }
+            if (passwordInput != null)
+            {
+                passwordInput.SetTextWithoutNotify(string.Empty);
+                passwordInput.interactable = false;
+            }
+            RefreshSlotButtons();
+            RefreshTabButtons();
+            ApplyResponsiveLayout();
+            SetError(GoogleSlotSelectionText());
+            ResetContinueState();
+        }
+
+        public void SetExternalStatus(string message)
+        {
+            SetError(message ?? string.Empty);
+        }
+
+        private bool HasGoogleAuthFlow => !string.IsNullOrWhiteSpace(googleAuthFlowToken);
+
+        // Keep the real Google UI inside the form transform. DLWAuthFormsV04 then places
+        // the untouched plugin-backed button in the footer row with the native controls.
+        internal RectTransform GoogleSignInHost => rightPaneRect != null ? rightPaneRect : windowRect;
+
+        public bool CanShowGoogleSignInButton =>
+            (authChoice == null || !authChoice.gameObject.activeSelf) &&
+            (languageChoice == null || !languageChoice.gameObject.activeSelf) &&
+            !loadingRememberedAccountSlots &&
+            !HasGoogleAuthFlow &&
+            !passwordRecoveryMode &&
+            !loginSlotsLoaded &&
+            !creatingSlotForExistingAccount &&
+            registerStep == RegisterStep.Account;
+
+        private void ClearGoogleAuthFlow()
+        {
+            googleAuthFlowToken = string.Empty;
+            googleVerifiedEmail = string.Empty;
+            if (emailInput != null)
+                emailInput.interactable = true;
+            if (passwordInput != null)
+                passwordInput.interactable = true;
+        }
+
+        private bool accountBoundaryTransition;
         private void ShowRegisterStep(RegisterStep step)
         {
+            if(accountBoundaryTransition)return;
+            bool forward=registerStep==RegisterStep.Account&&step==RegisterStep.Gender&&authFormsV04!=null&&authFormsV04.IsActive;
+            bool backward=registerStep==RegisterStep.Gender&&step==RegisterStep.Account&&profileStepsV18!=null;
+            if(forward||backward){StartCoroutine(AnimateAccountBoundary(step,forward));return;}
+            ApplyRegisterStep(step);
+        }
+        private System.Collections.IEnumerator AnimateAccountBoundary(RegisterStep step,bool forward)
+        {
+            accountBoundaryTransition=true;
+            try
+            {
+                const float fadeOut=.22f,fadeIn=.38f;
+                for(float t=0;t<fadeOut;t+=Time.unscaledDeltaTime)
+                {
+                    float alpha=1f-Mathf.SmoothStep(0,1,t/fadeOut);
+                    if(forward)authFormsV04.SetTransitionAlpha(alpha);else profileStepsV18.SetEntryTransitionAlpha(alpha);
+                    yield return null;
+                }
+                if(forward)authFormsV04.SetTransitionAlpha(0);else profileStepsV18.SetEntryTransitionAlpha(0);
+                ApplyRegisterStep(step,true);
+                if(forward)profileStepsV18?.SetEntryTransitionAlpha(0);else authFormsV04?.SetTransitionAlpha(0);
+                for(float t=0;t<fadeIn;t+=Time.unscaledDeltaTime)
+                {
+                    float alpha=Mathf.SmoothStep(0,1,t/fadeIn);
+                    if(forward)profileStepsV18?.SetEntryTransitionAlpha(alpha);else authFormsV04?.SetTransitionAlpha(alpha);
+                    yield return null;
+                }
+            }
+            finally
+            {
+                profileStepsV18?.SetEntryTransitionAlpha(1);authFormsV04?.SetTransitionAlpha(1);accountBoundaryTransition=false;
+            }
+        }
+        private void ApplyRegisterStep(RegisterStep step,bool boundaryOwnsReveal=false)
+        {
+            SetError(string.Empty);
+            if(passwordHintRoutine!=null){StopCoroutine(passwordHintRoutine);passwordHintRoutine=null;}
+            if(passwordHintPlaque!=null)passwordHintPlaque.gameObject.SetActive(false);
+            RegisterStep previousStep = registerStep;
+            bool forward = (int)step > (int)registerStep;
+            bool vectorTransition = profileStepsV18 != null && profileStepsV18.PrepareStepChange(
+                previousStep == RegisterStep.Gender,
+                step == RegisterStep.Details,
+                previousStep == RegisterStep.Details,
+                step == RegisterStep.Gender,
+                selectedGender == PlayerGender.Male,
+                avatarPreview != null ? avatarPreview.sprite : null);
             registerStep = step;
             RefreshTabButtons();
             ApplyAvatarVisual();
             ApplyResponsiveLayout();
+            PlayEntryClick();
+            if (!vectorTransition && !boundaryOwnsReveal)
+                StartCoroutine(RevealRegistrationStep(forward));
+        }
+
+        private System.Collections.IEnumerator RevealRegistrationStep(bool forward)
+        {
+            RectTransform panel = windowRect;
+            var group = panel.GetComponent<CanvasGroup>();
+            if (group == null) group = panel.gameObject.AddComponent<CanvasGroup>();
+            if (!group.interactable) yield break;
+
+            group.interactable = false;
+            Vector2 destination = panel.anchoredPosition;
+            Vector2 offset = Vector2.right * (forward ? 1f : -1f) * panel.rect.width * .035f;
+            const float duration = .22f;
+            for (float elapsed = 0f; elapsed < duration; elapsed += Time.unscaledDeltaTime)
+            {
+                float progress = Mathf.SmoothStep(0f, 1f, elapsed / duration);
+                panel.anchoredPosition = destination + offset * (1f - progress);
+                group.alpha = progress;
+                yield return null;
+            }
+            panel.anchoredPosition = destination;
+            group.alpha = 1f;
+            group.interactable = true;
         }
 
         private void OnClickLeft()
         {
+            if (profileStepsV18 != null && profileStepsV18.IsTransitioning)
+                return;
+
             int avatarCount = GetAvatarCount();
             if (avatarCount <= 0)
             {
@@ -1033,6 +1587,9 @@ namespace MahjongGame
 
         private void OnClickRight()
         {
+            if (profileStepsV18 != null && profileStepsV18.IsTransitioning)
+                return;
+
             int avatarCount = GetAvatarCount();
             if (avatarCount <= 0)
             {
@@ -1047,7 +1604,7 @@ namespace MahjongGame
 
         private void OnClickContinue()
         {
-            if (continueInProgress)
+            if (continueInProgress || authFormReturnInProgress || accountBoundaryTransition || (profileStepsV18 != null && profileStepsV18.IsTransitioning))
                 return;
 
             try
@@ -1074,16 +1631,31 @@ namespace MahjongGame
                     return;
                 }
 
-                string validatedDynastyName = creatingSlotForExistingAccount
-                    ? cachedLoginDynastyName
-                    : ValidateAndNormalizeDynastyName(dynastyInput != null ? dynastyInput.text : string.Empty);
-                string validatedEmail = creatingSlotForExistingAccount
+                bool googleAuthFlow = HasGoogleAuthFlow;
+                string validatedEmail = googleAuthFlow
+                    ? googleVerifiedEmail
+                    : creatingSlotForExistingAccount
                     ? cachedLoginEmail
                     : ValidateAndNormalizeEmail(emailInput != null ? emailInput.text : string.Empty);
-                string validatedPassword = creatingSlotForExistingAccount
+                string validatedPassword = googleAuthFlow
+                    ? string.Empty
+                    : creatingSlotForExistingAccount
                     ? cachedLoginPassword
                     : ValidatePassword(passwordInput != null ? passwordInput.text : string.Empty);
-                if (validatedDynastyName == null || validatedEmail == null || validatedPassword == null)
+                if (creatingSlotForExistingAccount && !googleAuthFlow &&
+                    (string.IsNullOrWhiteSpace(validatedEmail) || string.IsNullOrWhiteSpace(validatedPassword)))
+                {
+                    ShowLoginMode();
+                    SetError(ProfileUiText("Войдите в аккаунт снова, чтобы создать профиль.",
+                        "Sign in again to create a profile.", "Profil oluşturmak için tekrar giriş yap.",
+                        "Melde dich erneut an, um ein Profil zu erstellen."));
+                    ResetContinueState();
+                    return;
+                }
+
+                string validatedDynastyName = creatingSlotForExistingAccount ? cachedLoginDynastyName
+                    : validatedEmail?.Split('@')[0];
+                if (validatedDynastyName == null || validatedEmail == null || (!googleAuthFlow && validatedPassword == null))
                 {
                     ResetContinueState();
                     return;
@@ -1143,7 +1715,10 @@ namespace MahjongGame
                 }
 
                 ProfileBootstrap.LogRuntime($"CompleteProfileOnServer start. Avatar={avatarId}, Age={age}, Gender={selectedGender}");
-                StartCoroutine(CompleteProfileOnServerAndContinue(validatedDynastyName, validatedEmail, validatedPassword, validatedName, avatarId, age, ShouldRememberProfile()));
+                if (googleAuthFlow)
+                    StartCoroutine(CompleteGoogleProfileOnServerAndContinue(validatedDynastyName, validatedName, avatarId, age));
+                else
+                    StartCoroutine(CompleteProfileOnServerAndContinue(validatedDynastyName, validatedEmail, validatedPassword, validatedName, avatarId, age, ShouldRememberProfile()));
             }
             catch (Exception ex)
             {
@@ -1156,6 +1731,18 @@ namespace MahjongGame
 
         private void OnClickLogin()
         {
+            if (HasGoogleAuthFlow && !loginMode)
+            {
+                OnClickContinue();
+                return;
+            }
+
+            if (passwordRecoveryMode)
+            {
+                SubmitPasswordRecovery();
+                return;
+            }
+
             if (confirmingDeleteSlot)
             {
                 StartDeleteSelectedSlotFlow();
@@ -1169,6 +1756,31 @@ namespace MahjongGame
         }
 
         private void OnClickForgotPassword()
+        {
+            if (continueInProgress)
+                return;
+
+            passwordRecoveryMode = true;
+            loginMode = true;
+            loginSlotsLoaded = false;
+            loadingRememberedAccountSlots = false;
+            confirmingDeleteSlot = false;
+            creatingSlotForExistingAccount = false;
+            if (emailInput != null)
+            {
+                emailInput.SetTextWithoutNotify(string.Empty);
+                emailInput.interactable = true;
+            }
+            if (passwordInput != null)
+                passwordInput.SetTextWithoutNotify(string.Empty);
+            SetError(PasswordRecoveryPromptText());
+            RefreshTabButtons();
+            ApplyResponsiveLayout();
+            if (emailInput != null && !Application.isMobilePlatform)
+                emailInput.ActivateInputField();
+        }
+
+        private void SubmitPasswordRecovery()
         {
             if (continueInProgress)
                 return;
@@ -1235,11 +1847,19 @@ namespace MahjongGame
 
         private void OnClickBack()
         {
-            if (continueInProgress)
+            if (continueInProgress || authFormReturnInProgress || accountBoundaryTransition || (profileStepsV18 != null && profileStepsV18.IsTransitioning))
                 return;
 
             ReleaseActiveInputs();
             SetError(string.Empty);
+
+            if (passwordRecoveryMode)
+            {
+                passwordRecoveryMode = false;
+                RefreshTabButtons();
+                ApplyResponsiveLayout();
+                return;
+            }
 
             if (confirmingDeleteSlot)
             {
@@ -1256,6 +1876,12 @@ namespace MahjongGame
             {
                 if (loginSlotsLoaded)
                 {
+                    if (HasGoogleAuthFlow)
+                    {
+                        ExitGoogleEmail();
+                        return;
+                    }
+
                     loginSlotsLoaded = false;
                     confirmingDeleteSlot = false;
                     loginSlots = Array.Empty<ProfileService.AccountSlotInfo>();
@@ -1266,7 +1892,7 @@ namespace MahjongGame
                     return;
                 }
 
-                ShowRegisterMode();
+                ReturnToAuthChoice();
                 return;
             }
 
@@ -1275,6 +1901,18 @@ namespace MahjongGame
                 if (registerStep == RegisterStep.Details)
                 {
                     ShowRegisterStep(RegisterStep.Gender);
+                    return;
+                }
+
+                if (HasGoogleAuthFlow)
+                {
+                    loginMode = true;
+                    creatingSlotForExistingAccount = false;
+                    registerStep = RegisterStep.Account;
+                    loginSlotsLoaded = true;
+                    RefreshSlotButtons();
+                    RefreshTabButtons();
+                    ApplyResponsiveLayout();
                     return;
                 }
 
@@ -1296,16 +1934,90 @@ namespace MahjongGame
 
             if (registerStep == RegisterStep.Gender)
             {
-                ShowRegisterStep(RegisterStep.Account);
+                if (HasGoogleAuthFlow)
+                    ExitGoogleEmail();
+                else
+                    ShowRegisterStep(RegisterStep.Account);
                 return;
             }
 
-            ShowLoginMode();
+            if (HasGoogleAuthFlow)
+            {
+                ExitGoogleEmail();
+                return;
+            }
+
+            ReturnToAuthChoice();
+        }
+
+        private void ReturnToAuthChoice()
+        {
+            if (authFormReturnInProgress) return;
+            if (authFormsV04 != null && authFormsV04.IsActive)
+            {
+                StartCoroutine(ReturnFromNativeAuthForm());
+                return;
+            }
+            FinishReturnToAuthChoice();
+        }
+
+        private System.Collections.IEnumerator ReturnFromNativeAuthForm()
+        {
+            authFormReturnInProgress = true;
+            try
+            {
+                var plaqueTransition = authChoice != null ? authChoice.GetComponent<DLWAuthChoiceV22>() : null;
+                if (plaqueTransition != null && plaqueTransition.TryReturnFromForm(
+                    this, loginMode, () => FinishReturnToAuthChoice(true)))
+                {
+                    while (plaqueTransition.IsFormTransitioning)
+                        yield return null;
+                    yield break;
+                }
+                FinishReturnToAuthChoice(true);
+            }
+            finally
+            {
+                if (authFormsV04 != null) authFormsV04.SetTransitionAlpha(1f);
+                authFormReturnInProgress = false;
+            }
+        }
+
+        private void FinishReturnToAuthChoice(bool plaqueTransitionOwnsReveal = false)
+        {
+            PlayEntryClick();
+            if (authFormsV04 != null) authFormsV04.Present(false, loginMode);
+            ShowAuthChoice();
+            if (plaqueTransitionOwnsReveal) return;
+            Button previousChoice = ResolveAuthChoiceButton(loginMode);
+            if (previousChoice != null)
+            {
+                RectTransform selected = previousChoice.transform as RectTransform;
+                AnimateEntryChoice(authChoice, selected, null, reverse: true);
+            }
+        }
+
+        private Button ResolveAuthChoiceButton(bool forLogin)
+        {
+            // Transform.Find resolves inactive pages too; parent searches without
+            // includeInactive returned null while the form covered AuthChoice.
+            Transform target = authChoice != null ? authChoice.Find(forLogin ? "ChooseLogin" : "ChooseRegistration") : null;
+            Button button = target != null ? target.GetComponent<Button>() : null;
+            if (button != null) return button;
+            TMP_Text label = forLogin ? authLoginLabel : authRegisterLabel;
+            return label != null ? label.GetComponentInParent<Button>(true) : null;
+        }
+
+        private void ExitGoogleEmail()
+        {
+            GoogleIdentityService.SignOut();
+            ShowRegisterMode();
+            SetError(GoogleSignedOutText());
         }
 
         private void StartLoginFlow()
         {
-            if (continueInProgress)
+            if (continueInProgress || authFormReturnInProgress)
                 return;
 
             try
@@ -1321,6 +2033,33 @@ namespace MahjongGame
                 {
                     SetError(GameLocalization.Text("profile.error.service_missing"));
                     ResetContinueState();
+                    return;
+                }
+
+                if (HasGoogleAuthFlow && loginSlotsLoaded)
+                {
+                    if (bootstrap == null)
+                        bootstrap = FindAnyObjectByType<ProfileBootstrap>();
+                    if (bootstrap == null)
+                    {
+                        SetError(GameLocalization.Text("profile.error.bootstrap_missing"));
+                        ResetContinueState();
+                        return;
+                    }
+
+                    if (IsSelectedLoginSlotInUseByOtherDevice())
+                    {
+                        SetError(ProfileInUseText());
+                        ResetContinueState();
+                    }
+                    else if (IsSelectedLoginSlotOccupied())
+                    {
+                        StartCoroutine(SelectGoogleProfileAndContinue());
+                    }
+                    else
+                    {
+                        StartCreateProfileInSelectedLoginSlot();
+                    }
                     return;
                 }
 
@@ -1423,6 +2162,42 @@ namespace MahjongGame
             }
         }
 
+        private System.Collections.IEnumerator CompleteGoogleProfileOnServerAndContinue(string dynastyName, string name, int avatarId, int age)
+        {
+            bool ok = false;
+            string error = string.Empty;
+            string flowToken = googleAuthFlowToken;
+            GameLanguage language = AppSettings.I != null ? AppSettings.I.Language : GameLanguage.Turkish;
+
+            yield return ProfileService.I.CompleteGoogleProfile(
+                flowToken,
+                dynastyName,
+                name,
+                selectedSlotIndex,
+                avatarId,
+                age,
+                selectedGender,
+                language,
+                (success, message) =>
+                {
+                    ok = success;
+                    error = message;
+                }
+            );
+
+            if (!ok)
+            {
+                ProfileBootstrap.LogRuntime("CompleteGoogleProfile failed: " + error);
+                SetError(FormatRegisterError(error));
+                ResetContinueState();
+                yield break;
+            }
+
+            googleAuthFlowToken = string.Empty;
+            ProfileBootstrap.LogRuntime("CompleteGoogleProfile done");
+            yield return ContinueAfterInputSettles();
+        }
+
         private System.Collections.IEnumerator CompleteProfileOnServerAndContinue(string dynastyName, string email, string password, string name, int avatarId, int age, bool rememberProfile)
         {
             bool ok = false;
@@ -1493,6 +2268,13 @@ namespace MahjongGame
             cachedLoginDynastyName = string.IsNullOrWhiteSpace(dynastyName) ? cachedLoginEmail.Split('@')[0] : dynastyName;
             loginSlotsLoaded = true;
             selectedSlotIndex = FindFirstOccupiedSlot(loginSlots);
+            if (!ProfileService.I.LastAccountAllowsMultipleProfiles && GetSlotInfo(selectedSlotIndex).Occupied)
+            {
+                loginSlotsLoaded = false;
+                yield return LoginOnServerAndContinue(email, password, ShouldRememberProfile());
+                yield break;
+            }
+
             RefreshSlotButtons();
             RefreshTabButtons();
             ApplyResponsiveLayout();
@@ -1525,6 +2307,34 @@ namespace MahjongGame
                 yield break;
             }
 
+            yield return ContinueAfterInputSettles();
+        }
+
+        private System.Collections.IEnumerator SelectGoogleProfileAndContinue()
+        {
+            bool ok = false;
+            string error = string.Empty;
+            string flowToken = googleAuthFlowToken;
+
+            yield return ProfileService.I.SelectGoogleProfile(
+                flowToken,
+                selectedSlotIndex,
+                (success, message) =>
+                {
+                    ok = success;
+                    error = message;
+                }
+            );
+
+            if (!ok)
+            {
+                SetError(string.IsNullOrWhiteSpace(error) ? LoginFailedText() : error);
+                ResetContinueState();
+                yield break;
+            }
+
+            googleAuthFlowToken = string.Empty;
+            googleVerifiedEmail = string.Empty;
             yield return ContinueAfterInputSettles();
         }
 
@@ -1675,7 +2485,17 @@ namespace MahjongGame
             yield return new WaitForEndOfFrame();
             ReleaseActiveInputs();
 
+            if (bootstrap == null)
+                bootstrap = FindAnyObjectByType<ProfileBootstrap>();
+            if (bootstrap == null)
+            {
+                SetError(GameLocalization.Text("profile.error.bootstrap_missing"));
+                ResetContinueState();
+                yield break;
+            }
+
             ProfileBootstrap.LogRuntime("ProfileSetup input settled, continuing to lobby");
+            yield return DLWPostLoginTransition.Play(authFormsV04, profileStepsV18);
             bootstrap.ContinueAfterProfileSetup();
         }
 
@@ -1687,7 +2507,7 @@ namespace MahjongGame
 
         private void StartCreateProfileInSelectedLoginSlot()
         {
-            if (loginSlotsLoaded)
+            if (loginSlotsLoaded && GetSlotInfo(selectedSlotIndex).Occupied)
             {
                 int freeSlotIndex = FindFirstFreeSlot(loginSlots);
                 if (freeSlotIndex == 0)
@@ -1832,6 +2652,11 @@ namespace MahjongGame
             return true;
         }
 
+        public bool TryAcceptVisibleLegalConsent()
+        {
+            return EnsureLegalConsentAccepted();
+        }
+
         private static void OpenTerms()
         {
             Application.OpenURL(LegalConsent.TermsUrl);
@@ -1957,7 +2782,7 @@ namespace MahjongGame
         private string ValidatePassword(string rawPassword)
         {
             string value = rawPassword ?? string.Empty;
-            if (value.Length < 6)
+            if (value.Length < (loginMode ? 6 : 8) || value.Length > 64)
             {
                 SetError(PasswordShortText());
                 return null;
@@ -2213,11 +3038,11 @@ namespace MahjongGame
 
         private static Sprite LoadFirstSprite(string resourcePath)
         {
-            Sprite sprite = Resources.Load<Sprite>(resourcePath);
+            Sprite sprite = global::DownloadedResources.Load<Sprite>(resourcePath);
             if (sprite != null)
                 return sprite;
 
-            Sprite[] sprites = Resources.LoadAll<Sprite>(resourcePath);
+            Sprite[] sprites = global::DownloadedResources.LoadAll<Sprite>(resourcePath);
             return sprites != null && sprites.Length > 0 ? sprites[0] : null;
         }
 
@@ -2230,6 +3055,7 @@ namespace MahjongGame
             if (frameSprite != null)
             {
                 avatarPreviewFrame.sprite = frameSprite;
+                avatarPreviewFrame.overrideSprite = null;
                 avatarPreviewFrame.type = Image.Type.Simple;
                 avatarPreviewFrame.preserveAspect = false;
                 avatarPreviewFrame.color = Color.white;
@@ -2506,6 +3332,9 @@ namespace MahjongGame
 
         private string CurrentProfileTitleText()
         {
+            if (passwordRecoveryMode)
+                return ForgotPasswordText();
+
             if (confirmingDeleteSlot)
                 return ConfirmDeleteText();
 
@@ -2517,50 +3346,55 @@ namespace MahjongGame
 
         private string CurrentProfileSubtitleText()
         {
+            if (passwordRecoveryMode)
+                return PasswordRecoveryPromptText();
+
             if (confirmingDeleteSlot)
                 return ProfileUiText("Введите пароль, чтобы удалить выбранный профиль.", "Enter the password to delete the selected profile.", "Secili profili silmek icin sifreyi gir.", "Gib das Passwort ein, um das gewahlte Profil zu loschen.");
 
             if (loginMode && loginSlotsLoaded)
-                return ProfileUiText("Выберите профиль или создайте новый слот.", "Choose a profile or create a new slot.", "Bir profil sec veya yeni yuva olustur.", "Wahle ein Profil oder erstelle einen neuen Platz.");
+                return ProfileUiText("Выберите профиль или создайте новый слот.", "Choose a profile or create a new slot.", "Bir profil seç veya yeni yuva oluştur.", "Wahle ein Profil oder erstelle einen neuen Platz.");
 
             if (loginMode)
-                return ProfileUiText("Введите почту и пароль династии.", "Enter your dynasty email and password.", "Hanedan e-posta ve sifreni gir.", "Gib E-Mail und Passwort deiner Dynastie ein.");
+                return ProfileUiText("Введите почту и пароль.", "Enter your email and password.", "E-posta adresini ve şifreni gir.", "Gib deine E-Mail-Adresse und dein Passwort ein.");
 
             if (registerStep == RegisterStep.Account)
-                return ProfileUiText("Заполните данные для создания профиля.", "Fill in the details to create your profile.", "Profil olusturmak icin bilgileri doldur.", "Full die Daten aus, um dein Profil zu erstellen.");
+                return ProfileUiText("Заполните данные для создания профиля.", "Fill in the details to create your profile.", "Profil oluşturmak için bilgileri doldur.", "Full die Daten aus, um dein Profil zu erstellen.");
 
             if (registerStep == RegisterStep.Gender)
                 return ProfileUiText("Выберите пол профиля.", "Choose the profile gender.", "Profil cinsiyetini sec.", "Wahle das Geschlecht des Profils.");
 
             if (registerStep == RegisterStep.Details)
-                return ProfileUiText("Выберите аватар, никнейм и возраст профиля.", "Choose the profile avatar, nickname, and age.", "Profil avatari, takma adi ve yasi sec.", "Wahle Avatar, Nickname und Alter des Profils.");
+                return ProfileUiText("Выберите аватар, никнейм и возраст профиля.", "Choose the profile avatar, nickname, and age.", "Profil avatarını, takma adını ve yaşını seç.", "Wahle Avatar, Nickname und Alter des Profils.");
 
             return ProfileSubtitleText();
         }
 
-        private string ProfileTitleText() => ProfileUiText("Создать профиль", "Create Profile", "Profil Olustur", "Profil erstellen");
+        private string ProfileTitleText() => ProfileUiText("Создать профиль", "Create Profile", "Profil Oluştur", "Profil erstellen");
         private string ProfileSubtitleText() => ProfileUiText("Выберите аватар и заполните данные профиля.", "Choose your avatar and fill in the profile details.", "Avatarini sec ve profil bilgilerini doldur.", "Wahle deinen Avatar und fulle die Profildaten aus.");
         private string AvatarText() => ProfileUiText("Аватар", "Avatar", "Avatar");
-        private string RegisterText() => ProfileUiText("Регистрация", "Register", "Kayit", "Registrieren");
-        private string LoginText() => ProfileUiText("Войти", "Login", "Giris", "Anmelden");
-        private string ForgotPasswordText() => ProfileUiText("Восстановить пароль", "Recover Password", "Sifreyi Kurtar", "Passwort wiederherstellen");
+        private string RegisterText() => ProfileUiText("Регистрация", "Register", "Kayıt", "Registrieren");
+        private string LoginText() => ProfileUiText("Войти", "Login", "Giriş", "Anmelden");
+        private string ForgotPasswordText() => ProfileUiText("Восстановить пароль", "Recover Password", "Şifreyi Kurtar", "Passwort wiederherstellen");
+        private string SendRecoveryRequestText() => ProfileUiText("Отправить письмо", "Send Email", "E-posta Gonder", "E-Mail senden");
+        private string PasswordRecoveryPromptText() => ProfileUiText("Введите почту аккаунта, на которую отправить восстановление пароля.", "Enter the account email that should receive the password recovery message.", "Şifre kurtarma iletisinin gonderilecegi hesap e-postasini gir.", "Gib die Konto-E-Mail fur die Passwort-Wiederherstellung ein.");
         private string DynastyNameText() => ProfileUiText("Название династии", "Dynasty Name", "Hanedan Adi", "Dynastie-Name");
         private string NicknameText() => ProfileUiText("Никнейм", "Nickname", "Takma ad");
         private string EmailText() => ProfileUiText("Почта", "Email", "E-posta");
-        private string AccountIdentifierText() => ProfileUiText("Ханедан / почта", "Dynasty / Email", "Hanedan / E-posta", "Dynastie / E-Mail");
-        private string CurrentAccountIdentifierText() => loginMode ? AccountIdentifierText() : EmailText();
-        private string PasswordText() => ProfileUiText("Пароль", "Password", "Sifre", "Passwort");
-        private string AgeInputText() => ProfileUiText("Возраст", "Age", "Yas", "Alter");
+        private string AccountIdentifierText() => ProfileUiText("Почта", "Email", "E-posta", "E-Mail");
+        private string CurrentAccountIdentifierText() => passwordRecoveryMode ? EmailText() : loginMode ? AccountIdentifierText() : EmailText();
+        private string PasswordText() => ProfileUiText("Пароль", "Password", "Şifre", "Passwort");
+        private string AgeInputText() => ProfileUiText("Возраст", "Age", "Yaş", "Alter");
         private string GenderText() => ProfileUiText("Пол", "Gender", "Cinsiyet", "Geschlecht");
         private string MaleText() => ProfileUiText("Мужчина", "Male", "Erkek", "Mann");
-        private string FemaleText() => ProfileUiText("Женщина", "Female", "Kadin", "Frau");
+        private string FemaleText() => ProfileUiText("Женщина", "Female", "Kadın", "Frau");
         private string OtherText() => ProfileUiText("Другое", "Other", "Diger", "Andere");
-        private string RememberProfileText() => ProfileUiText("Запомнить профиль", "Remember Profile", "Profili Hatirla", "Profil merken");
+        private string RememberProfileText() => ProfileUiText("Запомнить профиль", "Remember Profile", "Profili Hatırla", "Profil merken");
         private string ProfileSlotText() => ProfileUiText("Слот профиля", "Profile Slot", "Profil Yuvasi", "Profilplatz");
         private string AutoIdText() => ProfileUiText("ID будет назначен автоматически", "ID will be assigned automatically", "ID otomatik atanacak", "ID wird automatisch vergeben");
         private string BackText() => ProfileUiText("Назад", "Back", "Geri", "Zuruck");
         private string CancelText() => ProfileUiText("Отмена", "Cancel", "Iptal", "Abbrechen");
-        private string ContinueText() => ProfileUiText("Далее", "Next", "Ileri", "Weiter");
+        private string ContinueText() => ProfileUiText("Далее", "Next", "İleri", "Weiter");
         private string DeleteProfileText() => ProfileUiText("Удалить профиль", "Delete Profile", "Profili Sil", "Profil loschen");
         private string ConfirmDeleteText() => ProfileUiText("Подтвердите удаление", "Confirm Delete", "Silmeyi Onayla", "Loschen bestatigen");
         private string DynastyAccountText() => ProfileUiText("Аккаунт династии", "Dynasty Account", "Hanedan Hesabi", "Dynastie-Konto");
@@ -2573,6 +3407,10 @@ namespace MahjongGame
         private string FreeSlotText() => ProfileUiText("Свободный слот", "Free Slot", "Bos Yuva", "Freier Platz");
         private string ProfileLabelText() => ProfileUiText("Профиль", "Profile", "Profil");
         private string ProfileDeletedText() => ProfileUiText("Профиль удален.", "Profile deleted.", "Profil silindi.");
+        private string GoogleEmailVerifiedText() => ProfileUiText("Почта подтверждена Google. Создайте династию и профиль.", "Email verified by Google. Create your dynasty and profile.", "E-posta Google tarafından doğrulandı. Hanedanını ve profilini oluştur.", "E-Mail von Google bestätigt. Erstelle Dynastie und Profil.");
+        private string GoogleSlotSelectionText() => ProfileUiText("Google-почта подтверждена. Выберите встроенный слот профиля.", "Google email verified. Choose one of the profile slots.", "Google e-postasi dogrulandi. Profil yuvalarindan birini sec.", "Google-E-Mail bestatigt. Wahle einen Profilplatz.");
+        private string GoogleSignOutText() => ProfileUiText("Сменить Google-почту", "Change Google Email", "Google E-postasini Degistir", "Google-E-Mail wechseln");
+        private string GoogleSignedOutText() => ProfileUiText("Google-почта отключена. Можно выбрать другой аккаунт.", "Google email disconnected. You can choose another account.", "Google e-postasi baglantisi kesildi. Baska bir hesap secebilirsin.", "Google-E-Mail getrennt. Du kannst ein anderes Konto wahlen.");
         private string CreateProfileInSlotText() => ProfileUiText("Создайте профиль в свободном слоте.", "Create a profile in this free slot.", "Bos yuvada profil olustur.");
         private string NoFreeProfileSlotsText() => ProfileUiText("Все слоты профилей заняты.", "All profile slots are occupied.", "Tum profil yuvalari dolu.", "Alle Profilplaetze sind belegt.");
         private string SlotOccupiedText() => ProfileUiText("Этот слот уже занят.", "This slot is already occupied.", "Bu yuva zaten dolu.");
@@ -2582,14 +3420,14 @@ namespace MahjongGame
         private string ProfileDeleteLockedText() => ProfileUiText("Профиль можно удалить через 24 часа после создания.", "Profile can be deleted 24 hours after creation.", "Profil olusturulduktan 24 saat sonra silinebilir.");
         private string ProfileDeleteLockedShortText() => ProfileUiText("Удаление через 24ч", "Delete after 24h", "24 saat sonra silinebilir");
         private string ChooseMaleOrFemaleText() => ProfileUiText("Выберите мужской или женский пол.", "Choose male or female.", "Erkek veya kadin sec.");
-        private string LoginFailedText() => ProfileUiText("Вход не выполнен. Попробуйте еще раз.", "Login failed. Please try again.", "Giris basarisiz. Tekrar dene.");
+        private string LoginFailedText() => ProfileUiText("Вход не выполнен. Попробуйте еще раз.", "Login failed. Please try again.", "Giriş basarisiz. Tekrar dene.");
         private string InvalidCredentialsText() => ProfileUiText("Неверный ханедан, email или пароль. Введите пароль заново.", "Invalid dynasty, email, or password. Enter the password again.", "Hanedan, e-posta veya sifre hatali. Sifreyi tekrar gir.", "Dynastie, E-Mail oder Passwort ist falsch.");
         private string PasswordRecoverySentText() => ProfileUiText("Письмо для восстановления отправлено.", "Recovery email sent.", "Kurtarma e-postasi gonderildi.");
         private string PasswordRecoveryFailedText() => ProfileUiText("Не удалось отправить письмо восстановления.", "Could not send recovery email.", "Kurtarma e-postasi gonderilemedi.");
-        private string PasswordRecoveryNotConfiguredText() => ProfileUiText("Восстановление пароля пока не настроено на сервере.", "Password recovery is not configured on the server yet.", "Sifre kurtarma henuz sunucuda ayarlanmadi.");
+        private string PasswordRecoveryNotConfiguredText() => ProfileUiText("Восстановление пароля пока не настроено на сервере.", "Password recovery is not configured on the server yet.", "Şifre kurtarma henuz sunucuda ayarlanmadi.");
         private string DeleteFailedText() => ProfileUiText("Удаление не выполнено. Попробуйте еще раз.", "Delete failed. Please try again.", "Silme basarisiz. Tekrar dene.");
-        private string AccountNotFoundText() => ProfileUiText("Аккаунт не найден. Откройте регистрацию, чтобы создать профиль.", "Account not found. Open Register to create a new profile.", "Hesap bulunamadi. Profil olusturmak icin Kayit ac.");
-        private string RegistrationExpiredText() => ProfileUiText("Сессия регистрации истекла. Нажмите Регистрация еще раз.", "Registration session expired. Please press Register again.", "Kayit oturumu doldu. Lutfen Kayit'a tekrar bas.");
+        private string AccountNotFoundText() => ProfileUiText("Аккаунт не найден. Откройте регистрацию, чтобы создать профиль.", "Account not found. Open Register to create a new profile.", "Hesap bulunamadi. Profil olusturmak icin Kayıt ac.");
+        private string RegistrationExpiredText() => ProfileUiText("Сессия регистрации истекла. Нажмите Регистрация еще раз.", "Registration session expired. Please press Register again.", "Kayıt oturumu doldu. Lutfen Kayit'a tekrar bas.");
         private string ServerErrorText() => ProfileUiText("Ошибка сервера.", "Server error.", "Sunucu hatasi.");
         private string EnterDynastyNameText() => ProfileUiText("Введите название династии.", "Enter Dynasty Name.", "Hanedan adini gir.");
         private string DynastyNameTooShortText() => ProfileUiText("Название династии слишком короткое.", "Dynasty Name is too short.", "Hanedan adi cok kisa.");
@@ -2599,10 +3437,13 @@ namespace MahjongGame
         private string NameLatinOnlyText() => ProfileUiText("Никнейм должен быть латиницей.", "Nickname must use Latin letters only.", "Takma ad sadece Latin harfleri olmali.");
         private string EnterEmailText() => ProfileUiText("Введите почту.", "Enter email.", "E-posta gir.");
         private string EmailInvalidText() => ProfileUiText("Почта введена неверно.", "Email is invalid.", "E-posta gecersiz.");
-        private string EnterAccountIdentifierText() => ProfileUiText("Введите ханедан или почту.", "Enter dynasty or email.", "Hanedan veya e-posta gir.", "Dynastie oder E-Mail eingeben.");
+        private string EnterAccountIdentifierText() => ProfileUiText("Введите почту.", "Enter your email.", "E-posta adresini gir.", "Gib deine E-Mail-Adresse ein.");
         private string AccountIdentifierInvalidText() => ProfileUiText("Ханедан или почта введены неверно.", "Dynasty or email is invalid.", "Hanedan veya e-posta gecersiz.", "Dynastie oder E-Mail ist ungueltig.");
-        private string PasswordShortText() => ProfileUiText("Пароль должен быть минимум 6 символов.", "Password must be at least 6 characters.", "Sifre en az 6 karakter olmali.");
-        private string AgeInvalidText() => ProfileUiText("Возраст введен неверно.", "Age is invalid.", "Yas gecersiz.");
+        private string PasswordShortText() => loginMode
+            ? ProfileUiText("Пароль должен быть минимум 6 символов.", "Password must be at least 6 characters.", "Şifre en az 6 karakter olmalı.", "Das Passwort muss mindestens 6 Zeichen enthalten.")
+            : RegistrationPasswordLengthText();
+        private string RegistrationPasswordLengthText() => ProfileUiText("Пароль должен содержать от 8 до 64 символов.", "Password must contain 8 to 64 characters.", "Şifre 8 ile 64 karakter arasında olmalı.", "Das Passwort muss 8 bis 64 Zeichen enthalten.");
+        private string AgeInvalidText() => ProfileUiText("Возраст введен неверно.", "Age is invalid.", "Yaş gecersiz.");
 
         private string LevelText(string value)
         {
@@ -2645,8 +3486,10 @@ namespace MahjongGame
                 ? GameLocalization.Text("profile.setup.login")
                 : registerStep == RegisterStep.Details
                     ? GameLocalization.Text("profile.setup.register")
-                    : ProfileUiText("Далее", "Next", "Ileri"));
-            SetButtonLabel(loginButton, confirmingDeleteSlot
+                    : ProfileUiText("Далее", "Next", "İleri"));
+            SetButtonLabel(loginButton, passwordRecoveryMode
+                ? SendRecoveryRequestText()
+                : confirmingDeleteSlot
                 ? ProfileUiText("Удалить профиль", "Delete Profile", "Profili Sil")
                 : loginMode && loginSlotsLoaded
                     ? IsSelectedLoginSlotInUseByOtherDevice() ? ProfileUiText("Занят", "Busy", "Mesgul")
@@ -2655,7 +3498,9 @@ namespace MahjongGame
                 : GameLocalization.Text("profile.setup.login"));
             SetButtonLabel(deleteSlotButton, ProfileUiText("Удалить профиль", "Delete Profile", "Profili Sil"));
             SetButtonLabel(forgotPasswordButton, ForgotPasswordText());
-            SetButtonLabel(backButton, confirmingDeleteSlot ? ProfileUiText("Отмена", "Cancel", "Iptal") : GameLocalization.Text("mahjong.back"));
+            SetButtonLabel(backButton, IsGoogleSlotPicker
+                ? GoogleSignOutText()
+                : confirmingDeleteSlot ? ProfileUiText("Отмена", "Cancel", "Iptal") : GameLocalization.Text("mahjong.back"));
         }
 
         private bool TryRefreshLocalizedTabButtons()
@@ -2684,7 +3529,9 @@ namespace MahjongGame
                     ? RegisterText()
                     : ContinueText());
 
-            SetButtonLabel(loginButton, confirmingDeleteSlot
+            SetButtonLabel(loginButton, passwordRecoveryMode
+                ? SendRecoveryRequestText()
+                : confirmingDeleteSlot
                 ? DeleteProfileText()
                 : loginMode && loginSlotsLoaded
                     ? IsSelectedLoginSlotInUseByOtherDevice() ? BusyText()
@@ -2694,7 +3541,9 @@ namespace MahjongGame
 
             SetButtonLabel(deleteSlotButton, DeleteProfileText());
             SetButtonLabel(forgotPasswordButton, ForgotPasswordText());
-            SetButtonLabel(backButton, confirmingDeleteSlot ? CancelText() : BackText());
+            SetButtonLabel(backButton, IsGoogleSlotPicker
+                ? GoogleSignOutText()
+                : confirmingDeleteSlot ? CancelText() : BackText());
             return true;
         }
 
@@ -2702,6 +3551,8 @@ namespace MahjongGame
         {
             return loginSlotsLoaded && (loginMode || creatingSlotForExistingAccount);
         }
+
+        private bool IsGoogleSlotPicker => HasGoogleAuthFlow && loginMode && loginSlotsLoaded;
 
         private void ApplyTabButton(Button button, bool active)
         {
@@ -2726,13 +3577,55 @@ namespace MahjongGame
             if (image == null)
                 return;
 
-            image.color = selectedGender == gender
-                ? new Color(0.22f, 0.52f, 0.86f, 1f)
-                : new Color(0.13f, 0.16f, 0.22f, 1f);
+            bool selected = selectedGender == gender;
+            image.color = selected ? new Color(.48f, .79f, 1f) : Color.white;
+            TMP_Text label = button.GetComponentInChildren<TMP_Text>(true);
+            if (label != null)
+                label.color = selected ? new Color(.60f, .94f, 1f) : Color.white;
         }
 
+        private RectTransform passwordHintPlaque;
+        private Coroutine passwordHintRoutine;
+        private void ShowPasswordHint(string message)
+        {
+            if(passwordHintRoutine!=null)StopCoroutine(passwordHintRoutine);
+            if(passwordHintPlaque==null)
+            {
+                Canvas canvas=windowRect!=null?windowRect.GetComponentInParent<Canvas>():null;
+                RectTransform parent=canvas!=null?canvas.rootCanvas.transform as RectTransform:windowRect;
+                if(parent==null)return;
+                var surface=new GameObject("PasswordHintPlaque",typeof(RectTransform),typeof(UnityEngine.UI.Image),typeof(CanvasGroup)).GetComponent<UnityEngine.UI.Image>();
+                passwordHintPlaque=surface.rectTransform;passwordHintPlaque.SetParent(parent,false);
+                passwordHintPlaque.anchorMin=new Vector2(.20f,.40f);passwordHintPlaque.anchorMax=new Vector2(.80f,.60f);passwordHintPlaque.offsetMin=passwordHintPlaque.offsetMax=Vector2.zero;
+                DLWAccountMenuStyle.Surface(surface,"row-shell");surface.raycastTarget=false;
+                var layer=surface.gameObject.AddComponent<Canvas>();layer.overrideSorting=true;layer.sortingOrder=32760;
+                var text=new GameObject("Message",typeof(RectTransform),typeof(TextMeshProUGUI)).GetComponent<TextMeshProUGUI>();text.transform.SetParent(passwordHintPlaque,false);
+                var rect=text.rectTransform;rect.anchorMin=Vector2.zero;rect.anchorMax=Vector2.one;rect.offsetMin=new Vector2(30,16);rect.offsetMax=new Vector2(-30,-16);
+                DLWAccountMenuStyle.Text(text,38);text.fontSizeMin=30;text.fontSizeMax=38;text.enableAutoSizing=true;text.alignment=TextAlignmentOptions.Center;text.textWrappingMode=TextWrappingModes.Normal;text.raycastTarget=false;text.richText=false;
+            }
+            passwordHintPlaque.GetComponentInChildren<TMP_Text>(true).text=message;
+            passwordHintPlaque.gameObject.SetActive(true);passwordHintPlaque.SetAsLastSibling();
+            passwordHintRoutine=StartCoroutine(AnimatePasswordHint());
+        }
+        private System.Collections.IEnumerator AnimatePasswordHint()
+        {
+            var group=passwordHintPlaque.GetComponent<CanvasGroup>();group.interactable=false;group.blocksRaycasts=false;
+            for(float time=0;time<3.2f;time+=Time.unscaledDeltaTime)
+            {
+                group.alpha=time<.2f?Mathf.SmoothStep(0,1,time/.2f):time>2.8f?1-Mathf.SmoothStep(0,1,(time-2.8f)/.4f):1;
+                yield return null;
+            }
+            group.alpha=0;passwordHintPlaque.gameObject.SetActive(false);passwordHintRoutine=null;
+        }
         private void SetError(string message)
         {
+            bool serverPasswordLength=!string.IsNullOrEmpty(message)&&message.IndexOf("Password must contain 8 to 64 characters",StringComparison.OrdinalIgnoreCase)>=0;
+            if(serverPasswordLength)message=RegistrationPasswordLengthText();
+            if(!string.IsNullOrEmpty(message)&&(message==PasswordShortText()||serverPasswordLength))
+            {
+                if(errorText!=null){errorText.text=string.Empty;errorText.gameObject.SetActive(false);}
+                ShowPasswordHint(message);return;
+            }
             if (errorText == null)
                 return;
 
@@ -2896,7 +3789,7 @@ namespace MahjongGame
             if (database != null)
                 return database;
 
-            GameObject prefab = Resources.Load<GameObject>("BattleCharacters/BattleCharasterDatabase");
+            GameObject prefab = global::DownloadedResources.Load<GameObject>("BattleCharacters/BattleCharasterDatabase");
             if (prefab == null)
                 return null;
 
@@ -2947,6 +3840,37 @@ namespace MahjongGame
             return (value >= 'A' && value <= 'Z') || (value >= 'a' && value <= 'z');
         }
 
+        private static void ApplyTabletWindow(Image image)
+        {
+            if (image == null) return;
+            DLWAnimatedMainMenuRuntime.ApplyEntryTablet(image, (RectTransform)image.transform.parent, 0);
+            if (image.color.a == 0f)
+            {
+                Transform glass = image.transform.Find("GlassSurface");
+                if (glass != null) glass.gameObject.SetActive(false);
+            }
+        }
+
+        private void ApplyTabletControls()
+        {
+            foreach (Button button in new[] { dynastyTabButton, profileTabButton, continueButton,
+                loginButton, forgotPasswordButton, deleteSlotButton, backButton, termsButton,
+                maleButton, femaleButton, otherButton, previousAvatarButton, nextAvatarButton })
+            {
+                if (button != null)
+                    DLWPhoneHudStyle.StationButton(button);
+            }
+
+            RefreshGenderButtons();
+
+            foreach (TMP_InputField field in new[] { dynastyInput, nameInput, emailInput, passwordInput, ageInput })
+            {
+                if (field == null || field.targetGraphic is not Image image) continue;
+                image.color = new Color(.57f, .70f, .82f, 1f);
+                DLWPhoneHudStyle.ApplyGlass(image, true);
+            }
+        }
+
         private void ApplyResponsiveLayout()
         {
             ConfigureAccountIdentifierInput();
@@ -2969,6 +3893,13 @@ namespace MahjongGame
             if (root == null || windowRect == null || leftPaneRect == null || rightPaneRect == null)
                 return;
 
+            ApplyTabletWindow(windowRect.GetComponent<Image>());
+            ApplyTabletControls();
+            foreach (TMP_Text label in windowRect.GetComponentsInChildren<TMP_Text>(true))
+                LocalizedTextStyle.Apply(label);
+            foreach (Text label in windowRect.GetComponentsInChildren<Text>(true))
+                LocalizedTextStyle.Apply(label);
+
             float rootWidth = Mathf.Max(1f, root.rect.width);
             float rootHeight = Mathf.Max(1f, root.rect.height);
             LayoutTuningSettings layout = layoutTuning ?? new LayoutTuningSettings();
@@ -2976,8 +3907,8 @@ namespace MahjongGame
             bool mobileLandscape = rootWidth >= rootHeight * 1.12f;
             bool compactLandscape = mobileLandscape && rootHeight < 620f;
 
-            float windowWidth = rootWidth * ProfileWindowFullscreenOverscanX;
-            float windowHeight = rootHeight * ProfileWindowFullscreenOverscanY;
+            float windowWidth = Mathf.Max(1f, rootWidth - 48f);
+            float windowHeight = Mathf.Max(1f, rootHeight - 40f);
             float screenOffsetX = (windowWidth - rootWidth) * 0.5f;
             float screenOffsetY = (windowHeight - rootHeight) * 0.5f;
             if (generatedRoot != null)
@@ -2999,44 +3930,18 @@ namespace MahjongGame
             contentRect.y += screenOffsetY;
             float headerPaddingX = Mathf.Clamp(contentRect.width * 0.018f, 10f, 22f);
             float bodyPaddingX = Mathf.Clamp(contentRect.width * (mobileLandscape ? 0.012f : 0.02f), mobileLandscape ? 8f : 14f, mobileLandscape ? 18f : 28f);
-            float languageButtonWidth = Mathf.Clamp(contentRect.width * 0.04f, mobileLandscape ? 56f : 40f, mobileLandscape ? 76f : 48f);
-            float languageButtonGap = Mathf.Clamp(layout.languageButtonGap, 4f, 8f);
-            float languageButtonHeight = Mathf.Clamp(languageButtonWidth * 0.72f, mobileLandscape ? 40f : 28f, mobileLandscape ? 54f : 34f);
-            float languageRowWidth = languageButtonWidth * 4f + languageButtonGap * 3f;
             float headerTop = contentRect.y + contentRect.height;
-            float languageOffsetX = mobileLandscape
-                ? Mathf.Max(languageRowWidth * 0.06f, contentRect.width * 0.012f)
-                : Mathf.Max(languageRowWidth * 0.16f, contentRect.width * 0.026f);
-            float languageOffsetY = mobileLandscape
-                ? Mathf.Max(4f, contentRect.height * 0.018f)
-                : Mathf.Max(6f, contentRect.height * 0.04f);
-            float languageX = contentRect.x + contentRect.width - languageRowWidth - headerPaddingX - languageOffsetX;
-            float languageY = headerTop - languageButtonHeight - 6f - languageOffsetY;
-            bool showLanguageButtons = (loginMode && !loginSlotsLoaded && !loadingRememberedAccountSlots) || (!loginMode && registerStep == RegisterStep.Account);
-            SetObjectActive(russianLanguageButton != null ? russianLanguageButton.gameObject : null, showLanguageButtons);
-            SetObjectActive(englishLanguageButton != null ? englishLanguageButton.gameObject : null, showLanguageButtons);
-            SetObjectActive(turkishLanguageButton != null ? turkishLanguageButton.gameObject : null, showLanguageButtons);
-            SetObjectActive(germanLanguageButton != null ? germanLanguageButton.gameObject : null, showLanguageButtons);
-            SetRect(russianLanguageButton != null ? russianLanguageButton.transform as RectTransform : null, languageX, languageY, languageButtonWidth, languageButtonHeight);
-            SetRect(englishLanguageButton != null ? englishLanguageButton.transform as RectTransform : null, languageX + languageButtonWidth + languageButtonGap, languageY, languageButtonWidth, languageButtonHeight);
-            SetRect(turkishLanguageButton != null ? turkishLanguageButton.transform as RectTransform : null, languageX + (languageButtonWidth + languageButtonGap) * 2f, languageY, languageButtonWidth, languageButtonHeight);
-            SetRect(germanLanguageButton != null ? germanLanguageButton.transform as RectTransform : null, languageX + (languageButtonWidth + languageButtonGap) * 3f, languageY, languageButtonWidth, languageButtonHeight);
-            bool accountEntryLayout = (loginMode && !loginSlotsLoaded && !loadingRememberedAccountSlots) || (!loginMode && registerStep == RegisterStep.Account);
-            float accountTabGap = Mathf.Clamp(contentRect.width * 0.01f, 8f, 16f);
-            float accountTabHeight = Mathf.Clamp(languageButtonHeight * 1.2f, mobileLandscape ? 56f : 34f, mobileLandscape ? 76f : 46f);
-            float accountTabWidth = Mathf.Clamp(contentRect.width * 0.145f, mobileLandscape ? 130f : 90f, mobileLandscape ? 210f : 150f);
-            float accountTabsX = contentRect.x + headerPaddingX + Mathf.Clamp(contentRect.width * 0.02f, 12f, 28f);
-            float accountTabsY = languageY;
-            SetObjectActive(dynastyTabButton != null ? dynastyTabButton.gameObject : null, accountEntryLayout);
-            SetObjectActive(profileTabButton != null ? profileTabButton.gameObject : null, accountEntryLayout);
-            if (accountEntryLayout)
-            {
-                SetRect(dynastyTabButton != null ? dynastyTabButton.transform as RectTransform : null, accountTabsX, accountTabsY, accountTabWidth, accountTabHeight);
-                SetRect(profileTabButton != null ? profileTabButton.transform as RectTransform : null, accountTabsX + accountTabWidth + accountTabGap, accountTabsY, accountTabWidth, accountTabHeight);
-            }
+            bool accountEntryLayout = !HasGoogleAuthFlow &&
+                ((loginMode && !loginSlotsLoaded && !loadingRememberedAccountSlots) || (!loginMode && registerStep == RegisterStep.Account));
+            SetObjectActive(russianLanguageButton != null ? russianLanguageButton.gameObject : null, false);
+            SetObjectActive(englishLanguageButton != null ? englishLanguageButton.gameObject : null, false);
+            SetObjectActive(turkishLanguageButton != null ? turkishLanguageButton.gameObject : null, false);
+            SetObjectActive(germanLanguageButton != null ? germanLanguageButton.gameObject : null, false);
+            SetObjectActive(dynastyTabButton != null ? dynastyTabButton.gameObject : null, false);
+            SetObjectActive(profileTabButton != null ? profileTabButton.gameObject : null, false);
 
             float titleHeight = compactLandscape ? Mathf.Clamp(rootHeight * 0.075f, 34f, 46f) : layout.titleHeight;
-            float titleWidth = Mathf.Min(Mathf.Max(320f, contentRect.width - languageRowWidth - headerPaddingX * 4f), 720f);
+            float titleWidth = Mathf.Min(Mathf.Max(320f, contentRect.width - headerPaddingX * 4f), 720f);
             float titleX = contentRect.x + (contentRect.width - titleWidth) * 0.5f;
             float titleLift = compactLandscape ? 8f : mobileLandscape ? 28f : Mathf.Max(layout.titleHeight * 0.36f, contentRect.height * 0.02f);
             float titleY = headerTop - titleHeight - (compactLandscape ? 8f : 14f) + titleLift;
@@ -3099,6 +4004,115 @@ namespace MahjongGame
             if (!accountEntryLayout)
                 LayoutLeftPane(leftWidth, bodyHeight, mobileLandscape);
             LayoutRightPane(rightWidth, bodyHeight, mobileLandscape);
+            bool useProfileStepsV18 = ShouldUseProfileStepsV18();
+            if (useProfileStepsV18)
+            {
+                // The account adapter must restore its styles before the profile-step adapter takes ownership.
+                ApplyAuthFormsV04();
+                ApplyProfileStepsV18(true);
+            }
+            else
+            {
+                // Restore profile-step styles before another adapter (or the legacy layout) is presented.
+                ApplyProfileStepsV18(false);
+                ApplyAuthFormsV04();
+            }
+        }
+
+        private bool ShouldUseProfileStepsV18()
+        {
+            return !loginMode && !HasGoogleAuthFlow && !passwordRecoveryMode && !confirmingDeleteSlot &&
+                !loadingRememberedAccountSlots &&
+                (registerStep == RegisterStep.Gender || registerStep == RegisterStep.Details) &&
+                (creatingSlotForExistingAccount || !loginSlotsLoaded) &&
+                (authChoice == null || !authChoice.gameObject.activeSelf) &&
+                (languageChoice == null || !languageChoice.gameObject.activeSelf);
+        }
+
+        private void ApplyProfileStepsV18(bool enabled)
+        {
+            if (!Application.isPlaying || windowRect == null || leftPaneRect == null || rightPaneRect == null)
+                return;
+
+            if (profileStepsV18 == null && enabled)
+            {
+                profileStepsV18 = DLWProfileStepsV18.TryInstall(
+                    windowRect,
+                    windowBackgroundRect,
+                    leftPaneRect,
+                    rightPaneRect,
+                    windowRect.Find("Title") != null ? windowRect.Find("Title").GetComponent<TMP_Text>() : null,
+                    windowRect.Find("Subtitle") != null ? windowRect.Find("Subtitle").GetComponent<TMP_Text>() : null,
+                    registerStepText,
+                    nameInput,
+                    ageInput,
+                    nicknameInputLabel,
+                    ageInputLabel,
+                    idPreviewText,
+                    errorText,
+                    avatarPreview,
+                    avatarPreviewFrame,
+                    avatarIndexText,
+                    previousAvatarButton,
+                    nextAvatarButton,
+                    maleButton,
+                    femaleButton,
+                    backButton,
+                    continueButton);
+            }
+
+            if (profileStepsV18 == null)
+                return;
+
+            bool details = registerStep == RegisterStep.Details;
+            profileStepsV18.Present(
+                enabled,
+                details,
+                selectedGender == PlayerGender.Male,
+                selectedGender == PlayerGender.Female,
+                details
+                    ? ProfileUiText("Соберите профиль", "Build Your Profile", "Profilinizi Oluşturun", "Profil zusammenstellen")
+                    : ProfileUiText("Пол владельца аккаунта", "Account holder’s gender", "Hesap sahibinin cinsiyeti", "Geschlecht des Kontoinhabers"),
+                details
+                    ? string.Empty
+                    : string.Empty,
+                ProfileUiText("Пол владельца аккаунта", "Account holder’s gender", "Hesap sahibinin cinsiyeti", "Geschlecht des Kontoinhabers"),
+                ProfileUiText("Выбрано", "Selected", "Seçildi", "Ausgewählt"));
+        }
+
+        private void ApplyAuthFormsV04()
+        {
+            if (!Application.isPlaying || windowRect == null || rightPaneRect == null)
+                return;
+
+            bool ordinaryAccountStep = registerStep == RegisterStep.Account &&
+                !HasGoogleAuthFlow && !passwordRecoveryMode && !loginSlotsLoaded &&
+                !loadingRememberedAccountSlots && !confirmingDeleteSlot && !creatingSlotForExistingAccount &&
+                (authChoice == null || !authChoice.gameObject.activeSelf) &&
+                (languageChoice == null || !languageChoice.gameObject.activeSelf);
+
+            if (authFormsV04 == null && ordinaryAccountStep)
+            {
+                authFormsV04 = DLWAuthFormsV04.TryInstall(
+                    windowRect,
+                    rightPaneRect,
+                    windowRect.Find("Title") != null ? windowRect.Find("Title").GetComponent<TMP_Text>() : null,
+                    windowRect.Find("Subtitle") != null ? windowRect.Find("Subtitle").GetComponent<TMP_Text>() : null,
+                    emailInput,
+                    passwordInput,
+                    emailInputLabel,
+                    passwordInputLabel,
+                    rememberToggle,
+                    termsToggle,
+                    termsButton,
+                    forgotPasswordButton,
+                    backButton,
+                    continueButton,
+                    loginButton,
+                    errorText);
+            }
+            if (authFormsV04 != null)
+                authFormsV04.Present(ordinaryAccountStep, loginMode);
         }
 
         private void ApplyReadableTextSizes(bool mobileLandscape)
@@ -3324,9 +4338,15 @@ namespace MahjongGame
             float y = height - topInset - tabHeight;
             float fieldX = controlX;
             float fieldAreaWidth = controlWidth;
-            bool showAccountModeTabs = !creatingSlotForExistingAccount && !loginSlotsLoaded && registerStep == RegisterStep.Account;
-            if (!showAccountModeTabs)
-                y = height - topInset - stepLabelHeight - (mobileLandscape ? 18f : 8f);
+            if (!loginMode && registerStep == RegisterStep.Account && mobileLandscape)
+            {
+                fieldAreaWidth = Mathf.Min(fieldWidth, controlWidth * 1.18f);
+                fieldX = x + (fieldWidth - fieldAreaWidth) * 0.5f;
+                primaryHeight = Mathf.Min(primaryHeight * 1.16f, height * .16f);
+                errorY = bottomY + primaryHeight + 18f;
+                contentBottomLimit = errorY + (hasError ? errorHeight + 10f : 24f);
+            }
+            y = height - topInset - stepLabelHeight - (mobileLandscape ? 18f : 8f);
 
             bool showLoginSlotPicker = loginMode && loginSlotsLoaded;
             bool showAccountSlotOverview = HasAccountSlotOverview();
@@ -3336,14 +4356,14 @@ namespace MahjongGame
             bool showSlotFields = showLoginSlotPicker;
             bool showProfileFields = !loginMode && registerStep == RegisterStep.Details;
             bool showSlotPreview = loginMode && loginSlotsLoaded;
-            bool showRemember = (loginMode && !loginSlotsLoaded && !loadingRememberedAccountSlots) || (!loginMode && registerStep == RegisterStep.Account);
-            bool showForgotPassword = loginMode && !loginSlotsLoaded && !loadingRememberedAccountSlots && !confirmingDeleteSlot;
-            bool showDeleteButton = loginMode && loginSlotsLoaded && !confirmingDeleteSlot && IsSelectedLoginSlotOccupied() && !IsSelectedLoginSlotInUseByOtherDevice() && !IsSelectedLoginSlotDeletionLocked();
+            bool showRemember = !passwordRecoveryMode && !HasGoogleAuthFlow && ((loginMode && !loginSlotsLoaded && !loadingRememberedAccountSlots) || (!loginMode && registerStep == RegisterStep.Account));
+            bool showForgotPassword = !passwordRecoveryMode && loginMode && !loginSlotsLoaded && !loadingRememberedAccountSlots && !confirmingDeleteSlot;
+            bool showDeleteButton = !HasGoogleAuthFlow && loginMode && loginSlotsLoaded && !confirmingDeleteSlot && IsSelectedLoginSlotOccupied() && !IsSelectedLoginSlotInUseByOtherDevice() && !IsSelectedLoginSlotDeletionLocked();
             bool showDeletePassword = loginMode && loginSlotsLoaded && confirmingDeleteSlot;
             bool genderAvatarSelected = selectedGender == PlayerGender.Male || selectedGender == PlayerGender.Female;
             bool showAvatar = showProfileFields || showSlotPreview || (showGenderFields && genderAvatarSelected);
             bool showAvatarPicker = showProfileFields || (showGenderFields && genderAvatarSelected);
-            bool showBack = loginSlotsLoaded || (!loginMode && registerStep != RegisterStep.Account) || creatingSlotForExistingAccount;
+            bool showBack = authChoice != null || passwordRecoveryMode || HasGoogleAuthFlow || loginSlotsLoaded || (!loginMode && registerStep != RegisterStep.Account) || creatingSlotForExistingAccount;
             bool showAccountRegistrationFields = !loginMode && registerStep == RegisterStep.Account;
             bool showExistingSlotDetails = creatingSlotForExistingAccount && registerStep == RegisterStep.Details;
             bool compactProfileDetails = mobileLandscape && height < 440f && !loginMode && registerStep == RegisterStep.Details;
@@ -3374,18 +4394,19 @@ namespace MahjongGame
             SetObjectActive(slotProfileLevelText != null ? slotProfileLevelText.gameObject : null, showSlotPreview);
             SetObjectActive(slotProfileAgeText != null ? slotProfileAgeText.gameObject : null, showSlotPreview);
 
-            SetObjectActive(dynastyInput != null ? dynastyInput.gameObject : null, !loginMode && registerStep == RegisterStep.Account);
+            SetObjectActive(dynastyInput != null ? dynastyInput.gameObject : null, HasGoogleAuthFlow && !loginMode && registerStep == RegisterStep.Account);
             SetObjectActive(emailInput != null ? emailInput.gameObject : null, showAccountFields);
-            SetObjectActive(passwordInput != null ? passwordInput.gameObject : null, showAccountFields || showDeletePassword);
+            bool showGoogleVerifiedAccount = HasGoogleAuthFlow && !creatingSlotForExistingAccount && !loginMode && registerStep == RegisterStep.Account;
+            SetObjectActive(passwordInput != null ? passwordInput.gameObject : null, (showAccountFields && !showGoogleVerifiedAccount && !passwordRecoveryMode) || showDeletePassword);
             bool showAccountInputLabels = showAccountRegistrationFields || showLoginAccountFields;
-            SetObjectActive(dynastyInputLabel != null ? dynastyInputLabel.gameObject : null, showAccountRegistrationFields);
+            SetObjectActive(dynastyInputLabel != null ? dynastyInputLabel.gameObject : null, HasGoogleAuthFlow && showAccountRegistrationFields);
             SetObjectActive(emailInputLabel != null ? emailInputLabel.gameObject : null, showAccountInputLabels);
-            SetObjectActive(passwordInputLabel != null ? passwordInputLabel.gameObject : null, showAccountInputLabels);
+            SetObjectActive(passwordInputLabel != null ? passwordInputLabel.gameObject : null, showAccountInputLabels && !showGoogleVerifiedAccount && !passwordRecoveryMode);
             SetObjectActive(nicknameInputLabel != null ? nicknameInputLabel.gameObject : null, showProfileFields);
             SetObjectActive(ageInputLabel != null ? ageInputLabel.gameObject : null, showProfileFields);
             SetObjectActive(rememberToggle != null ? rememberToggle.gameObject : null, showRemember);
-            SetObjectActive(termsToggle != null ? termsToggle.gameObject : null, showAccountFields);
-            SetObjectActive(termsButton != null ? termsButton.gameObject : null, showAccountFields);
+            SetObjectActive(termsToggle != null ? termsToggle.gameObject : null, showAccountFields && !passwordRecoveryMode);
+            SetObjectActive(termsButton != null ? termsButton.gameObject : null, showAccountFields && !passwordRecoveryMode);
             SetObjectActive(continueButton != null ? continueButton.gameObject : null, !loginMode);
             SetObjectActive(loginButton != null ? loginButton.gameObject : null, loginMode);
             SetObjectActive(forgotPasswordButton != null ? forgotPasswordButton.gameObject : null, showForgotPassword);
@@ -3412,14 +4433,27 @@ namespace MahjongGame
                 float legalHeight = mobileLandscape ? 58f : 44f;
                 float legalGap = mobileLandscape ? 10f : 6f;
                 float accountFooterHeight = rememberHeight + legalGap + legalHeight;
-                LayoutAccountLoginFields(
-                    fieldX,
-                    y,
-                    fieldAreaWidth,
-                    contentBottomLimit + Mathf.Max(primaryHeight, accountFooterHeight) + mediumGap,
-                    fieldHeight,
-                    mediumGap,
-                    mobileLandscape);
+                if (passwordRecoveryMode)
+                {
+                    LayoutPasswordRecoveryEmail(
+                        fieldX,
+                        y,
+                        fieldAreaWidth,
+                        contentBottomLimit + primaryHeight + mediumGap,
+                        fieldHeight,
+                        mobileLandscape);
+                }
+                else
+                {
+                    LayoutAccountLoginFields(
+                        fieldX,
+                        y,
+                        fieldAreaWidth,
+                        contentBottomLimit + Mathf.Max(primaryHeight, accountFooterHeight) + mediumGap,
+                        fieldHeight,
+                        mediumGap,
+                        mobileLandscape);
+                }
                 float forgotWidth = Mathf.Min(Mathf.Max(mobileLandscape ? 300f : 180f, fieldAreaWidth * (mobileLandscape ? 0.32f : 0.42f)), mobileLandscape ? 420f : 260f);
                 float entryEdgePadding = Mathf.Clamp(width * (mobileLandscape ? 0.026f : 0.032f), mobileLandscape ? 22f : 14f, mobileLandscape ? 38f : 24f);
                 float forgotX = entryEdgePadding;
@@ -3427,8 +4461,11 @@ namespace MahjongGame
                 SetRect(forgotPasswordButton != null ? forgotPasswordButton.transform as RectTransform : null, forgotX, bottomY, forgotWidth, forgotHeight);
                 float rememberWidth = Mathf.Min(fieldAreaWidth * 0.5f, mobileLandscape ? 360f : 260f);
                 float rememberX = fieldX + (fieldAreaWidth - rememberWidth) * 0.5f;
-                SetRect(rememberToggle != null ? rememberToggle.transform as RectTransform : null, rememberX, contentBottomLimit, rememberWidth, mobileLandscape ? 54f : 40f);
-                LayoutLegalConsent(fieldX, contentBottomLimit + rememberHeight + legalGap, fieldAreaWidth, legalHeight, mobileLandscape);
+                if (!passwordRecoveryMode)
+                {
+                    SetRect(rememberToggle != null ? rememberToggle.transform as RectTransform : null, rememberX, contentBottomLimit, rememberWidth, mobileLandscape ? 54f : 40f);
+                    LayoutLegalConsent(fieldX, contentBottomLimit + rememberHeight + legalGap, fieldAreaWidth, legalHeight, mobileLandscape);
+                }
             }
             else if (loginMode)
             {
@@ -3462,9 +4499,9 @@ namespace MahjongGame
             }
             else if (registerStep == RegisterStep.Account)
             {
-                float rememberHeight = mobileLandscape ? 54f : 40f;
+                float rememberHeight = showGoogleVerifiedAccount ? 0f : mobileLandscape ? 54f : 40f;
                 float legalHeight = mobileLandscape ? 58f : 44f;
-                float legalGap = mobileLandscape ? 10f : 6f;
+                float legalGap = showGoogleVerifiedAccount ? 0f : mobileLandscape ? 10f : 6f;
                 LayoutAccountRegistrationFields(
                     fieldX,
                     y,
@@ -3472,10 +4509,14 @@ namespace MahjongGame
                     contentBottomLimit + rememberHeight + legalGap + legalHeight + mediumGap,
                     fieldHeight,
                     mediumGap,
-                    mobileLandscape);
-                float rememberWidth = Mathf.Min(fieldAreaWidth * 0.42f, mobileLandscape ? 420f : 280f);
-                float rememberX = fieldX + (fieldAreaWidth - rememberWidth) * 0.5f;
-                SetRect(rememberToggle != null ? rememberToggle.transform as RectTransform : null, rememberX, contentBottomLimit, rememberWidth, rememberHeight);
+                    mobileLandscape,
+                    !showGoogleVerifiedAccount);
+                if (!showGoogleVerifiedAccount)
+                {
+                    float rememberWidth = Mathf.Min(fieldAreaWidth * 0.42f, mobileLandscape ? 420f : 280f);
+                    float rememberX = fieldX + (fieldAreaWidth - rememberWidth) * 0.5f;
+                    SetRect(rememberToggle != null ? rememberToggle.transform as RectTransform : null, rememberX, contentBottomLimit, rememberWidth, rememberHeight);
+                }
                 LayoutLegalConsent(fieldX, contentBottomLimit + rememberHeight + legalGap, fieldAreaWidth, legalHeight, mobileLandscape);
             }
             else if (registerStep == RegisterStep.Gender)
@@ -3730,16 +4771,18 @@ namespace MahjongGame
             LayoutAccountRow(ageInputLabel, ageInput, x, inputX, ageY, labelWidth, Mathf.Min(ageWidth, inputWidth), ageHeight, Mathf.Min(labelHeight, ageHeight), mobileLandscape);
         }
 
-        private void LayoutAccountRegistrationFields(float x, float topY, float width, float bottomLimit, float desiredFieldHeight, float desiredGap, bool mobileLandscape)
+        private void LayoutAccountRegistrationFields(float x, float topY, float width, float bottomLimit, float desiredFieldHeight, float desiredGap, bool mobileLandscape, bool includePassword)
         {
             float labelWidth = Mathf.Clamp(width * 0.22f, mobileLandscape ? 230f : 150f, mobileLandscape ? 300f : 220f);
             float rowGap = Mathf.Clamp(desiredGap * 1.45f, mobileLandscape ? 24f : 14f, mobileLandscape ? 42f : 26f);
             float labelGap = Mathf.Clamp(width * 0.026f, mobileLandscape ? 24f : 16f, mobileLandscape ? 38f : 26f);
             float inputX = x + labelWidth + labelGap;
             float inputWidth = Mathf.Max(mobileLandscape ? 760f : 300f, width - labelWidth - labelGap);
-            float fieldHeight = Mathf.Clamp(desiredFieldHeight * 1.12f, mobileLandscape ? 96f : 58f, mobileLandscape ? 126f : 76f);
+            float fieldHeight = Mathf.Clamp(desiredFieldHeight * 1.35f, mobileLandscape ? 96f : 58f, mobileLandscape ? 150f : 90f);
             float labelHeight = Mathf.Min(fieldHeight, mobileLandscape ? 86f : 58f);
-            float required = fieldHeight * 3f + rowGap * 2f;
+            bool showDynasty = dynastyInput != null && dynastyInput.gameObject.activeSelf;
+            int rowCount = 1 + (showDynasty ? 1 : 0) + (includePassword ? 1 : 0);
+            float required = fieldHeight * rowCount + rowGap * Mathf.Max(0, rowCount - 1);
             float available = Mathf.Max(1f, topY - bottomLimit);
 
             if (required > available)
@@ -3750,11 +4793,17 @@ namespace MahjongGame
                 labelHeight = Mathf.Min(fieldHeight, labelHeight * scale);
             }
 
-            float blockHeight = fieldHeight * 3f + rowGap * 2f;
-            float blockTop = Mathf.Clamp(topY - Mathf.Max(0f, available - blockHeight) * 0.28f, bottomLimit + blockHeight, topY);
-            LayoutAccountRow(dynastyInputLabel, dynastyInput, x, inputX, blockTop - fieldHeight, labelWidth, inputWidth, fieldHeight, labelHeight, mobileLandscape);
-            LayoutAccountRow(emailInputLabel, emailInput, x, inputX, blockTop - fieldHeight * 2f - rowGap, labelWidth, inputWidth, fieldHeight, labelHeight, mobileLandscape);
-            LayoutAccountRow(passwordInputLabel, passwordInput, x, inputX, blockTop - fieldHeight * 3f - rowGap * 2f, labelWidth, inputWidth, fieldHeight, labelHeight, mobileLandscape);
+            float blockHeight = fieldHeight * rowCount + rowGap * Mathf.Max(0, rowCount - 1);
+            float blockTop = Mathf.Clamp(topY - Mathf.Max(0f, available - blockHeight) * 0.18f, bottomLimit + blockHeight, topY);
+            float rowY = blockTop - fieldHeight;
+            if (showDynasty)
+            {
+                LayoutAccountRow(dynastyInputLabel, dynastyInput, x, inputX, rowY, labelWidth, inputWidth, fieldHeight, labelHeight, mobileLandscape);
+                rowY -= fieldHeight + rowGap;
+            }
+            LayoutAccountRow(emailInputLabel, emailInput, x, inputX, rowY, labelWidth, inputWidth, fieldHeight, labelHeight, mobileLandscape);
+            if (includePassword)
+                LayoutAccountRow(passwordInputLabel, passwordInput, x, inputX, rowY - fieldHeight - rowGap, labelWidth, inputWidth, fieldHeight, labelHeight, mobileLandscape);
         }
 
         private void LayoutLegalConsent(float x, float y, float width, float height, bool mobileLandscape)
@@ -3774,6 +4823,21 @@ namespace MahjongGame
                 label.fontSizeMax = mobileLandscape ? 23f : 18f;
                 label.alignment = TextAlignmentOptions.MidlineLeft;
             }
+        }
+
+        private void LayoutPasswordRecoveryEmail(float x, float topY, float width, float bottomLimit, float desiredFieldHeight, bool mobileLandscape)
+        {
+            float formWidth = Mathf.Min(width, mobileLandscape ? 1080f : 720f);
+            float formX = x + (width - formWidth) * 0.5f;
+            float labelWidth = Mathf.Clamp(formWidth * 0.15f, mobileLandscape ? 150f : 100f, mobileLandscape ? 210f : 160f);
+            float labelGap = Mathf.Clamp(formWidth * 0.026f, mobileLandscape ? 26f : 16f, mobileLandscape ? 42f : 28f);
+            float inputX = formX + labelWidth + labelGap;
+            float inputWidth = Mathf.Max(mobileLandscape ? 760f : 320f, formWidth - labelWidth - labelGap);
+            float fieldHeight = Mathf.Clamp(desiredFieldHeight * 1.5f, mobileLandscape ? 124f : 66f, mobileLandscape ? 156f : 92f);
+            float labelHeight = Mathf.Min(fieldHeight, mobileLandscape ? 86f : 58f);
+            float available = Mathf.Max(fieldHeight, topY - bottomLimit);
+            float rowY = bottomLimit + Mathf.Max(0f, available - fieldHeight) * 0.52f;
+            LayoutAccountRow(emailInputLabel, emailInput, formX, inputX, rowY, labelWidth, inputWidth, fieldHeight, labelHeight, mobileLandscape);
         }
 
         private void LayoutAccountLoginFields(float x, float topY, float width, float bottomLimit, float desiredFieldHeight, float desiredGap, bool mobileLandscape)
@@ -4026,7 +5090,7 @@ namespace MahjongGame
             Stretch(text.rectTransform);
             text.margin = new Vector4(10f, 2f, 10f, 4f);
             text.alignment = TextAlignmentOptions.Center;
-            MainLobbyButtonStyle.Apply(button);
+            DLWPhoneHudStyle.StationButton(button);
             image.preserveAspect = false;
             image.type = Image.Type.Simple;
             text.enableAutoSizing = true;

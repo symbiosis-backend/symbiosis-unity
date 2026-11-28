@@ -1,0 +1,203 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="1024" viewBox="0 0 1536 1024">
+  <defs>
+    <linearGradient id="metal" x1=".15" y1="0" x2=".7" y2="1">
+      <stop stop-color="#a88d6d" />
+      <stop offset=".34" stop-color="#766557" />
+      <stop offset=".7" stop-color="#473f3b" />
+      <stop offset="1" stop-color="#202729" />
+    </linearGradient>
+    <linearGradient id="paint" x2=".4" y2="1">
+      <stop stop-color="#766557" />
+      <stop offset=".5" stop-color="#473f3b" />
+      <stop offset="1" stop-color="#303638" />
+    </linearGradient>
+    <linearGradient id="tube" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#473f3b" />
+      <stop offset=".24" stop-color="#a88d6d" />
+      <stop offset=".48" stop-color="#766557" />
+      <stop offset="1" stop-color="#202729" />
+    </linearGradient>
+    <radialGradient id="dome" cx=".32" cy=".25" r=".85">
+      <stop stop-color="#766557" />
+      <stop offset=".4" stop-color="#473f3b" />
+      <stop offset=".75" stop-color="#293338" />
+      <stop offset="1" stop-color="#202729" />
+    </radialGradient>
+    <linearGradient id="amber" x2="0" y2="1">
+      <stop stop-color="#ffe4a1" />
+      <stop offset=".22" stop-color="#f6a42c" />
+      <stop offset=".6" stop-color="#a75c11" />
+      <stop offset="1" stop-color="#342515" />
+    </linearGradient>
+    <linearGradient id="verticalCouplingNeck" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#293338" />
+      <stop offset=".45" stop-color="#66574b" />
+      <stop offset=".73" stop-color="#897562" />
+      <stop offset="1" stop-color="#473f3b" />
+    </linearGradient>
+    <linearGradient id="neck345" gradientUnits="userSpaceOnUse" x1="0" y1="-57" x2="0" y2="52">
+      <stop stop-color="#473f3b" />
+      <stop offset=".24" stop-color="#a88d6d" />
+      <stop offset=".48" stop-color="#766557" />
+      <stop offset="1" stop-color="#202729" />
+    </linearGradient>
+    <linearGradient id="neck707" gradientUnits="userSpaceOnUse" x1="0" y1="-57" x2="0" y2="52">
+      <stop stop-color="#473f3b" />
+      <stop offset=".24" stop-color="#a88d6d" />
+      <stop offset=".48" stop-color="#766557" />
+      <stop offset="1" stop-color="#202729" />
+    </linearGradient>
+    <linearGradient id="ringField" gradientUnits="userSpaceOnUse" x1="420" y1="260" x2="865" y2="720">
+      <stop stop-color="#a88d6d" />
+      <stop offset=".38" stop-color="#766557" />
+      <stop offset=".72" stop-color="#473f3b" />
+      <stop offset="1" stop-color="#293338" />
+    </linearGradient>
+    <radialGradient id="centralCover" cx=".32" cy=".25" r=".85">
+      <stop stop-color="#625e56" />
+      <stop offset=".4" stop-color="#393b3b" />
+      <stop offset=".75" stop-color="#293338" />
+      <stop offset="1" stop-color="#202729" />
+    </radialGradient>
+    <filter id="coverSoftFields" x="-.2" y="-.2" width="1.4" height="1.4">
+      <feGaussianBlur stdDeviation="5" />
+    </filter>
+    <clipPath id="coverFieldClip">
+      <circle cx="650" cy="470" r="183" />
+    </clipPath>
+    <linearGradient id="coverRecess" x1="0" y1="0" x2=".3" y2="1">
+      <stop stop-color="#131a1c" />
+      <stop offset=".55" stop-color="#192124" />
+      <stop offset="1" stop-color="#252d2e" />
+    </linearGradient>
+    <linearGradient id="upperLeftShell" gradientUnits="userSpaceOnUse" x1="-10" y1="-48" x2="10" y2="40">
+      <stop stop-color="#473f3b" />
+      <stop offset=".21" stop-color="#a88d6d" />
+      <stop offset=".43" stop-color="#766557" />
+      <stop offset=".7" stop-color="#514740" />
+      <stop offset="1" stop-color="#293338" />
+    </linearGradient>
+    <linearGradient id="leftMatte145" x1=".1" y1="0" x2=".7" y2="1">
+      <stop stop-color="#82715e" />
+      <stop offset=".55" stop-color="#62574c" />
+      <stop offset="1" stop-color="#393a3b" />
+    </linearGradient>
+    <linearGradient id="leftMatte180" x1=".1" y1="0" x2=".7" y2="1">
+      <stop stop-color="#756b60" />
+      <stop offset=".55" stop-color="#514b46" />
+      <stop offset="1" stop-color="#303638" />
+    </linearGradient>
+    <linearGradient id="leftVerticalTank" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#473f3b" />
+      <stop offset=".24" stop-color="#a88d6d" />
+      <stop offset=".5" stop-color="#766557" />
+      <stop offset="1" stop-color="#202729" />
+    </linearGradient>
+    <linearGradient id="leftReceiverField" gradientUnits="userSpaceOnUse" x1="0" y1="-31.5" x2="0" y2="31.5">
+      <stop stop-color="#473f3b" />
+      <stop offset=".24" stop-color="#897562" />
+      <stop offset=".48" stop-color="#766557" />
+      <stop offset="1" stop-color="#293338" />
+    </linearGradient>
+    <linearGradient id="softVessel155" gradientUnits="userSpaceOnUse" x1="0" y1="-27.5" x2="0" y2="27.5">
+      <stop stop-color="#473f3b" />
+      <stop offset=".23" stop-color="#96816a" />
+      <stop offset=".43" stop-color="#766557" />
+      <stop offset=".7" stop-color="#473f3b" />
+      <stop offset="1" stop-color="#202729" />
+    </linearGradient>
+    <linearGradient id="softVessel147" gradientUnits="userSpaceOnUse" x1="0" y1="-28.5" x2="0" y2="28.5">
+      <stop stop-color="#473f3b" />
+      <stop offset=".23" stop-color="#96816a" />
+      <stop offset=".43" stop-color="#766557" />
+      <stop offset=".7" stop-color="#473f3b" />
+      <stop offset="1" stop-color="#202729" />
+    </linearGradient>
+    <linearGradient id="lowerTankPaint" gradientUnits="userSpaceOnUse" x1="0" y1="-35.5" x2="0" y2="35.5">
+      <stop stop-color="#413b37" />
+      <stop offset=".24" stop-color="#897562" />
+      <stop offset=".48" stop-color="#6c5b4d" />
+      <stop offset="1" stop-color="#293338" />
+    </linearGradient>
+    <linearGradient id="softVessel141" gradientUnits="userSpaceOnUse" x1="0" y1="-32.5" x2="0" y2="32.5">
+      <stop stop-color="#473f3b" />
+      <stop offset=".23" stop-color="#96816a" />
+      <stop offset=".43" stop-color="#766557" />
+      <stop offset=".7" stop-color="#473f3b" />
+      <stop offset="1" stop-color="#202729" />
+    </linearGradient>
+    <radialGradient id="dishBowl" cx=".42" cy=".36" r=".72">
+      <stop stop-color="#303638" />
+      <stop offset=".48" stop-color="#514740" />
+      <stop offset=".85" stop-color="#766557" />
+      <stop offset="1" stop-color="#473f3b" />
+    </radialGradient>
+    <linearGradient id="statusStrip" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#a8c7bd" />
+      <stop offset=".23" stop-color="#5df9e6" />
+      <stop offset=".8" stop-color="#5df9e6" />
+      <stop offset="1" stop-color="#54b8aa" />
+    </linearGradient>
+  </defs>
+  <path d="M469.1,32 L469.1,43" fill="none" stroke="#202729" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M473,32 L473,43" fill="none" stroke="#766557" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M474.1,32 L474.1,43" fill="none" stroke="#202729" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M478,32 L478,43" fill="none" stroke="#766557" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M479.1,32 L479.1,43" fill="none" stroke="#202729" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M483,32 L483,43" fill="none" stroke="#766557" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M484.1,32 L484.1,43" fill="none" stroke="#202729" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M488,32 L488,43" fill="none" stroke="#766557" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M489.1,32 L489.1,43" fill="none" stroke="#202729" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M493,32 L493,43" fill="none" stroke="#766557" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M494.1,32 L494.1,43" fill="none" stroke="#202729" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M498,32 L498,43" fill="none" stroke="#766557" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M499.1,32 L499.1,43" fill="none" stroke="#202729" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M503,32 L503,43" fill="none" stroke="#766557" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M504.1,32 L504.1,43" fill="none" stroke="#202729" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M508,32 L508,43" fill="none" stroke="#766557" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M509.1,32 L509.1,43" fill="none" stroke="#202729" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M513,32 L513,43" fill="none" stroke="#766557" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M514.1,32 L514.1,43" fill="none" stroke="#202729" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M518,32 L518,43" fill="none" stroke="#766557" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M519.1,32 L519.1,43" fill="none" stroke="#202729" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M523,32 L523,43" fill="none" stroke="#766557" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M524.1,32 L524.1,43" fill="none" stroke="#202729" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M528,32 L528,43" fill="none" stroke="#766557" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M529.1,32 L529.1,43" fill="none" stroke="#202729" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M533,32 L533,43" fill="none" stroke="#766557" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M534.1,32 L534.1,43" fill="none" stroke="#202729" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M538,32 L538,43" fill="none" stroke="#766557" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M539.1,32 L539.1,43" fill="none" stroke="#202729" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M543,32 L543,43" fill="none" stroke="#766557" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M544.1,32 L544.1,43" fill="none" stroke="#202729" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" />
+  <rect x="452" y="57" width="98" height="18" rx="1" fill="#202729" stroke="#202729" stroke-width="2" />
+  <rect x="455" y="59" width="92" height="13" rx="0.5" fill="#303638" stroke="#202729" stroke-width="2" />
+  <path d="M458,60 L458,71" fill="none" stroke="#766557" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M459.1,60 L459.1,71" fill="none" stroke="#202729" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M463,60 L463,71" fill="none" stroke="#766557" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M464.1,60 L464.1,71" fill="none" stroke="#202729" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M468,60 L468,71" fill="none" stroke="#766557" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M469.1,60 L469.1,71" fill="none" stroke="#202729" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M473,60 L473,71" fill="none" stroke="#766557" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M474.1,60 L474.1,71" fill="none" stroke="#202729" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M478,60 L478,71" fill="none" stroke="#766557" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M479.1,60 L479.1,71" fill="none" stroke="#202729" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M483,60 L483,71" fill="none" stroke="#766557" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M484.1,60 L484.1,71" fill="none" stroke="#202729" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M488,60 L488,71" fill="none" stroke="#766557" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M489.1,60 L489.1,71" fill="none" stroke="#202729" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M493,60 L493,71" fill="none" stroke="#766557" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M494.1,60 L494.1,71" fill="none" stroke="#202729" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M498,60 L498,71" fill="none" stroke="#766557" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M499.1,60 L499.1,71" fill="none" stroke="#202729" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M503,60 L503,71" fill="none" stroke="#766557" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M504.1,60 L504.1,71" fill="none" stroke="#202729" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M508,60 L508,71" fill="none" stroke="#766557" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M509.1,60 L509.1,71" fill="none" stroke="#202729" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M513,60 L513,71" fill="none" stroke="#766557" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M514.1,60 L514.1,71" fill="none" stroke="#202729" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M518,60 L518,71" fill="none" stroke="#766557" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M519.1,60 L519.1,71" fill="none" stroke="#202729" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M523,60 L523,71" fill="none" stroke="#766557" stroke-width="0.8" stroke-linejoin="round" stroke-linecap="round" />
+</svg>

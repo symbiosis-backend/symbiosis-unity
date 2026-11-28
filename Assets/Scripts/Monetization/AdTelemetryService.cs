@@ -10,7 +10,6 @@ namespace MahjongGame.Monetization
 {
     public static class AdTelemetryService
     {
-        private const string SessionTokenKey = "symbiosis_server_session_token";
         private const string TelemetryPath = "/telemetry/ads";
 
         public static void Report(string eventName, string placementId, string adFormat, string state, string message = "")
@@ -31,7 +30,7 @@ namespace MahjongGame.Monetization
         {
             AdTelemetryPayload payload = new AdTelemetryPayload
             {
-                token = PlayerPrefs.GetString(SessionTokenKey, string.Empty),
+                token = ProfileService.GetCurrentSessionToken(),
                 eventName = eventName ?? string.Empty,
                 placementId = placementId ?? string.Empty,
                 adFormat = adFormat ?? string.Empty,

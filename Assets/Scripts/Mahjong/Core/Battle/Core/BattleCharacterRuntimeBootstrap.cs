@@ -10,6 +10,13 @@ namespace MahjongGame
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
         private static void EnsureBattleCharacterServices()
         {
+            if (MahjongGame.Content.FullGameContentService.Enabled &&
+                !MahjongGame.Content.FullGameContentService.IsReady)
+            {
+                MahjongGame.Content.FullGameContentService.WhenReady(EnsureBattleCharacterServices);
+                return;
+            }
+
             EnsureDatabase();
             EnsureSelectionService();
         }
@@ -32,7 +39,7 @@ namespace MahjongGame
 
         private static void InstantiateResource(string resourcePath, string fallbackName)
         {
-            GameObject prefab = Resources.Load<GameObject>(resourcePath);
+            GameObject prefab = global::DownloadedResources.Load<GameObject>(resourcePath);
             if (prefab == null)
             {
                 Debug.LogError($"[BattleCharacterRuntimeBootstrap] Missing Resources prefab: {resourcePath}");

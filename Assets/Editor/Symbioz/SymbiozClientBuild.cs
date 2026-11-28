@@ -13,7 +13,7 @@ namespace Dynasty.Legacy.Symbioz.Editor
     public static class SymbiozClientBuild
     {
         private const string EntryScenePath = "Assets/Scenes/Entry.unity";
-        private const string MainScenePath = "Assets/Scenes/Main.unity";
+        private const string HubScenePath = "Assets/Scenes/Prototypes/CosmicLobby/DynastyLegacy.unity";
         private const string SymbiozScenePath = "Assets/Scenes/SymbiozFlagship.unity";
         private const string DefaultWindowsOutput = "Builds/SymbiozTestClient/Windows/DynastyLegacySymbioz.exe";
         private const string DefaultAndroidOutput = "Builds/SymbiozTestClient/Android/dynasty-legacy-symbioz-test.apk";
@@ -77,7 +77,7 @@ namespace Dynasty.Legacy.Symbioz.Editor
         {
             var scenes = new List<string>();
             AddSceneIfExists(scenes, EntryScenePath);
-            AddSceneIfExists(scenes, MainScenePath);
+            AddSceneIfExists(scenes, HubScenePath);
             AddSceneIfExists(scenes, SymbiozScenePath);
 
             foreach (string path in EditorBuildSettings.scenes.Where(scene => scene.enabled).Select(scene => scene.path))

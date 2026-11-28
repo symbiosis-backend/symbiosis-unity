@@ -1,0 +1,507 @@
+fileFormatVersion: 2
+guid: bdfd0fb252f4bcc4ead0647f327f7cfc
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4201024343196985355
+    second: dlw_icon_expedition_ration_v1_0
+  - first:
+      213: -9021767585981203240
+    second: dlw_icon_expedition_ration_v1_1
+  - first:
+      213: 8446513580042866009
+    second: dlw_icon_expedition_ration_v1_2
+  - first:
+      213: 6871201520565342454
+    second: dlw_icon_expedition_ration_v1_3
+  - first:
+      213: -7389599907876261529
+    second: dlw_icon_expedition_ration_v1_4
+  - first:
+      213: -88737089495959478
+    second: dlw_icon_expedition_ration_v1_5
+  - first:
+      213: 7931233985630482179
+    second: dlw_icon_expedition_ration_v1_6
+  - first:
+      213: -2926836732607318633
+    second: dlw_icon_expedition_ration_v1_7
+  - first:
+      213: -6743815358075764761
+    second: dlw_icon_expedition_ration_v1_8
+  - first:
+      213: 5569355978035076265
+    second: dlw_icon_expedition_ration_v1_9
+  - first:
+      213: -5168616271060976503
+    second: dlw_icon_expedition_ration_v1_10
+  - first:
+      213: -7364513362273818711
+    second: dlw_icon_expedition_ration_v1_11
+  - first:
+      213: -1797011816069920405
+    second: dlw_icon_expedition_ration_v1_12
+  - first:
+      213: -4963800031462916106
+    second: dlw_icon_expedition_ration_v1_13
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WindowsStoreApps
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: dlw_icon_expedition_ration_v1_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1525
+        height: 1024
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f799fa2e96f2b5c0800000000000000
+      internalID: -4201024343196985355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dlw_icon_expedition_ration_v1_1
+      rect:
+        serializedVersion: 2
+        x: 270
+        y: 37
+        width: 13
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8dcf47f0e2e3cc280800000000000000
+      internalID: -9021767585981203240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dlw_icon_expedition_ration_v1_2
+      rect:
+        serializedVersion: 2
+        x: 274
+        y: 17
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95dc7f8795b083570800000000000000
+      internalID: 8446513580042866009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dlw_icon_expedition_ration_v1_3
+      rect:
+        serializedVersion: 2
+        x: 286
+        y: 31
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f0db65b0696b5f50800000000000000
+      internalID: 6871201520565342454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dlw_icon_expedition_ration_v1_4
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 17
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 761b6ca190ed27990800000000000000
+      internalID: -7389599907876261529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dlw_icon_expedition_ration_v1_5
+      rect:
+        serializedVersion: 2
+        x: 797
+        y: 21
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a48f036561eb4cef0800000000000000
+      internalID: -88737089495959478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dlw_icon_expedition_ration_v1_6
+      rect:
+        serializedVersion: 2
+        x: 940
+        y: 15
+        width: 23
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30fa208d947611e60800000000000000
+      internalID: 7931233985630482179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dlw_icon_expedition_ration_v1_7
+      rect:
+        serializedVersion: 2
+        x: 1072
+        y: 23
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 795306daf79c167d0800000000000000
+      internalID: -2926836732607318633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dlw_icon_expedition_ration_v1_8
+      rect:
+        serializedVersion: 2
+        x: 1086
+        y: 53
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7eff11f79a72962a0800000000000000
+      internalID: -6743815358075764761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dlw_icon_expedition_ration_v1_9
+      rect:
+        serializedVersion: 2
+        x: 1094
+        y: 31
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ac9a7a11c35a4d40800000000000000
+      internalID: 5569355978035076265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dlw_icon_expedition_ration_v1_10
+      rect:
+        serializedVersion: 2
+        x: 1206
+        y: 35
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98c3b1fc2e26548b0800000000000000
+      internalID: -5168616271060976503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dlw_icon_expedition_ration_v1_11
+      rect:
+        serializedVersion: 2
+        x: 1220
+        y: 45
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a72d0aad1efbc990800000000000000
+      internalID: -7364513362273818711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dlw_icon_expedition_ration_v1_12
+      rect:
+        serializedVersion: 2
+        x: 1222
+        y: 37
+        width: 19
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6909f5364bbf07e0800000000000000
+      internalID: -1797011816069920405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dlw_icon_expedition_ration_v1_13
+      rect:
+        serializedVersion: 2
+        x: 1230
+        y: 7
+        width: 25
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ff7494bb2a0d1bb0800000000000000
+      internalID: -4963800031462916106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      dlw_icon_expedition_ration_v1_0: -4201024343196985355
+      dlw_icon_expedition_ration_v1_1: -9021767585981203240
+      dlw_icon_expedition_ration_v1_10: -5168616271060976503
+      dlw_icon_expedition_ration_v1_11: -7364513362273818711
+      dlw_icon_expedition_ration_v1_12: -1797011816069920405
+      dlw_icon_expedition_ration_v1_13: -4963800031462916106
+      dlw_icon_expedition_ration_v1_2: 8446513580042866009
+      dlw_icon_expedition_ration_v1_3: 6871201520565342454
+      dlw_icon_expedition_ration_v1_4: -7389599907876261529
+      dlw_icon_expedition_ration_v1_5: -88737089495959478
+      dlw_icon_expedition_ration_v1_6: 7931233985630482179
+      dlw_icon_expedition_ration_v1_7: -2926836732607318633
+      dlw_icon_expedition_ration_v1_8: -6743815358075764761
+      dlw_icon_expedition_ration_v1_9: 5569355978035076265
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

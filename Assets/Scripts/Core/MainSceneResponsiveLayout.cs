@@ -11,7 +11,8 @@ namespace MahjongGame
     [DisallowMultipleComponent]
     public sealed class MainSceneResponsiveLayout : MonoBehaviour
     {
-        private const string MainSceneName = "Main";
+        private const string CosmicMainSceneName = "DynastyLegacy";
+        private const string CorrosionCollapseSceneName = "CorrosionCollapse";
         private const string SudokuButtonName = "BrainGamesSudokuButton";
         private const string SudokuRuntimeButtonName = "Btn_SymSudoku_Runtime";
         private const string SudokuButtonSpriteResourcePath = "Mahjong/Sprites/MainSudoku_Selected";
@@ -102,11 +103,18 @@ namespace MahjongGame
         private readonly LandscapeLayoutModule landscapeLayout = new();
         private readonly PortraitLayoutModule portraitLayout = new();
 
-        public static bool IsOrbiosisAccessEnabled => false;
+        public static bool IsOzkullarDeveloperSession =>
+            ProfileService.I != null &&
+            ProfileService.I.HasVerifiedOzkullarDeveloperSession;
+
+        public static bool IsOrbiosisAccessEnabled => IsOzkullarDeveloperSession;
+        public static bool IsCorrosionCollapseAccessEnabled => IsOzkullarDeveloperSession;
+        public static bool IsSymbiozAccessEnabled => IsOzkullarDeveloperSession;
+        public static bool IsMahjongEndlessAccessEnabled => IsOzkullarDeveloperSession;
 
         public static bool ShowDevelopmentNotice(string titleKey, string bodyKey)
         {
-            if (!string.Equals(SceneManager.GetActiveScene().name, MainSceneName, System.StringComparison.Ordinal) ||
+            if (!IsMainHubScene(SceneManager.GetActiveScene().name) ||
                 !MainHubStateController.CanOpenMainWindow("MainDevelopmentNotice"))
             {
                 return false;
@@ -144,21 +152,31 @@ namespace MahjongGame
             if (!IsUsableScene(scene))
                 return;
 
-            if (!string.Equals(scene.name, MainSceneName, System.StringComparison.Ordinal))
+            if (string.Equals(scene.name, CorrosionCollapseSceneName, System.StringComparison.Ordinal) &&
+                !IsCorrosionCollapseAccessEnabled)
+            {
+                Debug.LogWarning("[MainSceneResponsiveLayout] Corrosion Collapse direct access denied: a verified Ozkullar developer session is required.");
+                SceneManager.LoadScene(CosmicMainSceneName);
                 return;
+            }
 
-            Canvas targetCanvas = FindMainCanvas();
-            if (targetCanvas == null || targetCanvas.GetComponent<MainSceneResponsiveLayout>() != null)
-                return;
-
-            targetCanvas.gameObject.AddComponent<MainSceneResponsiveLayout>();
+            // DynastyLegacy owns its complete responsive landscape layout.
+            // The old scene-driven layout installer is intentionally retired.
         }
 
         public static void ForceRefreshCurrentScene()
         {
             Scene scene = SceneManager.GetActiveScene();
-            if (!string.Equals(scene.name, MainSceneName, System.StringComparison.Ordinal))
+            if (!IsMainHubScene(scene.name))
                 return;
+
+            if (string.Equals(scene.name, CosmicMainSceneName, System.StringComparison.Ordinal))
+            {
+                CancelMainReturnSanitizers();
+                SceneOrientationPolicy.ApplyLandscapeOnly();
+                Canvas.ForceUpdateCanvases();
+                return;
+            }
 
             NormalizeMainRuntimeState(true);
             EnsureForScene(scene);
@@ -215,8 +233,19 @@ namespace MahjongGame
             return scene.IsValid() && scene.isLoaded && scene == SceneManager.GetActiveScene();
         }
 
+        public static bool IsMainHubScene(string sceneName)
+        {
+            return string.Equals(sceneName, CosmicMainSceneName, System.StringComparison.Ordinal);
+        }
+
         private void Awake()
         {
+            if (string.Equals(SceneManager.GetActiveScene().name, CosmicMainSceneName, System.StringComparison.Ordinal))
+            {
+                enabled = false;
+                return;
+            }
+
             NormalizeMainRuntimeState(true);
             canvas = GetComponent<Canvas>();
             scaler = GetComponent<CanvasScaler>();
@@ -227,6 +256,14 @@ namespace MahjongGame
 
         private void OnEnable()
         {
+            if (string.Equals(SceneManager.GetActiveScene().name, CosmicMainSceneName, System.StringComparison.Ordinal))
+            {
+                enabled = false;
+                return;
+            }
+
+            ProfileService.ProfileChanged -= OnProfileChanged;
+            ProfileService.ProfileChanged += OnProfileChanged;
             NormalizeMainRuntimeState(true);
             SceneOrientationPolicy.ApplyLandscapeOnly();
             layoutWarmupFrames = 180;
@@ -236,11 +273,21 @@ namespace MahjongGame
 
         private void OnDisable()
         {
+            ProfileService.ProfileChanged -= OnProfileChanged;
+
             if (mainReturnSanitizeRoutine != null)
             {
                 StopCoroutine(mainReturnSanitizeRoutine);
                 mainReturnSanitizeRoutine = null;
             }
+        }
+
+        private void OnProfileChanged()
+        {
+            if (!isActiveAndEnabled)
+                return;
+
+            ApplyLayout();
         }
 
         private void StartMainReturnSanitizer()
@@ -648,7 +695,7 @@ namespace MahjongGame
 
         private void GuardBrainGamesLaunchLayer()
         {
-            if (!string.Equals(SceneManager.GetActiveScene().name, MainSceneName, System.StringComparison.Ordinal))
+            if (!string.Equals(SceneManager.GetActiveScene().name, CosmicMainSceneName, System.StringComparison.Ordinal))
                 return;
 
             if (Time.unscaledTime < nextBrainGamesGuardRealtime)
@@ -676,7 +723,7 @@ namespace MahjongGame
                 !IsLaunchButtonVisible(brainGamesMahjongButton) ||
                 !IsLaunchButtonVisible(brainGamesSymbiGridButton) ||
                 !IsLaunchButtonVisible(brainGamesOrbiosisButton) ||
-                !IsLaunchButtonVisible(brainGamesSymbiozButton);
+                (IsSymbiozAccessEnabled && !IsLaunchButtonVisible(brainGamesSymbiozButton));
 
             if (!needsRestore)
                 return;
@@ -1412,6 +1459,13 @@ namespace MahjongGame
                 return;
 
             Transform existing = buttonRect.Find(OrbiosisDevelopmentBadgeName);
+            if (IsOrbiosisAccessEnabled)
+            {
+                if (existing != null)
+                    existing.gameObject.SetActive(false);
+                return;
+            }
+
             TextMeshProUGUI text = existing != null ? existing.GetComponentInChildren<TextMeshProUGUI>(true) : null;
             if (text == null)
             {
@@ -1592,10 +1646,10 @@ namespace MahjongGame
         {
             if (sudokuButtonSprite == null)
             {
-                sudokuButtonSprite = Resources.Load<Sprite>(SudokuButtonSpriteResourcePath);
+                sudokuButtonSprite = global::DownloadedResources.Load<Sprite>(SudokuButtonSpriteResourcePath);
                 if (sudokuButtonSprite == null)
                 {
-                    Sprite[] sprites = Resources.LoadAll<Sprite>(SudokuButtonSpriteResourcePath);
+                    Sprite[] sprites = global::DownloadedResources.LoadAll<Sprite>(SudokuButtonSpriteResourcePath);
                     if (sprites != null && sprites.Length > 0)
                         sudokuButtonSprite = sprites[0];
                 }
@@ -1608,10 +1662,10 @@ namespace MahjongGame
         {
             if (mahjongButtonSprite == null)
             {
-                mahjongButtonSprite = Resources.Load<Sprite>(MahjongButtonSpriteResourcePath);
+                mahjongButtonSprite = global::DownloadedResources.Load<Sprite>(MahjongButtonSpriteResourcePath);
                 if (mahjongButtonSprite == null)
                 {
-                    Sprite[] sprites = Resources.LoadAll<Sprite>(MahjongButtonSpriteResourcePath);
+                    Sprite[] sprites = global::DownloadedResources.LoadAll<Sprite>(MahjongButtonSpriteResourcePath);
                     if (sprites != null && sprites.Length > 0)
                         mahjongButtonSprite = sprites[0];
                 }
@@ -1654,15 +1708,15 @@ namespace MahjongGame
 
         private static Sprite LoadFullTextureSprite(string resourcePath)
         {
-            Texture2D texture = Resources.Load<Texture2D>(resourcePath);
+            Texture2D texture = global::DownloadedResources.Load<Texture2D>(resourcePath);
             if (texture != null)
                 return Sprite.Create(texture, new Rect(0f, 0f, texture.width, texture.height), new Vector2(0.5f, 0.5f), 100f);
 
-            Sprite sprite = Resources.Load<Sprite>(resourcePath);
+            Sprite sprite = global::DownloadedResources.Load<Sprite>(resourcePath);
             if (sprite != null)
                 return sprite;
 
-            Sprite[] sprites = Resources.LoadAll<Sprite>(resourcePath);
+            Sprite[] sprites = global::DownloadedResources.LoadAll<Sprite>(resourcePath);
             return sprites != null && sprites.Length > 0 ? sprites[0] : null;
         }
 
@@ -1670,17 +1724,17 @@ namespace MahjongGame
         {
             if (brainGamesTabSprite == null)
             {
-                brainGamesTabSprite = Resources.Load<Sprite>(BrainGamesTabSpriteResourcePath);
+                brainGamesTabSprite = global::DownloadedResources.Load<Sprite>(BrainGamesTabSpriteResourcePath);
                 if (brainGamesTabSprite == null)
                 {
-                    Sprite[] sprites = Resources.LoadAll<Sprite>(BrainGamesTabSpriteResourcePath);
+                    Sprite[] sprites = global::DownloadedResources.LoadAll<Sprite>(BrainGamesTabSpriteResourcePath);
                     if (sprites != null && sprites.Length > 0)
                         brainGamesTabSprite = sprites[0];
                 }
 
                 if (brainGamesTabSprite == null)
                 {
-                    Texture2D texture = Resources.Load<Texture2D>(BrainGamesTabSpriteResourcePath);
+                    Texture2D texture = global::DownloadedResources.Load<Texture2D>(BrainGamesTabSpriteResourcePath);
                     if (texture != null)
                         brainGamesTabSprite = Sprite.Create(texture, new Rect(0f, 0f, texture.width, texture.height), new Vector2(0.5f, 0.5f), 100f);
                 }
@@ -1693,17 +1747,17 @@ namespace MahjongGame
         {
             if (orbiosisHangarBackgroundSprite == null)
             {
-                orbiosisHangarBackgroundSprite = Resources.Load<Sprite>(OrbiosisHangarBackgroundSpriteResourcePath);
+                orbiosisHangarBackgroundSprite = global::DownloadedResources.Load<Sprite>(OrbiosisHangarBackgroundSpriteResourcePath);
                 if (orbiosisHangarBackgroundSprite == null)
                 {
-                    Sprite[] sprites = Resources.LoadAll<Sprite>(OrbiosisHangarBackgroundSpriteResourcePath);
+                    Sprite[] sprites = global::DownloadedResources.LoadAll<Sprite>(OrbiosisHangarBackgroundSpriteResourcePath);
                     if (sprites != null && sprites.Length > 0)
                         orbiosisHangarBackgroundSprite = sprites[0];
                 }
 
                 if (orbiosisHangarBackgroundSprite == null)
                 {
-                    Texture2D texture = Resources.Load<Texture2D>(OrbiosisHangarBackgroundSpriteResourcePath);
+                    Texture2D texture = global::DownloadedResources.Load<Texture2D>(OrbiosisHangarBackgroundSpriteResourcePath);
                     if (texture != null)
                         orbiosisHangarBackgroundSprite = Sprite.Create(texture, new Rect(0f, 0f, texture.width, texture.height), new Vector2(0.5f, 0.5f), 100f);
                 }
@@ -1716,17 +1770,17 @@ namespace MahjongGame
         {
             if (orbiosisHangarDoorSprite == null)
             {
-                orbiosisHangarDoorSprite = Resources.Load<Sprite>(OrbiosisHangarDoorSpriteResourcePath);
+                orbiosisHangarDoorSprite = global::DownloadedResources.Load<Sprite>(OrbiosisHangarDoorSpriteResourcePath);
                 if (orbiosisHangarDoorSprite == null)
                 {
-                    Sprite[] sprites = Resources.LoadAll<Sprite>(OrbiosisHangarDoorSpriteResourcePath);
+                    Sprite[] sprites = global::DownloadedResources.LoadAll<Sprite>(OrbiosisHangarDoorSpriteResourcePath);
                     if (sprites != null && sprites.Length > 0)
                         orbiosisHangarDoorSprite = sprites[0];
                 }
 
                 if (orbiosisHangarDoorSprite == null)
                 {
-                    Texture2D texture = Resources.Load<Texture2D>(OrbiosisHangarDoorSpriteResourcePath);
+                    Texture2D texture = global::DownloadedResources.Load<Texture2D>(OrbiosisHangarDoorSpriteResourcePath);
                     if (texture != null)
                         orbiosisHangarDoorSprite = Sprite.Create(texture, new Rect(0f, 0f, texture.width, texture.height), new Vector2(0.5f, 0.5f), 100f);
                 }
@@ -1855,7 +1909,9 @@ namespace MahjongGame
             UnityEngine.Events.UnityAction orbiosisAction = IsOrbiosisAccessEnabled
                 ? (sceneNavigator != null ? sceneNavigator.LoadOrbiosis : (UnityEngine.Events.UnityAction)null)
                 : OpenOrbiosisDevelopmentNotice;
-            UnityEngine.Events.UnityAction symbiozAction = sceneNavigator != null ? OpenSymbiozLoginWindow : (UnityEngine.Events.UnityAction)null;
+            UnityEngine.Events.UnityAction symbiozAction = IsSymbiozAccessEnabled && sceneNavigator != null
+                ? LaunchSymbiozForDeveloperAccount
+                : (UnityEngine.Events.UnityAction)null;
 
             brainGamesOpen = false;
             ConfigureProxyButton(brainGamesMahjongButton, mahjongAction);
@@ -1868,7 +1924,7 @@ namespace MahjongGame
             SetButtonActive(brainGamesSudokuButton, false);
             SetButtonActive(brainGamesSymbiGridButton, showGames);
             SetButtonActive(brainGamesOrbiosisButton, showGames);
-            SetButtonActive(brainGamesSymbiozButton, showGames);
+            SetButtonActive(brainGamesSymbiozButton, showGames && IsSymbiozAccessEnabled);
             SetButtonActive(brainGamesOkeyButton, false);
 
             LayoutBrainGamesChrome(portrait);
@@ -2042,7 +2098,21 @@ namespace MahjongGame
 
         public void OpenSymbiozLoginFromMainLaunch()
         {
-            OpenSymbiozLoginWindow();
+            LaunchSymbiozForDeveloperAccount();
+        }
+
+        private void LaunchSymbiozForDeveloperAccount()
+        {
+            if (!IsSymbiozAccessEnabled)
+            {
+                Debug.LogWarning("[MainSceneResponsiveLayout] Dynasty Legacy access denied: a verified Ozkullar developer session is required.");
+                return;
+            }
+
+            if (sceneNavigator == null)
+                sceneNavigator = FindAnyObjectByType<SceneNavigator>();
+            if (sceneNavigator != null)
+                sceneNavigator.LoadSymbiozFlagship();
         }
 
         private void CloseSymbiozLoginWindow()
@@ -2630,14 +2700,20 @@ namespace MahjongGame
 
         private static void SuppressMainChrome(bool suppressed)
         {
-            MainLobbyUiCoordinator.SetRightStackSuppressed(suppressed);
-            SettingsMenuUI.SetMainSettingsButtonSuppressed(suppressed);
-            SetNamedObjectActive("ButtonOpenShop", !suppressed);
-            SetNamedObjectActive("ButtonOpenMainRewardedBonus", !suppressed);
-            SetNamedObjectActive("DynastyVaultButton", !suppressed);
-            SetNamedObjectActive("DynastyBankButton", !suppressed);
-            SetNamedObjectActive("ExchangeMonitorButton", !suppressed);
-            SetNamedObjectActive("MainWeeklyRewardButton", !suppressed);
+            // DynastyLegacy has its own complete navigation shell. Runtime window
+            // components are still kept alive because the Sun satellites open
+            // them directly, but none of their legacy Main launchers may surface.
+            bool hideStandaloneLaunchers = suppressed || IsMainHubScene(SceneManager.GetActiveScene().name);
+            MainLobbyUiCoordinator.SetRightStackSuppressed(hideStandaloneLaunchers);
+            SettingsMenuUI.SetMainSettingsButtonSuppressed(hideStandaloneLaunchers);
+            SetNamedObjectActive("ButtonOpenShop", !hideStandaloneLaunchers);
+            SetNamedObjectActive("ButtonOpenMainRewardedBonus", !hideStandaloneLaunchers);
+            SetNamedObjectActive("DynastyVaultButton", !hideStandaloneLaunchers);
+            SetNamedObjectActive("DynastyBankButton", !hideStandaloneLaunchers);
+            SetNamedObjectActive("ExchangeMonitorButton", !hideStandaloneLaunchers);
+            SetNamedObjectActive("MainWeeklyRewardButton", !hideStandaloneLaunchers);
+            // The dynamic window hosts must stay active in the cosmic scene;
+            // only their launch buttons are replaced by satellites.
             SetMainDynamicWindowsSuppressed(suppressed);
         }
 
@@ -2823,7 +2899,7 @@ namespace MahjongGame
 
     public sealed class MainHubStateController : MonoBehaviour
     {
-        private const string MainSceneName = "Main";
+        private const string RetiredLegacyHubSceneName = "__RetiredLegacyHub";
         private const float DefaultInputBlockSeconds = 2.75f;
         private static MainHubStateController instance;
         private static float blockWindowOpenUntilRealtime;
@@ -2846,7 +2922,7 @@ namespace MahjongGame
             if (!IsUsableScene(scene))
                 return;
 
-            if (!string.Equals(scene.name, MainSceneName, System.StringComparison.Ordinal))
+            if (!string.Equals(scene.name, RetiredLegacyHubSceneName, System.StringComparison.Ordinal))
                 return;
 
             if (instance == null)
@@ -2940,7 +3016,7 @@ namespace MahjongGame
 
         private static bool IsMainSceneActive()
         {
-            return string.Equals(SceneManager.GetActiveScene().name, MainSceneName, System.StringComparison.Ordinal);
+            return string.Equals(SceneManager.GetActiveScene().name, RetiredLegacyHubSceneName, System.StringComparison.Ordinal);
         }
 
         private static bool IsUsableScene(Scene scene)

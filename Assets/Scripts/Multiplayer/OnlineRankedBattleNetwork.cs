@@ -14,7 +14,6 @@ namespace MahjongGame.Multiplayer
         public static OnlineRankedBattleNetwork I { get; private set; }
 
         private const string BaseUrl = "https://dlsymbiosis.com";
-        private const string KeySessionToken = "symbiosis_server_session_token";
         private const string RankedPathPrefix = "/battle/ranked";
         private const string RandomPathPrefix = "/battle/random";
 
@@ -325,15 +324,14 @@ namespace MahjongGame.Multiplayer
         {
             while (IsInMatch)
             {
-                string token = GetSessionToken();
                 string pathPrefix = string.IsNullOrWhiteSpace(activePathPrefix) ? RankedPathPrefix : activePathPrefix;
                 string url = BaseUrl + pathPrefix + "/events" +
-                             "?token=" + UnityWebRequest.EscapeURL(token) +
-                             "&matchId=" + UnityWebRequest.EscapeURL(MatchId) +
+                             "?matchId=" + UnityWebRequest.EscapeURL(MatchId) +
                              "&afterSeq=" + lastEventSeq;
 
                 using UnityWebRequest request = UnityWebRequest.Get(url);
                 BackendEndpoints.ApplyClientVersionHeaders(request);
+                ProfileService.ApplySessionAuthorization(request);
                 request.timeout = 8;
                 yield return request.SendWebRequest();
 
@@ -404,6 +402,7 @@ namespace MahjongGame.Multiplayer
                 ? BattleTileStore.I
                 : FindAnyObjectByType<BattleTileStore>(FindObjectsInactive.Include);
             BattleLoadoutSnapshot.TryCreateFromProfile(profile, store, out BattleLoadoutSnapshot loadout);
+            RankedPendingMatch pendingMatch = RankedBattleService.GetPendingMatch();
 
             return new RankedQueueRequest
             {
@@ -412,6 +411,9 @@ namespace MahjongGame.Multiplayer
                 characterId = BattleCharacterSelectionService.Instance != null ? BattleCharacterSelectionService.Instance.SelectedCharacterId : string.Empty,
                 rankTier = battle != null ? battle.RankTier : "Unranked",
                 rankPoints = battle != null ? Mathf.Max(0, battle.RankPoints) : 0,
+                leagueId = pendingMatch != null && pendingMatch.Active
+                    ? (int)pendingMatch.LeagueId
+                    : -1,
                 loadout = loadout
             };
         }
@@ -520,7 +522,7 @@ namespace MahjongGame.Multiplayer
 
         private static string GetSessionToken()
         {
-            return PlayerPrefs.GetString(KeySessionToken, string.Empty);
+            return ProfileService.GetCurrentSessionToken();
         }
 
         private static bool RequestFailed(UnityWebRequest request)
@@ -587,6 +589,7 @@ namespace MahjongGame.Multiplayer
             public string characterId;
             public string rankTier;
             public int rankPoints;
+            public int leagueId;
             public BattleLoadoutSnapshot loadout;
         }
 
@@ -615,6 +618,7 @@ namespace MahjongGame.Multiplayer
             public string characterId;
             public string rankTier;
             public int rankPoints;
+            public int leagueId;
             public BattleLoadoutSnapshot loadout;
         }
 

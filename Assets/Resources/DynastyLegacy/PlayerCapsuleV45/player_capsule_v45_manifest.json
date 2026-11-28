@@ -1,0 +1,247 @@
+{
+  "version": 45,
+  "installedUtcDate": "2026-11-22",
+  "scope": "universal standard player life-support capsule; not sector-specific",
+  "source": "Docs/art/sources/player-capsule-vector-detail-2026-11-22/aft-wing-quality-v45/capsule-aft-wing-quality-v45.svg",
+  "viewport": {
+    "x": 60,
+    "y": 50,
+    "width": 480,
+    "height": 800
+  },
+  "layerCount": 35,
+  "layers": [
+    {
+      "index": 0,
+      "name": "engine_body",
+      "file": "player_capsule_v45_layer_000_engine_body.svg",
+      "sprite": "player_capsule_v45_layer_000_engine_bodySprite"
+    },
+    {
+      "index": 1,
+      "name": "engine_flame_left",
+      "file": "player_capsule_v45_layer_001_engine_flame_left.svg",
+      "sprite": "player_capsule_v45_layer_001_engine_flame_leftSprite"
+    },
+    {
+      "index": 2,
+      "name": "engine_flame_right",
+      "file": "player_capsule_v45_layer_002_engine_flame_right.svg",
+      "sprite": "player_capsule_v45_layer_002_engine_flame_rightSprite"
+    },
+    {
+      "index": 3,
+      "name": "engine_flame_center",
+      "file": "player_capsule_v45_layer_003_engine_flame_center.svg",
+      "sprite": "player_capsule_v45_layer_003_engine_flame_centerSprite"
+    },
+    {
+      "index": 4,
+      "name": "engine_front_lip_left",
+      "file": "player_capsule_v45_layer_004_engine_front_lip_left.svg",
+      "sprite": "player_capsule_v45_layer_004_engine_front_lip_leftSprite"
+    },
+    {
+      "index": 5,
+      "name": "engine_front_lip_right",
+      "file": "player_capsule_v45_layer_005_engine_front_lip_right.svg",
+      "sprite": "player_capsule_v45_layer_005_engine_front_lip_rightSprite"
+    },
+    {
+      "index": 6,
+      "name": "engine_front_lip_center",
+      "file": "player_capsule_v45_layer_006_engine_front_lip_center.svg",
+      "sprite": "player_capsule_v45_layer_006_engine_front_lip_centerSprite"
+    },
+    {
+      "index": 7,
+      "name": "pod_mounts_behind",
+      "file": "player_capsule_v45_layer_007_pod_mounts_behind.svg",
+      "sprite": "player_capsule_v45_layer_007_pod_mounts_behindSprite"
+    },
+    {
+      "index": 8,
+      "name": "aft_carrier",
+      "file": "player_capsule_v45_layer_008_aft_carrier.svg",
+      "sprite": "player_capsule_v45_layer_008_aft_carrierSprite"
+    },
+    {
+      "index": 9,
+      "name": "left_fin",
+      "file": "player_capsule_v45_layer_009_left_fin.svg",
+      "sprite": "player_capsule_v45_layer_009_left_finSprite"
+    },
+    {
+      "index": 10,
+      "name": "right_fin",
+      "file": "player_capsule_v45_layer_010_right_fin.svg",
+      "sprite": "player_capsule_v45_layer_010_right_finSprite"
+    },
+    {
+      "index": 11,
+      "name": "jet_left_fore",
+      "file": "player_capsule_v45_layer_011_jet_left_fore.svg",
+      "sprite": "player_capsule_v45_layer_011_jet_left_foreSprite"
+    },
+    {
+      "index": 12,
+      "name": "jet_left_aft",
+      "file": "player_capsule_v45_layer_012_jet_left_aft.svg",
+      "sprite": "player_capsule_v45_layer_012_jet_left_aftSprite"
+    },
+    {
+      "index": 13,
+      "name": "jet_right_fore",
+      "file": "player_capsule_v45_layer_013_jet_right_fore.svg",
+      "sprite": "player_capsule_v45_layer_013_jet_right_foreSprite"
+    },
+    {
+      "index": 14,
+      "name": "jet_right_aft",
+      "file": "player_capsule_v45_layer_014_jet_right_aft.svg",
+      "sprite": "player_capsule_v45_layer_014_jet_right_aftSprite"
+    },
+    {
+      "index": 15,
+      "name": "left_radiator",
+      "file": "player_capsule_v45_layer_015_left_radiator.svg",
+      "sprite": "player_capsule_v45_layer_015_left_radiatorSprite"
+    },
+    {
+      "index": 16,
+      "name": "right_radiator",
+      "file": "player_capsule_v45_layer_016_right_radiator.svg",
+      "sprite": "player_capsule_v45_layer_016_right_radiatorSprite"
+    },
+    {
+      "index": 17,
+      "name": "left_probe",
+      "file": "player_capsule_v45_layer_017_left_probe.svg",
+      "sprite": "player_capsule_v45_layer_017_left_probeSprite"
+    },
+    {
+      "index": 18,
+      "name": "right_probe",
+      "file": "player_capsule_v45_layer_018_right_probe.svg",
+      "sprite": "player_capsule_v45_layer_018_right_probeSprite"
+    },
+    {
+      "index": 19,
+      "name": "left_aft_wing",
+      "file": "player_capsule_v45_layer_019_left_aft_wing.svg",
+      "sprite": "player_capsule_v45_layer_019_left_aft_wingSprite"
+    },
+    {
+      "index": 20,
+      "name": "right_aft_wing",
+      "file": "player_capsule_v45_layer_020_right_aft_wing.svg",
+      "sprite": "player_capsule_v45_layer_020_right_aft_wingSprite"
+    },
+    {
+      "index": 21,
+      "name": "shell",
+      "file": "player_capsule_v45_layer_021_shell.svg",
+      "sprite": "player_capsule_v45_layer_021_shellSprite"
+    },
+    {
+      "index": 22,
+      "name": "aft_wing_slot_covers",
+      "file": "player_capsule_v45_layer_022_aft_wing_slot_covers.svg",
+      "sprite": "player_capsule_v45_layer_022_aft_wing_slot_coversSprite"
+    },
+    {
+      "index": 23,
+      "name": "radiator_root_covers",
+      "file": "player_capsule_v45_layer_023_radiator_root_covers.svg",
+      "sprite": "player_capsule_v45_layer_023_radiator_root_coversSprite"
+    },
+    {
+      "index": 24,
+      "name": "reaction_ports",
+      "file": "player_capsule_v45_layer_024_reaction_ports.svg",
+      "sprite": "player_capsule_v45_layer_024_reaction_portsSprite"
+    },
+    {
+      "index": 25,
+      "name": "fin_hinge_covers",
+      "file": "player_capsule_v45_layer_025_fin_hinge_covers.svg",
+      "sprite": "player_capsule_v45_layer_025_fin_hinge_coversSprite"
+    },
+    {
+      "index": 26,
+      "name": "grab_handles",
+      "file": "player_capsule_v45_layer_026_grab_handles.svg",
+      "sprite": "player_capsule_v45_layer_026_grab_handlesSprite"
+    },
+    {
+      "index": 27,
+      "name": "painted_finish",
+      "file": "player_capsule_v45_layer_027_painted_finish.svg",
+      "sprite": "player_capsule_v45_layer_027_painted_finishSprite"
+    },
+    {
+      "index": 28,
+      "name": "bare_finish",
+      "file": "player_capsule_v45_layer_028_bare_finish.svg",
+      "sprite": "player_capsule_v45_layer_028_bare_finishSprite"
+    },
+    {
+      "index": 29,
+      "name": "pod_visible_mounts",
+      "file": "player_capsule_v45_layer_029_pod_visible_mounts.svg",
+      "sprite": "player_capsule_v45_layer_029_pod_visible_mountsSprite"
+    },
+    {
+      "index": 30,
+      "name": "side_pods",
+      "file": "player_capsule_v45_layer_030_side_pods.svg",
+      "sprite": "player_capsule_v45_layer_030_side_podsSprite"
+    },
+    {
+      "index": 31,
+      "name": "hatch",
+      "file": "player_capsule_v45_layer_031_hatch.svg",
+      "sprite": "player_capsule_v45_layer_031_hatchSprite"
+    },
+    {
+      "index": 32,
+      "name": "nose_window",
+      "file": "player_capsule_v45_layer_032_nose_window.svg",
+      "sprite": "player_capsule_v45_layer_032_nose_windowSprite"
+    },
+    {
+      "index": 33,
+      "name": "tail_access",
+      "file": "player_capsule_v45_layer_033_tail_access.svg",
+      "sprite": "player_capsule_v45_layer_033_tail_accessSprite"
+    },
+    {
+      "index": 34,
+      "name": "surface_wear",
+      "file": "player_capsule_v45_layer_034_surface_wear.svg",
+      "sprite": "player_capsule_v45_layer_034_surface_wearSprite"
+    }
+  ],
+  "motion": {
+    "fins": "rigid pivots: left (183,388), right (417,388); rest 90 degrees, deployed 0",
+    "radiators": "local X rest 38 to deployed 0",
+    "probes": "local translate rest 0 to deployed (-30,-42), mirrored on right",
+    "engines": "whole engine group local Y -55 to +10; flame opacity/scaleY follows thrust; front lips render above flames",
+    "aftWings": "large lower wings slide local X 120 to 0 without rotation or animated scale",
+    "rcs": "paired fore/aft jets follow signed yaw"
+  },
+  "movementGate": {
+    "readyThreshold": 0.985,
+    "channels": [
+      "open",
+      "radiator",
+      "probe",
+      "extension",
+      "slide"
+    ],
+    "preReadyMaximumFraction": 0.8,
+    "fullMaximumFraction": 1.0,
+    "baseMaximumSpeedUnchanged": true
+  },
+  "fallback": "dlw_player_emergency_capsule_v2 remains active if any vector layer or vector UI material is unavailable"
+}

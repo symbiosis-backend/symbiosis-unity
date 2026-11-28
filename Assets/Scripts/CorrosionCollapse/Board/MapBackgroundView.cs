@@ -28,7 +28,7 @@ namespace Dynasty.Legacy.CorrosionCollapse.Board
             MeshRenderer renderer = mapObject.GetComponent<MeshRenderer>() ?? mapObject.AddComponent<MeshRenderer>();
             filter.sharedMesh = CreateQuadMesh();
 
-            Texture2D texture = Resources.Load<Texture2D>(ResourcePath) ?? LoadTextureFromFile();
+            Texture2D texture = global::DownloadedResources.Load<Texture2D>(ResourcePath) ?? LoadTextureFromFile();
             if (texture == null)
             {
                 Debug.LogWarning($"[Map] BGCC texture not found at Resources/{ResourcePath}");
@@ -50,7 +50,7 @@ namespace Dynasty.Legacy.CorrosionCollapse.Board
 
         public void BuildUI(Canvas canvas)
         {
-            Texture2D texture = Resources.Load<Texture2D>(ResourcePath) ?? LoadTextureFromFile();
+            Texture2D texture = global::DownloadedResources.Load<Texture2D>(ResourcePath) ?? LoadTextureFromFile();
             if (texture == null)
             {
                 Debug.LogWarning($"[Map] BGCC texture not found at Resources/{ResourcePath}");

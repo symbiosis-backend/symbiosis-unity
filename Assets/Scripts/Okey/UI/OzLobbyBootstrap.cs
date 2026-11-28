@@ -12,7 +12,7 @@ namespace OzGame.Okey
     {
         private const string OzLobbySceneName = "OzLobby";
         private const string OzGameSceneName = "OzGame";
-        private const string MainSceneName = "Main";
+        private const string MainSceneName = "DynastyLegacy";
         private const string SharedDoorSpriteResourcePath = "Mahjong/Sprites/Doors/AirlockDoorLeaf_Cohesive";
         private const string BootstrapName = "OzLobbyBootstrap";
 

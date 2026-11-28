@@ -10,6 +10,7 @@ namespace MahjongGame
     public sealed class AccountDeletionUI : MonoBehaviour
     {
         private const string DeletionInfoUrl = "https://dlsymbiosis.com/account-deletion";
+        private const int OverlaySortingOrder = 32767;
 
         private string entrySceneName = "Entry";
         private RectTransform safeAreaRoot;
@@ -28,6 +29,12 @@ namespace MahjongGame
             if (existing != null)
             {
                 existing.entrySceneName = string.IsNullOrWhiteSpace(targetEntrySceneName) ? "Entry" : targetEntrySceneName;
+                Canvas existingCanvas = existing.GetComponent<Canvas>();
+                if (existingCanvas != null)
+                {
+                    existingCanvas.overrideSorting = true;
+                    existingCanvas.sortingOrder = OverlaySortingOrder;
+                }
                 existing.gameObject.SetActive(true);
                 existing.transform.SetAsLastSibling();
                 return;
@@ -43,7 +50,8 @@ namespace MahjongGame
 
             Canvas canvas = host.GetComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-            canvas.sortingOrder = 30000;
+            canvas.overrideSorting = true;
+            canvas.sortingOrder = OverlaySortingOrder;
 
             CanvasScaler scaler = host.GetComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
@@ -76,7 +84,10 @@ namespace MahjongGame
             RectTransform hostRect = GetComponent<RectTransform>();
             Stretch(hostRect);
 
-            GameObject backdrop = CreatePanel(transform, "Backdrop", new Color(0.005f, 0.008f, 0.02f, 0.93f));
+            // Account deletion is a destination, not a modal laid over the lobby.
+            // Keeping the backdrop fully opaque also prevents the busy main-screen UI
+            // from competing with a destructive confirmation flow.
+            GameObject backdrop = CreatePanel(transform, "Backdrop", Color.black);
             Stretch(backdrop.GetComponent<RectTransform>());
 
             GameObject safe = new GameObject("SafeArea", typeof(RectTransform));
@@ -84,44 +95,70 @@ namespace MahjongGame
             safeAreaRoot = safe.GetComponent<RectTransform>();
             Stretch(safeAreaRoot);
 
-            GameObject window = CreatePanel(safe.transform, "Window", new Color(0.055f, 0.07f, 0.11f, 0.99f));
+            // A real framed window sits on the full-screen black backdrop. The old
+            // version stretched the profile art to the screen edges and then covered
+            // its centre, which made the frame almost disappear.
+            GameObject window = CreatePanel(safe.transform, "AccountDeletionWindow", Color.white);
             RectTransform windowRect = window.GetComponent<RectTransform>();
-            Center(windowRect, Vector2.zero, new Vector2(1160f, 760f));
-
+            Center(windowRect, Vector2.zero, new Vector2(1740f, 920f));
             Image windowImage = window.GetComponent<Image>();
-            windowImage.outline();
+            MainLobbyButtonStyle.ApplyProfileWindow(windowImage);
+            windowImage.raycastTarget = false;
 
-            CreateText(window.transform, "Title", Title(), 46f, FontStyles.Bold, new Vector2(0f, 286f), new Vector2(1020f, 74f), Color.white);
-            warningText = CreateText(window.transform, "Warning", InitialWarning(), 27f, FontStyles.Normal, new Vector2(0f, 166f), new Vector2(980f, 150f), new Color(0.94f, 0.88f, 0.76f, 1f));
+            GameObject darkSurface = CreatePanel(window.transform, "WindowShade", new Color(0f, 0f, 0f, 0.58f));
+            RectTransform surfaceRect = darkSurface.GetComponent<RectTransform>();
+            Stretch(surfaceRect);
+            surfaceRect.offsetMin = new Vector2(94f, 82f);
+            surfaceRect.offsetMax = new Vector2(-94f, -92f);
 
-            CreateText(window.transform, "PasswordLabel", PasswordLabel(), 24f, FontStyles.Bold, new Vector2(-300f, 54f), new Vector2(400f, 42f), Color.white);
-            passwordInput = CreateInput(window.transform, "PasswordInput", PasswordPlaceholder(), new Vector2(-300f, -10f), new Vector2(430f, 72f), true);
+            GameObject content = new GameObject("Content", typeof(RectTransform));
+            content.transform.SetParent(window.transform, false);
+            RectTransform contentRect = content.GetComponent<RectTransform>();
+            Center(contentRect, Vector2.zero, new Vector2(1500f, 760f));
 
-            CreateText(window.transform, "ConfirmationLabel", ConfirmationLabel(), 24f, FontStyles.Bold, new Vector2(270f, 54f), new Vector2(470f, 42f), Color.white);
-            confirmationInput = CreateInput(window.transform, "ConfirmationInput", "DELETE", new Vector2(270f, -10f), new Vector2(430f, 72f), false);
+            TextMeshProUGUI title = CreateText(content.transform, "Title", Title(), 52f, FontStyles.Bold, new Vector2(0f, 288f), new Vector2(1180f, 70f), Color.white);
+            MainLobbyButtonStyle.ApplySilverTextEffect(title);
+            CreateText(content.transform, "Subtitle", Subtitle(), 24f, FontStyles.Normal, new Vector2(0f, 234f), new Vector2(1180f, 40f), new Color(0.68f, 0.78f, 0.9f, 1f));
+
+            GameObject warningPanel = CreatePanel(content.transform, "WarningPanel", new Color(0.08f, 0.018f, 0.025f, 0.96f));
+            Center(warningPanel.GetComponent<RectTransform>(), new Vector2(0f, 164f), new Vector2(1160f, 122f));
+            Outline warningOutline = warningPanel.AddComponent<Outline>();
+            warningOutline.effectColor = new Color(0.72f, 0.14f, 0.18f, 0.8f);
+            warningOutline.effectDistance = new Vector2(2f, -2f);
+            warningText = CreateText(warningPanel.transform, "Warning", InitialWarning(), 25f, FontStyles.Normal, Vector2.zero, new Vector2(1070f, 96f), new Color(1f, 0.88f, 0.82f, 1f));
+
+            CreateText(content.transform, "PasswordLabel", PasswordLabel(), 23f, FontStyles.Bold, new Vector2(-305f, 76f), new Vector2(470f, 38f), new Color(0.88f, 0.93f, 1f, 1f));
+            passwordInput = CreateInput(content.transform, "PasswordInput", PasswordPlaceholder(), new Vector2(-305f, 18f), new Vector2(470f, 70f), true);
+
+            CreateText(content.transform, "ConfirmationLabel", ConfirmationLabel(), 23f, FontStyles.Bold, new Vector2(305f, 76f), new Vector2(470f, 38f), new Color(0.88f, 0.93f, 1f, 1f));
+            confirmationInput = CreateInput(content.transform, "ConfirmationInput", "DELETE", new Vector2(305f, 18f), new Vector2(470f, 70f), false);
             confirmationInput.characterLimit = 12;
 
-            statusText = CreateText(window.transform, "Status", string.Empty, 24f, FontStyles.Bold, new Vector2(0f, -105f), new Vector2(980f, 70f), new Color(1f, 0.5f, 0.42f, 1f));
+            statusText = CreateText(content.transform, "Status", string.Empty, 23f, FontStyles.Bold, new Vector2(0f, -62f), new Vector2(1060f, 48f), new Color(1f, 0.5f, 0.42f, 1f));
 
-            Button infoButton = CreateButton(window.transform, "DeletionInfoButton", InfoLabel(), new Vector2(-350f, -205f), new Vector2(280f, 76f), new Color(0.12f, 0.28f, 0.48f, 1f));
+            Button infoButton = CreateButton(content.transform, "DeletionInfoButton", InfoLabel(), new Vector2(-390f, -158f), new Vector2(330f, 90f), Color.white);
             infoButton.onClick.AddListener(() => Application.OpenURL(DeletionInfoUrl));
 
-            Button cancelButton = CreateButton(window.transform, "CancelButton", CancelLabel(), new Vector2(0f, -205f), new Vector2(280f, 76f), new Color(0.16f, 0.19f, 0.25f, 1f));
+            Button cancelButton = CreateButton(content.transform, "CancelButton", CancelLabel(), new Vector2(0f, -158f), new Vector2(330f, 90f), Color.white);
             cancelButton.onClick.AddListener(Close);
 
-            deleteButton = CreateButton(window.transform, "DeleteAccountButton", ContinueLabel(), new Vector2(350f, -205f), new Vector2(320f, 76f), new Color(0.65f, 0.08f, 0.08f, 1f));
+            deleteButton = CreateButton(content.transform, "DeleteAccountButton", ContinueLabel(), new Vector2(390f, -158f), new Vector2(330f, 90f), new Color(1f, 0.42f, 0.42f, 1f));
             deleteButtonLabel = deleteButton.GetComponentInChildren<TextMeshProUGUI>(true);
             deleteButton.onClick.AddListener(OnDeleteClicked);
 
             CreateText(
-                window.transform,
+                content.transform,
                 "RetentionNote",
                 RetentionNote(),
-                20f,
+                21f,
                 FontStyles.Normal,
-                new Vector2(0f, -300f),
-                new Vector2(1000f, 86f),
-                new Color(0.68f, 0.76f, 0.9f, 1f));
+                new Vector2(0f, -258f),
+                new Vector2(1200f, 72f),
+                new Color(0.58f, 0.68f, 0.82f, 1f));
+
+            Button closeButton = CreateButton(window.transform, "CloseButton", string.Empty, new Vector2(690f, 300f), new Vector2(72f, 72f), Color.white);
+            MainLobbyButtonStyle.ApplyCloseIconButton(closeButton);
+            closeButton.onClick.AddListener(Close);
         }
 
         private void OnDeleteClicked()
@@ -253,9 +290,13 @@ namespace MahjongGame
 
         private static TMP_InputField CreateInput(Transform parent, string name, string placeholderValue, Vector2 position, Vector2 dimensions, bool password)
         {
-            GameObject root = CreatePanel(parent, name, new Color(0.025f, 0.035f, 0.065f, 1f));
+            GameObject root = CreatePanel(parent, name, new Color(0.012f, 0.02f, 0.04f, 1f));
             RectTransform rootRect = root.GetComponent<RectTransform>();
             Center(rootRect, position, dimensions);
+
+            Outline outline = root.AddComponent<Outline>();
+            outline.effectColor = new Color(0.22f, 0.52f, 0.85f, 0.68f);
+            outline.effectDistance = new Vector2(2f, -2f);
 
             GameObject textArea = new GameObject("Text Area", typeof(RectTransform), typeof(RectMask2D));
             textArea.transform.SetParent(root.transform, false);
@@ -286,7 +327,7 @@ namespace MahjongGame
 
         private static Button CreateButton(Transform parent, string name, string label, Vector2 position, Vector2 dimensions, Color color)
         {
-            GameObject go = CreatePanel(parent, name, color);
+            GameObject go = CreatePanel(parent, name, Color.white);
             RectTransform rect = go.GetComponent<RectTransform>();
             Center(rect, position, dimensions);
 
@@ -295,6 +336,18 @@ namespace MahjongGame
             button.navigation = new Navigation { mode = Navigation.Mode.None };
             TextMeshProUGUI text = CreateText(go.transform, "Label", label, 25f, FontStyles.Bold, Vector2.zero, Vector2.zero, Color.white);
             Stretch(text.rectTransform);
+            MainLobbyButtonStyle.Apply(button);
+            button.image.color = color;
+
+            ColorBlock colors = button.colors;
+            colors.normalColor = color;
+            colors.highlightedColor = Color.Lerp(color, Color.white, 0.18f);
+            colors.pressedColor = Color.Lerp(color, Color.black, 0.24f);
+            colors.selectedColor = colors.highlightedColor;
+            colors.disabledColor = new Color(color.r * 0.45f, color.g * 0.45f, color.b * 0.45f, 0.62f);
+            colors.colorMultiplier = 1f;
+            colors.fadeDuration = 0.1f;
+            button.colors = colors;
             return button;
         }
 
@@ -328,6 +381,11 @@ namespace MahjongGame
         }
 
         private static string Title() => Localized("Удаление аккаунта", "Delete Account", "Hesabı Sil", "Konto löschen");
+        private static string Subtitle() => Localized(
+            "Безвозвратное удаление всей учётной записи",
+            "Permanently delete the entire account",
+            "Tüm hesabı kalıcı olarak sil",
+            "Das gesamte Konto dauerhaft löschen");
         private static string InitialWarning() => Localized(
             "Будут безвозвратно удалены весь аккаунт, все 3 профиля, прогресс, друзья и сообщения. Это действие нельзя отменить.",
             "Your entire account, all 3 profiles, progress, friends, and messages will be permanently deleted. This cannot be undone.",

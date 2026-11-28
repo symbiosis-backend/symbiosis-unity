@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800"><defs>
+<linearGradient id="shell" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#2b3e47" /><stop offset=".5" stop-color="#1b2c35" /><stop offset="1" stop-color="#0d1922" /></linearGradient>
+<linearGradient id="edge" x2=".6" y2="1"><stop stop-color="#50616a" /><stop offset=".45" stop-color="#2b3c45" /><stop offset="1" stop-color="#15242d" /></linearGradient>
+<radialGradient id="warm" cx="43%" cy="36%" r="65%"><stop stop-color="#c5b385" /><stop offset=".45" stop-color="#a38b5c" /><stop offset="1" stop-color="#625538" /></radialGradient>
+<radialGradient id="halo"><stop stop-color="#b9a16c" stop-opacity=".12" /><stop offset=".6" stop-color="#aa925f" stop-opacity=".05" /><stop offset="1" stop-color="#aa925f" stop-opacity="0" /></radialGradient>
+</defs>
+<g id="core-light">
+<circle cx="400" cy="400" r="126" fill="url(#halo)" />
+<circle cx="400" cy="400" r="66" fill="#0d1b24" stroke="#52605b" stroke-width="3" />
+<circle cx="400" cy="400" r="54" fill="url(#warm)" stroke="#8f825f" stroke-width="1.5" />
+<circle cx="400" cy="400" r="44" fill="none" stroke="#d2bf91" stroke-width="1" opacity=".28" />
+<path d="M400 347V453M347 400H453" stroke="#34413b" stroke-width="2" opacity=".45" />
+</g>
+</svg>

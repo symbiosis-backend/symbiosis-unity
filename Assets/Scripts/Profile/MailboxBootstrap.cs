@@ -8,7 +8,7 @@ namespace MahjongGame
     {
         private static readonly string[] MailboxSceneNames =
         {
-            "Main"
+            "DynastyLegacy"
         };
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]

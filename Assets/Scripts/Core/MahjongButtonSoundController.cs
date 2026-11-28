@@ -53,8 +53,8 @@ namespace MahjongGame
             source.loop = false;
             source.spatialBlend = 0f;
 
-            mahjongLobbyClip = Resources.Load<AudioClip>(MahjongLobbyClipResourcePath);
-            battleClip = Resources.Load<AudioClip>(BattleClipResourcePath);
+            mahjongLobbyClip = global::DownloadedResources.Load<AudioClip>(MahjongLobbyClipResourcePath);
+            battleClip = global::DownloadedResources.Load<AudioClip>(BattleClipResourcePath);
             SceneManager.sceneLoaded += OnSceneLoaded;
         }
 

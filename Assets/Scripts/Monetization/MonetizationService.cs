@@ -1,6 +1,8 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace MahjongGame.Monetization
 {
@@ -35,6 +37,7 @@ namespace MahjongGame.Monetization
         private IRewardedAdProvider rewardedAdProvider;
         private IInterstitialAdProvider interstitialAdProvider;
         private IPurchaseProvider purchaseProvider;
+        private float nextDynastyAdPreloadAt;
         private readonly List<MonetizationProduct> products = new List<MonetizationProduct>();
 
         public bool IsRewardedAdsReady => rewardedAdProvider != null && rewardedAdProvider.IsInitialized;
@@ -91,6 +94,52 @@ namespace MahjongGame.Monetization
             I = this;
             PersistentObjectUtility.DontDestroyOnLoad(gameObject);
             ConfigureDefaultProviders();
+            SceneManager.sceneLoaded += OnAdvertisingSceneLoaded;
+            PreloadDynastyAds();
+            StartCoroutine(KeepDynastyAdsReady());
+        }
+
+        private void OnDestroy()
+        {
+            SceneManager.sceneLoaded -= OnAdvertisingSceneLoaded;
+            if (I == this) I = null;
+        }
+
+        private void OnAdvertisingSceneLoaded(Scene scene, LoadSceneMode mode) => PreloadDynastyAds();
+
+        private void OnApplicationFocus(bool focused)
+        {
+            if (focused && I == this)
+            {
+                PreloadDynastyAds();
+                RecoverPendingPurchases();
+            }
+        }
+
+        private void PreloadDynastyAds()
+        {
+            if (!Application.isFocused || !SceneManager.GetActiveScene().name.StartsWith("DLW_", StringComparison.Ordinal) ||
+                rewardedAdProvider is not GoogleMobileAdsProvider google) return;
+            if (Time.unscaledTime < nextDynastyAdPreloadAt) return;
+            nextDynastyAdPreloadAt = Time.unscaledTime + 60f;
+
+            // Readiness also requests a missing/expired ad. The provider owns the cache,
+            // in-flight guard and retry delay; no reward ticket is needed until showing.
+            google.IsRewardedAdReady(SemWorkRewardedPlacementId);
+            google.IsRewardedAdReady(FamilyBusinessRewardedPlacementId);
+            google.IsRewardedAdReady(TavernLuxuryRationPlacementId);
+            google.IsRewardedAdReady(AsyaRepairRewardedPlacementId);
+            google.IsRewardedAdReady(HomeRoomRestorationRewardedPlacementId);
+        }
+
+        private IEnumerator KeepDynastyAdsReady()
+        {
+            var interval = new WaitForSecondsRealtime(10f);
+            while (true)
+            {
+                yield return interval;
+                PreloadDynastyAds();
+            }
         }
 
         public void SetRewardedAdProvider(IRewardedAdProvider provider)
@@ -153,6 +202,51 @@ namespace MahjongGame.Monetization
             return null;
         }
 
+        internal const string TavernLuxuryRationPlacementId = "dlw_tavern_luxury_ration";
+        internal const string ViolitRewardedPlacementId = "dlw_violit_shop_bonus";
+        internal const string SemWorkRewardedPlacementId = "dlw_sem_work_reward";
+        internal const string FamilyBusinessRewardedPlacementId = "dlw_family_business_negotiation";
+        internal const string AsyaRepairRewardedPlacementId = "dlw_asya_repair";
+        internal const string HomeRoomRestorationRewardedPlacementId = "dlw_home_room_restoration";
+
+        internal bool CanShowTavernRewardedAd() => CanShowVerifiedRewardedAd(TavernLuxuryRationPlacementId);
+        internal bool CanShowViolitRewardedAd() => CanShowVerifiedRewardedAd(ViolitRewardedPlacementId);
+
+        internal bool CanShowSemWorkRewardedAd() => CanShowVerifiedRewardedAd(SemWorkRewardedPlacementId);
+        internal bool CanShowFamilyBusinessRewardedAd() => CanShowVerifiedRewardedAd(FamilyBusinessRewardedPlacementId);
+        internal bool CanShowAsyaRepairRewardedAd() => CanShowVerifiedRewardedAd(AsyaRepairRewardedPlacementId);
+        internal bool CanShowHomeRoomRestorationRewardedAd() => CanShowVerifiedRewardedAd(HomeRoomRestorationRewardedPlacementId);
+
+        private bool CanShowVerifiedRewardedAd(string placementId) =>
+            rewardedAdProvider is GoogleMobileAdsProvider google &&
+            google.IsRewardedAdReady(placementId);
+
+        internal void ShowTavernRewardedAd(string ticket, Action<RewardedAdResult> callback) =>
+            ShowVerifiedRewardedAd(TavernLuxuryRationPlacementId, ticket, callback);
+
+        internal void ShowViolitRewardedAd(string ticket, Action<RewardedAdResult> callback) =>
+            ShowVerifiedRewardedAd(ViolitRewardedPlacementId, ticket, callback);
+
+        internal void ShowSemWorkRewardedAd(string ticket, Action<RewardedAdResult> callback) =>
+            ShowVerifiedRewardedAd(SemWorkRewardedPlacementId, ticket, callback);
+
+        internal void ShowFamilyBusinessRewardedAd(string ticket, Action<RewardedAdResult> callback) =>
+            ShowVerifiedRewardedAd(FamilyBusinessRewardedPlacementId, ticket, callback);
+
+        internal void ShowAsyaRepairRewardedAd(string ticket, Action<RewardedAdResult> callback) =>
+            ShowVerifiedRewardedAd(AsyaRepairRewardedPlacementId, ticket, callback);
+
+        internal void ShowHomeRoomRestorationRewardedAd(string ticket, Action<RewardedAdResult> callback) =>
+            ShowVerifiedRewardedAd(HomeRoomRestorationRewardedPlacementId, ticket, callback);
+
+        private void ShowVerifiedRewardedAd(string placementId, string ticket, Action<RewardedAdResult> callback)
+        {
+            if (rewardedAdProvider is GoogleMobileAdsProvider google && !string.IsNullOrEmpty(ticket))
+                google.ShowRewardedAd(placementId, ticket, callback);
+            else
+                callback(new RewardedAdResult(RewardedAdState.NotReady, placementId, ""));
+        }
+
         public bool CanShowRewardedAd(string placementId)
         {
             return rewardedAdProvider != null && rewardedAdProvider.IsRewardedAdReady(placementId);
@@ -191,6 +285,12 @@ namespace MahjongGame.Monetization
             }
 
             interstitialAdProvider.ShowInterstitial(placementId, onComplete);
+        }
+
+        internal void RecoverPendingPurchases()
+        {
+            if (purchaseProvider is UnityIapPurchaseProvider googlePlay)
+                googlePlay.RecoverPendingPurchases();
         }
 
         public bool CanPurchase(string productId)

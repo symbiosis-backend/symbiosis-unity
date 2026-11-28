@@ -74,7 +74,7 @@ namespace MahjongGame
                 return cachedTmpFont;
             }
 
-            cachedTmpFont = Resources.Load<TMP_FontAsset>(LocalizedFontResourcePath);
+            cachedTmpFont = global::DownloadedResources.Load<TMP_FontAsset>(LocalizedFontResourcePath);
             if (cachedTmpFont != null)
             {
                 EnsureRuntimeFallbacks(cachedTmpFont);
@@ -101,7 +101,7 @@ namespace MahjongGame
             if (cachedLegacyFont != null)
                 return cachedLegacyFont;
 
-            cachedLegacyFont = Resources.Load<Font>(LocalizedFontResourcePath);
+            cachedLegacyFont = global::DownloadedResources.Load<Font>(LocalizedFontResourcePath);
             return cachedLegacyFont;
         }
     }

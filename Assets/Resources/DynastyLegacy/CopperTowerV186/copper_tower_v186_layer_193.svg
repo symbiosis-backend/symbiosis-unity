@@ -1,0 +1,264 @@
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" version="1.1" id="svg10603"><defs><radialGradient id="floor14" gradientUnits="userSpaceOnUse" cx="1214" cy="565" r="720" gradientTransform="translate(1214 565) scale(1 .72) translate(-1214 -565)">
+      <stop stop-color="#a88d6d" id="stop1" />
+      <stop offset=".38" stop-color="#80604b" id="stop2" />
+      <stop offset=".72" stop-color="#59483e" id="stop3" />
+      <stop offset="1" stop-color="#303033" id="stop4" />
+    </radialGradient>
+    <radialGradient id="rear14" gradientUnits="userSpaceOnUse" cx="1175" cy="276" r="710">
+      <stop stop-color="#a88d6d" id="stop5" />
+      <stop offset=".48" stop-color="#766557" id="stop6" />
+      <stop offset="1" stop-color="#473f3b" id="stop7" />
+    </radialGradient>
+    <linearGradient id="left14" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#766557" id="stop8" />
+      <stop offset="1" stop-color="#473f3b" id="stop9" />
+    </linearGradient>
+    <linearGradient id="right14" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#988064" id="stop10" />
+      <stop offset="1" stop-color="#514740" id="stop11" />
+    </linearGradient>
+    <filter id="contact14" x="-0.32876712" y="-1.220339" width="1.6575342" height="3.440678">
+      <feGaussianBlur stdDeviation="3" id="feGaussianBlur11" />
+    </filter>
+  <linearGradient id="hull26" x1="0" y1="0" x2=".1" y2="1">
+      <stop stop-color="#c4c6ac" id="stop12" />
+      <stop offset=".35" stop-color="#7c8f7b" id="stop13" />
+      <stop offset="1" stop-color="#263f41" id="stop14" />
+    </linearGradient>
+    <linearGradient id="jaw26" x1="0" y1="0" x2=".25" y2="1">
+      <stop stop-color="#e1d8b8" id="stop15" />
+      <stop offset=".46" stop-color="#a0aa98" id="stop16" />
+      <stop offset="1" stop-color="#2d4444" id="stop17" />
+    </linearGradient>
+    <linearGradient id="trolleyTop26" gradientUnits="userSpaceOnUse" x1="80" y1="570" x2="580" y2="690">
+      <stop stop-color="#506a5c" id="stop18" />
+      <stop offset=".40" stop-color="#617669" id="stop19" />
+      <stop offset=".62" stop-color="#7a8775" id="stop20" />
+      <stop offset="1" stop-color="#4e685d" id="stop21" />
+    </linearGradient>
+    <linearGradient id="trolleyLower26" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#425b4c" id="stop22" />
+      <stop offset=".47" stop-color="#526c55" id="stop23" />
+      <stop offset="1" stop-color="#627a60" id="stop24" />
+    </linearGradient>
+    <linearGradient id="terminal26" x1="0" y1="0" x2=".2" y2="1">
+      <stop stop-color="#b3b08a" id="stop25" />
+      <stop offset=".30" stop-color="#7c906e" id="stop26" />
+      <stop offset="1" stop-color="#415e4d" id="stop27" />
+    </linearGradient>
+    <linearGradient id="load26" x1="0" y1="0" x2=".2" y2="1">
+      <stop stop-color="#8c9577" id="stop28" />
+      <stop offset="1" stop-color="#586f53" id="stop29" />
+    </linearGradient>
+  <radialGradient id="farFloor87" gradientUnits="userSpaceOnUse" cx="495" cy="507" r="560" gradientTransform="translate(495 507) scale(1 .63) translate(-495 -507)">
+      <stop stop-color="#a88d6d" stop-opacity=".31" id="stop30" />
+      <stop offset=".40" stop-color="#8a7560" stop-opacity=".19" id="stop31" />
+      <stop offset="1" stop-color="#8a7560" stop-opacity="0" id="stop32" />
+    </radialGradient>
+  <linearGradient id="deckLeaf56" x1="0" y1="0" x2=".2" y2="1">
+      <stop stop-color="#89725d" id="stop127" />
+      <stop offset=".45" stop-color="#766557" id="stop128" />
+      <stop offset="1" stop-color="#514740" id="stop129" />
+    </linearGradient>
+  <filter id="wear31" x="-0.088794926" y="-0.19399538" width="1.1775899" height="1.3879908">
+      <feGaussianBlur stdDeviation="3.5" id="feGaussianBlur8165" />
+    </filter>
+  <clipPath id="floorReceiver35">
+      <polygon points="-1135.4838709677415,1082.2580645161288 2735.4838709677415,1082.2580645161288 1326.3157894736842,476.31578947368416 273.68421052631584,476.31578947368416" id="polygon8179" />
+    </clipPath>
+    <filter id="cast35" x="-0.01108545" y="-0.086330935" width="1.0221709" height="1.1726619">
+      <feGaussianBlur stdDeviation="4" id="feGaussianBlur8179" />
+    </filter>
+  <linearGradient id="cover33" x1="0" y1="0" x2=".3" y2="1">
+        <stop stop-color="#a49d7c" id="stop8265" />
+        <stop offset=".45" stop-color="#8d8c6d" id="stop8266" />
+        <stop offset="1" stop-color="#64765a" id="stop8267" />
+      </linearGradient>
+    <linearGradient id="hatchPaint15" x1="0" y1="0" x2=".2" y2="1">
+        <stop stop-color="#969e99" id="stop8313" />
+        <stop offset=".45" stop-color="#71877f" id="stop8314" />
+        <stop offset="1" stop-color="#405c56" id="stop8315" />
+      </linearGradient>
+    <linearGradient id="hatchField124" x1="0" y1="0" x2=".15" y2="1">
+        <stop stop-color="#82978d" id="stop8316" />
+        <stop offset=".5" stop-color="#6b8578" id="stop8317" />
+        <stop offset="1" stop-color="#4e6a61" id="stop8318" />
+      </linearGradient>
+    <linearGradient id="guard34" x1="0" y1="0" x2=".6" y2="1">
+        <stop stop-color="#a0aa8d" id="stop8341" />
+        <stop offset=".5" stop-color="#829879" id="stop8342" />
+        <stop offset="1" stop-color="#5c795c" id="stop8343" />
+      </linearGradient>
+    <linearGradient id="hingeMetal80">
+        <stop stop-color="#526a53" id="stop8355" />
+        <stop offset=".38" stop-color="#b0b193" id="stop8356" />
+        <stop offset=".68" stop-color="#8e9e7c" id="stop8357" />
+        <stop offset="1" stop-color="#4a6650" id="stop8358" />
+      </linearGradient>
+    <clipPath id="bay03">
+      <polygon points="329.5154185022027,468.8546255506607 762.9955947136564,468.8546255506607 762.9955947136564,196.079295154185 329.5154185022027,196.079295154185" id="polygon8402" />
+    </clipPath>
+  <filter id="frameFar107" color-interpolation-filters="sRGB" x="-0.0036117382" y="-0.0056338029" width="1.0072235" height="1.0112676">
+        <feColorMatrix type="matrix" values=".58 0 0 0 0  0 .64 0 0 0  0 0 .69 0 0  0 0 0 1 0" id="feColorMatrix8418" />
+      </filter>
+      <filter id="frameMid107" color-interpolation-filters="sRGB" x="-0.068376069" y="-0.0047337279" width="1.1367521" height="1.0094675">
+        <feColorMatrix type="matrix" values=".76 0 0 0 0  0 .80 0 0 0  0 0 .83 0 0  0 0 0 1 0" id="feColorMatrix8419" />
+      </filter>
+    <clipPath id="dockFloor48">
+        <polygon points="329.5154185022027,477.31277533039645 762.9955947136564,477.31277533039645 782.0512820512821,360.2564102564103 571.7948717948718,360.2564102564103" id="polygon8443" />
+      </clipPath>
+      <filter id="dockSoft48" x="-0.015216139" y="-0.070119523" width="1.0304323" height="1.140239">
+        <feGaussianBlur stdDeviation="2.2" id="feGaussianBlur8443" />
+      </filter>
+    <linearGradient id="scarabSteel161" x1="0" y1="0" x2=".2" y2="1">
+            <stop stop-color="#8c7963" id="stop8750" />
+            <stop offset=".35" stop-color="#62554b" id="stop8751" />
+            <stop offset="1" stop-color="#303537" id="stop8752" />
+          </linearGradient>
+          <linearGradient id="scarabGlass161" x1="0" y1="0" x2=".8" y2="1">
+            <stop stop-color="#ffe4a1" id="stop8753" />
+            <stop offset=".28" stop-color="#f6a42c" id="stop8754" />
+            <stop offset=".73" stop-color="#a75c11" id="stop8755" />
+            <stop offset="1" stop-color="#342515" id="stop8756" />
+          </linearGradient>
+        <linearGradient id="scarabCoat172" gradientUnits="userSpaceOnUse" x1="440" y1="275" x2="725" y2="420">
+            <stop stop-color="#766557" id="stop8757" />
+            <stop offset=".48" stop-color="#514740" id="stop8758" />
+            <stop offset="1" stop-color="#423f3b" id="stop8759" />
+          </linearGradient>
+          <linearGradient id="clawCoat172" gradientUnits="userSpaceOnUse" x1="425" y1="235" x2="755" y2="335">
+            <stop stop-color="#82715f" id="stop8760" />
+            <stop offset=".40" stop-color="#66574b" id="stop8761" />
+            <stop offset="1" stop-color="#5a4f46" id="stop8762" />
+          </linearGradient>
+        <linearGradient id="portalLeft63" x1="0" y1="0" x2="0" y2="1">
+        <stop stop-color="#9e9e80" id="stop9490" />
+        <stop offset=".45" stop-color="#7d8b70" id="stop9491" />
+        <stop offset="1" stop-color="#4c6250" id="stop9492" />
+      </linearGradient>
+      <linearGradient id="portalRight63" x1="0" y1="0" x2="0" y2="1">
+        <stop stop-color="#a39b7b" id="stop9493" />
+        <stop offset=".45" stop-color="#7b886c" id="stop9494" />
+        <stop offset="1" stop-color="#50654f" id="stop9495" />
+      </linearGradient>
+      <linearGradient id="portalHeader63" x1="0" y1="0" x2="1" y2="0">
+        <stop stop-color="#9d9070" id="stop9496" />
+        <stop offset=".52" stop-color="#c0ad83" id="stop9497" />
+        <stop offset="1" stop-color="#9c9274" id="stop9498" />
+      </linearGradient>
+    <linearGradient id="desk17" x1="0" y1="0" x2=".2" y2="1">
+        <stop stop-color="#807052" id="stop9721" />
+        <stop offset=".5" stop-color="#66583f" id="stop9722" />
+        <stop offset="1" stop-color="#453f31" id="stop9723" />
+      </linearGradient>
+      <linearGradient id="top17" x1="0" y1="0" x2=".15" y2="1">
+        <stop stop-color="#b6b19b" id="stop9724" />
+        <stop offset=".30" stop-color="#aaa995" id="stop9725" />
+        <stop offset=".70" stop-color="#969d8b" id="stop9726" />
+        <stop offset="1" stop-color="#859381" id="stop9727" />
+      </linearGradient>
+    <linearGradient id="counterFront41" x1="0" y1="0" x2=".3" y2="1">
+        <stop stop-color="#6c7b67" id="stop9731" />
+        <stop offset=".48" stop-color="#58715b" id="stop9732" />
+        <stop offset="1" stop-color="#3b5545" id="stop9733" />
+      </linearGradient>
+      <linearGradient id="counterSide41" x1="0" y1="0" x2=".7" y2="1">
+        <stop stop-color="#7e8975" id="stop9734" />
+        <stop offset=".43" stop-color="#6a7c67" id="stop9735" />
+        <stop offset="1" stop-color="#49634f" id="stop9736" />
+      </linearGradient>
+    <linearGradient id="infillSteel81" x1="0" y1="0" x2=".25" y2="1">
+        <stop stop-color="#879080" id="stop9748" />
+        <stop offset=".45" stop-color="#66786b" id="stop9749" />
+        <stop offset="1" stop-color="#3d584d" id="stop9750" />
+      </linearGradient>
+    <linearGradient id="gaugeRim135" x1="0" y1="1" x2="1" y2="0">
+        <stop stop-color="#667767" id="stop10182" />
+        <stop offset=".65" stop-color="#939e85" id="stop10183" />
+        <stop offset="1" stop-color="#bfc0a3" id="stop10184" />
+      </linearGradient>
+    <clipPath id="lowerTray115">
+      <polygon points="37.08609271523187,757.2847682119204 513.9072847682119,757.2847682119204 569.8046181172291,658.1705150976909 186.145648312611,658.1705150976909" id="polygon10347" />
+    </clipPath>
+    <filter id="trayNear116" x="-0.042296073" y="-0.064690027" width="1.0845921" height="1.1293801">
+      <feGaussianBlur stdDeviation="14 4" id="feGaussianBlur10347" />
+    </filter>
+    <filter id="trayFar116" x="-0.066448528" y="-0.05510907" width="1.1328971" height="1.1102181">
+      <feGaussianBlur stdDeviation="22 4" id="feGaussianBlur10348" />
+    </filter>
+  <linearGradient id="postFront117" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#425d4b" id="stop10349" />
+      <stop offset="1" stop-color="#657c60" id="stop10350" />
+    </linearGradient>
+    <linearGradient id="postSide117" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#4b6652" id="stop10351" />
+      <stop offset="1" stop-color="#79866e" id="stop10352" />
+    </linearGradient>
+  <filter id="caseContact141" x="-0.0095930235" y="-0.066666668" width="1.019186" height="1.1333333">
+      <feGaussianBlur stdDeviation="1.1" id="feGaussianBlur10393" />
+    </filter>
+  <linearGradient id="caseSide29" x1="0" y1="0" x2=".5" y2="1">
+        <stop stop-color="#93a184" id="stop10394" />
+        <stop offset="1" stop-color="#5e7659" id="stop10395" />
+      </linearGradient>
+      <linearGradient id="caseTop29" x1="0" y1="0" x2=".7" y2="1">
+        <stop stop-color="#8d9c81" id="stop10396" />
+        <stop offset=".43" stop-color="#b5b79d" id="stop10397" />
+        <stop offset=".7" stop-color="#a5ae91" id="stop10398" />
+        <stop offset="1" stop-color="#879b7b" id="stop10399" />
+      </linearGradient>
+    <linearGradient id="beam49" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#697369" id="stop10486" />
+      <stop offset=".34" stop-color="#4c5b51" id="stop10487" />
+      <stop offset="1" stop-color="#344a40" id="stop10488" />
+    </linearGradient>
+  </defs><g clip-path="url(#bay03)"><g><g><polygon points="432.2,286.2 432.1,285.4 431.8,284.7 431.3,284.0 430.7,283.5 430.0,283.2 429.2,283.1 428.4,283.2 427.6,283.5 427.0,284.0 426.5,284.7 426.2,285.4 426.1,286.2 426.2,287.0 426.5,287.7 427.0,288.3 427.6,288.8 428.4,289.1 429.2,289.2 430.0,289.1 430.7,288.8 431.3,288.3 431.8,287.7 432.1,287.0" fill="#897562" stroke="#202729" stroke-width="0.3" stroke-linejoin="round" id="polygon9224" />
+        </g></g></g><g clip-path="url(#bay03)"><g><g><polygon points="431.1,286.2 431.0,285.7 430.8,285.2 430.5,284.7 430.0,284.4 429.5,284.2 429.0,284.1 428.5,284.2 428.0,284.4 427.5,284.7 427.2,285.2 427.0,285.7 426.9,286.2 427.0,286.7 427.2,287.2 427.5,287.7 428.0,288.0 428.5,288.2 429.0,288.3 429.5,288.2 430.0,288.0 430.5,287.7 430.8,287.2 431.0,286.7" fill="#473f3b" stroke="#202729" stroke-width="0.25" stroke-linejoin="round" id="polygon9225" />
+        </g></g></g><g clip-path="url(#bay03)"><g><g><polygon points="429.8,286.2 429.8,286.0 429.7,285.7 429.5,285.5 429.3,285.4 429.1,285.3 428.8,285.2 428.6,285.3 428.3,285.4 428.1,285.5 428.0,285.7 427.9,286.0 427.8,286.2 427.9,286.5 428.0,286.7 428.1,286.9 428.3,287.1 428.6,287.2 428.8,287.2 429.1,287.2 429.3,287.1 429.5,286.9 429.7,286.7 429.8,286.5" fill="#a88d6d" stroke="#202729" stroke-width="0.25" stroke-linejoin="round" id="polygon9226" />
+        </g></g></g><g clip-path="url(#bay03)"><g><g><polygon points="429.1,286.2 429.1,286.1 429.1,286.0 429.0,286.0 428.9,285.9 428.9,285.9 428.8,285.9 428.7,285.9 428.6,285.9 428.5,286.0 428.5,286.0 428.4,286.1 428.4,286.2 428.4,286.3 428.5,286.4 428.5,286.5 428.6,286.5 428.7,286.6 428.8,286.6 428.9,286.6 428.9,286.5 429.0,286.5 429.1,286.4 429.1,286.3" fill="#202729" stroke="#202729" stroke-width="0.15" stroke-linejoin="round" id="polygon9227" />
+        </g></g></g><g clip-path="url(#bay03)"><g><g><polygon points="440.5,293.3 445.6,292.7 461.1,280.3 456.2,280.7" fill="#303537" stroke="#202729" stroke-width="0.4" stroke-linejoin="round" id="polygon9228" />
+        </g></g></g><g clip-path="url(#bay03)"><g><g><polygon points="456.2,280.7 461.1,280.3 468.1,258.1 463.4,258.3" fill="#303537" stroke="#202729" stroke-width="0.4" stroke-linejoin="round" id="polygon9229" />
+        </g></g></g><g clip-path="url(#bay03)"><g><g><polygon points="463.4,258.3 468.1,258.1 458.4,241.3 453.6,241.2" fill="#897562" stroke="#202729" stroke-width="0.4" stroke-linejoin="round" id="polygon9230" />
+        </g></g></g><g clip-path="url(#bay03)"><g><g><polygon points="453.6,241.2 458.4,241.3 446.9,236.9 441.9,236.7" fill="#897562" stroke="#202729" stroke-width="0.4" stroke-linejoin="round" id="polygon9231" />
+        </g></g></g><g clip-path="url(#bay03)"><g><g><polygon points="441.9,236.7 446.9,236.9 452.2,248.4 447.3,248.4" fill="#303537" stroke="#202729" stroke-width="0.4" stroke-linejoin="round" id="polygon9232" />
+        </g></g></g><g clip-path="url(#bay03)"><g><g><polygon points="447.3,248.4 452.2,248.4 457.5,259.0 452.7,259.2" fill="#303537" stroke="#202729" stroke-width="0.4" stroke-linejoin="round" id="polygon9233" />
+        </g></g></g><g clip-path="url(#bay03)"><g><g><polygon points="452.7,259.2 457.5,259.0 453.1,274.1 448.2,274.4" fill="#303537" stroke="#202729" stroke-width="0.4" stroke-linejoin="round" id="polygon9234" />
+        </g></g></g><g clip-path="url(#bay03)"><g><g><polygon points="448.2,274.4 453.1,274.1 443.8,284.2 438.7,284.7" fill="#303537" stroke="#202729" stroke-width="0.4" stroke-linejoin="round" id="polygon9235" />
+        </g></g></g><g clip-path="url(#bay03)"><g><g><polygon points="438.7,284.7 443.8,284.2 442.9,291.3 437.8,291.9" fill="#303537" stroke="#202729" stroke-width="0.4" stroke-linejoin="round" id="polygon9236" />
+        </g></g></g><g clip-path="url(#bay03)"><g><g><polygon points="440.5,293.3 456.2,280.7 463.4,258.3 453.6,241.2 441.9,236.7 447.3,248.4 452.7,259.2 448.2,274.4 438.7,284.7 437.8,291.9" fill="url(#clawCoat172)" stroke="#202729" stroke-width="0.6" stroke-linejoin="round" id="polygon9237" />
+        </g></g></g><g clip-path="url(#bay03)"><g><g><polygon points="440.5,293.3 456.2,280.7 455.3,280.2 440.2,292.4" fill="#473f3b" stroke="#202729" stroke-width="0.15" stroke-linejoin="round" id="polygon9238" />
+        </g></g></g><g clip-path="url(#bay03)"><g><g><polygon points="456.2,280.7 463.4,258.3 462.2,258.5 455.3,280.2" fill="#473f3b" stroke="#202729" stroke-width="0.15" stroke-linejoin="round" id="polygon9239" />
+        </g></g></g><g clip-path="url(#bay03)"><g><g><polygon points="463.4,258.3 453.6,241.2 452.7,241.9 462.2,258.5" fill="#897562" stroke="#202729" stroke-width="0.15" stroke-linejoin="round" id="polygon9240" />
+        </g></g></g><g clip-path="url(#bay03)"><g><g><polygon points="453.6,241.2 441.9,236.7 441.5,237.6 452.7,241.9" fill="#897562" stroke="#202729" stroke-width="0.15" stroke-linejoin="round" id="polygon9241" />
+        </g></g></g><g clip-path="url(#bay03)"><g><g><polygon points="441.9,236.7 447.3,248.4 446.7,248.9 441.5,237.6" fill="#897562" stroke="#202729" stroke-width="0.15" stroke-linejoin="round" id="polygon9242" />
+        </g></g></g><g clip-path="url(#bay03)"><g><g><polygon points="447.3,248.4 452.7,259.2 451.9,259.3 446.7,248.9" fill="#473f3b" stroke="#202729" stroke-width="0.15" stroke-linejoin="round" id="polygon9243" />
+        </g></g></g><g clip-path="url(#bay03)"><g><g><polygon points="452.7,259.2 448.2,274.4 447.6,274.2 451.9,259.3" fill="#473f3b" stroke="#202729" stroke-width="0.15" stroke-linejoin="round" id="polygon9244" />
+        </g></g></g><g clip-path="url(#bay03)"><g><g><polygon points="448.2,274.4 438.7,284.7 438.5,284.2 447.6,274.2" fill="#473f3b" stroke="#202729" stroke-width="0.15" stroke-linejoin="round" id="polygon9245" />
+        </g></g></g><g clip-path="url(#bay03)"><g><g><polygon points="438.7,284.7 437.8,291.9 437.7,291.1 438.5,284.2" fill="#473f3b" stroke="#202729" stroke-width="0.15" stroke-linejoin="round" id="polygon9246" />
+        </g></g></g><g clip-path="url(#bay03)"><g><g><polygon points="437.8,291.9 440.5,293.3 440.2,292.4 437.7,291.1" fill="#473f3b" stroke="#202729" stroke-width="0.15" stroke-linejoin="round" id="polygon9247" />
+        </g></g></g><g clip-path="url(#bay03)"><g><g><polygon points="440.2,292.4 455.3,280.2 462.2,258.5 452.7,241.9 441.5,237.6 446.7,248.9 451.9,259.3 447.6,274.2 438.5,284.2 437.7,291.1" fill="url(#clawCoat172)" stroke="#202729" stroke-width="0" stroke-linejoin="round" id="polygon9248" />
+        </g></g></g><g clip-path="url(#bay03)"><g><g><polygon points="457.3,280.7 457.3,280.3 457.1,279.9 456.9,279.6 456.5,279.3 456.1,279.2 455.7,279.1 455.3,279.2 454.9,279.3 454.6,279.6 454.3,279.9 454.2,280.3 454.1,280.7 454.2,281.2 454.3,281.6 454.6,281.9 454.9,282.1 455.3,282.3 455.7,282.4 456.1,282.3 456.5,282.1 456.9,281.9 457.1,281.6 457.3,281.2" fill="#a88d6d" stroke="#202729" stroke-width="0.25" stroke-linejoin="round" id="polygon9249" />
+        </g></g></g><g clip-path="url(#bay03)"><g><g><polygon points="456.2,280.7 456.2,280.6 456.2,280.5 456.1,280.3 456.0,280.3 455.8,280.2 455.7,280.2 455.5,280.2 455.4,280.3 455.3,280.3 455.2,280.5 455.1,280.6 455.1,280.7 455.1,280.9 455.2,281.0 455.3,281.1 455.4,281.2 455.5,281.3 455.7,281.3 455.8,281.3 456.0,281.2 456.1,281.1 456.2,281.0 456.2,280.9" fill="#202729" stroke="#202729" stroke-width="0.15" stroke-linejoin="round" id="polygon9250" />
+        </g></g></g><g clip-path="url(#bay03)"><g><g><polygon points="454.7,241.2 454.6,240.8 454.4,240.4 454.2,240.0 453.8,239.8 453.5,239.6 453.0,239.6 452.6,239.6 452.2,239.8 451.9,240.0 451.6,240.4 451.5,240.8 451.4,241.2 451.5,241.6 451.6,242.0 451.9,242.3 452.2,242.6 452.6,242.8 453.0,242.8 453.5,242.8 453.8,242.6 454.2,242.3 454.4,242.0 454.6,241.6" fill="#a88d6d" stroke="#202729" stroke-width="0.25" stroke-linejoin="round" id="polygon9251" />
+        </g></g></g><g clip-path="url(#bay03)"><g><g><polygon points="453.5,241.2 453.5,241.0 453.5,240.9 453.4,240.8 453.3,240.7 453.1,240.6 453.0,240.6 452.8,240.6 452.7,240.7 452.6,240.8 452.5,240.9 452.4,241.0 452.4,241.2 452.4,241.3 452.5,241.5 452.6,241.6 452.7,241.7 452.8,241.7 453.0,241.8 453.1,241.7 453.3,241.7 453.4,241.6 453.5,241.5 453.5,241.3" fill="#202729" stroke="#202729" stroke-width="0.15" stroke-linejoin="round" id="polygon9252" />
+        </g></g></g><g clip-path="url(#bay03)"><g><g><path d="M462.92134831460675,258.2696629213483 L453.03370786516854,241.19101123595502" fill="none" stroke="#a88d6d" stroke-width="0.6" id="path9252" />
+        </g></g></g><g clip-path="url(#bay03)"><g><g><polygon points="445.8,286.2 445.7,285.2 445.3,284.2 444.7,283.4 443.9,282.8 443.0,282.4 442.0,282.3 441.0,282.4 440.0,282.8 439.2,283.4 438.6,284.2 438.2,285.2 438.1,286.2 438.2,287.2 438.6,288.1 439.2,288.9 440.0,289.5 441.0,289.9 442.0,290.0 443.0,289.9 443.9,289.5 444.7,288.9 445.3,288.1 445.7,287.2" fill="#202729" stroke="#202729" stroke-width="0.4" stroke-linejoin="round" id="polygon9253" />
+        </g></g></g><g clip-path="url(#bay03)"><g><g><polygon points="444.8,286.2 444.7,285.4 444.4,284.7 443.9,284.0 443.3,283.5 442.6,283.2 441.8,283.1 441.0,283.2 440.2,283.5 439.6,284.0 439.1,284.7 438.8,285.4 438.7,286.2 438.8,287.0 439.1,287.7 439.6,288.3 440.2,288.8 441.0,289.1 441.8,289.2 442.6,289.1 443.3,288.8 443.9,288.3 444.4,287.7 444.7,287.0" fill="#897562" stroke="#202729" stroke-width="0.3" stroke-linejoin="round" id="polygon9254" />
+        </g></g></g><g clip-path="url(#bay03)"><g><g><polygon points="443.7,286.2 443.6,285.7 443.4,285.2 443.1,284.7 442.6,284.4 442.1,284.2 441.6,284.1 441.1,284.2 440.6,284.4 440.1,284.7 439.8,285.2 439.6,285.7 439.5,286.2 439.6,286.7 439.8,287.2 440.1,287.7 440.6,288.0 441.1,288.2 441.6,288.3 442.1,288.2 442.6,288.0 443.1,287.7 443.4,287.2 443.6,286.7" fill="#473f3b" stroke="#202729" stroke-width="0.25" stroke-linejoin="round" id="polygon9255" />
+        </g></g></g><g clip-path="url(#bay03)"><g><g><polygon points="442.4,286.2 442.4,286.0 442.3,285.7 442.1,285.5 441.9,285.4 441.7,285.3 441.4,285.2 441.2,285.3 440.9,285.4 440.7,285.5 440.6,285.7 440.5,286.0 440.5,286.2 440.5,286.5 440.6,286.7 440.7,286.9 440.9,287.1 441.2,287.2 441.4,287.2 441.7,287.2 441.9,287.1 442.1,286.9 442.3,286.7 442.4,286.5" fill="#a88d6d" stroke="#202729" stroke-width="0.25" stroke-linejoin="round" id="polygon9256" />
+        </g></g></g><g clip-path="url(#bay03)"><g><g><polygon points="441.7,286.2 441.7,286.1 441.7,286.0 441.6,286.0 441.6,285.9 441.5,285.9 441.4,285.9 441.3,285.9 441.2,285.9 441.1,286.0 441.1,286.0 441.1,286.1 441.0,286.2 441.1,286.3 441.1,286.4 441.1,286.5 441.2,286.5 441.3,286.6 441.4,286.6 441.5,286.6 441.6,286.5 441.6,286.5 441.7,286.4 441.7,286.3" fill="#202729" stroke="#202729" stroke-width="0.15" stroke-linejoin="round" id="polygon9257" />
+        </g></g></g><g clip-path="url(#bay03)"><g><g><polygon points="421.0,252.0 421.9,250.6 422.8,251.1 422.4,252.9" fill="#a88d6d" stroke="#202729" stroke-width="0" stroke-linejoin="round" id="polygon9258" />
+        </g></g></g><g clip-path="url(#bay03)"><g><g><polygon points="450.7,271.8 451.6,270.0 452.2,270.4 451.6,272.1" fill="#897562" stroke="#202729" stroke-width="0" stroke-linejoin="round" id="polygon9259" />
+        </g></g></g><g clip-path="url(#bay03)"><g><g><polygon points="486.2,349.3 505.2,349.3 508.6,337.2 501.7,326.0 486.2,326.0" fill="#473f3b" stroke="#202729" stroke-width="0.5" stroke-linejoin="round" id="polygon9260" />
+        </g></g></g><g clip-path="url(#bay03)"><g><g><polygon points="490.5,341.7 494.8,341.7 494.8,331.3 490.5,331.3" fill="#78c9ba" stroke="#202729" stroke-width="0.2" stroke-linejoin="round" id="polygon9261" />
+        </g></g></g><g clip-path="url(#bay03)"><g><g><polygon points="498.9,327.9 498.6,325.4 497.6,323.0 496.0,320.9 494.0,319.3 491.6,318.3 489.0,318.0 486.4,318.3 484.0,319.3 482.0,320.9 480.4,323.0 479.4,325.4 479.0,327.9 479.4,330.5 480.4,332.9 482.0,335.0 484.0,336.5 486.4,337.5 489.0,337.9 491.6,337.5 494.0,336.5 496.0,335.0 497.6,332.9 498.6,330.5" fill="#202729" stroke="#202729" stroke-width="0.55" stroke-linejoin="round" id="polygon9262" />
+        </g></g></g><g clip-path="url(#bay03)"><g><g><polygon points="497.1,328.0 496.8,325.8 496.0,323.8 494.6,322.0 492.9,320.7 490.8,319.8 488.6,319.6 486.5,319.8 484.4,320.7 482.7,322.0 481.3,323.8 480.5,325.8 480.2,328.0 480.5,330.2 481.3,332.2 482.7,334.0 484.4,335.3 486.5,336.2 488.6,336.5 490.8,336.2 492.9,335.3 494.6,334.0 496.0,332.2 496.8,330.2" fill="#897562" stroke="#202729" stroke-width="0.4" stroke-linejoin="round" id="polygon9263" />
+        </g></g></g><g clip-path="url(#bay03)"><g><g><polygon points="494.7,328.1 494.5,326.4 493.9,324.9 492.9,323.6 491.6,322.6 490.0,322.0 488.4,321.8 486.8,322.0 485.3,322.6 484.0,323.6 483.0,324.9 482.4,326.4 482.2,328.1 482.4,329.7 483.0,331.2 484.0,332.5 485.3,333.5 486.8,334.1 488.4,334.3 490.0,334.1 491.6,333.5 492.9,332.5 493.9,331.2 494.5,329.7" fill="#473f3b" stroke="#202729" stroke-width="0.4" stroke-linejoin="round" id="polygon9264" />
+        </g></g></g><g clip-path="url(#bay03)"><g><g><polygon points="491.8,328.1 491.7,327.2 491.3,326.4 490.8,325.6 490.1,325.1 489.2,324.7 488.3,324.6 487.4,324.7 486.6,325.1 485.8,325.6 485.3,326.4 484.9,327.2 484.8,328.1 484.9,329.0 485.3,329.8 485.8,330.6 486.6,331.1 487.4,331.5 488.3,331.6 489.2,331.5 490.1,331.1 490.8,330.6 491.3,329.8 491.7,329.0" fill="#202729" stroke="#202729" stroke-width="0.35" stroke-linejoin="round" id="polygon9265" />
+        </g></g></g><g clip-path="url(#bay03)"><g><g><polygon points="490.1,328.1 490.0,327.6 489.8,327.2 489.5,326.8 489.1,326.5 488.7,326.3 488.2,326.2 487.7,326.3 487.3,326.5 486.9,326.8 486.6,327.2 486.4,327.6 486.3,328.1 486.4,328.6 486.6,329.1 486.9,329.5 487.3,329.8 487.7,330.0 488.2,330.0 488.7,330.0 489.1,329.8 489.5,329.5 489.8,329.1 490.0,328.6" fill="#766557" stroke="#202729" stroke-width="0.25" stroke-linejoin="round" id="polygon9266" />
+        </g></g></g><g clip-path="url(#bay03)"><g><g><polygon points="496.1,328.2 496.1,327.9 496.0,327.8 495.9,327.6 495.8,327.5 495.6,327.4 495.4,327.4 495.2,327.4 495.0,327.5 494.8,327.6 494.7,327.8 494.6,327.9 494.6,328.2 494.6,328.4 494.7,328.5 494.8,328.7 495.0,328.8 495.2,328.9 495.4,328.9 495.6,328.9 495.8,328.8 495.9,328.7 496.0,328.5 496.1,328.4" fill="#a88d6d" stroke="#202729" stroke-width="0.25" stroke-linejoin="round" id="polygon9267" />
+        </g></g></g><g clip-path="url(#bay03)"><g><g><polygon points="495.6,328.2 495.6,328.1 495.6,328.0 495.5,328.0 495.5,327.9 495.4,327.9 495.3,327.9 495.2,327.9 495.2,327.9 495.1,328.0 495.1,328.0 495.1,328.1 495.0,328.2 495.1,328.2 495.1,328.3 495.1,328.4 495.2,328.4 495.2,328.4 495.3,328.4 495.4,328.4 495.5,328.4 495.5,328.4 495.6,328.3 495.6,328.2" fill="#202729" stroke="#202729" stroke-width="0.15" stroke-linejoin="round" id="polygon9268" />
+        </g></g></g><g clip-path="url(#bay03)"><g><g><polygon points="488.9,320.9 488.8,320.7 488.8,320.5 488.6,320.3 488.5,320.2 488.3,320.1 488.1,320.1 487.9,320.1 487.7,320.2 487.5,320.3 487.4,320.5 487.3,320.7 487.3,320.9 487.3,321.1 487.4,321.3 487.5,321.4 487.7,321.6 487.9,321.6 488.1,321.7 488.3,321.6 488.5,321.6 488.6,321.4 488.8,321.3 488.8,321.1" fill="#a88d6d" stroke="#202729" stroke-width="0.25" stroke-linejoin="round" id="polygon9269" />
+        </g></g></g><g clip-path="url(#bay03)"><g><g><polygon points="488.3,320.9 488.3,320.8 488.3,320.8 488.2,320.7 488.2,320.7 488.1,320.6 488.0,320.6 488.0,320.6 487.9,320.7 487.8,320.7 487.8,320.8 487.8,320.8 487.8,320.9 487.8,321.0 487.8,321.0 487.8,321.1 487.9,321.1 488.0,321.2 488.0,321.2 488.1,321.2 488.2,321.1 488.2,321.1 488.3,321.0 488.3,321.0" fill="#202729" stroke="#202729" stroke-width="0.15" stroke-linejoin="round" id="polygon9270" />
+        </g></g></g></svg>

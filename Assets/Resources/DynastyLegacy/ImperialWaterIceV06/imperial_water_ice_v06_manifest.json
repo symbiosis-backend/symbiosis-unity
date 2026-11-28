@@ -1,0 +1,153 @@
+{
+  "artVersion": 6,
+  "width": 1000,
+  "height": 1680,
+  "hullHeight": 1600,
+  "transitionSeconds": 0.7,
+  "layers": [
+    {
+      "file": "imperial_water_ice_v06_000.svg",
+      "flightDx": -100,
+      "flightDy": 0,
+      "flame": false
+    },
+    {
+      "file": "imperial_water_ice_v06_001.svg",
+      "flightDx": 100,
+      "flightDy": 0,
+      "flame": false
+    },
+    {
+      "file": "imperial_water_ice_v06_002.svg",
+      "flightDx": 0,
+      "flightDy": 0,
+      "flame": false
+    },
+    {
+      "file": "imperial_water_ice_v06_003.svg",
+      "flightDx": -18,
+      "flightDy": 24,
+      "flame": false
+    },
+    {
+      "file": "imperial_water_ice_v06_004.svg",
+      "flightDx": 18,
+      "flightDy": 24,
+      "flame": false
+    },
+    {
+      "file": "imperial_water_ice_v06_005.svg",
+      "flightDx": 0,
+      "flightDy": 0,
+      "flame": false
+    },
+    {
+      "file": "imperial_water_ice_v06_006.svg",
+      "flightDx": 0,
+      "flightDy": 0,
+      "flame": false
+    },
+    {
+      "file": "imperial_water_ice_v06_007.svg",
+      "flightDx": 0,
+      "flightDy": 0,
+      "flame": false
+    },
+    {
+      "file": "imperial_water_ice_v06_008.svg",
+      "flightDx": 0,
+      "flightDy": 0,
+      "flame": false
+    },
+    {
+      "file": "imperial_water_ice_v06_009.svg",
+      "flightDx": 0,
+      "flightDy": 0,
+      "flame": false
+    },
+    {
+      "file": "imperial_water_ice_v06_010.svg",
+      "flightDx": 0,
+      "flightDy": 0,
+      "flame": false
+    },
+    {
+      "file": "imperial_water_ice_v06_011.svg",
+      "flightDx": 0,
+      "flightDy": 0,
+      "flame": false
+    },
+    {
+      "file": "imperial_water_ice_v06_012.svg",
+      "flightDx": 0,
+      "flightDy": 0,
+      "flame": false
+    },
+    {
+      "file": "imperial_water_ice_v06_013.svg",
+      "flightDx": 0,
+      "flightDy": -30,
+      "flame": false
+    },
+    {
+      "file": "imperial_water_ice_v06_014.svg",
+      "flightDx": 0,
+      "flightDy": -30,
+      "flame": false
+    },
+    {
+      "file": "imperial_water_ice_v06_015.svg",
+      "flightDx": 0,
+      "flightDy": 0,
+      "flame": false
+    },
+    {
+      "file": "imperial_water_ice_v06_016.svg",
+      "flightDx": 0,
+      "flightDy": 0,
+      "flame": false
+    },
+    {
+      "file": "imperial_water_ice_v06_017.svg",
+      "flightDx": -18,
+      "flightDy": 24,
+      "flame": false
+    },
+    {
+      "file": "imperial_water_ice_v06_018.svg",
+      "flightDx": -18,
+      "flightDy": 24,
+      "flame": true
+    },
+    {
+      "file": "imperial_water_ice_v06_019.svg",
+      "flightDx": -18,
+      "flightDy": 24,
+      "flame": false
+    },
+    {
+      "file": "imperial_water_ice_v06_020.svg",
+      "flightDx": 18,
+      "flightDy": 24,
+      "flame": false
+    },
+    {
+      "file": "imperial_water_ice_v06_021.svg",
+      "flightDx": 18,
+      "flightDy": 24,
+      "flame": true
+    },
+    {
+      "file": "imperial_water_ice_v06_022.svg",
+      "flightDx": 18,
+      "flightDy": 24,
+      "flame": false
+    },
+    {
+      "file": "imperial_water_ice_v06_023.svg",
+      "flightDx": 0,
+      "flightDy": -30,
+      "flame": false
+    }
+  ]
+}

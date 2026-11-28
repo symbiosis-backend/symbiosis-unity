@@ -54,9 +54,10 @@ namespace MahjongGame
         [SerializeField] private string endlessLobbyModeTabsResourcePath = "Mahjong/Sprites/BambooLobby/Mahjong_Lobby_ModeTabsTwoSegments";
         [SerializeField] private string endlessLobbyCurrencyBadgeResourcePath = "Mahjong/Sprites/BambooLobby/Mahjong_Lobby_CurrencyBadgePill";
         [SerializeField] private string endlessLobbyPopupWindowResourcePath = "Mahjong/Sprites/BambooLobby/Mahjong_Lobby_PopupWindowPanel";
+        [SerializeField] private string endlessLobbyFullscreenPanelResourcePath = "Mahjong/Sprites/BambooLobby/Mahjong_Bamboo_FullscreenPanel";
         [SerializeField] private string endlessLobbySquareIconResourcePath = "Mahjong/Sprites/BambooLobby/Mahjong_Lobby_SquareIconButton";
         [SerializeField] private string endlessLobbyStoryLevelCardResourcePath = "Mahjong/Sprites/BambooLobby/Mahjong_Lobby_StoryLevelCard";
-        [SerializeField] private string endlessLobbySettingsGearFrameResourcePath = "Mahjong/Sprites/BambooLobby/Mahjong_Lobby_SettingsGearFrame";
+        [SerializeField] private string endlessLobbySettingsGearIconResourcePath = "Mahjong/Sprites/MainSettings/MahjongLobbySettingsGear";
         [SerializeField] private string endlessLobbyCloseButtonResourcePath = "Mahjong/Sprites/BambooLobby/Mahjong_Lobby_CloseButtonX";
         [SerializeField] private string endlessLobbyOzTileIconResourcePath = "Mahjong/Sprites/BattleTiles/OzTile";
         [SerializeField] private string boosterBagButtonText = "ÇANTA";
@@ -125,9 +126,10 @@ namespace MahjongGame
         private Sprite cachedEndlessLobbyModeTabsSprite;
         private Sprite cachedEndlessLobbyCurrencyBadgeSprite;
         private Sprite cachedEndlessLobbyPopupWindowSprite;
+        private Sprite cachedEndlessLobbyFullscreenPanelSprite;
         private Sprite cachedEndlessLobbySquareIconSprite;
         private Sprite cachedEndlessLobbyStoryLevelCardSprite;
-        private Sprite cachedEndlessLobbySettingsGearFrameSprite;
+        private Sprite cachedEndlessLobbySettingsGearIconSprite;
         private Sprite cachedEndlessLobbyCloseButtonSprite;
         private Sprite cachedEndlessOzTileIconSprite;
         private Sprite cachedBoosterBagHintIconSprite;
@@ -135,10 +137,10 @@ namespace MahjongGame
         private Sprite cachedBoosterBagUndoIconSprite;
         private bool boosterBagRewardedAdInProgress;
         private bool boosterBagPurchaseInProgress;
+        private bool boosterBagSettingsButtonSuppressed;
         private bool storyLevelSelectOpen;
         private Vector2 lastResponsiveLobbyScreenSize = new Vector2(-1f, -1f);
         private bool lastResponsiveLobbyPortrait;
-        private const float SettingsGearRotateSpeed = 28f;
 
         private static readonly Color LobbyButtonNormalColor = new Color(0.02f, 0.11f, 0.075f, 0.92f);
         private static readonly Color LobbyButtonHighlightedColor = new Color(0.06f, 0.23f, 0.15f, 0.96f);
@@ -160,8 +162,7 @@ namespace MahjongGame
         private static readonly Vector2 EndlessLobbyPrimaryButtonSize = new Vector2(420f, 104f);
         private static readonly Vector2 EndlessLobbyUtilityButtonSize = new Vector2(300f, 92f);
         private static readonly Vector2 EndlessLobbyLevelButtonSize = new Vector2(320f, 86f);
-        private static readonly Vector2 BoosterBagWindowSize = new Vector2(1500f, 840f);
-        private static readonly Vector2 BoosterBagCardSize = new Vector2(360f, 390f);
+        private static readonly Vector2 BoosterBagCardSize = new Vector2(430f, 470f);
         private const string BoosterBagPackProductId = "mahjong_booster_pack";
 
         private struct EndlessLobbyLayout
@@ -228,13 +229,11 @@ namespace MahjongGame
             CurrencyService.CurrencyChanged -= RefreshEndlessTopBarValues;
             ProfileService.ProfileChanged -= RefreshEndlessTopBarValues;
             EnergyService.EnergyChanged -= RefreshEndlessTopBarValues;
+            ReleaseBoosterBagSettingsButtonSuppression();
         }
 
         private void Update()
         {
-            if (settingsGearRect != null && settingsGearRect.gameObject.activeInHierarchy)
-                settingsGearRect.Rotate(0f, 0f, -SettingsGearRotateSpeed * Time.unscaledDeltaTime);
-
             RefreshResponsiveLobbyLayoutIfNeeded();
         }
 
@@ -320,6 +319,12 @@ namespace MahjongGame
             Log("Endless button clicked");
             if (transitionPlaying)
                 return;
+
+            if (!SceneNavigator.IsMahjongEndlessAccessEnabled)
+            {
+                Debug.LogWarning("[MahjongMenuUI] Mahjong Endless access denied: a verified Ozkullar developer session is required.");
+                return;
+            }
 
             MahjongSession.StartEndless(1);
 
@@ -489,6 +494,7 @@ namespace MahjongGame
             ConfigureResponsiveLobbyCanvas();
             EndlessLobbyLayout layout = ResolveEndlessLobbyLayout();
             HideEndlessModeTabs();
+            DisableStoryButtonFallingLeaves();
 
             if (hideShopInEndlessLobby)
                 HideShopUi();
@@ -500,7 +506,7 @@ namespace MahjongGame
             EnsureEndlessLobbyBars(layout);
             RefreshEndlessTopBarValues();
             EnsureEndlessButton();
-            ApplyEndlessSettingsGearFrame();
+            ApplyEndlessSettingsGearIcon();
             EnsureBoosterBagUi();
             RefreshBoosterBagCounts();
 
@@ -705,10 +711,10 @@ namespace MahjongGame
                 MainInfoHintTarget.Attach(endlessButton, "mahjong.lobby.endless.title", "mahjong.lobby.endless.body");
         }
 
-        private void ApplyEndlessSettingsGearFrame()
+        private void ApplyEndlessSettingsGearIcon()
         {
             Button settingsButton = FindButtonByName("BtnOpenSettings");
-            Sprite sprite = LoadEndlessLobbySettingsGearFrameSprite();
+            Sprite sprite = LoadEndlessLobbySettingsGearIconSprite();
             if (settingsButton == null || sprite == null)
                 return;
 
@@ -719,11 +725,37 @@ namespace MahjongGame
             if (image == null)
                 return;
 
-            image.sprite = sprite;
+            image.sprite = null;
             image.type = Image.Type.Simple;
-            image.preserveAspect = true;
-            image.color = Color.white;
+            image.preserveAspect = false;
+            image.color = Color.clear;
             image.raycastTarget = true;
+
+            Transform existingGear = settingsButton.transform.Find("InnerGear");
+            GameObject gearObject = existingGear != null
+                ? existingGear.gameObject
+                : new GameObject("InnerGear", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+            gearObject.transform.SetParent(settingsButton.transform, false);
+
+            Image gearImage = gearObject.GetComponent<Image>();
+            gearImage.sprite = sprite;
+            gearImage.type = Image.Type.Simple;
+            gearImage.preserveAspect = true;
+            gearImage.color = Color.white;
+            gearImage.raycastTarget = false;
+
+            RectTransform gearRect = gearImage.rectTransform;
+            gearRect.anchorMin = new Vector2(0.5f, 0.5f);
+            gearRect.anchorMax = new Vector2(0.5f, 0.5f);
+            gearRect.pivot = new Vector2(0.5f, 0.5f);
+            gearRect.anchoredPosition = Vector2.zero;
+            gearRect.localPosition = Vector3.zero;
+            gearRect.sizeDelta = new Vector2(72f, 72f);
+            gearRect.localScale = Vector3.one;
+            gearRect.localRotation = Quaternion.identity;
+            gearObject.SetActive(true);
+            gearRect.SetAsLastSibling();
+
             settingsGearRect = settingsButton.transform as RectTransform;
             if (settingsGearRect != null)
             {
@@ -739,6 +771,23 @@ namespace MahjongGame
 
                 settingsGearRect.pivot = new Vector2(0.5f, 0.5f);
                 settingsGearRect.anchoredPosition = anchoredPosition;
+                settingsGearRect.localRotation = Quaternion.identity;
+            }
+        }
+
+        private void DisableStoryButtonFallingLeaves()
+        {
+            Transform effectRoot = storyButtonRoot != null
+                ? storyButtonRoot.transform
+                : storyButton != null ? storyButton.transform : null;
+            if (effectRoot == null)
+                return;
+
+            FallingFX[] effects = effectRoot.GetComponentsInChildren<FallingFX>(true);
+            for (int i = 0; i < effects.Length; i++)
+            {
+                if (effects[i] != null)
+                    effects[i].enabled = false;
             }
         }
 
@@ -1177,6 +1226,15 @@ namespace MahjongGame
             return cachedEndlessLobbyPopupWindowSprite;
         }
 
+        private Sprite LoadEndlessLobbyFullscreenPanelSprite()
+        {
+            if (cachedEndlessLobbyFullscreenPanelSprite != null)
+                return cachedEndlessLobbyFullscreenPanelSprite;
+
+            cachedEndlessLobbyFullscreenPanelSprite = LoadResourceSprite(endlessLobbyFullscreenPanelResourcePath);
+            return cachedEndlessLobbyFullscreenPanelSprite;
+        }
+
         private Sprite LoadEndlessLobbySquareIconSprite()
         {
             if (cachedEndlessLobbySquareIconSprite != null)
@@ -1195,13 +1253,13 @@ namespace MahjongGame
             return cachedEndlessLobbyStoryLevelCardSprite;
         }
 
-        private Sprite LoadEndlessLobbySettingsGearFrameSprite()
+        private Sprite LoadEndlessLobbySettingsGearIconSprite()
         {
-            if (cachedEndlessLobbySettingsGearFrameSprite != null)
-                return cachedEndlessLobbySettingsGearFrameSprite;
+            if (cachedEndlessLobbySettingsGearIconSprite != null)
+                return cachedEndlessLobbySettingsGearIconSprite;
 
-            cachedEndlessLobbySettingsGearFrameSprite = LoadResourceSprite(endlessLobbySettingsGearFrameResourcePath);
-            return cachedEndlessLobbySettingsGearFrameSprite;
+            cachedEndlessLobbySettingsGearIconSprite = LoadResourceSprite(endlessLobbySettingsGearIconResourcePath);
+            return cachedEndlessLobbySettingsGearIconSprite;
         }
 
         private Sprite LoadEndlessLobbyCloseButtonSprite()
@@ -1220,7 +1278,7 @@ namespace MahjongGame
 
             cachedEndlessLobbyButtonSprite = LoadResourceSprite(endlessLobbyButtonResourcePath);
             if (cachedEndlessLobbyButtonSprite == null)
-                cachedEndlessLobbyButtonSprite = Resources.Load<Sprite>(endlessLobbyButtonResourcePath + "_0");
+                cachedEndlessLobbyButtonSprite = global::DownloadedResources.Load<Sprite>(endlessLobbyButtonResourcePath + "_0");
 
             return cachedEndlessLobbyButtonSprite;
         }
@@ -1266,11 +1324,11 @@ namespace MahjongGame
             if (string.IsNullOrWhiteSpace(resourcePath))
                 return null;
 
-            Sprite sprite = Resources.Load<Sprite>(resourcePath);
+            Sprite sprite = global::DownloadedResources.Load<Sprite>(resourcePath);
             if (sprite != null)
                 return sprite;
 
-            Sprite[] sprites = Resources.LoadAll<Sprite>(resourcePath);
+            Sprite[] sprites = global::DownloadedResources.LoadAll<Sprite>(resourcePath);
             return sprites != null && sprites.Length > 0 ? sprites[0] : null;
         }
 
@@ -1375,8 +1433,14 @@ namespace MahjongGame
 
         private void EnsureBoosterBagOverlay()
         {
-            if (boosterBagOverlay != null || rootCanvas == null)
+            if (rootCanvas == null)
                 return;
+
+            if (boosterBagOverlay != null)
+            {
+                ApplyBoosterBagFullscreenLayout();
+                return;
+            }
 
             GameObject overlay = new GameObject("MahjongBoosterBagOverlay", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(CanvasGroup));
             overlay.transform.SetParent(rootCanvas.transform, false);
@@ -1392,7 +1456,8 @@ namespace MahjongGame
             overlayRect.offsetMax = Vector2.zero;
 
             Image dim = overlay.GetComponent<Image>();
-            dim.color = new Color(0.01f, 0.025f, 0.015f, 0.72f);
+            dim.sprite = null;
+            dim.color = Color.black;
             dim.raycastTarget = true;
 
             GameObject window = new GameObject("BagWindow", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Outline), typeof(Shadow));
@@ -1400,32 +1465,30 @@ namespace MahjongGame
             window.layer = overlay.layer;
 
             RectTransform windowRect = window.GetComponent<RectTransform>();
-            windowRect.anchorMin = new Vector2(0.5f, 0.5f);
-            windowRect.anchorMax = new Vector2(0.5f, 0.5f);
+            windowRect.anchorMin = Vector2.zero;
+            windowRect.anchorMax = Vector2.one;
             windowRect.pivot = new Vector2(0.5f, 0.5f);
             windowRect.anchoredPosition = Vector2.zero;
-            windowRect.sizeDelta = BoosterBagWindowSize;
+            windowRect.offsetMin = new Vector2(12f, 12f);
+            windowRect.offsetMax = new Vector2(-12f, -12f);
 
             Image windowImage = window.GetComponent<Image>();
-            Sprite popupSprite = LoadEndlessLobbyPopupWindowSprite();
+            Sprite popupSprite = LoadEndlessLobbyFullscreenPanelSprite();
             windowImage.sprite = popupSprite;
-            windowImage.type = popupSprite != null ? Image.Type.Simple : Image.Type.Simple;
+            windowImage.type = popupSprite != null ? Image.Type.Sliced : Image.Type.Simple;
             windowImage.preserveAspect = false;
-            windowImage.color = popupSprite != null ? Color.white : new Color(0.035f, 0.095f, 0.055f, 0.97f);
+            windowImage.pixelsPerUnitMultiplier = 1f;
+            windowImage.color = popupSprite != null ? Color.white : new Color(0.015f, 0.045f, 0.025f, 1f);
             windowImage.raycastTarget = true;
 
             Outline windowOutline = window.GetComponent<Outline>();
-            windowOutline.effectColor = new Color(0.92f, 0.72f, 0.24f, 0.95f);
-            windowOutline.effectDistance = new Vector2(5f, -5f);
-            windowOutline.useGraphicAlpha = false;
+            windowOutline.enabled = false;
 
             Shadow windowShadow = window.GetComponent<Shadow>();
-            windowShadow.effectColor = new Color(0f, 0f, 0f, 0.72f);
-            windowShadow.effectDistance = new Vector2(0f, -10f);
-            windowShadow.useGraphicAlpha = false;
+            windowShadow.enabled = false;
 
-            CreateBagText(window.transform, "Title", GameLocalization.Text("mahjong.bag.title"), new Vector2(0f, 320f), new Vector2(900f, 86f), 58f, LobbyButtonTextColor, TextAlignmentOptions.Center, true);
-            CreateBagText(window.transform, "Subtitle", GameLocalization.Text("mahjong.bag.subtitle"), new Vector2(0f, 258f), new Vector2(1060f, 56f), 28f, new Color(0.88f, 0.95f, 0.72f, 1f), TextAlignmentOptions.Center, false);
+            CreateBagText(window.transform, "Title", GameLocalization.Text("mahjong.bag.title"), new Vector2(0f, 390f), new Vector2(1200f, 92f), 64f, LobbyButtonTextColor, TextAlignmentOptions.Center, true);
+            CreateBagText(window.transform, "Subtitle", GameLocalization.Text("mahjong.bag.subtitle"), new Vector2(0f, 318f), new Vector2(1400f, 62f), 31f, new Color(0.88f, 0.95f, 0.72f, 1f), TextAlignmentOptions.Center, false);
 
             boosterBagHintCountText = CreateBoosterBagCard(
                 window.transform,
@@ -1433,7 +1496,7 @@ namespace MahjongGame
                 GameLocalization.Text("mahjong.bag.hint"),
                 LoadBoosterBagHintIconSprite(),
                 MahjongAssistBooster.HintPair,
-                new Vector2(-430f, 35f));
+                new Vector2(-540f, 25f));
 
             boosterBagShuffleCountText = CreateBoosterBagCard(
                 window.transform,
@@ -1441,7 +1504,7 @@ namespace MahjongGame
                 GameLocalization.Text("mahjong.bag.shuffle"),
                 LoadBoosterBagShuffleIconSprite(),
                 MahjongAssistBooster.Shuffle,
-                new Vector2(0f, 35f));
+                new Vector2(0f, 25f));
 
             boosterBagUndoCountText = CreateBoosterBagCard(
                 window.transform,
@@ -1449,21 +1512,29 @@ namespace MahjongGame
                 GameLocalization.Text("mahjong.bag.undo"),
                 LoadBoosterBagUndoIconSprite(),
                 MahjongAssistBooster.Undo,
-                new Vector2(430f, 35f));
+                new Vector2(540f, 25f));
 
-            float adButtonX = MonetizationService.ArePurchasesSupported ? -270f : 0f;
-            Button adButton = CreateBoosterBagActionButton(window.transform, "BtnBagRewardedAd", GameLocalization.Text("mahjong.bag.ad"), new Vector2(adButtonX, -315f), new Vector2(460f, 104f));
+            float adButtonX = MonetizationService.ArePurchasesSupported ? -310f : 0f;
+            Button adButton = CreateBoosterBagActionButton(window.transform, "BtnBagRewardedAd", GameLocalization.Text("mahjong.bag.ad"), new Vector2(adButtonX, -420f), new Vector2(540f, 124f));
             adButton.onClick.AddListener(OnClickBoosterBagRewardedAd);
 
             if (MonetizationService.ArePurchasesSupported)
             {
-                Button packButton = CreateBoosterBagActionButton(window.transform, "BtnBagPack", GameLocalization.Text("mahjong.bag.pack"), new Vector2(270f, -315f), new Vector2(460f, 104f));
+                Button packButton = CreateBoosterBagActionButton(window.transform, "BtnBagPack", GameLocalization.Text("mahjong.bag.pack"), new Vector2(310f, -420f), new Vector2(540f, 124f));
                 packButton.onClick.AddListener(OnClickBoosterBagPack);
             }
 
-            boosterBagStatusText = CreateBagText(window.transform, "BagStatus", string.Empty, new Vector2(0f, -230f), new Vector2(900f, 42f), 24f, new Color(0.92f, 0.98f, 0.78f, 1f), TextAlignmentOptions.Center, false);
+            boosterBagStatusText = CreateBagText(window.transform, "BagStatus", string.Empty, new Vector2(0f, -330f), new Vector2(1200f, 48f), 27f, new Color(0.92f, 0.98f, 0.78f, 1f), TextAlignmentOptions.Center, false);
 
-            Button closeButton = CreateBoosterBagActionButton(window.transform, "BtnBagClose", string.Empty, new Vector2(690f, 342f), new Vector2(78f, 70f));
+            Button closeButton = CreateBoosterBagActionButton(window.transform, "BtnBagClose", string.Empty, Vector2.zero, new Vector2(112f, 112f));
+            RectTransform closeRect = closeButton.transform as RectTransform;
+            if (closeRect != null)
+            {
+                closeRect.anchorMin = Vector2.one;
+                closeRect.anchorMax = Vector2.one;
+                closeRect.pivot = new Vector2(0.5f, 0.5f);
+                closeRect.anchoredPosition = new Vector2(-100f, -100f);
+            }
             Image closeImage = closeButton.GetComponent<Image>();
             Sprite closeSprite = LoadEndlessLobbyCloseButtonSprite();
             if (closeImage != null && closeSprite != null)
@@ -1475,7 +1546,103 @@ namespace MahjongGame
             }
             closeButton.onClick.AddListener(CloseBoosterBag);
 
+            ApplyBoosterBagFullscreenLayout();
             overlay.SetActive(false);
+        }
+
+        private void ApplyBoosterBagFullscreenLayout()
+        {
+            if (boosterBagOverlay == null)
+                return;
+
+            Image dim = boosterBagOverlay.GetComponent<Image>();
+            if (dim != null)
+            {
+                dim.sprite = null;
+                dim.color = Color.black;
+                dim.raycastTarget = true;
+            }
+
+            Transform window = boosterBagOverlay.transform.Find("BagWindow");
+            RectTransform windowRect = window as RectTransform;
+            if (windowRect == null)
+                return;
+
+            windowRect.anchorMin = Vector2.zero;
+            windowRect.anchorMax = Vector2.one;
+            windowRect.pivot = new Vector2(0.5f, 0.5f);
+            windowRect.anchoredPosition = Vector2.zero;
+            windowRect.offsetMin = new Vector2(12f, 12f);
+            windowRect.offsetMax = new Vector2(-12f, -12f);
+
+            Image windowImage = window.GetComponent<Image>();
+            Sprite panelSprite = LoadEndlessLobbyFullscreenPanelSprite();
+            if (windowImage != null)
+            {
+                windowImage.sprite = panelSprite;
+                windowImage.type = panelSprite != null ? Image.Type.Sliced : Image.Type.Simple;
+                windowImage.preserveAspect = false;
+                windowImage.pixelsPerUnitMultiplier = 1f;
+                windowImage.color = panelSprite != null ? Color.white : new Color(0.015f, 0.045f, 0.025f, 1f);
+                windowImage.raycastTarget = true;
+            }
+
+            Outline outline = window.GetComponent<Outline>();
+            if (outline != null)
+                outline.enabled = false;
+
+            Shadow shadow = window.GetComponent<Shadow>();
+            if (shadow != null)
+                shadow.enabled = false;
+
+            SetBagElementRect(window, "Title", new Vector2(0f, 390f), new Vector2(1200f, 92f));
+            SetBagElementRect(window, "Subtitle", new Vector2(0f, 318f), new Vector2(1400f, 62f));
+            SetBagElementRect(window, "HintPairCard", new Vector2(-540f, 25f), BoosterBagCardSize);
+            SetBagElementRect(window, "ShuffleCard", new Vector2(0f, 25f), BoosterBagCardSize);
+            SetBagElementRect(window, "UndoCard", new Vector2(540f, 25f), BoosterBagCardSize);
+            ApplyBoosterBagCardLayout(window.Find("HintPairCard"));
+            ApplyBoosterBagCardLayout(window.Find("ShuffleCard"));
+            ApplyBoosterBagCardLayout(window.Find("UndoCard"));
+            SetBagElementRect(window, "BagStatus", new Vector2(0f, -330f), new Vector2(1200f, 48f));
+
+            bool hasPackButton = window.Find("BtnBagPack") != null;
+            SetBagElementRect(window, "BtnBagRewardedAd", new Vector2(hasPackButton ? -310f : 0f, -420f), new Vector2(540f, 124f));
+            SetBagElementRect(window, "BtnBagPack", new Vector2(310f, -420f), new Vector2(540f, 124f));
+
+            RectTransform closeRect = window.Find("BtnBagClose") as RectTransform;
+            if (closeRect != null)
+            {
+                closeRect.anchorMin = Vector2.one;
+                closeRect.anchorMax = Vector2.one;
+                closeRect.pivot = new Vector2(0.5f, 0.5f);
+                closeRect.anchoredPosition = new Vector2(-100f, -100f);
+                closeRect.sizeDelta = new Vector2(112f, 112f);
+            }
+        }
+
+        private static void SetBagElementRect(Transform parent, string childName, Vector2 position, Vector2 size)
+        {
+            RectTransform rect = parent != null ? parent.Find(childName) as RectTransform : null;
+            if (rect == null)
+                return;
+
+            rect.anchorMin = new Vector2(0.5f, 0.5f);
+            rect.anchorMax = new Vector2(0.5f, 0.5f);
+            rect.pivot = new Vector2(0.5f, 0.5f);
+            rect.anchoredPosition = position;
+            rect.sizeDelta = size;
+        }
+
+        private static void ApplyBoosterBagCardLayout(Transform card)
+        {
+            if (card == null)
+                return;
+
+            SetBagElementRect(card, "IconFrame", new Vector2(0f, 82f), new Vector2(222f, 222f));
+            Transform iconFrame = card.Find("IconFrame");
+            SetBagElementRect(iconFrame, "Icon", Vector2.zero, new Vector2(188f, 188f));
+            SetBagElementRect(card, "Name", new Vector2(0f, -118f), new Vector2(370f, 82f));
+            SetBagElementRect(card, "Count", new Vector2(0f, -194f), new Vector2(300f, 60f));
         }
 
         private TMP_Text CreateBoosterBagCard(Transform parent, string objectName, string title, Sprite icon, MahjongAssistBooster booster, Vector2 position)
@@ -1512,8 +1679,8 @@ namespace MahjongGame
             iconFrameRect.anchorMin = new Vector2(0.5f, 0.5f);
             iconFrameRect.anchorMax = new Vector2(0.5f, 0.5f);
             iconFrameRect.pivot = new Vector2(0.5f, 0.5f);
-            iconFrameRect.anchoredPosition = new Vector2(0f, 68f);
-            iconFrameRect.sizeDelta = new Vector2(188f, 188f);
+            iconFrameRect.anchoredPosition = new Vector2(0f, 82f);
+            iconFrameRect.sizeDelta = new Vector2(222f, 222f);
 
             Image iconFrameImage = iconFrame.GetComponent<Image>();
             Sprite iconFrameSprite = LoadEndlessLobbySquareIconSprite();
@@ -1537,7 +1704,7 @@ namespace MahjongGame
             iconRect.anchorMax = new Vector2(0.5f, 0.5f);
             iconRect.pivot = new Vector2(0.5f, 0.5f);
             iconRect.anchoredPosition = Vector2.zero;
-            iconRect.sizeDelta = new Vector2(160f, 160f);
+            iconRect.sizeDelta = new Vector2(188f, 188f);
 
             Image iconImage = iconObject.GetComponent<Image>();
             iconImage.sprite = icon;
@@ -1545,8 +1712,8 @@ namespace MahjongGame
             iconImage.color = Color.white;
             iconImage.raycastTarget = false;
 
-            CreateBagText(card.transform, "Name", title, new Vector2(0f, -92f), new Vector2(300f, 78f), 32f, new Color(0.98f, 0.92f, 0.56f, 1f), TextAlignmentOptions.Center, true);
-            TMP_Text count = CreateBagText(card.transform, "Count", string.Empty, new Vector2(0f, -162f), new Vector2(250f, 56f), 36f, Color.white, TextAlignmentOptions.Center, true);
+            CreateBagText(card.transform, "Name", title, new Vector2(0f, -118f), new Vector2(370f, 82f), 36f, new Color(0.98f, 0.92f, 0.56f, 1f), TextAlignmentOptions.Center, true);
+            TMP_Text count = CreateBagText(card.transform, "Count", string.Empty, new Vector2(0f, -194f), new Vector2(300f, 60f), 42f, Color.white, TextAlignmentOptions.Center, true);
             SetBoosterBagCountText(count, MahjongAssistInventoryService.GetCount(booster));
             return count;
         }
@@ -1602,6 +1769,7 @@ namespace MahjongGame
             EnsureBoosterBagUi();
             RefreshBoosterBagCounts();
             SetBoosterBagStatus(string.Empty);
+            SuppressSettingsButtonForBoosterBag();
 
             if (boosterBagOverlay != null)
             {
@@ -1621,6 +1789,26 @@ namespace MahjongGame
         {
             if (boosterBagOverlay != null)
                 boosterBagOverlay.SetActive(false);
+
+            ReleaseBoosterBagSettingsButtonSuppression();
+        }
+
+        private void SuppressSettingsButtonForBoosterBag()
+        {
+            if (boosterBagSettingsButtonSuppressed)
+                return;
+
+            boosterBagSettingsButtonSuppressed = true;
+            SettingsMenuUI.SetMainSettingsButtonSuppressed(true);
+        }
+
+        private void ReleaseBoosterBagSettingsButtonSuppression()
+        {
+            if (!boosterBagSettingsButtonSuppressed)
+                return;
+
+            boosterBagSettingsButtonSuppressed = false;
+            SettingsMenuUI.SetMainSettingsButtonSuppressed(false);
         }
 
         private void OnClickBoosterBagRewardedAd()

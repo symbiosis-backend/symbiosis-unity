@@ -13,7 +13,6 @@ namespace MahjongGame
     {
         public static AllianceService I { get; private set; }
 
-        private const string KeySessionToken = "symbiosis_server_session_token";
         private readonly List<AllianceMember> members = new List<AllianceMember>();
         private readonly List<AllianceInvite> incomingInvites = new List<AllianceInvite>();
         private readonly List<AllianceJoinRequest> pendingRequests = new List<AllianceJoinRequest>();
@@ -45,6 +44,10 @@ namespace MahjongGame
         public AllianceChestState Chest { get; private set; }
         public AllianceTournamentState Tournament { get; private set; }
         public bool HasAlliance { get { return Current != null && Current.id > 0; } }
+        private string membershipSession;
+        private int membershipRevision;
+        internal bool HasConfirmedAlliance => HasAlliance && !string.IsNullOrEmpty(membershipSession) &&
+            string.Equals(membershipSession, GetSessionToken(), StringComparison.Ordinal);
         public bool CanManage { get { return Current != null && (Current.viewerRole == "leader" || Current.viewerRole == "officer"); } }
         public bool IsLeader { get { return Current != null && Current.viewerRole == "leader"; } }
 
@@ -63,13 +66,15 @@ namespace MahjongGame
         public IEnumerator Refresh()
         {
             string token = GetSessionToken();
+            int revision = membershipRevision;
             if (string.IsNullOrWhiteSpace(token))
             {
                 SetError(GameLocalization.Text("alliance.error_profile"));
                 yield break;
             }
 
-            using UnityWebRequest request = UnityWebRequest.Get(BuildUrl("/alliances/me?token=" + UnityWebRequest.EscapeURL(token)));
+            using UnityWebRequest request = UnityWebRequest.Get(BuildUrl("/alliances/me"));
+            ProfileService.ApplySessionAuthorization(request, token);
             request.timeout = 10;
             yield return request.SendWebRequest();
 
@@ -86,7 +91,8 @@ namespace MahjongGame
                 yield break;
             }
 
-            ApplyState(response);
+            if (revision == membershipRevision && string.Equals(token, GetSessionToken(), StringComparison.Ordinal))
+                ApplyState(response, token);
         }
 
         public IEnumerator Create(string name, string tag, string description, Action<bool, string> completed = null)
@@ -239,7 +245,7 @@ namespace MahjongGame
             string token = GetSessionToken();
             string url = "/alliances/chat?sinceId=" + lastChatMessageId + "&limit=50";
             using UnityWebRequest request = UnityWebRequest.Get(BuildUrl(url));
-            request.SetRequestHeader("X-Session-Token", token);
+            ProfileService.ApplySessionAuthorization(request, token);
             request.timeout = 10;
             yield return request.SendWebRequest();
 
@@ -302,6 +308,7 @@ namespace MahjongGame
 
         private IEnumerator PostState(string path, object payload, Action<bool, string> completed)
         {
+            string token = GetSessionToken();
             bool ok = false;
             string message = string.Empty;
             yield return SendPost(path, payload, (success, text, body) =>
@@ -311,8 +318,9 @@ namespace MahjongGame
                 if (success)
                 {
                     AllianceStateResponse response = Parse<AllianceStateResponse>(body);
-                    if (response != null && response.success)
-                        ApplyState(response);
+                    if (response != null && response.success &&
+                        string.Equals(token, GetSessionToken(), StringComparison.Ordinal))
+                        ApplyState(response, token);
                 }
             });
             completed?.Invoke(ok, message);
@@ -380,8 +388,10 @@ namespace MahjongGame
             completed?.Invoke(true, basic != null && !string.IsNullOrWhiteSpace(basic.message) ? basic.message : string.Empty, body);
         }
 
-        private void ApplyState(AllianceStateResponse response)
+        private void ApplyState(AllianceStateResponse response, string token)
         {
+            membershipSession = token;
+            membershipRevision++;
             Current = response.alliance;
             Rules = response.rules;
             Chest = response.chest;
@@ -463,7 +473,7 @@ namespace MahjongGame
 
         private static string GetSessionToken()
         {
-            return PlayerPrefs.GetString(KeySessionToken, string.Empty);
+            return ProfileService.GetCurrentSessionToken();
         }
 
         private static string ResolveLanguage()

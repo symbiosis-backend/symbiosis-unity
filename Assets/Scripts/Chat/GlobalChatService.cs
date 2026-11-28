@@ -14,7 +14,6 @@ namespace MahjongGame
         public static GlobalChatService I { get; private set; }
 
         private const string BaseUrl = "https://dlsymbiosis.com";
-        private const string KeySessionToken = "symbiosis_server_session_token";
         private const string DeveloperSupportSeenKeyPrefix = "symbiosis.developer_support.seen.";
         private const int MaxStoredDeveloperSupportSeenEntries = 512;
         private static readonly TimeSpan LiveMessageLifetime = TimeSpan.FromMinutes(3d);
@@ -22,6 +21,7 @@ namespace MahjongGame
         private const int FallbackSeedMessageCount = 3;
         public const string ChannelGlobal = "global";
         public const string ChannelMahjong = "mahjong";
+        public const string ChannelSymbiGrid = "symbigrid";
         public const string ChannelDeveloperSupport = "developer_support";
 
         private readonly Dictionary<string, List<GlobalChatMessage>> messagesByChannel = new Dictionary<string, List<GlobalChatMessage>>();
@@ -66,6 +66,14 @@ namespace MahjongGame
                 EnsureFallbackMessages(currentChannel, DateTimeOffset.UtcNow);
                 return GetFallbackMessages(currentChannel);
             }
+        }
+
+        public IReadOnlyList<GlobalChatMessage> GetMessagesForChannel(string channel)
+        {
+            string normalized = NormalizeChannel(channel);
+            if (normalized == ChannelDeveloperSupport) PruneExpiredClosedDeveloperSupportMessages();
+            else PruneExpiredMessages(normalized);
+            return GetMessages(normalized);
         }
         public string CurrentChannel => currentChannel;
         public string CurrentChannelLabel => GetChannelLabel(currentChannel);
@@ -129,7 +137,18 @@ namespace MahjongGame
 
         public IEnumerator Refresh(int limit = 50)
         {
-            string channel = currentChannel;
+            yield return RefreshChannelCore(currentChannel, limit);
+        }
+
+        // Allows embedded venues to refresh one channel without changing the
+        // channel selected by the global chat HUD.
+        public IEnumerator RefreshChannel(string channel, int limit = 50)
+        {
+            yield return RefreshChannelCore(NormalizeChannel(channel), limit);
+        }
+
+        private IEnumerator RefreshChannelCore(string channel, int limit = 50)
+        {
             if (string.Equals(channel, ChannelDeveloperSupport, StringComparison.Ordinal))
             {
                 yield return RefreshDeveloperSupport(limit);
@@ -144,7 +163,7 @@ namespace MahjongGame
 
                 using UnityWebRequest request = UnityWebRequest.Get(url);
                 if (!string.IsNullOrWhiteSpace(requestToken))
-                    request.SetRequestHeader("X-Session-Token", requestToken);
+                    ProfileService.ApplySessionAuthorization(request, requestToken);
                 request.timeout = 10;
 
                 yield return request.SendWebRequest();
@@ -195,7 +214,17 @@ namespace MahjongGame
 
         public IEnumerator Send(string text, Action<bool, string> completed = null)
         {
-            string channel = currentChannel;
+            yield return SendChannelCore(currentChannel, text, completed);
+        }
+
+        // Sends to a venue channel without changing the global HUD selection.
+        public IEnumerator SendChannel(string channel, string text, Action<bool, string> completed = null)
+        {
+            yield return SendChannelCore(NormalizeChannel(channel), text, completed);
+        }
+
+        private IEnumerator SendChannelCore(string channel, string text, Action<bool, string> completed = null)
+        {
             string cleanText = ChatModerationFilter.Clean(text, out bool moderated);
 
             if (string.IsNullOrWhiteSpace(cleanText))
@@ -464,7 +493,7 @@ namespace MahjongGame
                         url += $"&updatedAfterId={developerSupportUpdatedAfterId}";
                 }
                 using UnityWebRequest request = UnityWebRequest.Get(url);
-                request.SetRequestHeader("X-Session-Token", requestToken);
+                ProfileService.ApplySessionAuthorization(request, requestToken);
                 request.timeout = 10;
                 yield return request.SendWebRequest();
 
@@ -544,7 +573,7 @@ namespace MahjongGame
 
                 string url = $"{BaseUrl}/chat/developer?limit={Mathf.Clamp(limit, 1, 100)}&beforeId={beforeId}&language={GetTranslationLanguageCode()}";
                 using UnityWebRequest request = UnityWebRequest.Get(url);
-                request.SetRequestHeader("X-Session-Token", requestToken);
+                ProfileService.ApplySessionAuthorization(request, requestToken);
                 request.timeout = 10;
                 yield return request.SendWebRequest();
 
@@ -1387,11 +1416,7 @@ namespace MahjongGame
 
         private static string GetSessionToken()
         {
-            string token = ProfileService.I != null ? ProfileService.I.CurrentSessionToken : string.Empty;
-            if (!string.IsNullOrWhiteSpace(token))
-                return token;
-
-            return PlayerPrefs.GetString(ClientProfileScope.AppendToKey(KeySessionToken), string.Empty);
+            return ProfileService.GetCurrentSessionToken();
         }
 
         private static IEnumerator RecoverSession(string failedToken, Action<bool, string> completed)
@@ -1413,6 +1438,12 @@ namespace MahjongGame
                 return ChannelDeveloperSupport;
             }
 
+            if (string.Equals(channel, ChannelSymbiGrid, StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(channel, "symbi_grid", StringComparison.OrdinalIgnoreCase))
+            {
+                return ChannelSymbiGrid;
+            }
+
             return string.Equals(channel, ChannelMahjong, StringComparison.OrdinalIgnoreCase) ||
                    string.Equals(channel, "madonna", StringComparison.OrdinalIgnoreCase)
                 ? ChannelMahjong
@@ -1424,6 +1455,9 @@ namespace MahjongGame
             string normalized = NormalizeChannel(channel);
             if (string.Equals(normalized, ChannelDeveloperSupport, StringComparison.Ordinal))
                 return "Developer Support";
+
+            if (string.Equals(normalized, ChannelSymbiGrid, StringComparison.Ordinal))
+                return "SymbiGrid";
 
             return string.Equals(normalized, ChannelMahjong, StringComparison.Ordinal) ? "Mahjong" : "Global";
         }

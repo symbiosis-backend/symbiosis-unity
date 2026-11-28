@@ -6,6 +6,7 @@ public sealed class MahjongGeneratedUiAssetImporter : AssetPostprocessor
     private const string BambooLobbySpriteRoot = "Assets/Resources/Mahjong/Sprites/BambooLobby/";
     private const string GeneratedSpriteRoot = "Assets/Resources/Mahjong/Sprites/MainSettings/Generated/";
     private const string GeneratedFontAtlasRoot = "Assets/Resources/Mahjong/Fonts/Generated/";
+    private const string ProfileAvatarBuilderRoot = "Assets/Resources/ProfileAvatars/BuilderPrototype/";
 
     private void OnPreprocessTexture()
     {
@@ -15,7 +16,8 @@ public sealed class MahjongGeneratedUiAssetImporter : AssetPostprocessor
 
         string path = assetPath.Replace('\\', '/');
         if (path.StartsWith(BambooLobbySpriteRoot, System.StringComparison.Ordinal) ||
-            path.StartsWith(GeneratedSpriteRoot, System.StringComparison.Ordinal))
+            path.StartsWith(GeneratedSpriteRoot, System.StringComparison.Ordinal) ||
+            path.StartsWith(ProfileAvatarBuilderRoot, System.StringComparison.Ordinal))
         {
             importer.textureType = TextureImporterType.Sprite;
             importer.spriteImportMode = SpriteImportMode.Single;

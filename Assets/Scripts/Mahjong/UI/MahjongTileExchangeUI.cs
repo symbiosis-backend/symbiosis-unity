@@ -1015,7 +1015,7 @@ namespace MahjongGame
             if (cachedBattleLobbyButtonSprite != null)
                 return cachedBattleLobbyButtonSprite;
 
-            Texture2D texture = Resources.Load<Texture2D>(BattleLobbyButtonResourcePath);
+            Texture2D texture = global::DownloadedResources.Load<Texture2D>(BattleLobbyButtonResourcePath);
             if (texture != null)
             {
                 cachedBattleLobbyButtonSprite = Sprite.Create(
@@ -1029,10 +1029,10 @@ namespace MahjongGame
                 return cachedBattleLobbyButtonSprite;
             }
 
-            Sprite source = Resources.Load<Sprite>(BattleLobbyButtonResourcePath);
+            Sprite source = global::DownloadedResources.Load<Sprite>(BattleLobbyButtonResourcePath);
             if (source == null)
             {
-                Sprite[] sprites = Resources.LoadAll<Sprite>(BattleLobbyButtonResourcePath);
+                Sprite[] sprites = global::DownloadedResources.LoadAll<Sprite>(BattleLobbyButtonResourcePath);
                 if (sprites != null && sprites.Length > 0)
                     source = sprites[0];
             }
@@ -1209,14 +1209,14 @@ namespace MahjongGame
             if (cachedMainLobbySettingsButtonSprite != null)
                 return cachedMainLobbySettingsButtonSprite;
 
-            Sprite sprite = Resources.Load<Sprite>(MainLobbySettingsButtonResourcePath);
+            Sprite sprite = global::DownloadedResources.Load<Sprite>(MainLobbySettingsButtonResourcePath);
             if (sprite != null)
             {
                 cachedMainLobbySettingsButtonSprite = sprite;
                 return cachedMainLobbySettingsButtonSprite;
             }
 
-            Sprite[] sprites = Resources.LoadAll<Sprite>(MainLobbySettingsButtonResourcePath);
+            Sprite[] sprites = global::DownloadedResources.LoadAll<Sprite>(MainLobbySettingsButtonResourcePath);
             if (sprites != null && sprites.Length > 0)
                 cachedMainLobbySettingsButtonSprite = sprites[0];
 
@@ -1234,8 +1234,8 @@ namespace MahjongGame
 
         private static Sprite LoadLargestSprite(string resourcePath)
         {
-            Sprite sprite = Resources.Load<Sprite>(resourcePath);
-            Sprite[] sprites = Resources.LoadAll<Sprite>(resourcePath);
+            Sprite sprite = global::DownloadedResources.Load<Sprite>(resourcePath);
+            Sprite[] sprites = global::DownloadedResources.LoadAll<Sprite>(resourcePath);
 
             if (sprites == null || sprites.Length == 0)
                 return sprite;
@@ -1288,7 +1288,7 @@ namespace MahjongGame
                 }
             }
 
-            cachedOzTileIconSprite = Resources.Load<Sprite>(OzTileResourcePath);
+            cachedOzTileIconSprite = global::DownloadedResources.Load<Sprite>(OzTileResourcePath);
             return cachedOzTileIconSprite;
         }
 

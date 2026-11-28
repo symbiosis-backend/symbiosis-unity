@@ -1446,12 +1446,12 @@ public sealed class BattleCharacterButton : MonoBehaviour
 		{
 			return cache;
 		}
-		cache = Resources.Load<Sprite>(path);
+		cache = global::DownloadedResources.Load<Sprite>(path);
 		if (cache != null)
 		{
 			return cache;
 		}
-		Sprite[] array = Resources.LoadAll<Sprite>(path);
+		Sprite[] array = global::DownloadedResources.LoadAll<Sprite>(path);
 		if (array == null || array.Length == 0)
 		{
 			return null;
@@ -1769,12 +1769,12 @@ public sealed class BattleCharacterButton : MonoBehaviour
 		};
 		for (int i = 0; i < array.Length; i++)
 		{
-			Sprite sprite = Resources.Load<Sprite>("BattleCharacters/Avatars/" + array[i]);
+			Sprite sprite = global::DownloadedResources.Load<Sprite>("BattleCharacters/Avatars/" + array[i]);
 			if (sprite != null)
 			{
 				return sprite;
 			}
-			Texture2D texture2D = Resources.Load<Texture2D>("BattleCharacters/Avatars/" + array[i]);
+			Texture2D texture2D = global::DownloadedResources.Load<Texture2D>("BattleCharacters/Avatars/" + array[i]);
 			if (!(texture2D == null))
 			{
 				sprite = Sprite.Create(texture2D, new Rect(0f, 0f, texture2D.width, texture2D.height), new Vector2(0.5f, 0.5f), 100f);
@@ -2202,20 +2202,7 @@ public sealed class BattleCharacterButton : MonoBehaviour
 
 	private static string GetDossierClassName(BattleCharacterDatabase.BattleCharacterData data)
 	{
-		if (data == null)
-		{
-			return GameLocalization.Text("battle.character.rail.class.fighter");
-		}
-		return data.AnimalType switch
-		{
-			BattleCharacterDatabase.CharacterAnimalType.Tiger => GameLocalization.Text("battle.character.rail.class.vanguard"),
-			BattleCharacterDatabase.CharacterAnimalType.Fox => GameLocalization.Text("battle.character.rail.class.scout"),
-			BattleCharacterDatabase.CharacterAnimalType.Wolf => GameLocalization.Text("battle.character.rail.class.duelist"),
-			BattleCharacterDatabase.CharacterAnimalType.Bear => GameLocalization.Text("battle.character.rail.class.sentinel"),
-			BattleCharacterDatabase.CharacterAnimalType.Dragon => GameLocalization.Text("battle.character.rail.class.arcanist"),
-			BattleCharacterDatabase.CharacterAnimalType.Dog => GameLocalization.Text("battle.character.rail.class.tracker"),
-			_ => GameLocalization.Text("battle.character.rail.class.fighter"),
-		};
+		return BattleCharacterDatabase.GetLocalizedClassName(data);
 	}
 
 	private static string GetDossierHouseName(BattleCharacterDatabase.BattleCharacterData data)

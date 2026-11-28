@@ -309,7 +309,7 @@ namespace Dynasty.Legacy.CorrosionCollapse.Board
             rect.localScale = Vector3.one;
 
             RawImage image = obj.GetComponent<RawImage>();
-            Texture texture = Resources.Load<Texture2D>(ResourcePath) ?? LoadTextureFromFile() ?? FindExistingMapTexture();
+            Texture texture = global::DownloadedResources.Load<Texture2D>(ResourcePath) ?? LoadTextureFromFile() ?? FindExistingMapTexture();
             image.texture = texture;
             image.color = texture != null ? Color.white : Color.clear;
             image.raycastTarget = false;

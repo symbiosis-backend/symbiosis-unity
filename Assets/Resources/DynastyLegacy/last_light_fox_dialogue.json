@@ -1,0 +1,14 @@
+{
+  "id": "last-light-fox",
+  "nodes": [
+    {
+      "id": "greeting",
+      "choices": [
+        { "target": "route" },
+        { "target": "trust" }
+      ]
+    },
+    { "id": "route", "choices": [{ "target": "greeting" }] },
+    { "id": "trust", "choices": [{ "target": "greeting" }] }
+  ]
+}

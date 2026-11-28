@@ -8,6 +8,13 @@ using UnityEngine.SceneManagement;
 
 namespace MahjongGame
 {
+    public enum ShipControlStyle
+    {
+        Direct = 0,
+        TapToMove = 1,
+        TwinStick = 2
+    }
+
     [DisallowMultipleComponent]
     public sealed class AppSettings : MonoBehaviour
     {
@@ -19,6 +26,8 @@ namespace MahjongGame
         public static event Action<bool> OnInfoHintsChanged;
         public static event Action<bool> OnChatAutoTranslateChanged;
         public static event Action<GameLanguage> OnLanguageChanged;
+        public static event Action<ShipControlStyle> OnShipControlStyleChanged;
+        public static event Action<bool> OnShipControlsSwappedChanged;
 
         private const string KEY_SOUND = "mahjong_sound_enabled";
         private const string KEY_MUSIC = "mahjong_music_enabled";
@@ -27,6 +36,8 @@ namespace MahjongGame
         private const string KEY_CHAT_AUTO_TRANSLATE = "mahjong_chat_auto_translate_enabled";
         private const string KEY_LANGUAGE = "mahjong_language";
         private const string KEY_LANGUAGE_SELECTED = "mahjong_language_selected";
+        private const string KEY_SHIP_CONTROL_STYLE = "dlw_ship_control_style";
+        private const string KEY_SHIP_CONTROLS_SWAPPED = "dlw_ship_controls_swapped";
 
         [Header("Scene Names")]
         [SerializeField] private string mainMenuSceneName = "LobbyMahjong";
@@ -59,6 +70,8 @@ namespace MahjongGame
         public bool ChatAutoTranslateEnabled { get; private set; } = true;
         public GameLanguage Language { get; private set; } = GameLanguage.Turkish;
         public bool HasLanguagePreference { get; private set; }
+        public ShipControlStyle ShipControlStyle { get; private set; } = ShipControlStyle.Direct;
+        public bool ShipControlsSwapped { get; private set; }
 
         public string MainMenuSceneName => mainMenuSceneName;
 
@@ -94,6 +107,8 @@ namespace MahjongGame
             OnInfoHintsChanged?.Invoke(InfoHintsEnabled);
             OnChatAutoTranslateChanged?.Invoke(ChatAutoTranslateEnabled);
             OnLanguageChanged?.Invoke(Language);
+            OnShipControlStyleChanged?.Invoke(ShipControlStyle);
+            OnShipControlsSwappedChanged?.Invoke(ShipControlsSwapped);
             RuntimeFileLogger.Write("[Startup] AppSettings Start done");
         }
 
@@ -121,6 +136,10 @@ namespace MahjongGame
             ChatAutoTranslateEnabled = PlayerPrefs.GetInt(KEY_CHAT_AUTO_TRANSLATE, 1) == 1;
             Language = ReadLanguage();
             HasLanguagePreference = PlayerPrefs.GetInt(KEY_LANGUAGE_SELECTED, 0) == 1;
+            int controlStyle = PlayerPrefs.GetInt(KEY_SHIP_CONTROL_STYLE, (int)ShipControlStyle.Direct);
+            ShipControlStyle = Enum.IsDefined(typeof(ShipControlStyle), controlStyle)
+                ? (ShipControlStyle)controlStyle : ShipControlStyle.Direct;
+            ShipControlsSwapped = PlayerPrefs.GetInt(KEY_SHIP_CONTROLS_SWAPPED, 0) == 1;
         }
 
         public void SetSoundEnabled(bool value)
@@ -202,6 +221,28 @@ namespace MahjongGame
             PlayerPrefs.Save();
 
             OnLanguageChanged?.Invoke(Language);
+        }
+
+        public void SetShipControlStyle(ShipControlStyle style)
+        {
+            if (!Enum.IsDefined(typeof(ShipControlStyle), style))
+                style = ShipControlStyle.Direct;
+            if (ShipControlStyle == style)
+                return;
+            ShipControlStyle = style;
+            PlayerPrefs.SetInt(KEY_SHIP_CONTROL_STYLE, (int)style);
+            PlayerPrefs.Save();
+            OnShipControlStyleChanged?.Invoke(style);
+        }
+
+        public void SetShipControlsSwapped(bool swapped)
+        {
+            if (ShipControlsSwapped == swapped)
+                return;
+            ShipControlsSwapped = swapped;
+            PlayerPrefs.SetInt(KEY_SHIP_CONTROLS_SWAPPED, swapped ? 1 : 0);
+            PlayerPrefs.Save();
+            OnShipControlsSwappedChanged?.Invoke(swapped);
         }
 
         public void SetRussianLanguage()
@@ -344,6 +385,10 @@ namespace MahjongGame
             if (source == null)
                 return false;
 
+            // This source temporarily plays station ambience instead of scene music.
+            var sceneAudio = source.GetComponent<SceneMusicController>();
+            if (sceneAudio != null) return sceneAudio.UsesMusicSetting;
+
             string objectName = source.gameObject.name.ToLowerInvariant();
 
             for (int i = 0; i < musicKeywords.Length; i++)
@@ -357,6 +402,21 @@ namespace MahjongGame
             }
 
             return false;
+        }
+
+        // A temporary presentation language is needed before the first explicit
+        // choice. This does not set the saved-language preference flag.
+        public void UseSystemLanguageUntilChosen()
+        {
+            if (HasLanguagePreference) return;
+            Language = Application.systemLanguage switch
+            {
+                SystemLanguage.Russian => GameLanguage.Russian,
+                SystemLanguage.Turkish => GameLanguage.Turkish,
+                SystemLanguage.German => GameLanguage.German,
+                _ => GameLanguage.English
+            };
+            OnLanguageChanged?.Invoke(Language);
         }
 
         private static GameLanguage ReadLanguage()

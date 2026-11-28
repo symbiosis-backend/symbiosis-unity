@@ -7,6 +7,7 @@ using UnityEngine.UI;
 
 namespace Dynasty.Legacy.CorrosionCollapse.UI
 {
+    [RequireComponent(typeof(RectTransform))]
     public sealed class HUDController : MonoBehaviour
     {
         [SerializeField] private ProgressBarUI progressBar;
@@ -15,7 +16,39 @@ namespace Dynasty.Legacy.CorrosionCollapse.UI
         [SerializeField] private StatusUI statusUI;
         [SerializeField] private ResultUI resultUI;
 
+        private RectTransform rectTransform;
+        private Rect lastSafeArea;
+        private Vector2Int lastScreenSize;
+
         public Button DiceButton => diceUI.DiceButton;
+        public Button RestartButton => resultUI.RestartButton;
+
+        private void OnEnable()
+        {
+            rectTransform = (RectTransform)transform;
+            ApplySafeArea();
+        }
+
+        private void Update()
+        {
+            if (lastSafeArea != Screen.safeArea || lastScreenSize.x != Screen.width || lastScreenSize.y != Screen.height)
+            {
+                ApplySafeArea();
+            }
+        }
+
+        private void ApplySafeArea()
+        {
+            Rect safe = Screen.safeArea;
+            float width = Mathf.Max(1f, Screen.width);
+            float height = Mathf.Max(1f, Screen.height);
+            rectTransform.anchorMin = new Vector2(safe.xMin / width, safe.yMin / height);
+            rectTransform.anchorMax = new Vector2(safe.xMax / width, safe.yMax / height);
+            rectTransform.offsetMin = Vector2.zero;
+            rectTransform.offsetMax = Vector2.zero;
+            lastSafeArea = safe;
+            lastScreenSize = new Vector2Int(Screen.width, Screen.height);
+        }
 
         public void UpdateScore(IReadOnlyList<PlayerState> players, BoardGraph graph)
         {
@@ -56,6 +89,11 @@ namespace Dynasty.Legacy.CorrosionCollapse.UI
         public void ShowResult(string title, IReadOnlyList<PlayerState> players = null)
         {
             resultUI.ShowResult(title, players);
+        }
+
+        public void HideResult()
+        {
+            resultUI.HideResult();
         }
 
         public static HUDController Create(Canvas canvas)
@@ -142,7 +180,7 @@ namespace Dynasty.Legacy.CorrosionCollapse.UI
             buttonGlow.effectDistance = new Vector2(3f, -3f);
 
             TextMeshProUGUI icon = CreateText("DiceIcon", buttonRect, Vector2.zero, Vector2.one, 34, TextAlignmentOptions.Center);
-            icon.text = "⚂ ⚄";
+            icon.text = "2D6";
             icon.color = new Color(0.025f, 0.025f, 0.04f, 1f);
 
             TextMeshProUGUI values = CreateText("DiceValues", diceRoot, new Vector2(0f, 0f), new Vector2(1f, 0.28f), 22, TextAlignmentOptions.Center);

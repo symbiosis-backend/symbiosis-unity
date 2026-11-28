@@ -1,16 +1,19 @@
 {
     "name": "Symbiosis.CorrosionCollapse.Runtime",
     "rootNamespace": "Dynasty.Legacy.CorrosionCollapse",
-    "references": [],
+    "references": [
+        "UnityEngine.UI",
+        "Unity.TextMeshPro",
+        "Unity.InputSystem",
+        "Symbiosis.DownloadedContent"
+    ],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,
     "overrideReferences": false,
     "precompiledReferences": [],
     "autoReferenced": true,
-    "defineConstraints": [
-        "CORROSION_COLLAPSE_ENABLED"
-    ],
+    "defineConstraints": [],
     "versionDefines": [],
     "noEngineReferences": false
 }

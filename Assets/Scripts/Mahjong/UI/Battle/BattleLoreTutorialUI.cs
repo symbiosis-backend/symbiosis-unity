@@ -25,6 +25,8 @@ public sealed class BattleLoreTutorialUI : MonoBehaviour
 
 	private const string OverlayName = "BattleLoreTutorialOverlay";
 
+	private const string StagePanelResourcePath = "Mahjong/Sprites/BattleLobbyParts/PartWide";
+
 	private const string VictoryClipResourcePath = "Mahjong/Sounds/game-won";
 
 	private const int RuntimeCanvasSortingOrder = 30044;
@@ -36,6 +38,8 @@ public sealed class BattleLoreTutorialUI : MonoBehaviour
 	private static readonly Vector2 OpenButtonSize = new Vector2(340f, 92f);
 
 	private static AudioClip cachedVictoryClip;
+
+	private static Sprite cachedStagePanelSprite;
 
 	private Canvas rootCanvas;
 
@@ -291,14 +295,15 @@ public sealed class BattleLoreTutorialUI : MonoBehaviour
 			component.offsetMin = Vector2.zero;
 			component.offsetMax = Vector2.zero;
 			Image component2 = overlayRoot.GetComponent<Image>();
-			component2.color = new Color(0f, 0f, 0f, 0.68f);
+			component2.color = Color.black;
 			component2.raycastTarget = true;
 			GameObject gameObject = CreatePanel(overlayRoot.transform, "LoreTutorialPanel", new Vector2(2180f, 1020f), Vector2.zero);
 			titleText = CreateText(gameObject.transform, "Title", string.Empty, new Vector2(0f, 438f), new Vector2(1500f, 70f), 54f, TextAlignmentOptions.Center);
 			CreateText(gameObject.transform, "Subtitle", T("5 этапов посвящения: бой, броня, кузница, тотем и FULL экран.", "5 initiation stages: combat, armor, forge, totem, and the FULL screen.", "5 kabul aşaması: savaş, armor, forge, totem ve FULL ekran.", "5 Einweihungsstufen: Kampf, Armor, Forge, Totem und FULL-Bildschirm."), new Vector2(0f, 360f), new Vector2(1720f, 70f), 30f, TextAlignmentOptions.Center);
 			stageListContent = CreateCarouselRoot(gameObject.transform, "StageCarousel", new Vector2(1900f, 660f), new Vector2(0f, -34f));
 			statusText = CreateText(gameObject.transform, "Status", string.Empty, new Vector2(0f, -430f), new Vector2(1600f, 54f), 30f, TextAlignmentOptions.Center);
-			CreateButton(gameObject.transform, "ButtonCloseLoreTutorial", T("Закрыть", "Close", "Kapat", "Schliessen"), new Vector2(982f, 430f), new Vector2(112f, 112f), CloseWindow);
+			Button closeButton = CreateButton(gameObject.transform, "ButtonCloseLoreTutorial", "X", new Vector2(980f, 410f), new Vector2(112f, 112f), CloseWindow);
+			BattlePopupStyle.ApplyCloseIconButton(closeButton);
 			overlayRoot.SetActive(value: false);
 		}
 	}
@@ -341,7 +346,7 @@ public sealed class BattleLoreTutorialUI : MonoBehaviour
 	private void CreateStageBlock(Transform parent, int stage, bool unlocked, bool complete, Vector2 position)
 	{
 		int displayStage = BattleLoreTutorialSession.GetDisplayStageNumber(stage);
-		GameObject obj = CreateThinPanel(parent, $"TrainingStage_{stage:00}", new Vector2(1500f, 590f), position);
+		GameObject obj = CreateStagePanel(parent, $"TrainingStage_{stage:00}", new Vector2(1500f, 590f), position);
 		obj.transform.SetParent(parent, worldPositionStays: false);
 		RectTransform component = obj.GetComponent<RectTransform>();
 		component.anchorMin = new Vector2(0.5f, 0.5f);
@@ -349,16 +354,13 @@ public sealed class BattleLoreTutorialUI : MonoBehaviour
 		component.pivot = new Vector2(0.5f, 0.5f);
 		component.anchoredPosition = position;
 		component.sizeDelta = new Vector2(1500f, 590f);
-		Image component2 = obj.GetComponent<Image>();
-		component2.color = (complete ? new Color(0.115f, 0.07f, 0.03f, 0.94f) : (unlocked ? new Color(0.07f, 0.048f, 0.03f, 0.95f) : new Color(0.055f, 0.05f, 0.045f, 0.84f)));
-		component2.raycastTarget = true;
 		string label = (complete ? T("Пройдено", "Done", "Tamam", "Fertig") : (unlocked ? T("Начать", "Start", "Başla", "Start") : T("Закрыто", "Locked", "Kilitli", "Gesperrt")));
 		string value = ((stage == 4) ? T("3 камня", "3 stones", "3 taş", "3 Steine") : ((stage == 5) ? T("Сумка", "Bag", "Çanta", "Tasche") : ((stage == 6) ? "FULL" : (BattleLoreTutorialSession.GetTutorialTileCount(stage) + T(" тайлов", " tiles", " taş", " Steine")))));
-		CreateText(obj.transform, "StageCounter", $"{displayStage}/{BattleLoreTutorialSession.PlayableStageCount}", new Vector2(592f, 228f), new Vector2(200f, 52f), 38f, TextAlignmentOptions.Center);
-		CreateText(obj.transform, "StageSize", value, new Vector2(592f, 174f), new Vector2(260f, 52f), 34f, TextAlignmentOptions.Center);
-		CreateText(obj.transform, "StageTitle", $"{displayStage}. {BattleLoreTutorialSession.GetStageTitle(stage)}", new Vector2(0f, 200f), new Vector2(1040f, 86f), 62f, TextAlignmentOptions.Center);
-		CreateText(obj.transform, "StageLesson", BattleLoreTutorialSession.GetStageLesson(stage), new Vector2(0f, 38f), new Vector2(1220f, 220f), 47f, TextAlignmentOptions.Center);
-		CreateText(obj.transform, "StageReward", T("Награда: ", "Reward: ", "Ödül: ", "Belohnung: ") + BattleLoreTutorialSession.GetStageRewardText(stage), new Vector2(0f, -152f), new Vector2(1160f, 78f), 42f, TextAlignmentOptions.Center);
+		CreateText(obj.transform, "StageCounter", $"{displayStage}/{BattleLoreTutorialSession.PlayableStageCount}", new Vector2(555f, 178f), new Vector2(180f, 46f), 34f, TextAlignmentOptions.Center);
+		CreateText(obj.transform, "StageSize", value, new Vector2(555f, 130f), new Vector2(220f, 44f), 30f, TextAlignmentOptions.Center);
+		CreateText(obj.transform, "StageTitle", $"{displayStage}. {BattleLoreTutorialSession.GetStageTitle(stage)}", new Vector2(0f, 170f), new Vector2(900f, 72f), 54f, TextAlignmentOptions.Center);
+		CreateText(obj.transform, "StageLesson", BattleLoreTutorialSession.GetStageLesson(stage), new Vector2(0f, 18f), new Vector2(1160f, 190f), 42f, TextAlignmentOptions.Center);
+		CreateText(obj.transform, "StageReward", T("Награда: ", "Reward: ", "Ödül: ", "Belohnung: ") + BattleLoreTutorialSession.GetStageRewardText(stage), new Vector2(0f, -126f), new Vector2(1080f, 64f), 36f, TextAlignmentOptions.Center);
 		UnityAction action = null;
 		if (unlocked && !complete)
 		{
@@ -367,7 +369,7 @@ public sealed class BattleLoreTutorialUI : MonoBehaviour
 				StartStage(stage);
 			};
 		}
-		CreateButton(obj.transform, "ButtonStartStage", label, new Vector2(0f, -246f), new Vector2(430f, 104f), action).interactable = unlocked && !complete;
+		CreateButton(obj.transform, "ButtonStartStage", label, new Vector2(0f, -325f), new Vector2(380f, 86f), action).interactable = unlocked && !complete;
 	}
 
 	private void CreateCarouselButton(Transform parent, string objectName, string label, Vector2 position, UnityAction action, bool interactable)
@@ -600,7 +602,7 @@ public sealed class BattleLoreTutorialUI : MonoBehaviour
 		totemIntroDimRoot.transform.SetAsLastSibling();
 		totemIntroRoot.transform.SetAsLastSibling();
 		CreateText(totemIntroRoot.transform, "Title", GetBattleIntroTitle(5), new Vector2(0f, 234f), new Vector2(980f, 72f), 50f, TextAlignmentOptions.Center);
-		CreateText(totemIntroRoot.transform, "Body", T("Сейчас откроется сумка.\n\nВ блоке активных камней зажми один камень и перетащи его в верхний слот тотема слева.\n\nКамень останется среди 18 активных, характеристики героя обновятся, а урок завершится.", "The Bag will open now.\n\nHold one stone in the Active block and drag it into the Totem slot at the upper left.\n\nThe stone remains among the 18 active stones, the hero stats update, and the lesson completes.", "Şimdi Çanta açılacak.\n\nAktif taşlar bölümünde bir taşı basılı tutup sol üstteki Totem yuvasına sürükle.\n\nTaş 18 aktif taş arasında kalır, kahraman özellikleri güncellenir ve ders tamamlanır.", "Die Tasche wird jetzt geöffnet.\n\nHalte einen Stein im Bereich Aktive Steine gedrückt und ziehe ihn links oben in den Totem-Slot.\n\nDer Stein bleibt unter den 18 aktiven Steinen, die Heldenwerte werden aktualisiert und die Lektion endet."), new Vector2(0f, 20f), new Vector2(1040f, 318f), 32f, TextAlignmentOptions.Center);
+		CreateText(totemIntroRoot.transform, "Body", T("Сейчас откроется сумка.\n\n1. Перетащи камень из запаса в блок активных камней.\n\n2. Затем зажми его в активных камнях и перетащи в верхний слот тотема слева.\n\nКамень останется среди 18 активных, усилит героя, и урок завершится.", "The Bag will open now.\n\n1. Drag a stone from Reserve into the Active stones block.\n\n2. Then hold it in the Active stones and drag it into the Totem slot at the upper left.\n\nThe stone remains among the 18 active stones, empowers the hero, and the lesson completes.", "Şimdi Çanta açılacak.\n\n1. Yedekteki bir taşı Aktif taşlar bölümüne sürükle.\n\n2. Ardından Aktif taşlardaki bu taşı basılı tutup sol üstteki Totem yuvasına sürükle.\n\nTaş 18 aktif taş arasında kalır, kahramanı güçlendirir ve ders tamamlanır.", "Die Tasche wird jetzt geöffnet.\n\n1. Ziehe einen Stein aus der Reserve in den Bereich Aktive Steine.\n\n2. Halte ihn dort gedrückt und ziehe ihn links oben in den Totem-Slot.\n\nDer Stein bleibt unter den 18 aktiven Steinen, stärkt den Helden und die Lektion endet."), new Vector2(0f, 20f), new Vector2(1040f, 318f), 32f, TextAlignmentOptions.Center);
 		CreateButton(totemIntroRoot.transform, "ButtonOpenTotemLesson", T("Понятно", "OK", "Tamam", "OK"), new Vector2(0f, -238f), new Vector2(360f, 86f), OpenBagAfterTotemIntro);
 	}
 
@@ -840,7 +842,7 @@ public sealed class BattleLoreTutorialUI : MonoBehaviour
 	{
 		if (cachedVictoryClip == null)
 		{
-			cachedVictoryClip = Resources.Load<AudioClip>("Mahjong/Sounds/game-won");
+			cachedVictoryClip = global::DownloadedResources.Load<AudioClip>("Mahjong/Sounds/game-won");
 		}
 		return cachedVictoryClip;
 	}
@@ -953,9 +955,9 @@ public sealed class BattleLoreTutorialUI : MonoBehaviour
 		return obj.transform;
 	}
 
-	private static GameObject CreateThinPanel(Transform parent, string objectName, Vector2 size, Vector2 position)
+	private static GameObject CreateStagePanel(Transform parent, string objectName, Vector2 size, Vector2 position)
 	{
-		GameObject obj = new GameObject(objectName, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image), typeof(Outline));
+		GameObject obj = new GameObject(objectName, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
 		obj.transform.SetParent(parent, worldPositionStays: false);
 		RectTransform component = obj.GetComponent<RectTransform>();
 		component.anchorMin = new Vector2(0.5f, 0.5f);
@@ -964,12 +966,43 @@ public sealed class BattleLoreTutorialUI : MonoBehaviour
 		component.anchoredPosition = position;
 		component.sizeDelta = size;
 		Image component2 = obj.GetComponent<Image>();
-		component2.color = new Color(0.06f, 0.042f, 0.028f, 0.95f);
-		component2.raycastTarget = true;
-		Outline component3 = obj.GetComponent<Outline>();
-		component3.effectColor = new Color(0.88f, 0.6f, 0.18f, 0.92f);
-		component3.effectDistance = new Vector2(2.2f, -2.2f);
-		component3.useGraphicAlpha = false;
+		if (cachedStagePanelSprite == null)
+		{
+			cachedStagePanelSprite = global::DownloadedResources.Load<Sprite>(StagePanelResourcePath);
+			if (cachedStagePanelSprite == null)
+			{
+				Sprite[] stagePanelSprites = global::DownloadedResources.LoadAll<Sprite>(StagePanelResourcePath);
+				if (stagePanelSprites != null && stagePanelSprites.Length > 0)
+				{
+					cachedStagePanelSprite = stagePanelSprites[0];
+				}
+			}
+			if (cachedStagePanelSprite == null)
+			{
+				Texture2D stagePanelTexture = global::DownloadedResources.Load<Texture2D>(StagePanelResourcePath);
+				if (stagePanelTexture != null)
+				{
+					cachedStagePanelSprite = Sprite.Create(
+						stagePanelTexture,
+						new Rect(0f, 0f, stagePanelTexture.width, stagePanelTexture.height),
+						new Vector2(0.5f, 0.5f),
+						100f);
+				}
+			}
+		}
+		if (cachedStagePanelSprite != null)
+		{
+			component2.sprite = cachedStagePanelSprite;
+			component2.type = Image.Type.Simple;
+			component2.preserveAspect = false;
+			component2.color = Color.white;
+			component2.raycastTarget = true;
+		}
+		else if (!BattlePopupStyle.ApplyFront(component2, raycastTarget: true))
+		{
+			component2.color = new Color(0.06f, 0.042f, 0.028f, 0.95f);
+			component2.raycastTarget = true;
+		}
 		return obj;
 	}
 

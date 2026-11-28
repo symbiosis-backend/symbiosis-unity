@@ -1,0 +1,197 @@
+{
+  "steps": [
+    {
+      "scene": "DLW_ShadowsQuarter",
+      "station": "SlumsHive01",
+      "name": "Рада Кель",
+      "portrait": "female_11",
+      "npcId": "rada-kel",
+      "objective": "Сектор 34",
+      "objectiveKey": "dlw.sector34.intro.objective.0",
+      "lines": [
+        {
+          "speaker": "Рада Кель",
+          "text": "",
+          "localizationKey": "dlw.sector34.intro.dialogue.0"
+        }
+      ]
+    },
+    {
+      "scene": "DLW_ShadowsQuarter",
+      "station": "SlumsHive02",
+      "name": "Сем Кель",
+      "portrait": "male_16",
+      "npcId": "sem-kel",
+      "objective": "Сектор 34",
+      "objectiveKey": "dlw.sector34.intro.objective.1",
+      "lines": [
+        {
+          "speaker": "Сем Кель",
+          "text": "",
+          "localizationKey": "dlw.sector34.intro.dialogue.1"
+        }
+      ]
+    },
+    {
+      "scene": "DLW_ShadowsQuarter",
+      "station": "SlumsHive03",
+      "name": "Ася Кель",
+      "portrait": "female_12",
+      "npcId": "asya-kel",
+      "objective": "Сектор 34",
+      "objectiveKey": "dlw.sector34.intro.objective.2",
+      "lines": [
+        {
+          "speaker": "Ася Кель",
+          "text": "",
+          "localizationKey": "dlw.sector34.intro.dialogue.2"
+        }
+      ]
+    },
+    {
+      "scene": "DLW_ShadowsQuarter",
+      "station": "SpyGuildStation",
+      "name": "Орен Вальт",
+      "portrait": "",
+      "npcId": "oren-valt",
+      "objective": "Сектор 34",
+      "objectiveKey": "dlw.sector34.intro.objective.3",
+      "lines": [
+        {
+          "speaker": "Орен Вальт",
+          "text": "",
+          "localizationKey": "dlw.sector34.intro.dialogue.3"
+        }
+      ]
+    },
+    {
+      "scene": "DLW_ShadowsQuarter",
+      "station": "ThievesGuildStation",
+      "name": "Лина Восс",
+      "portrait": "",
+      "npcId": "lina-voss",
+      "objective": "Сектор 34",
+      "objectiveKey": "dlw.sector34.intro.objective.4",
+      "lines": [
+        {
+          "speaker": "Лина Восс",
+          "text": "",
+          "localizationKey": "dlw.sector34.intro.dialogue.4"
+        }
+      ]
+    },
+    {
+      "scene": "DLW_ShadowsQuarter",
+      "station": "DerelictHabitat_3",
+      "name": "Керем Вар",
+      "portrait": "",
+      "npcId": "kerem-var",
+      "objective": "Сектор 34",
+      "objectiveKey": "dlw.sector34.intro.objective.5",
+      "lines": [
+        {
+          "speaker": "Керем Вар",
+          "text": "",
+          "localizationKey": "dlw.sector34.intro.dialogue.5"
+        }
+      ]
+    },
+    {
+      "scene": "DLW_ShadowsQuarter",
+      "station": "DerelictHabitat_1",
+      "name": "Иллар Век",
+      "portrait": "",
+      "npcId": "illar-vek",
+      "objective": "Сектор 34",
+      "objectiveKey": "dlw.sector34.intro.objective.6",
+      "lines": [
+        {
+          "speaker": "Иллар Век",
+          "text": "",
+          "localizationKey": "dlw.sector34.intro.dialogue.6"
+        }
+      ]
+    },
+    {
+      "scene": "DLW_ShadowsQuarter",
+      "station": "SlumsHive01",
+      "name": "Рада Кель",
+      "portrait": "female_11",
+      "npcId": "rada-kel",
+      "objective": "Сектор 34",
+      "objectiveKey": "dlw.sector34.intro.objective.7",
+      "lines": [
+        {
+          "speaker": "Рада Кель",
+          "text": "",
+          "localizationKey": "dlw.sector34.intro.dialogue.7"
+        }
+      ]
+    },
+    {
+      "scene": "DLW_ShadowsQuarter",
+      "station": "SlumsHive01",
+      "name": "Рада Кель",
+      "npcId": "rada-kel",
+      "portrait": "female_11",
+      "objective": "Начать «Семейный бизнес» у Рады.",
+      "objectiveKey": "dlw.family.objective.8",
+      "lines": [
+        {
+          "speaker": "Рада Кель",
+          "text": "",
+          "localizationKey": "dlw.family.dialogue.8"
+        }
+      ]
+    },
+    {
+      "scene": "DLW_ShadowsQuarter",
+      "station": "SlumsHive02",
+      "name": "Сем Кель",
+      "npcId": "sem-kel",
+      "portrait": "male_16",
+      "objective": "Узнать, что нужно Сему для общего семейного дела.",
+      "objectiveKey": "dlw.family.objective.9",
+      "lines": [
+        {
+          "speaker": "Сем Кель",
+          "text": "",
+          "localizationKey": "dlw.family.dialogue.9"
+        }
+      ]
+    },
+    {
+      "scene": "DLW_ShadowsQuarter",
+      "station": "SlumsHive03",
+      "name": "Ася Кель",
+      "npcId": "asya-kel",
+      "portrait": "female_12",
+      "objective": "Узнать, что нужно Асе для общего семейного дела.",
+      "objectiveKey": "dlw.family.objective.10",
+      "lines": [
+        {
+          "speaker": "Ася Кель",
+          "text": "",
+          "localizationKey": "dlw.family.dialogue.10"
+        }
+      ]
+    },
+    {
+      "scene": "DLW_ShadowsQuarter",
+      "station": "SlumsHive01",
+      "name": "Рада Кель",
+      "npcId": "rada-kel",
+      "portrait": "female_11",
+      "objective": "Собрать Раду, Сема и Асю на общий разговор.",
+      "objectiveKey": "dlw.family.objective.11",
+      "lines": [
+        {
+          "speaker": "Рада Кель",
+          "text": "",
+          "localizationKey": "dlw.family.dialogue.11"
+        }
+      ]
+    }
+  ],
+  "questVersion": 2
+}

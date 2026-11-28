@@ -12,8 +12,9 @@ namespace Dynasty.Legacy.CorrosionCollapse.UI
         private const string ResourcePath = "CorrosionCollapse/BGCC";
         private const string MapFileName = "BGCC.png";
 
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
-        private static void Ensure()
+        // Kept for the later sprite pass. The mechanical prototype deliberately
+        // does not auto-create an image background.
+        public static void Ensure()
         {
             Scene activeScene = SceneManager.GetActiveScene();
             if (activeScene.name != "CorrosionCollapse" && GameObject.Find("CorrosionCollapseRoot") == null)
@@ -22,7 +23,7 @@ namespace Dynasty.Legacy.CorrosionCollapse.UI
                 return;
             }
 
-            Texture2D texture = Resources.Load<Texture2D>(ResourcePath) ?? LoadTextureFromFile();
+            Texture2D texture = global::DownloadedResources.Load<Texture2D>(ResourcePath) ?? LoadTextureFromFile();
             if (texture == null)
             {
                 Debug.LogWarning("[Map] BGCC texture could not be loaded.");

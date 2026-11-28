@@ -1,0 +1,159 @@
+{
+  "artVersion": 9,
+  "width": 1600,
+  "height": 1600,
+  "runtimeId": "FarmlandsStation_02_MedicinalCrops",
+  "sector": 33,
+  "layers": [
+    {
+      "file": "medicinal_crops_v09_000.svg",
+      "paintStart": 0,
+      "paintEnd": 269,
+      "primitiveCount": 269
+    },
+    {
+      "file": "medicinal_crops_v09_001.svg",
+      "paintStart": 269,
+      "paintEnd": 275,
+      "primitiveCount": 6
+    },
+    {
+      "file": "medicinal_crops_v09_002.svg",
+      "paintStart": 275,
+      "paintEnd": 281,
+      "primitiveCount": 6
+    },
+    {
+      "file": "medicinal_crops_v09_003.svg",
+      "paintStart": 281,
+      "paintEnd": 284,
+      "primitiveCount": 3
+    },
+    {
+      "file": "medicinal_crops_v09_004.svg",
+      "paintStart": 284,
+      "paintEnd": 290,
+      "primitiveCount": 6
+    },
+    {
+      "file": "medicinal_crops_v09_005.svg",
+      "paintStart": 290,
+      "paintEnd": 293,
+      "primitiveCount": 3
+    },
+    {
+      "file": "medicinal_crops_v09_006.svg",
+      "paintStart": 293,
+      "paintEnd": 307,
+      "primitiveCount": 14
+    },
+    {
+      "file": "medicinal_crops_v09_007.svg",
+      "paintStart": 307,
+      "paintEnd": 605,
+      "primitiveCount": 298
+    },
+    {
+      "file": "medicinal_crops_v09_008.svg",
+      "paintStart": 605,
+      "paintEnd": 608,
+      "primitiveCount": 3
+    },
+    {
+      "file": "medicinal_crops_v09_009.svg",
+      "paintStart": 608,
+      "paintEnd": 614,
+      "primitiveCount": 6
+    },
+    {
+      "file": "medicinal_crops_v09_010.svg",
+      "paintStart": 614,
+      "paintEnd": 617,
+      "primitiveCount": 3
+    },
+    {
+      "file": "medicinal_crops_v09_011.svg",
+      "paintStart": 617,
+      "paintEnd": 623,
+      "primitiveCount": 6
+    },
+    {
+      "file": "medicinal_crops_v09_012.svg",
+      "paintStart": 623,
+      "paintEnd": 626,
+      "primitiveCount": 3
+    },
+    {
+      "file": "medicinal_crops_v09_013.svg",
+      "paintStart": 626,
+      "paintEnd": 632,
+      "primitiveCount": 6
+    },
+    {
+      "file": "medicinal_crops_v09_014.svg",
+      "paintStart": 632,
+      "paintEnd": 774,
+      "primitiveCount": 142
+    },
+    {
+      "file": "medicinal_crops_v09_015.svg",
+      "paintStart": 774,
+      "paintEnd": 941,
+      "primitiveCount": 167
+    },
+    {
+      "file": "medicinal_crops_v09_016.svg",
+      "paintStart": 941,
+      "paintEnd": 947,
+      "primitiveCount": 6
+    },
+    {
+      "file": "medicinal_crops_v09_017.svg",
+      "paintStart": 947,
+      "paintEnd": 950,
+      "primitiveCount": 3
+    },
+    {
+      "file": "medicinal_crops_v09_018.svg",
+      "paintStart": 950,
+      "paintEnd": 956,
+      "primitiveCount": 6
+    },
+    {
+      "file": "medicinal_crops_v09_019.svg",
+      "paintStart": 956,
+      "paintEnd": 959,
+      "primitiveCount": 3
+    },
+    {
+      "file": "medicinal_crops_v09_020.svg",
+      "paintStart": 959,
+      "paintEnd": 965,
+      "primitiveCount": 6
+    },
+    {
+      "file": "medicinal_crops_v09_021.svg",
+      "paintStart": 965,
+      "paintEnd": 968,
+      "primitiveCount": 3
+    },
+    {
+      "file": "medicinal_crops_v09_022.svg",
+      "paintStart": 968,
+      "paintEnd": 1110,
+      "primitiveCount": 142
+    },
+    {
+      "file": "medicinal_crops_v09_023.svg",
+      "paintStart": 1110,
+      "paintEnd": 1410,
+      "primitiveCount": 300
+    },
+    {
+      "file": "medicinal_crops_v09_024.svg",
+      "paintStart": 1410,
+      "paintEnd": 1430,
+      "primitiveCount": 20
+    }
+  ]
+}

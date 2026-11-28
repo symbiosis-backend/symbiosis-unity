@@ -46,7 +46,7 @@ namespace MahjongGame
             if (importedSprites.Length > 0)
                 return importedSprites;
 
-            Texture2D texture = Resources.Load<Texture2D>(RewardSpriteSheetResourcePath);
+            Texture2D texture = global::DownloadedResources.Load<Texture2D>(RewardSpriteSheetResourcePath);
             if (texture == null)
                 return new Sprite[0];
 
@@ -86,18 +86,18 @@ namespace MahjongGame
 
         private static Sprite LoadSingleSprite(string resourcePath)
         {
-            Sprite sprite = Resources.Load<Sprite>(resourcePath);
+            Sprite sprite = global::DownloadedResources.Load<Sprite>(resourcePath);
             if (sprite != null)
                 return sprite;
 
-            Sprite[] sprites = Resources.LoadAll<Sprite>(resourcePath);
+            Sprite[] sprites = global::DownloadedResources.LoadAll<Sprite>(resourcePath);
             for (int i = 0; sprites != null && i < sprites.Length; i++)
             {
                 if (sprites[i] != null)
                     return sprites[i];
             }
 
-            Texture2D texture = Resources.Load<Texture2D>(resourcePath);
+            Texture2D texture = global::DownloadedResources.Load<Texture2D>(resourcePath);
             return texture != null
                 ? Sprite.Create(texture, new Rect(0f, 0f, texture.width, texture.height), new Vector2(0.5f, 0.5f), 100f)
                 : null;
@@ -105,7 +105,7 @@ namespace MahjongGame
 
         private static Sprite[] LoadImportedSprites()
         {
-            Sprite[] source = Resources.LoadAll<Sprite>(RewardSpriteSheetResourcePath);
+            Sprite[] source = global::DownloadedResources.LoadAll<Sprite>(RewardSpriteSheetResourcePath);
             if (source == null || source.Length == 0)
                 return new Sprite[0];
 

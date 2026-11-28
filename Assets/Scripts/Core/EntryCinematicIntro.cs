@@ -1,8 +1,9 @@
-﻿using System.Collections;
+using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using UnityEngine.Video;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.UI;
@@ -27,6 +28,7 @@ namespace MahjongGame
 
         [Header("Options")]
         [SerializeField] private bool playSound = true;
+        [SerializeField] private bool playSplashSound = true;
         [SerializeField] private bool playGeneratedSoundOnMobile = false;
         [SerializeField] private bool showSkipButton = true;
         [SerializeField] private bool showIntroText = true;
@@ -58,6 +60,7 @@ namespace MahjongGame
 
         private CanvasGroup rootGroup;
         private RectTransform rootRect;
+        private RectTransform contentRoot;
         private SolidRuntimeGraphic introBackdrop;
         private CinematicIntroGraphic visual;
         private RawImage backgroundGraphic;
@@ -77,17 +80,23 @@ namespace MahjongGame
         private Button skipButton;
         private AudioSource audioSource;
         private AudioClip generatedIntroClip;
+        private VideoPlayer splashPlayer;
         private Coroutine playRoutine;
         private Vector2 parallaxOffset;
         private float playStartRealtime;
         private bool finished;
         private bool fadeComplete;
         private bool built;
+        private Rect lastDeviceSafeArea = new Rect(-1f, -1f, -1f, -1f);
+        private Vector2Int lastFrameScreenSize = new Vector2Int(-1, -1);
 
         public bool IsFinished => finished;
 
         private void Update()
         {
+            if (built)
+                ApplyContentFrame();
+
             if (!built || finished || Time.unscaledTime - playStartRealtime < skipInputDelay)
                 return;
 
@@ -123,6 +132,12 @@ namespace MahjongGame
 
         public IEnumerator Play()
         {
+            if (Content.FullGameContentService.Enabled && Content.FullGameContentService.StartupIntroPlayed)
+            {
+                finished = true;
+                fadeComplete = true;
+                yield break;
+            }
             EnsureDefaultIntroSprites();
             Build();
 
@@ -141,7 +156,6 @@ namespace MahjongGame
             rootGroup.interactable = true;
             rootGroup.gameObject.SetActive(true);
             rootRect.SetAsLastSibling();
-            UpdateVisuals(0f);
             Debug.Log("[EntryCinematicIntro] Started. Company=" + SpriteName(ozkullarCompanySprite)
                 + ", Constructors=" + SpriteName(productionCreditsSprite)
                 + ", Presents=" + SpriteName(presentsSprite)
@@ -154,7 +168,7 @@ namespace MahjongGame
             if (playRoutine != null)
                 StopCoroutine(playRoutine);
 
-            playRoutine = StartCoroutine(PlayRoutine());
+            playRoutine = StartCoroutine(PlayStartupIntro());
 
             while (!finished)
                 yield return null;
@@ -181,6 +195,98 @@ namespace MahjongGame
             gatewayTaglineSprite = null;
             madeForDynastySprite = null;
             backgroundSprite = null;
+        }
+
+        private IEnumerator PlayStartupIntro()
+        {
+            VideoClip clip = global::DownloadedResources.Load<VideoClip>("IntroSprites/OzkullarGamingSplash");
+            if (clip != null)
+            {
+                // Cover the whole canvas, including the area outside the safe 16:9 content frame.
+                var backdrop = new GameObject("GamingSplashBackdrop", typeof(RectTransform), typeof(Image));
+                backdrop.layer = rootRect.gameObject.layer;
+                backdrop.transform.SetParent(rootRect, false);
+                backdrop.transform.SetSiblingIndex(contentRoot.GetSiblingIndex());
+                var backdropRect = backdrop.GetComponent<RectTransform>();
+                backdropRect.anchorMin = Vector2.zero;
+                backdropRect.anchorMax = Vector2.one;
+                backdropRect.offsetMin = Vector2.zero;
+                backdropRect.offsetMax = Vector2.zero;
+                var backdropImage = backdrop.GetComponent<Image>();
+                backdropImage.color = Color.black;
+                backdropImage.raycastTarget = false;
+
+                var screen = new GameObject("GamingSplash", typeof(RectTransform), typeof(RawImage), typeof(AspectRatioFitter), typeof(VideoPlayer));
+                screen.transform.SetParent(contentRoot, false);
+                screen.transform.SetAsFirstSibling();
+
+                RawImage image = screen.GetComponent<RawImage>();
+                image.raycastTarget = false;
+                image.enabled = false;
+                AspectRatioFitter fitter = screen.GetComponent<AspectRatioFitter>();
+                fitter.aspectMode = AspectRatioFitter.AspectMode.FitInParent;
+                fitter.aspectRatio = (float)clip.width / clip.height;
+
+                splashPlayer = screen.GetComponent<VideoPlayer>();
+                splashPlayer.waitForFirstFrame = true;
+                splashPlayer.playOnAwake = false;
+                splashPlayer.clip = clip;
+                splashPlayer.renderMode = VideoRenderMode.APIOnly;
+                splashPlayer.audioOutputMode = playSplashSound ? VideoAudioOutputMode.Direct : VideoAudioOutputMode.None;
+                bool playbackError = false;
+                bool ended = false;
+                splashPlayer.errorReceived += (_, message) =>
+                {
+                    playbackError = true;
+                    Debug.LogWarning("[EntryCinematicIntro] Video playback failed: " + message);
+                };
+                splashPlayer.loopPointReached += _ => ended = true;
+                splashPlayer.Prepare();
+
+                float deadline = Time.realtimeSinceStartup + 5f;
+                while (!splashPlayer.isPrepared && !playbackError && Time.realtimeSinceStartup < deadline)
+                    yield return null;
+
+                if (splashPlayer.isPrepared && !playbackError)
+                {
+                    splashPlayer.Play();
+                    deadline = Time.realtimeSinceStartup + (float)clip.length + 3f;
+                    while (!ended && !playbackError && Time.realtimeSinceStartup < deadline)
+                    {
+                        if (!image.enabled && splashPlayer.frame >= 0 && splashPlayer.texture != null)
+                        {
+                            image.texture = splashPlayer.texture;
+                            image.enabled = true;
+                        }
+                        yield return null;
+                    }
+
+                    if (ended)
+                    {
+                        playRoutine = null;
+                        Finish(immediate: false);
+                        yield break;
+                    }
+                }
+
+                StopSplashVideo();
+                backdrop.SetActive(false);
+                Destroy(backdrop);
+            }
+
+            UpdateVisuals(0f);
+            yield return PlayRoutine();
+        }
+
+        private void StopSplashVideo()
+        {
+            if (splashPlayer == null)
+                return;
+
+            splashPlayer.Stop();
+            splashPlayer.gameObject.SetActive(false);
+            Destroy(splashPlayer.gameObject);
+            splashPlayer = null;
         }
 
         private IEnumerator PlayRoutine()
@@ -226,7 +332,7 @@ namespace MahjongGame
 
         private static Sprite LoadIntroSprite(string baseName)
         {
-            Sprite[] sprites = Resources.LoadAll<Sprite>("IntroSprites/" + baseName);
+            Sprite[] sprites = global::DownloadedResources.LoadAll<Sprite>("IntroSprites/" + baseName);
             string primaryName = baseName + "_0";
 
             for (int i = 0; i < sprites.Length; i++)
@@ -236,7 +342,7 @@ namespace MahjongGame
                     return sprite;
             }
 
-            return sprites.Length > 0 ? sprites[0] : Resources.Load<Sprite>("IntroSprites/" + baseName);
+            return sprites.Length > 0 ? sprites[0] : global::DownloadedResources.Load<Sprite>("IntroSprites/" + baseName);
         }
 
         private static string SpriteName(Sprite sprite)
@@ -285,18 +391,26 @@ namespace MahjongGame
             backgroundGraphic = CreateBackgroundGraphic(root.transform, "CanvaBackground");
             backgroundLoopGraphic = CreateBackgroundGraphic(root.transform, "CanvaBackgroundLoop");
             starTwinkleGraphic = CreateStarTwinkle(root.transform);
-            visual = CreateCinematicEffects(root.transform);
+
+            contentRoot = new GameObject("EntryCinematicContent", typeof(RectTransform)).GetComponent<RectTransform>();
+            contentRoot.SetParent(root.transform, false);
+            contentRoot.anchorMin = Vector2.zero;
+            contentRoot.anchorMax = Vector2.one;
+            contentRoot.offsetMin = Vector2.zero;
+            contentRoot.offsetMax = Vector2.zero;
+
+            visual = CreateCinematicEffects(contentRoot);
             visual.gameObject.SetActive(false);
-            primaryText = CreateText(root.transform, "PrimaryTitle", 106f, FontStyles.Bold, TextAlignmentOptions.Center, gold);
-            secondaryText = CreateText(root.transform, "SecondaryLine", 38f, FontStyles.Normal, TextAlignmentOptions.Center, silver);
-            creditText = CreateText(root.transform, "CreditLine", 25f, FontStyles.Normal, TextAlignmentOptions.Center, new Color(0.9f, 0.92f, 0.96f, 0.8f));
-            microText = CreateText(root.transform, "MicroLore", 24f, FontStyles.Normal, TextAlignmentOptions.Center, new Color(1f, 1f, 1f, 0.72f));
-            presentsText = CreateText(root.transform, "PresentsLine", 27f, FontStyles.Bold, TextAlignmentOptions.Center, gold);
-            primarySprite = CreateSpriteGraphic(root.transform, "PrimarySprite");
-            secondarySprite = CreateSpriteGraphic(root.transform, "SecondarySprite");
-            creditSprite = CreateSpriteGraphic(root.transform, "CreditSprite");
-            microSprite = CreateSpriteGraphic(root.transform, "MicroSprite");
-            presentsSpriteGraphic = CreateSpriteGraphic(root.transform, "PresentsSprite");
+            primaryText = CreateText(contentRoot, "PrimaryTitle", 106f, FontStyles.Bold, TextAlignmentOptions.Center, gold);
+            secondaryText = CreateText(contentRoot, "SecondaryLine", 38f, FontStyles.Normal, TextAlignmentOptions.Center, silver);
+            creditText = CreateText(contentRoot, "CreditLine", 25f, FontStyles.Normal, TextAlignmentOptions.Center, new Color(0.9f, 0.92f, 0.96f, 0.8f));
+            microText = CreateText(contentRoot, "MicroLore", 24f, FontStyles.Normal, TextAlignmentOptions.Center, new Color(1f, 1f, 1f, 0.72f));
+            presentsText = CreateText(contentRoot, "PresentsLine", 27f, FontStyles.Bold, TextAlignmentOptions.Center, gold);
+            primarySprite = CreateSpriteGraphic(contentRoot, "PrimarySprite");
+            secondarySprite = CreateSpriteGraphic(contentRoot, "SecondarySprite");
+            creditSprite = CreateSpriteGraphic(contentRoot, "CreditSprite");
+            microSprite = CreateSpriteGraphic(contentRoot, "MicroSprite");
+            presentsSpriteGraphic = CreateSpriteGraphic(contentRoot, "PresentsSprite");
 
             SetTextRect(introBackdrop.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(2400f, 1080f));
             SetTextRect(backgroundGraphic.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(2400f, 2400f));
@@ -314,7 +428,9 @@ namespace MahjongGame
             SetTextRect(presentsSpriteGraphic.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(1050f, 240f));
 
             if (showSkipButton)
-                skipButton = CreateSkipButton(root.transform);
+                skipButton = CreateSkipButton(rootRect);
+
+            ApplyContentFrame(true);
 
             audioSource = gameObject.GetComponent<AudioSource>();
             if (audioSource == null)
@@ -326,6 +442,28 @@ namespace MahjongGame
             audioSource.volume = 0.5f;
 
             built = true;
+        }
+
+        private void ApplyContentFrame(bool force = false)
+        {
+            if (contentRoot == null || Screen.width <= 0 || Screen.height <= 0)
+                return;
+
+            Rect safeArea = Screen.safeArea;
+            Vector2Int screenSize = new Vector2Int(Screen.width, Screen.height);
+            if (!force && safeArea == lastDeviceSafeArea && screenSize == lastFrameScreenSize)
+                return;
+
+            lastDeviceSafeArea = safeArea;
+            lastFrameScreenSize = screenSize;
+            LandscapeUiFrame.Apply(contentRoot, safeArea);
+
+            if (skipButton != null)
+            {
+                var rect = (RectTransform)skipButton.transform;
+                float bottom = Mathf.Clamp01(safeArea.yMin / Screen.height);
+                rect.anchorMin = rect.anchorMax = new Vector2(0.5f, bottom);
+            }
         }
 
         private TextMeshProUGUI CreateText(Transform parent, string objectName, float fontSize, FontStyles style, TextAlignmentOptions alignment, Color color)
@@ -414,11 +552,10 @@ namespace MahjongGame
             buttonObject.hideFlags = HideFlags.DontSave;
 
             RectTransform rect = buttonObject.GetComponent<RectTransform>();
-            rect.anchorMin = new Vector2(0.5f, 0f);
-            rect.anchorMax = new Vector2(0.5f, 0f);
+            rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0f);
             rect.pivot = new Vector2(0.5f, 0f);
-            rect.anchoredPosition = new Vector2(0f, 42f);
-            rect.sizeDelta = new Vector2(220f, 58f);
+            rect.anchoredPosition = new Vector2(0f, 14f);
+            rect.sizeDelta = new Vector2(270f, 58f);
 
             Image hitGraphic = buttonObject.GetComponent<Image>();
             hitGraphic.color = new Color(0f, 0f, 0f, 0.18f);
@@ -433,10 +570,11 @@ namespace MahjongGame
             buttonGroup.blocksRaycasts = true;
             buttonGroup.interactable = true;
 
-            TextMeshProUGUI label = CreateText(buttonObject.transform, "Label", 24f, FontStyles.Bold, TextAlignmentOptions.Center, new Color(1f, 1f, 1f, 0.78f));
+            TextMeshProUGUI label = CreateText(buttonObject.transform, "Label", 28f, FontStyles.Normal, TextAlignmentOptions.Center, new Color(1f, 1f, 1f, 0.78f));
+            LocalizedTextStyle.Apply(label);
             label.text = GameLocalization.Text("intro.skip");
-            label.characterSpacing = 5f;
-            SetTextRect(label.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(220f, 58f));
+            label.characterSpacing = 2f;
+            SetTextRect(label.rectTransform, new Vector2(0.5f, 0.5f), rect.sizeDelta);
 
             return button;
         }
@@ -788,6 +926,7 @@ namespace MahjongGame
             if (audioSource != null)
                 audioSource.Stop();
 
+            StopSplashVideo();
             ReleaseGeneratedAudioClip();
             StartCoroutine(FadeOutAndDisable(immediate));
         }
@@ -806,6 +945,7 @@ namespace MahjongGame
             if (audioSource != null)
                 audioSource.Stop();
 
+            StopSplashVideo();
             ReleaseGeneratedAudioClip();
             DestroyIntroCanvas();
             finished = true;
@@ -847,6 +987,7 @@ namespace MahjongGame
             rootGroup.blocksRaycasts = false;
             rootGroup.interactable = false;
             ClearEditorSelection();
+            StopSplashVideo();
             ReleaseGeneratedAudioClip();
             DestroyIntroCanvas();
             fadeComplete = true;
@@ -872,6 +1013,7 @@ namespace MahjongGame
             skipButton = null;
             rootGroup = null;
             rootRect = null;
+            contentRoot = null;
             introBackdrop = null;
             visual = null;
             backgroundGraphic = null;

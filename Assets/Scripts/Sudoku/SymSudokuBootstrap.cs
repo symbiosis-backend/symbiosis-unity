@@ -1135,9 +1135,9 @@ namespace MahjongGame.Sudoku
 
             MahjongGame.DoorFx doorFx = MahjongGame.DoorFx.EnsureRuntime();
             if (doorFx != null && doorFx.IsReady())
-                doorFx.LoadScene("Main", "Mahjong/Sprites/Doors/AirlockDoorLeaf_Cohesive");
+                doorFx.LoadScene("DynastyLegacy", "Mahjong/Sprites/Doors/AirlockDoorLeaf_Cohesive");
             else
-                UnityEngine.SceneManagement.SceneManager.LoadScene("Main");
+                UnityEngine.SceneManagement.SceneManager.LoadScene("DynastyLegacy");
         }
 
         private void StartGame(Difficulty difficulty)
@@ -2417,7 +2417,7 @@ namespace MahjongGame.Sudoku
             if (philosopherFont != null)
                 return philosopherFont;
 
-            Font font = Resources.Load<Font>(PhilosopherFontResourcePath);
+            Font font = global::DownloadedResources.Load<Font>(PhilosopherFontResourcePath);
             if (font == null)
                 return null;
 

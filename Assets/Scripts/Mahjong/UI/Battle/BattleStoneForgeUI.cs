@@ -1911,12 +1911,12 @@ public sealed class BattleStoneForgeUI : MonoBehaviour
 		{
 			return cachedOzTileIcon;
 		}
-		cachedOzTileIcon = Resources.Load<Sprite>("Mahjong/Sprites/BattleTiles/OzTile");
+		cachedOzTileIcon = global::DownloadedResources.Load<Sprite>("Mahjong/Sprites/BattleTiles/OzTile");
 		if (cachedOzTileIcon != null)
 		{
 			return cachedOzTileIcon;
 		}
-		Sprite[] array = Resources.LoadAll<Sprite>("Mahjong/Sprites/BattleTiles/OzTile");
+		Sprite[] array = global::DownloadedResources.LoadAll<Sprite>("Mahjong/Sprites/BattleTiles/OzTile");
 		if (array != null && array.Length != 0)
 		{
 			cachedOzTileIcon = array[0];
@@ -2170,7 +2170,7 @@ public sealed class BattleStoneForgeUI : MonoBehaviour
 	{
 		if (cachedForgeHammerClip == null)
 		{
-			cachedForgeHammerClip = Resources.Load<AudioClip>("Mahjong/Sounds/ForgeHammerHit");
+			cachedForgeHammerClip = global::DownloadedResources.Load<AudioClip>("Mahjong/Sounds/ForgeHammerHit");
 		}
 		return cachedForgeHammerClip;
 	}
@@ -2212,7 +2212,7 @@ public sealed class BattleStoneForgeUI : MonoBehaviour
 	{
 		if (cachedVictoryClip == null)
 		{
-			cachedVictoryClip = Resources.Load<AudioClip>("Mahjong/Sounds/game-won");
+			cachedVictoryClip = global::DownloadedResources.Load<AudioClip>("Mahjong/Sounds/game-won");
 		}
 		return cachedVictoryClip;
 	}

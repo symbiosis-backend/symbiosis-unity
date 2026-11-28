@@ -25,7 +25,7 @@ namespace MahjongGame
         [SerializeField] private string fallbackName = "Player";
 
         [Header("Scene Names")]
-        [SerializeField] private string mainSceneName = "Main";
+        [SerializeField] private string mainSceneName = "DynastyLegacy";
 
         private void Awake()
         {
@@ -36,9 +36,11 @@ namespace MahjongGame
         private void OnEnable()
         {
             ProfileRuntimeBootstrap.EnsureServices();
+            ProfilePhotoAlbumRuntime.Ensure();
             EnsureGeneratedProfileInfo();
             ProfileService.ProfileChanged += Refresh;
             CurrencyService.CurrencyChanged += Refresh;
+            ProfilePhotoAlbumRuntime.Changed += Refresh;
             AppSettings.OnLanguageChanged += OnLanguageChanged;
             Refresh();
         }
@@ -47,6 +49,7 @@ namespace MahjongGame
         {
             ProfileService.ProfileChanged -= Refresh;
             CurrencyService.CurrencyChanged -= Refresh;
+            ProfilePhotoAlbumRuntime.Changed -= Refresh;
             AppSettings.OnLanguageChanged -= OnLanguageChanged;
         }
 
@@ -92,7 +95,8 @@ namespace MahjongGame
                 return;
 
             Sprite spriteToUse = fallbackAvatar;
-            Sprite resourceSprite = ProfileAvatarResources.GetDisplaySprite(profile);
+            Sprite resourceSprite = ProfilePhotoAlbumRuntime.GetSelectedAvatarSprite(profile);
+            resourceSprite ??= ProfileAvatarResources.GetDisplaySprite(profile);
             if (resourceSprite != null)
             {
                 spriteToUse = resourceSprite;

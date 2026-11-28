@@ -17,6 +17,9 @@ namespace MahjongGame
 {
     public sealed class AppUpdateService : MonoBehaviour
     {
+        // Temporarily disabled during active world development. Keep the service in
+        // place so the update channel can be restored with one flag later.
+        private static readonly bool AutomaticUpdatePromptEnabled = false;
         private const string UpdateManifestPath = "/updates/android";
         private const string DesktopUpdateManifestPath = "/updates/desktop";
 
@@ -31,17 +34,26 @@ namespace MahjongGame
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         private static void Bootstrap()
         {
+            if (!AutomaticUpdatePromptEnabled)
+            {
+                AppUpdateUI visiblePrompt = FindAnyObjectByType<AppUpdateUI>(FindObjectsInactive.Include);
+                if (visiblePrompt != null) Destroy(visiblePrompt.gameObject);
+                AppUpdateService runningService = FindAnyObjectByType<AppUpdateService>(FindObjectsInactive.Include);
+                if (runningService != null) Destroy(runningService.gameObject);
+                return;
+            }
 #if UNITY_IOS
             // The current backend manifest points to an Android APK. iOS updates are delivered by the App Store.
             Debug.Log("[AppUpdateService] Native iOS update prompts are disabled; updates are managed by the App Store.");
             return;
-#endif
+#else
             if (instance != null)
                 return;
 
             GameObject serviceObject = new GameObject("AppUpdateService");
             instance = serviceObject.AddComponent<AppUpdateService>();
             PersistentObjectUtility.DontDestroyOnLoad(serviceObject);
+#endif
         }
 
         private void Awake()
@@ -58,6 +70,11 @@ namespace MahjongGame
 
         private void Start()
         {
+            if (!AutomaticUpdatePromptEnabled)
+            {
+                Destroy(gameObject);
+                return;
+            }
             StartCoroutine(CheckAfterDelay());
         }
 

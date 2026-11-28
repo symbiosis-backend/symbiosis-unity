@@ -64,6 +64,7 @@ namespace MahjongGame.Monetization
                 return;
 
             initializeStarted = true;
+            Debug.Log("[GoogleMobileAdsProvider] Ad mode=" + (UseTestAds ? "test" : "production") + " package=" + Application.identifier);
 #pragma warning disable CS0618
             MobileAds.RaiseAdEventsOnUnityMainThread = true;
 #pragma warning restore CS0618
@@ -184,6 +185,9 @@ namespace MahjongGame.Monetization
         }
 
         public void ShowRewardedAd(string placementId, Action<RewardedAdResult> onComplete)
+            => ShowRewardedAd(placementId, null, onComplete);
+
+        internal void ShowRewardedAd(string placementId, string customData, Action<RewardedAdResult> onComplete)
         {
             string key = NormalizePlacementId(placementId);
             DiscardExpiredRewarded(key);
@@ -259,6 +263,8 @@ namespace MahjongGame.Monetization
 
             try
             {
+                if (!string.IsNullOrEmpty(customData))
+                    ad.SetServerSideVerificationOptions(new ServerSideVerificationOptions { CustomData = customData });
                 ad.Show(_ => { rewardEarned = true; });
             }
             catch (Exception ex)
@@ -653,8 +659,32 @@ namespace MahjongGame.Monetization
 
         private static string GetRewardedAdUnitId(string placementId)
         {
+            if (UseTestAds)
+                return TestRewardedAdUnitId;
+
             switch (placementId)
             {
+                case MonetizationService.ViolitRewardedPlacementId:
+                case MonetizationService.SemWorkRewardedPlacementId:
+                case MonetizationService.FamilyBusinessRewardedPlacementId:
+                case MonetizationService.HomeRoomRestorationRewardedPlacementId:
+#if UNITY_ANDROID && !UNITY_EDITOR
+                    return "ca-app-pub-7247804880123488/9874501809";
+#else
+                    return string.Empty;
+#endif
+                case MonetizationService.AsyaRepairRewardedPlacementId:
+#if UNITY_ANDROID && !UNITY_EDITOR
+                    return "ca-app-pub-7247804880123488/9874501809";
+#else
+                    return string.Empty;
+#endif
+                case MonetizationService.TavernLuxuryRationPlacementId:
+#if UNITY_ANDROID && !UNITY_EDITOR
+                    return "ca-app-pub-7247804880123488/2729354000";
+#else
+                    return string.Empty;
+#endif
                 case MonetizationService.MainBonusRewardedPlacementId:
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
                     return string.IsNullOrWhiteSpace(MainBonusRewardedAdUnitId)
@@ -696,9 +726,34 @@ namespace MahjongGame.Monetization
 
         private static string GetInterstitialAdUnitId(string placementId)
         {
+            if (UseTestAds)
+                return TestInterstitialAdUnitId;
+
             return string.Equals(placementId, MonetizationService.SymbiGridInterstitialPlacementId, StringComparison.Ordinal)
                 ? SymbiGridInterstitialAdUnitId
                 : DefaultInterstitialAdUnitId;
         }
+
+        // Device-test APKs use release build options, so DEVELOPMENT_BUILD alone
+        // does not distinguish them from the Play client.
+        private static bool UseTestAds
+        {
+            get
+            {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+                return true;
+#else
+                return !string.Equals(Application.identifier, "com.ozkullar.dlsymbiosis", StringComparison.Ordinal);
+#endif
+            }
+        }
+
+#if UNITY_IOS
+        private const string TestRewardedAdUnitId = "ca-app-pub-3940256099942544/1712485313";
+        private const string TestInterstitialAdUnitId = "ca-app-pub-3940256099942544/4411468910";
+#else
+        private const string TestRewardedAdUnitId = "ca-app-pub-3940256099942544/5224354917";
+        private const string TestInterstitialAdUnitId = "ca-app-pub-3940256099942544/1033173712";
+#endif
     }
 }
