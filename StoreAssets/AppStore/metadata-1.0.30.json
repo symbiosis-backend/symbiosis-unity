@@ -5,7 +5,10 @@
   "bundleId": "com.ozkullar.dlsymbiosis",
   "sourceVersion": "1.0.30",
   "name": "Dynasty: Legacy – Symbiosis",
-  "appleGameSubcategories": ["Role Playing", "Adventure"],
+  "appleGameSubcategories": [
+    "Role Playing",
+    "Adventure"
+  ],
   "supportUrl": "https://dlsymbiosis.com/",
   "privacyUrl": "https://dlsymbiosis.com/privacy",
   "marketingUrl": "https://dlsymbiosis.com/",
@@ -16,28 +19,50 @@
       "promotionalText": "Space MMORPG with ships, professions, missions, trading and personal hangars.",
       "description": "Dynasty: Legacy – Symbiosis is an online space MMORPG.\n\nCreate a character, explore sectors, and dock at stations. Take on missions, trade salvage, and develop your professions.\n\nMeet local contacts, deliver cargo, and earn a reputation. Market prices change with stock, so choose when to sell your salvage.\n\nRestore your personal hangar in the Slums. Gather scrap and install power, life support, and docking systems. Store supplies and prepare for your next flight.\n\nMahjong Battle and SymbiGrid are also available. The online world requires an internet connection.",
       "whatsNew": "Illustrated stations, refreshed dialogue and rewards. Restore your home and care for your character's needs and their effects. Game resources download separately; the loader shows progress, remaining packages and estimated time. After the first complete download, game content is reinitialized once. Improved tutorials, tooltips and localization.",
-      "screenshotSources": ["StoreAssets/GooglePlay/en-US/en-US-01-choose-your-profession-1080.png", "StoreAssets/GooglePlay/en-US/en-US-02-forge-your-legacy-v3-1080.png", "StoreAssets/GooglePlay/en-US/en-US-03-build-your-dynasty-1080.png"]
+      "screenshotSources": [
+        "StoreAssets/GooglePlay/en-US/en-US-01-choose-your-profession-1080.png",
+        "StoreAssets/GooglePlay/en-US/en-US-02-forge-your-legacy-v3-1080.png",
+        "StoreAssets/GooglePlay/en-US/en-US-03-build-your-dynasty-1080.png"
+      ]
     },
     "ru": {
       "subtitle": "Врата во вселенные",
       "promotionalText": "Космическая MMORPG с кораблями, профессиями, заданиями и личным ангаром.",
       "description": "Dynasty: Legacy – Symbiosis — космическая MMORPG.\n\nСоздайте персонажа, исследуйте сектора и стыкуйтесь со станциями. Выполняйте задания, торгуйте металлоломом и осваивайте профессии.\n\nЗнакомьтесь с местными жителями, доставляйте грузы и зарабатывайте репутацию. Рыночные цены зависят от запасов: выбирайте подходящий момент для продажи.\n\nВосстановите личный ангар в Трущобах, установите системы питания, жизнеобеспечения и стыковки. Храните припасы и готовьте корабль к вылету.\n\nТакже доступны Mahjong Battle и головоломки SymbiGrid. Для игры в онлайн-мире нужен интернет.",
       "whatsNew": "Иллюстрированные станции, обновлённые диалоги и награды. Восстановление жилья, потребности персонажа и их эффекты. Ресурсы скачиваются отдельно; загрузчик показывает процент, оставшиеся пакеты и примерное время. После первой полной докачки содержимое однократно инициализируется повторно. Улучшены обучение, подсказки и локализация.",
-      "screenshotSources": ["StoreAssets/GooglePlay/ru-RU/ru-RU-01-choose-your-profession-1080.png", "StoreAssets/GooglePlay/ru-RU/ru-RU-02-forge-your-legacy-1080.png", "StoreAssets/GooglePlay/ru-RU/ru-RU-03-build-your-dynasty-1080.png"]
+      "screenshotSources": [
+        "StoreAssets/GooglePlay/ru-RU/ru-RU-01-choose-your-profession-1080.png",
+        "StoreAssets/GooglePlay/ru-RU/ru-RU-02-forge-your-legacy-1080.png",
+        "StoreAssets/GooglePlay/ru-RU/ru-RU-03-build-your-dynasty-1080.png"
+      ]
     },
     "tr": {
       "subtitle": "Evrenlere açılan kapı",
       "promotionalText": "Gemiler, meslekler, görevler, ticaret ve kişisel hangarlarla uzay MMORPG’si.",
       "description": "Dynasty: Legacy – Symbiosis, çevrimiçi bir uzay MMORPG’si.\n\nKarakterini oluştur, sektörleri keşfet, istasyonlara kenetlen ve mesleklerini geliştir. Görevleri tamamla, yerel bağlantılar kur, kargo teslim et ve itibar kazan.\n\nPazar fiyatları stoklara göre değişir. Hurdanı satmak için doğru zamanı seç.\n\nGecekondu Bölgesi’ndeki kişisel hangarını onar. Hurda toplayıp güç, yaşam desteği ve kenetlenme sistemlerini kur. Malzemelerini depola ve bir sonraki uçuşa hazırlan.\n\nMahjong Battle ve SymbiGrid bulmacalarını da oynayabilirsin. Çevrimiçi dünya internet bağlantısı gerektirir.",
       "whatsNew": "Çizimli istasyonlar, yenilenen diyaloglar ve ödüller. Evini onar, karakterinin ihtiyaçlarını ve etkilerini takip et. Oyun kaynakları ayrı indirilir; yükleyici ilerlemeyi, kalan paketleri ve tahmini süreyi gösterir. İlk tam indirmeden sonra oyun içeriği bir kez yeniden başlatılır. Eğitim, ipuçları ve yerelleştirme iyileştirildi.",
-      "screenshotSources": ["StoreAssets/GooglePlay/tr-TR/tr-TR-01-choose-your-profession-1080.png", "StoreAssets/GooglePlay/tr-TR/tr-TR-02-forge-your-legacy-1080.png", "StoreAssets/GooglePlay/tr-TR/tr-TR-03-build-your-dynasty-1080.png"]
+      "screenshotSources": [
+        "StoreAssets/GooglePlay/tr-TR/tr-TR-01-choose-your-profession-1080.png",
+        "StoreAssets/GooglePlay/tr-TR/tr-TR-02-forge-your-legacy-1080.png",
+        "StoreAssets/GooglePlay/tr-TR/tr-TR-03-build-your-dynasty-1080.png"
+      ]
     },
     "de-DE": {
       "subtitle": "Tor zu den Universen",
       "promotionalText": "Weltraum-MMORPG mit Raumschiffen, Berufen, Missionen und eigenen Hangars.",
       "description": "Dynasty: Legacy – Symbiosis ist ein Online-Weltraum-MMORPG.\n\nErstelle einen Charakter, erkunde Sektoren und docke an Raumstationen an. Erledige Missionen, handle mit Schrott und entwickle deine Berufe.\n\nLerne lokale Kontakte kennen, liefere Fracht und erwirb dir einen guten Ruf. Die Marktpreise hängen von den Vorräten ab. Wähle den richtigen Zeitpunkt, um deinen Schrott zu verkaufen.\n\nSetze deinen eigenen Hangar in den Slums instand. Sammle Schrott und installiere Systeme für Energieversorgung, Lebenserhaltung und Andocksteuerung. Lagere Vorräte und bereite dein Schiff auf den nächsten Flug vor.\n\nMahjong Battle und die Rätsel von SymbiGrid sind ebenfalls verfügbar. Für die Online-Welt ist eine Internetverbindung erforderlich.",
       "whatsNew": "Illustrierte Stationen, überarbeitete Dialoge und Belohnungen. Stelle dein Zuhause wieder her und achte auf die Bedürfnisse deiner Figur und ihre Auswirkungen. Spielinhalte werden separat geladen; der Ladebildschirm zeigt Fortschritt, verbleibende Pakete und geschätzte Zeit. Nach dem ersten vollständigen Download werden die Inhalte einmal neu initialisiert. Einführung, Hinweise und Übersetzungen verbessert.",
-      "screenshotSources": ["StoreAssets/GooglePlay/de-DE/de-DE-01-choose-your-profession-1080.png", "StoreAssets/GooglePlay/de-DE/de-DE-02-forge-your-legacy-1080.png", "StoreAssets/GooglePlay/de-DE/de-DE-03-build-your-dynasty-1080.png"]
+      "screenshotSources": [
+        "StoreAssets/GooglePlay/de-DE/de-DE-01-choose-your-profession-1080.png",
+        "StoreAssets/GooglePlay/de-DE/de-DE-02-forge-your-legacy-1080.png",
+        "StoreAssets/GooglePlay/de-DE/de-DE-03-build-your-dynasty-1080.png"
+      ]
     }
-  }
+  },
+  "initialReleaseLocales": [
+    "en-US",
+    "tr",
+    "de-DE"
+  ],
+  "russianLocalization": "DEFERRED_BY_USER_2026-11-28_APPLE_CASE_103027257942"
 }

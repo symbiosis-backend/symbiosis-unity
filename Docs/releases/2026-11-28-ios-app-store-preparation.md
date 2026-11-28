@@ -94,3 +94,23 @@ User release decision 2026-11-28: defer Russian App Store localization and conti
 Unity Cloud configuration saved successfully: branch codex/ios-1.0.30-20261128, Pre-Export IosCiBuild.PrepareThinIosBuildAutomationExport, post-build Tools/iOS/collect-cloud-content.sh with fail-on-nonzero enabled. No build triggered before remote source verification.
 
 ASC updates verified 2026-11-28: editable App Store version changed from1.0.25 to1.0.30; EN/TR/DE descriptions and promotional text now reflect space MMORPG; genre keywords updated in all three locales. Save button disabled after successful saves. Existing rejected binary100027/1.0.25 remains associated and must be replaced; changing marketing version does NOT represent a new binary or new Apple rejection. Screenshots still show July01-main-scene/02-mahjong-battle/03-symbigrid inherited assets; replacement not done. Current iPhone middle Dynamic Island screenshot slot accepts2556x1179/2622x1206 landscape; Play1920x1080 assets cannot be uploaded unchanged.
+
+## Reviewer walkthrough audit — 2026-11-28
+
+Read-only source audit supports this route: Entry account login -> Dynasty: Legacy main menu -> enter world -> create/select character. World scene is taken from production character.sceneName; a new character's production spawn has NOT been verified. Tutorial source targets sector34 DLW_ShadowsQuarter, station SlumsHive01; approach/dock opens station, professions are accessible there, and family quest progression grants starter housing. Housing upgrades remain gated by progression and game resources. No Apple IAP is required by the audited entry/docking route; this is not a claim that all gameplay is free.
+
+Source anchors: DLWAnimatedMainMenuRuntime.OpenCapitalWorld, DLWCharacterSwitcherRuntime.SelectCharacter/CreateInitial, DLWStationEntryRuntime, DLWMissingChildQuest.NewHomeGift. Reviewer account must be verified live in the intended sector before submission; never include credentials in repository docs.
+
+Account deletion source: SettingsMenuUI.DeleteAccount -> AccountDeletionUI, password when applicable + literal DELETE + final confirmation -> ProfileService.DeleteAccountOnServer POST /account/delete. Chat source: tap author -> Report/Block; GlobalChatService calls /chat/report and /users/block, hides blocked author messages, and applies ChatModerationFilter before sending. Backend routes exist in current source; live iOS end-to-end behavior is pending TestFlight.
+
+Isolated Unity follow-up after adding IosContentStorage completed EXIT0 (ios-backup-check.log). This verifies Editor compilation/local integration only, not native Objective-C or device behavior.
+
+Additional offline verification 2026-11-28: existing RemoteContentDownloadProgress tests PASS for byte progress, resumed wire throughput, package counts, reset and ETA stall handling. Existing first-install restart harness run with UNITY_IOS instead of UNITY_ANDROID PASS: first marker persists once, content update does not repeat, atomic cleanup and failed marker write return safely. These focused managed-code tests do not verify real iPhone network suspension/recovery.
+
+## Privacy audit — 2026-11-28
+
+ASC currently publishes14 data types, including Contacts and approximate-location/device/product/ad-data tracking. Game code contains own advertising telemetry (session, model, OS, language, ad response), email/user IDs and chat; app-code Contacts/CoreLocation use was not found. Absence of location API does NOT exclude SDK IP-derived approximate location. No declarations changed from source-only inference.
+
+GMA + UMP iOS dependencies are present; GMA postprocessor supplies nonempty NSUserTrackingUsageDescription from settings. No own ATT bridge or app xcprivacy found. This alone does not prove a tracking violation: UMP may present configured IDFA messages and ads can be served without IDFA after ATT denial. Actual native SDK manifests, Info.plist and consent/network behavior remain archive/device gates.
+
+Concrete iOS correction requested: UMP error/timeout paths must not initialize MobileAds unless ConsentInformation.CanRequestAds() permits it. Google official Unity UMP guidance https://developers.google.com/admob/unity/privacy requires checking CanRequestAds after consent errors. Android behavior remains unchanged. Final ATT configuration, privacy-options entrypoint availability and data declarations must be verified on candidate; do not declare privacy complete yet.

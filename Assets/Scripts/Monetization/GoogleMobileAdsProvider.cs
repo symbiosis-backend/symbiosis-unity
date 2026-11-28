@@ -47,6 +47,12 @@ namespace MahjongGame.Monetization
         private bool mobileAdsInitializeStarted;
         private bool preloadStarted;
         private bool consentFlowFinished;
+#if UNITY_IOS && !UNITY_EDITOR
+        // iOS must never start the ads SDK until UMP says it is allowed to request ads.
+        // Keep this separate from the consent-flow callback because the SDK can report an
+        // update/form error, and the readiness polling path also has an eight-second fallback.
+        private bool iOSConsentUnavailableLogged;
+#endif
         private float consentFlowStartedAt;
         private float mobileAdsInitializeStartedAt;
         private const float ConsentFallbackDelaySeconds = 8f;
@@ -113,6 +119,15 @@ namespace MahjongGame.Monetization
             if (mobileAdsInitializeStarted)
                 return;
 
+#if UNITY_IOS && !UNITY_EDITOR
+            if (!ConsentInformation.CanRequestAds())
+            {
+                consentFlowFinished = true;
+                LogIosConsentUnavailableOnce();
+                return;
+            }
+#endif
+
             consentFlowFinished = true;
             mobileAdsInitializeStarted = true;
             mobileAdsInitializeStartedAt = Time.unscaledTime;
@@ -131,9 +146,29 @@ namespace MahjongGame.Monetization
             if (Time.unscaledTime - consentFlowStartedAt < ConsentFallbackDelaySeconds)
                 return;
 
+#if UNITY_IOS && !UNITY_EDITOR
+            if (!ConsentInformation.CanRequestAds())
+            {
+                consentFlowFinished = true;
+                LogIosConsentUnavailableOnce();
+                return;
+            }
+#endif
+
             Debug.LogWarning("[GoogleMobileAdsProvider] Consent flow timed out. Initializing Google Mobile Ads fallback.");
             InitializeMobileAds();
         }
+
+#if UNITY_IOS && !UNITY_EDITOR
+        private void LogIosConsentUnavailableOnce()
+        {
+            if (iOSConsentUnavailableLogged)
+                return;
+
+            iOSConsentUnavailableLogged = true;
+            Debug.LogWarning("[GoogleMobileAdsProvider] iOS ads remain disabled because UMP cannot request ads.");
+        }
+#endif
 
         private void EnsureMobileAdsInitializeFallback()
         {
